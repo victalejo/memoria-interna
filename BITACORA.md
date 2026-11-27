@@ -164,3 +164,64 @@ Consecuencias que se vigilan:
 - Datos de PrefEval bajados del commit fijado (1.000 unidades, 990 preferencias distintas, 19 filas con preferencia repetida, como se había medido). Reparto con semilla 20261127 validado sobre los datos reales: 5 personas de 200, sin repeticiones dentro de una persona, ninguna preferencia ni pregunta cruza entre desarrollo y prueba, las preferencias repetidas solo en prueba, temas parejos. Hashes en `config/desarrollo.json`.
 - Regla de reparto aplicada: todas las unidades que comparten texto de preferencia o de pregunta con otra van a prueba (así tampoco cruzan preguntas), y desarrollo se llena con unidades sin repetición, estratificadas por tema.
 - Desde aquí el contenido de las personas de prueba no se imprime ni se lee; `cargar_persona` lanza `PruebaCerrada` hasta que exista `config/congelada.json`. Los archivos `datos/prueba/p*.json` están en disco (hace falta para la corrida final) pero ningún script los abre ni los muestra.
+
+### Tarea 11: prueba de humo con Gemma en iap-dev-01 (27 nov)
+
+Todas las cifras son de **iap-dev-01 (CPU, float32, 6 hilos, nice 19)** con el servidor compartido: carga de CPU de 4 a 7 durante las corridas (otros procesos de otras personas). Datos de desarrollo solamente (persona d1, 20 ítems: 10 de T1 y 10 de T2), plantilla `sin-encabezado-a` (provisional; la elección real es de la tarea 12). Archivos: `resultados/humo/{a,e,dc}.json`.
+
+**Cordura con el modelo real**
+
+| Prueba | Resultado |
+|---|---|
+| P3 memoria vacía contra la atención original (`eager`) | diferencia máxima de logits **0,0** (20 ítems); también 0,0 con contexto vacío |
+| Repetibilidad: misma entrada dos veces | **iguales bit a bit** (20 de 20) |
+| Calibración: prompt entero contra caché nativa (`d`) | diferencia de log-probabilidad **0,0** y de logits 0,0, así que `tol = max(0,05, 2·0) = 0,05` |
+| P1 una nota en memoria contra la nota en el prompt | diferencia de log-probabilidad máxima **1,5e-5**; 20 de 20 ítems con margen mayor que 0,05 y los 20 eligen la misma opción |
+| P2 borrar 3 notas de 12 contra construir sin ellas | tensores y logits **iguales bit a bit** (5 ítems) |
+| P4 filtro neutro (k = total + 5, nativo y coseno) contra E0 con 200 notas | **iguales bit a bit** (10 comparaciones); E0 repetible bit a bit |
+
+La CPU repite bits, así que P2 y P4 reales se exigen con `torch.equal` (decisión 17) y P1 con la tolerancia 0,05.
+
+**Tamaños**
+- 200 notas de d1: 4.391 tokens (media 21,96 por nota, máximo 43); `PRE` = 4 tokens. Memoria: 935 MB en float32 = 0,213 MB por token (el doble que la estimación del diseño, que era en float16). Construirla toma 387 s (1,9 s por nota).
+- Prefijo del brazo D: 4.395 tokens. Supera la ventana deslizante de 4.096: en las 13 capas deslizantes las notas más antiguas (unos 300 tokens, unas 14 notas) quedan fuera de la ventana para D. Va al informe junto con la propiedad de E.
+
+**Segundos por pasada** (media; 20 ítems)
+
+| Brazo | s/pasada | Notas |
+|---|---|---|
+| A sin memoria | 2,34 | |
+| B nota exacta | 2,65 | |
+| C bge-small, n = 3 / 5 / 10 | 3,42 / 4,18 / 5,57 | indexar 200 notas 1,7 s |
+| C bge-base, n = 3 / 5 / 10 | 3,41 / 4,60 / 6,06 | indexar 200 notas 4,8 s |
+| D prefijo en caché | 3,84 | el prefijo cuesta 114,7 s por persona (y otra vez tras T3) |
+| E0 | 3,10 | |
+| E (k = 16, nativo) | 3,25 | |
+
+Una pasada de D **sin** reutilizar el prefijo costaría ~115 s (4.395 tokens): 600 ítems serían ~19 h por persona. Con el prefijo en caché D termina, y la caché nativa da lo mismo que el prompt entero (diferencia 0,0 en la calibración; también con el modelo diminuto en float64 y un prefijo más largo que la ventana).
+
+**Memoria del proceso (riesgo abierto)**
+- Pico de RSS al cargar el modelo: **13,99 GB**, con tope de 14 GB. Después queda estable en ~10,8 GB. El tope de cgroup (13.999.996.928 B) no mató el proceso, porque las páginas del archivo son recuperables.
+- Brazo D: pico de RSS **14,27 GB**, por encima de los 14 GB medidos como RSS. No hubo muerte por falta de memoria, pero el margen es nulo. Causa probable: dos cachés de ~0,94 GB (la del prefijo y la copia por pregunta) más fragmentación del asignador. Opciones: reutilizar una copia de trabajo en vez de `deepcopy` por pregunta, o reducir el pico de carga. No cambia ningún criterio.
+- El evaluador todavía no llama a `verificar_presupuesto` dentro de la tanda; pendiente de cablear.
+- Memoria disponible: 19 GB sin mi proceso y ~8–10 GB con él cargado. `verificar_carga()` (≥ 15 GB) aprobó las tres cargas.
+
+**Proyección de horas de reloj de todo el plan** (tiempos de arriba, misma contención)
+
+| Bloque | Horas |
+|---|---|
+| Desarrollo: elegir plantilla (A y B en T1, 4 plantillas × 2 personas) | 2,2 |
+| Desarrollo: A y B en T2 | 1,1 |
+| Desarrollo: D (T1 y T2, 2 personas) | 1,3 |
+| Desarrollo: C, 12 configuraciones en T1 + T2 de la elegida | 6,8 – 7,4 |
+| Desarrollo: E0 | 1,2 |
+| Desarrollo: ajuste de E (≤ 12 configuraciones en T1; T2 de las 3 mejores) | 6,5 |
+| **Desarrollo, total** | **19,2 – 19,8** |
+| Prueba: A, B, C, D, E0, E en T1 y T2, 3 personas | 9,7 – 11,0 |
+| Prueba: T3 (borrado) en C, D y E, 3 personas | 5,3 – 6,7 |
+| **Prueba, total** | **15,1 – 17,7** |
+| **Total de reloj** | **34 – 38 h (≈ 70 a 75 tandas de 30 min)** |
+
+Supuestos: 600 ítems por persona (200 de T1 y 400 de T2). El rango depende de qué configuración de C salga elegida (la más barata es bge-small con n = 3, la más cara bge-base con n = 10). No incluye revisión entre tandas, repeticiones por fallos ni el brazo F (**no corrido: requiere GPU**). Una pasada de ~110 tokens ya va a ~250 GFLOPS con 6 hilos, cerca del tope de esta CPU, así que agrupar ítems en lotes no ayuda. Las palancas reales son reducir las configuraciones de C y E del desarrollo o usar los 8 hilos; ambas cambian lo que Victor aprobó o fijó (6 de 8), así que no se aplican sin su decisión.
+
+Pendiente antes de la tarea 12: decisión de Victor sobre la proyección y sobre el pico de memoria de D. Aún no están: tarea 10 (estadística y veredicto), el script `correr.py` de tandas por brazo y el cableado del presupuesto en el evaluador.
