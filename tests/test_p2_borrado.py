@@ -34,8 +34,9 @@ def _iguales(a: Almacen, b: Almacen) -> bool:
     )
 
 
-def test_p2_borrado_exacto():
-    modelo = modelo_diminuto(torch.float64, semilla=0)
+@pytest.mark.parametrize("dtype", [torch.float64, torch.float32])
+def test_p2_borrado_exacto(dtype):
+    modelo = modelo_diminuto(dtype, semilla=0)
     completo = _construir(modelo, ["n1", "n2", "n3"])
     sin_n2 = completo.sin_notas({"n2"})
     desde_cero = _construir(modelo, ["n1", "n3"])

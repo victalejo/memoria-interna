@@ -55,6 +55,47 @@ def _dtype_softmax(dtype: torch.dtype) -> torch.dtype:
     return torch.float64 if dtype == torch.float64 else torch.float32
 
 
+def _seleccion(
+    filtro: Filtro, s_mem: torch.Tensor, query: torch.Tensor, k_mem: torch.Tensor
+) -> torch.Tensor:
+    """Máscara booleana `[1, cabezas, consultas, memoria]` de los recuerdos que se conservan."""
+    if filtro.puntaje == "coseno":
+        puntaje = nn.functional.normalize(query, dim=-1) @ nn.functional.normalize(
+            k_mem, dim=-1
+        ).transpose(2, 3)
+    else:
+        puntaje = s_mem
+    k = min(filtro.k, puntaje.shape[-1])
+    indices = puntaje.topk(k, dim=-1).indices
+    conserva = torch.zeros_like(puntaje, dtype=torch.bool).scatter_(-1, indices, True)
+    if filtro.umbral is not None:
+        conserva &= puntaje >= filtro.umbral
+    return conserva
+
+
+def _leer_memoria(ctx, module, query, scaling, softcap):
+    """Logits y valores de los recuerdos para esta capa, o None si no se lee memoria."""
+    if ctx is None or ctx.modo != "leer" or ctx.almacen.total_tokens() == 0:
+        return None
+    capa = module.layer_idx
+    if ctx.capas is not None and capa not in ctx.capas:
+        return None
+    grupos = module.num_key_value_groups
+    k_mem = repeat_kv(ctx.almacen.llaves[capa].unsqueeze(0), grupos)
+    v_mem = repeat_kv(ctx.almacen.valores[capa].unsqueeze(0), grupos)
+    s_mem = torch.matmul(query, k_mem.transpose(2, 3)) * scaling
+    if softcap is not None:
+        s_mem = torch.tanh(s_mem / softcap) * softcap
+    bloqueado = torch.finfo(s_mem.dtype).min
+    if ctx.filtro is not None:
+        conserva = _seleccion(ctx.filtro, s_mem, query, k_mem)
+        s_mem = s_mem.masked_fill(~conserva, bloqueado)
+    # Las filas de PRE no leen la memoria: en el prompt original no ven las notas.
+    es_pre = torch.arange(query.shape[2], device=query.device) < ctx.almacen.largo_pre
+    s_mem = s_mem.masked_fill(es_pre[None, None, :, None], bloqueado)
+    return s_mem, v_mem
+
+
 def atencion_memoria(
     module: nn.Module,
     query: torch.Tensor,
@@ -84,17 +125,9 @@ def atencion_memoria(
     if attention_mask is not None:
         pesos = pesos + attention_mask
 
-    if ctx is not None and ctx.modo == "leer" and ctx.almacen.total_tokens() > 0:
-        # La memoria se lee sin máscara causal ni ventana: son recuerdos, no contexto.
-        capa = module.layer_idx
-        k_mem = repeat_kv(ctx.almacen.llaves[capa].unsqueeze(0), module.num_key_value_groups)
-        v_mem = repeat_kv(ctx.almacen.valores[capa].unsqueeze(0), module.num_key_value_groups)
-        s_mem = torch.matmul(query, k_mem.transpose(2, 3)) * scaling
-        if softcap is not None:
-            s_mem = torch.tanh(s_mem / softcap) * softcap
-        # Las filas de PRE no leen la memoria: en el prompt original no ven las notas.
-        es_pre = torch.arange(query.shape[2], device=query.device) < ctx.almacen.largo_pre
-        s_mem = s_mem.masked_fill(es_pre[None, None, :, None], torch.finfo(s_mem.dtype).min)
+    memoria = _leer_memoria(ctx, module, query, scaling, softcap)
+    if memoria is not None:
+        s_mem, v_mem = memoria
         pesos = torch.cat([s_mem, pesos], dim=-1)
         value_states = torch.cat([v_mem, value_states], dim=2)
 
