@@ -9,7 +9,10 @@ from memoria_interna import atencion
 
 
 def modelo_diminuto(
-    dtype: torch.dtype, semilla: int = 0, con_memoria: bool = True
+    dtype: torch.dtype,
+    semilla: int = 0,
+    con_memoria: bool = True,
+    ventana: int = 64,
 ) -> Gemma2ForCausalLM:
     """Gemma-2 en miniatura, sin descargas. Mismos pesos para la misma semilla."""
     atencion.registrar()
@@ -22,7 +25,7 @@ def modelo_diminuto(
         num_key_value_heads=2,
         head_dim=16,
         query_pre_attn_scalar=16,
-        sliding_window=64,
+        sliding_window=ventana,
         max_position_embeddings=512,
         initializer_range=0.2,
     )

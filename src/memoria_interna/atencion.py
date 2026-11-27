@@ -76,13 +76,18 @@ def _seleccion(
     return conserva
 
 
-def _leer_memoria(ctx, module, query, scaling, softcap):
+def _leer_memoria(ctx, module, query, largo_clave, scaling, softcap):
     """Logits y valores de los recuerdos para esta capa, o None si no se lee memoria."""
     if ctx is None or ctx.modo != "leer" or ctx.almacen.total_tokens() == 0:
         return None
     capa = module.layer_idx
     if ctx.capas is not None and capa not in ctx.capas:
         return None
+    if largo_clave != query.shape[2] or query.shape[2] <= ctx.almacen.largo_pre:
+        raise RuntimeError(
+            "la memoria no se puede leer con caché de generación: la consulta tiene "
+            f"{query.shape[2]} filas y la clave {largo_clave}; usa use_cache=False"
+        )
     grupos = module.num_key_value_groups
     k_mem = repeat_kv(ctx.almacen.llaves[capa].unsqueeze(0), grupos)
     v_mem = repeat_kv(ctx.almacen.valores[capa].unsqueeze(0), grupos)
@@ -128,7 +133,7 @@ def atencion_memoria(
     if attention_mask is not None:
         pesos = pesos + attention_mask
 
-    memoria = _leer_memoria(ctx, module, query, scaling, softcap)
+    memoria = _leer_memoria(ctx, module, query, key.shape[2], scaling, softcap)
     if memoria is not None:
         s_mem, v_mem = memoria
         pesos = torch.cat([s_mem, pesos], dim=-1)

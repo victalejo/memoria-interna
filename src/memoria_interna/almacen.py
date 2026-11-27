@@ -54,6 +54,14 @@ class Almacen:
         if len(llaves) != len(self.llaves) or len(valores) != len(self.valores):
             raise ValueError("faltan capas en la nota")
         n = int(llaves[0].shape[1])
+        if n == 0:
+            raise ValueError("la nota está vacía")
+        for capa, (k, v) in enumerate(zip(llaves, valores)):
+            if k.shape[1] != n or v.shape[1] != n:
+                raise ValueError(
+                    f"capa {capa}: la nota tiene {tuple(k.shape)} llaves y {tuple(v.shape)} "
+                    f"valores, y se esperaban {n} tokens en todas las capas"
+                )
         inicio = self.total_tokens()
         return Almacen(
             llaves=tuple(torch.cat([a, b], dim=1) for a, b in zip(self.llaves, llaves)),

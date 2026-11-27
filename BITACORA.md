@@ -94,3 +94,23 @@ Diferencia máxima de logits. Tolerancia entre paréntesis.
 | LOW `con_nota` toma el largo solo de la capa 0 | Sin arreglar | Las notas salen de `codificar_nota`, que siempre da las mismas formas. |
 | LOW `disco_proyecto_gb` puede lanzar `FileNotFoundError` si un archivo desaparece mientras se recorre | Sin arreglar | No corre nada concurrente en el proyecto. |
 | LOW nombres `id`, `i` | Sin arreglar | Estilo; no afecta el comportamiento. |
+
+### MPS y guardas, 27 nov (antes de la tarea 11)
+
+Modelo diminuto en MPS (`tests/test_mps.py`, se salta si no hay MPS). Diferencia máxima de logits:
+
+| Prueba | float32 | float16 |
+|---|---|---|
+| P1 contra la atención original (tolerancia 1e-4 / 1e-2) | 4,5e-6 | 0,0 |
+| Control P1: hueco corrido en 1 | 4,54 | 4,54 |
+| Control P1: nota con un token menos | 3,01 | 3,00 |
+| P2 borrado, tensores y logits | iguales bit a bit | iguales bit a bit |
+| P3 memoria vacía contra la original | 0,0 (bit a bit) | 0,0 (bit a bit) |
+| P4 filtro neutro, nativo y coseno, k = total y total + 5 | bit a bit | bit a bit |
+| Misma entrada dos veces | bit a bit | bit a bit |
+
+- MPS repite bits con la misma entrada, así que P2 y P4 se exigen con `torch.equal` en MPS con el modelo diminuto. Con Gemma se vuelve a comprobar antes de exigirlo (decisión 17).
+- Softmax en half, medido (no supuesto): sobre un tensor de `4×8×40×2000` con escala 30, `softmax(x_half)` es idéntico bit a bit a `softmax(x, float32)` pasado a half en CPU **y en MPS**, para float16 y bfloat16. No cambia nada para la prueba; queda como dato medido.
+- No se corrió P1 a P4 en bfloat16 ni MPS con Gemma; eso es de la tarea 11 y siguientes.
+- **Guardas ruidosas:** (a) leer memoria no vacía con caché de generación lanza `RuntimeError` (`atencion._leer_memoria`: la consulta debe tener tantas filas como la clave y más filas que `PRE`). Límite conocido: el primer paso con `use_cache=True` no se puede distinguir de una pasada normal y sí se lee bien; el error salta en el paso siguiente con caché. (b) `Almacen.con_nota` comprueba que todas las capas, llaves y valores, tengan el mismo número de tokens y que la nota no esté vacía; el error nombra la capa.
+- **Ventana pequeña, fijada antes de la prueba real** (`tests/test_guardas.py`): (1) la función de atención lee los 10 recuerdos aunque se le pase `sliding_window=4`; (2) con el modelo diminuto en ventana 8, la memoria difiere de tener la nota en el prompt en más de 1e-2 (float64; el revisor midió 6,46); (3) con ventana 64 vuelve la paridad a 1e-9. Es una propiedad del mecanismo: E lee toda la memoria en las capas deslizantes, y D (notas en el prompt) queda recortado por la ventana de 4.096. Va al informe.
