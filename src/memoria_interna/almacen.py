@@ -37,3 +37,24 @@ class Almacen:
 
     def total_tokens(self) -> int:
         return int(self.llaves[0].shape[1])
+
+    def con_nota(
+        self,
+        id: str,
+        llaves: tuple[torch.Tensor, ...],
+        valores: tuple[torch.Tensor, ...],
+    ) -> "Almacen":
+        """Devuelve un almacén nuevo con la nota añadida al final; no modifica este."""
+        if any(n.id == id for n in self.notas):
+            raise ValueError(f"la nota {id!r} ya está en el almacén")
+        if len(llaves) != len(self.llaves) or len(valores) != len(self.valores):
+            raise ValueError("faltan capas en la nota")
+        n = int(llaves[0].shape[1])
+        inicio = self.total_tokens()
+        return Almacen(
+            llaves=tuple(torch.cat([a, b], dim=1) for a, b in zip(self.llaves, llaves)),
+            valores=tuple(torch.cat([a, b], dim=1) for a, b in zip(self.valores, valores)),
+            notas=self.notas + (Nota(id, inicio, inicio + n),),
+            largo_pre=self.largo_pre,
+            hueco=max(self.hueco, n),
+        )

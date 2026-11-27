@@ -23,9 +23,23 @@ def test_los_dos_modelos_tienen_los_mismos_pesos():
         assert torch.equal(pa, pb), na
 
 
+def test_p3_float64_contra_el_original_dentro_del_suelo_de_softmax_fp32():
+    # La original hace el softmax en float32 aunque el modelo sea float64.
+    referencia = modelo_diminuto(torch.float64, semilla=0, con_memoria=False)
+    con_memoria = modelo_diminuto(torch.float64, semilla=0, con_memoria=True)
+    ids = _ids(30)
+    with torch.no_grad():
+        esperado = referencia(ids).logits
+        ctx = atencion.Contexto(modo="leer", almacen=Almacen.vacio(con_memoria, largo_pre=0))
+        with atencion.usar(ctx):
+            obtenido = con_memoria(ids).logits
+    assert (esperado - obtenido).abs().max().item() < 1e-4
+
+
 @pytest.mark.parametrize("dtype", [torch.float64, torch.float32])
 def test_p3_memoria_vacia(dtype):
-    referencia = modelo_diminuto(dtype, semilla=0, con_memoria=False)
+    # float32: contra el original. float64: contra la misma función sin contexto.
+    referencia = modelo_diminuto(dtype, semilla=0, con_memoria=dtype == torch.float64)
     con_memoria = modelo_diminuto(dtype, semilla=0, con_memoria=True)
     ids = _ids(30)
     with torch.no_grad():
