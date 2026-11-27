@@ -104,7 +104,8 @@ def test_e0_coincide_con_logits_con_memoria():
     it = item_t1(US[1])
     p = plantillas.piezas(TOK, PLANTILLA, it, [])
     esperado = lectura.logits_con_memoria(rec.modelo, p.ids_pre, p.ids_ask, rec.almacen)[-1]
-    assert torch.equal(brazos.logits_ultimo("E0", it, rec), esperado)
+    # logits_to_keep=1 cambia la forma de la última multiplicación: igual salvo el último bit.
+    assert (brazos.logits_ultimo("E0", it, rec) - esperado).abs().max().item() < 1e-5
 
 
 def test_e_sin_filtro_configurado_falla():

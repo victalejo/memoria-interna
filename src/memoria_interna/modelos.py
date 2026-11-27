@@ -33,3 +33,25 @@ def modelo_diminuto(
     impl = atencion.NOMBRE if con_memoria else "eager"
     modelo = Gemma2ForCausalLM._from_config(config, attn_implementation=impl)
     return modelo.to(dtype).eval()
+
+GEMMA = "google/gemma-2-2b-it"
+GEMMA_REV = "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+BGE = {
+    "small": ("BAAI/bge-small-en-v1.5", "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"),
+    "base": ("BAAI/bge-base-en-v1.5", "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"),
+}
+
+
+def cargar_real(nombre: str = GEMMA, revision: str = GEMMA_REV, dtype: torch.dtype = torch.float32):
+    """Modelo y tokenizador reales, en CPU y float32, con la atención registrada."""
+    from transformers import AutoTokenizer
+
+    from memoria_interna import limites
+
+    limites.verificar_carga()  # no se carga con menos de 15 GB disponibles
+    atencion.registrar()
+    tokenizador = AutoTokenizer.from_pretrained(nombre, revision=revision)
+    modelo = Gemma2ForCausalLM.from_pretrained(
+        nombre, revision=revision, dtype=dtype, attn_implementation=atencion.NOMBRE
+    )
+    return modelo.eval(), tokenizador
