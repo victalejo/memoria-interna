@@ -1,0 +1,116 @@
+{
+  "fase": "e",
+  "marcas": {
+    "oom_score_adj": 1000,
+    "nice": 19,
+    "hilos_torch": 6,
+    "memory_max": 13999996928,
+    "swap_max": 0
+  },
+  "tolerancia": 0.05,
+  "entorno_tras_cargar": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      4.2216796875,
+      5.1123046875,
+      3.76904296875
+    ],
+    "disponible_gb": 9.9,
+    "pico_rss_gb": 13.99
+  },
+  "construir_memoria_200_notas": {
+    "segundos": 387.1378662586212,
+    "tokens": 4391,
+    "mb": 935.247872,
+    "mb_por_token": 0.21299200000000001,
+    "pico_rss_gb": 13.99
+  },
+  "P1": {
+    "dif_logprob_max": 1.52406028783858e-05,
+    "items_con_margen": 20,
+    "misma_opcion": 20
+  },
+  "P2": {
+    "tensores_iguales_bit_a_bit": true,
+    "logits_iguales_bit_a_bit": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "dif_logits_max": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "P4": {
+    "iguales_bit_a_bit": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "dif_logits_max": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "e0_repetible": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "segundos_por_pasada": {
+    "E0": {
+      "n": 20,
+      "media": 3.100505151087418,
+      "mediana": 2.77572442102246,
+      "min": 2.17060193605721,
+      "max": 4.913234913023189
+    },
+    "E": {
+      "n": 20,
+      "media": 3.2507858147495425,
+      "mediana": 2.973876110976562,
+      "min": 2.221225287998095,
+      "max": 5.6649249501060694
+    }
+  },
+  "entorno_al_final": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      6.2099609375,
+      6.0927734375,
+      5.189453125
+    ],
+    "disponible_gb": 8.1,
+    "pico_rss_gb": 13.99
+  },
+  "segundos_totales": 801.5368423461914
+}

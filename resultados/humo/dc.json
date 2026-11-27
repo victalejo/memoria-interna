@@ -1,0 +1,117 @@
+{
+  "fase": "dc",
+  "marcas": {
+    "oom_score_adj": 1000,
+    "nice": 19,
+    "hilos_torch": 6,
+    "memory_max": 13999996928,
+    "swap_max": 0
+  },
+  "entorno_tras_cargar": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      4.0458984375,
+      5.45849609375,
+      5.0166015625
+    ],
+    "disponible_gb": 10.1,
+    "pico_rss_gb": 14.27
+  },
+  "D_prefijo": {
+    "segundos": 114.70074129104614,
+    "tokens": 4395,
+    "no_cabe": null,
+    "pico_rss_gb": 14.27
+  },
+  "segundos_por_pasada_D": {
+    "n": 20,
+    "media": 3.84101323611103,
+    "mediana": 3.7446523590479046,
+    "min": 2.529924098169431,
+    "max": 6.731367300963029
+  },
+  "D_pico_rss_gb": 14.27,
+  "C_small_n3": {
+    "segundos_por_pasada": {
+      "n": 20,
+      "media": 3.417143660353031,
+      "mediana": 3.4886747407726943,
+      "min": 2.1501610400155187,
+      "max": 5.0685712629929185
+    },
+    "carga_codificador_s": 0.42734217643737793,
+    "indexar_200_notas_s": 1.6656644344329834
+  },
+  "C_small_n5": {
+    "segundos_por_pasada": {
+      "n": 20,
+      "media": 4.1796992550021965,
+      "mediana": 4.031993257114664,
+      "min": 2.6569475408177823,
+      "max": 6.37124947598204
+    },
+    "carga_codificador_s": 0.42734217643737793,
+    "indexar_200_notas_s": 1.6656644344329834
+  },
+  "C_small_n10": {
+    "segundos_por_pasada": {
+      "n": 20,
+      "media": 5.566388248454314,
+      "mediana": 5.681862506084144,
+      "min": 3.987147748004645,
+      "max": 7.932627657894045
+    },
+    "carga_codificador_s": 0.42734217643737793,
+    "indexar_200_notas_s": 1.6656644344329834
+  },
+  "C_base_n3": {
+    "segundos_por_pasada": {
+      "n": 20,
+      "media": 3.4056447404320354,
+      "mediana": 3.1972333299927413,
+      "min": 2.050804298138246,
+      "max": 5.5661073280498385
+    },
+    "carga_codificador_s": 0.26813840866088867,
+    "indexar_200_notas_s": 4.8491246700286865
+  },
+  "C_base_n5": {
+    "segundos_por_pasada": {
+      "n": 20,
+      "media": 4.597750456351787,
+      "mediana": 4.678155807079747,
+      "min": 3.3433671798557043,
+      "max": 6.6940012369304895
+    },
+    "carga_codificador_s": 0.26813840866088867,
+    "indexar_200_notas_s": 4.8491246700286865
+  },
+  "C_base_n10": {
+    "segundos_por_pasada": {
+      "n": 20,
+      "media": 6.0588566263555546,
+      "mediana": 5.9657307339366525,
+      "min": 4.714933241950348,
+      "max": 8.918334040092304
+    },
+    "carga_codificador_s": 0.26813840866088867,
+    "indexar_200_notas_s": 4.8491246700286865
+  },
+  "entorno_al_final": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      6.08642578125,
+      5.9931640625,
+      5.5400390625
+    ],
+    "disponible_gb": 8.9,
+    "pico_rss_gb": 14.27
+  },
+  "segundos_totales": 752.4271502494812
+}

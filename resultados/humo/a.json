@@ -1,0 +1,68 @@
+{
+  "fase": "a",
+  "marcas": {
+    "oom_score_adj": 1000,
+    "nice": 19,
+    "hilos_torch": 6,
+    "memory_max": 13999996928,
+    "swap_max": 0
+  },
+  "entorno_tras_cargar": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      6.01025390625,
+      2.716796875,
+      2.2470703125
+    ],
+    "disponible_gb": 10.1,
+    "pico_rss_gb": 13.83
+  },
+  "segundos_de_carga": 20.206982612609863,
+  "tokens_por_nota": {
+    "n": 200,
+    "media": 21.955,
+    "mediana": 21,
+    "min": 13,
+    "max": 43
+  },
+  "tokens_pre": 4,
+  "P3_vacia_vs_sin_contexto_max": 0.0,
+  "P3_vacia_vs_original_eager_max": 0.0,
+  "repetible_bit_a_bit": true,
+  "calibracion_dif_logprob_prompt_vs_cache_max": 0.0,
+  "calibracion_dif_logits_max": 0.0,
+  "tolerancia": 0.05,
+  "segundos_por_pasada": {
+    "A": {
+      "n": 20,
+      "media": 2.340946449851617,
+      "mediana": 2.3468688069842756,
+      "min": 1.5778988951351494,
+      "max": 3.1865479450207204
+    },
+    "B": {
+      "n": 20,
+      "media": 2.645049699104857,
+      "mediana": 2.776231324998662,
+      "min": 1.8096523771528155,
+      "max": 3.3337950261775404
+    }
+  },
+  "entorno_al_final": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      6.763671875,
+      5.79296875,
+      3.8916015625
+    ],
+    "disponible_gb": 10.0,
+    "pico_rss_gb": 13.83
+  },
+  "segundos_totales": 469.57019877433777
+}
