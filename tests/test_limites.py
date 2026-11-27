@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -68,13 +69,28 @@ def test_disco_proyecto_incluye_el_entorno_virtual(tmp_path):
     assert limites.disco_proyecto_gb(tmp_path) == pytest.approx(2_001_000 / 1e9, rel=1e-6)
 
 
-def test_hf_home_queda_dentro_de_la_raiz(monkeypatch, tmp_path):
-    monkeypatch.delenv("HF_HOME", raising=False)
-    destino = limites.configurar_cache(tmp_path)
-    assert Path(os.environ["HF_HOME"]) == destino
-    assert destino.resolve().is_relative_to(tmp_path.resolve())
+def test_configurar_cache_falla_si_hf_ya_se_importo_con_otra_cache(tmp_path):
+    # transformers ya está importado en esta sesión con la caché del proyecto.
+    with pytest.raises(RuntimeError, match="importa memoria_interna primero"):
+        limites.configurar_cache(tmp_path)
 
 
-def test_ram_y_swap_son_numeros_razonables():
+def test_ram_es_un_numero_razonable():
     assert 0 < limites.ram_proceso_gb() < 10
+
+
+def test_importar_el_paquete_manda_la_cache_de_hf_dentro_del_proyecto():
+    import subprocess, sys
+    codigo = (
+        "import memoria_interna.modelos, huggingface_hub.constants as c;"
+        "print(c.HF_HUB_CACHE)"
+    )
+    env = {k: v for k, v in os.environ.items() if not k.startswith("HF_")}
+    salida = subprocess.run([sys.executable, "-c", codigo], capture_output=True, text=True, env=env)
+    raiz = Path(limites.__file__).resolve().parents[2]
+    assert Path(salida.stdout.strip()).resolve().is_relative_to(raiz), salida.stdout + salida.stderr
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="usa sysctl de macOS")
+def test_swap_es_numero_no_negativo():
     assert limites.swap_usado_gb() >= 0

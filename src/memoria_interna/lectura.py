@@ -52,6 +52,20 @@ def _mascaras_contiguas(modelo, ids: torch.Tensor) -> dict[str, torch.Tensor]:
     }
 
 
+def _validar(modelo, almacen: Almacen) -> None:
+    if modelo.config._attn_implementation != atencion.NOMBRE:
+        raise ValueError(
+            f"el modelo no usa la atención {atencion.NOMBRE!r}: la memoria se ignoraría"
+        )
+    p = next(modelo.parameters())
+    k = almacen.llaves[0]
+    if k.dtype != p.dtype or k.device != p.device:
+        raise ValueError(
+            f"el almacén ({k.dtype}, {k.device}) no coincide con el modelo ({p.dtype}, {p.device}): "
+            "revisa dtype y dispositivo"
+        )
+
+
 def logits_con_memoria(
     modelo,
     ids_pre: torch.Tensor,
@@ -61,6 +75,7 @@ def logits_con_memoria(
     capas: frozenset[int] | None = None,
 ) -> torch.Tensor:
     """Logits `[len(ask), vocab]` de la pregunta leyendo los recuerdos del almacén."""
+    _validar(modelo, almacen)
     dispositivo = next(modelo.parameters()).device
     ids = torch.cat([ids_pre, ids_ask]).unsqueeze(0).to(dispositivo)
     pos = posiciones(len(ids_pre), len(ids_ask), almacen.hueco).to(dispositivo)
@@ -72,4 +87,6 @@ def logits_con_memoria(
             attention_mask=_mascaras_contiguas(modelo, ids),
             use_cache=False,
         )
+    if ctx.llamadas != modelo.config.num_hidden_layers:
+        raise RuntimeError(f"la atención registrada se llamó {ctx.llamadas} veces")
     return salida.logits[0, len(ids_pre):]

@@ -85,6 +85,13 @@ def verificar_presupuesto(raiz: Path) -> None:
 def configurar_cache(raiz: Path) -> Path:
     """Manda la caché de Hugging Face dentro del proyecto para que el tope de disco la cuente."""
     destino = raiz / ".cache" / "hf"
+    if "huggingface_hub" in sys.modules:
+        import huggingface_hub.constants as c
+
+        if not Path(c.HF_HUB_CACHE).resolve().is_relative_to(raiz.resolve()):
+            raise RuntimeError(
+                "huggingface_hub ya se importó con otra caché; importa memoria_interna primero"
+            )
     destino.mkdir(parents=True, exist_ok=True)
     os.environ["HF_HOME"] = str(destino)
     return destino

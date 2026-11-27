@@ -1,4 +1,4 @@
-"""Modelo diminuto de pesos aleatorios (pruebas de cordura) y carga del modelo real."""
+"""Modelo diminuto de pesos aleatorios para las pruebas de cordura."""
 
 from __future__ import annotations
 

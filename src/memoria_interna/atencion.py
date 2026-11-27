@@ -8,13 +8,16 @@ from __future__ import annotations
 import contextlib
 import contextvars
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import torch
 from torch import nn
 from transformers.masking_utils import AttentionMaskInterface, eager_mask
 from transformers.modeling_utils import AttentionInterface
 from transformers.models.gemma2.modeling_gemma2 import repeat_kv
+
+if TYPE_CHECKING:
+    from memoria_interna.almacen import Almacen
 
 NOMBRE = "memoria"
 
@@ -29,7 +32,7 @@ class Filtro:
 @dataclass
 class Contexto:
     modo: Literal["leer", "grabar"]
-    almacen: object
+    almacen: "Almacen | None"
     filtro: Filtro | None = None
     capas: frozenset[int] | None = None
     llamadas: int = 0

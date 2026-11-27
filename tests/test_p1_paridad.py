@@ -91,3 +91,19 @@ def test_con_nota_lleva_las_cuentas_y_no_muta_el_original():
 def test_posiciones_dejan_el_hueco_entre_pre_y_ask():
     p = posiciones(largo_pre=3, largo_ask=2, hueco=4)
     assert p.tolist() == [[0, 1, 2, 7, 8]]
+
+
+def test_leer_con_un_modelo_sin_la_atencion_registrada_lanza_error():
+    eager = modelo_diminuto(torch.float64, semilla=0, con_memoria=False)
+    memoria = modelo_diminuto(torch.float64, semilla=0)
+    almacen = _almacen_con(memoria, _ids(5, 1), _ids(12, 2))
+    with pytest.raises(ValueError, match="atención"):
+        logits_con_memoria(eager, _ids(5, 1), _ids(20, 3), almacen)
+
+
+def test_leer_con_otro_dtype_lanza_error_claro():
+    f64 = modelo_diminuto(torch.float64, semilla=0)
+    f32 = modelo_diminuto(torch.float32, semilla=0)
+    almacen = _almacen_con(f64, _ids(5, 1), _ids(12, 2))
+    with pytest.raises(ValueError, match="dtype"):
+        logits_con_memoria(f32, _ids(5, 1), _ids(20, 3), almacen)

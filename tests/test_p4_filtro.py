@@ -93,3 +93,43 @@ def test_capas_restringidas_cambian_el_resultado():
     todas = logits_con_memoria(modelo, PRE, ASK, almacen)
     algunas = logits_con_memoria(modelo, PRE, ASK, almacen, None, frozenset({0, 1}))
     assert (todas - algunas).abs().max().item() > 1e-6
+
+
+def _conservados(filtro: Filtro, escala_llaves: float = 1.0):
+    """Qué recuerdos conserva el filtro, con puntajes conocidos (una sola capa)."""
+    g = torch.Generator().manual_seed(5)
+    q = torch.randn(1, 4, 6, 16, dtype=torch.float64, generator=g)
+    km = torch.randn(2, 10, 16, dtype=torch.float64, generator=g)
+    km[:, ::2] *= escala_llaves
+    k_mem = km.unsqueeze(0).repeat_interleave(2, dim=1)
+    s_mem = (q @ k_mem.transpose(2, 3)) * 0.25
+    return atencion._seleccion(filtro, s_mem, q, k_mem), s_mem, q, k_mem
+
+
+def test_nativo_conserva_los_k_de_mayor_puntaje_por_cabeza_y_consulta():
+    conserva, s, _, _ = _conservados(Filtro(k=3, umbral=None, puntaje="nativo"))
+    esperado = s.argsort(dim=-1, descending=True)[..., :3]
+    assert (conserva.sum(dim=-1) == 3).all()
+    for h in range(4):
+        for t in range(6):
+            assert set(conserva[0, h, t].nonzero().flatten().tolist()) == set(esperado[0, h, t].tolist())
+
+
+def test_coseno_difiere_del_nativo_y_ordena_por_coseno():
+    # Llaves pares escaladas x1000: dominan el puntaje nativo pero no el coseno.
+    nativo, _, q, k = _conservados(Filtro(k=3, umbral=None, puntaje="nativo"), 1000.0)
+    coseno, _, _, _ = _conservados(Filtro(k=3, umbral=None, puntaje="coseno"), 1000.0)
+    cos = torch.nn.functional.normalize(q, dim=-1) @ torch.nn.functional.normalize(k, dim=-1).transpose(2, 3)
+    esperado = cos.argsort(dim=-1, descending=True)[..., :3]
+    assert not torch.equal(nativo, coseno)
+    for h in range(4):
+        for t in range(6):
+            assert set(coseno[0, h, t].nonzero().flatten().tolist()) == set(esperado[0, h, t].tolist())
+
+
+def test_umbral_intermedio_descarta_solo_los_que_no_llegan():
+    sin, s, _, _ = _conservados(Filtro(k=10, umbral=None, puntaje="nativo"))
+    corte = s.median().item()
+    con, _, _, _ = _conservados(Filtro(k=10, umbral=corte, puntaje="nativo"))
+    assert torch.equal(con, s >= corte)
+    assert 0 < con.sum() < sin.sum()
