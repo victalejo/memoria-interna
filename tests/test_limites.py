@@ -94,3 +94,16 @@ def test_importar_el_paquete_manda_la_cache_de_hf_dentro_del_proyecto():
 @pytest.mark.skipif(sys.platform != "darwin", reason="usa sysctl de macOS")
 def test_swap_es_numero_no_negativo():
     assert limites.swap_usado_gb() >= 0
+
+
+def test_el_token_de_hf_se_busca_fuera_del_proyecto():
+    # La caché va dentro del proyecto (tope de disco), pero el token no: se queda en el
+    # sitio por defecto de `hf auth login` y nunca entra en la carpeta del proyecto.
+    import subprocess
+    codigo = "import memoria_interna, huggingface_hub.constants as c; print(c.HF_TOKEN_PATH)"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("HF_")}
+    salida = subprocess.run([sys.executable, "-c", codigo], capture_output=True, text=True, env=env)
+    raiz = Path(limites.__file__).resolve().parents[2]
+    ruta = Path(salida.stdout.strip())
+    assert ruta == Path.home() / ".cache" / "huggingface" / "token", salida.stdout + salida.stderr
+    assert not ruta.resolve().is_relative_to(raiz)

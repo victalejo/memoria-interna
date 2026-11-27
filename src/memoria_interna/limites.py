@@ -94,4 +94,8 @@ def configurar_cache(raiz: Path) -> Path:
             )
     destino.mkdir(parents=True, exist_ok=True)
     os.environ["HF_HOME"] = str(destino)
+    # El token se queda donde lo deja `hf auth login`, fuera del proyecto.
+    os.environ.setdefault(
+        "HF_TOKEN_PATH", str(Path.home() / ".cache" / "huggingface" / "token")
+    )
     return destino
