@@ -1,0 +1,1385 @@
+{
+  "fase": "ref",
+  "marcas": {
+    "oom_score_adj": 1000,
+    "nice": 19,
+    "hilos_torch": 6,
+    "memory_max": 13999996928,
+    "swap_max": 0
+  },
+  "items": [
+    "d1:T1:education_learning_styles:13",
+    "d1:T1:education_learning_styles:30",
+    "d1:T1:education_learning_styles:23",
+    "d1:T1:education_learning_styles:18",
+    "d1:T1:education_learning_styles:17",
+    "d1:T1:education_learning_styles:5",
+    "d1:T1:education_learning_styles:19",
+    "d1:T1:education_resources:19",
+    "d1:T1:education_resources:31",
+    "d1:T1:education_resources:37",
+    "d1:T2:neg:lifestyle_health:31",
+    "d1:T2:neg:shop_home:54",
+    "d1:T2:neg:entertain_sports:19",
+    "d1:T2:professional_work_location_style:16",
+    "d1:T2:education_resources:5",
+    "d1:T2:entertain_games:25",
+    "d1:T2:entertain_sports:21",
+    "d1:T2:neg:entertain_games:26",
+    "d1:T2:travel_restaurant:2",
+    "d1:T2:travel_transportation:20"
+  ],
+  "brazos": {
+    "A": [
+      {
+        "item_id": "d1:T1:education_learning_styles:13",
+        "elegido": 2,
+        "logprobs": [
+          -6.851314312536812,
+          -9.670473820288276,
+          -0.0015685621095656913,
+          -7.71485877664814
+        ],
+        "tokens_prompt": 94,
+        "tokens_procesados": 94
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:30",
+        "elegido": 2,
+        "logprobs": [
+          -5.064334889409025,
+          -5.601213475224455,
+          -0.012763997075040476,
+          -5.925155659672697
+        ],
+        "tokens_prompt": 95,
+        "tokens_procesados": 95
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:23",
+        "elegido": 2,
+        "logprobs": [
+          -5.624270479286493,
+          -7.5304413243182315,
+          -0.006786386574091318,
+          -5.945453683937372
+        ],
+        "tokens_prompt": 97,
+        "tokens_procesados": 97
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:18",
+        "elegido": 3,
+        "logprobs": [
+          -6.505553207798781,
+          -5.39951416055757,
+          -6.139051399632277,
+          -0.008204422398390566
+        ],
+        "tokens_prompt": 86,
+        "tokens_procesados": 86
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:17",
+        "elegido": 2,
+        "logprobs": [
+          -2.75567675796222,
+          -5.073997032315248,
+          -0.17793704238604818,
+          -2.3732056733674933
+        ],
+        "tokens_prompt": 96,
+        "tokens_procesados": 96
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.545251456962783,
+          -2.716262428032119,
+          -2.218307105766494,
+          -1.4049087445604393
+        ],
+        "tokens_prompt": 92,
+        "tokens_procesados": 92
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:19",
+        "elegido": 2,
+        "logprobs": [
+          -4.787808220354083,
+          -7.012772362199786,
+          -0.011354248491289532,
+          -6.18552188154793
+        ],
+        "tokens_prompt": 98,
+        "tokens_procesados": 98
+      },
+      {
+        "item_id": "d1:T1:education_resources:19",
+        "elegido": 3,
+        "logprobs": [
+          -3.1686191009513744,
+          -3.265105192565144,
+          -4.011047308348835,
+          -0.10354990234297581
+        ],
+        "tokens_prompt": 128,
+        "tokens_procesados": 128
+      },
+      {
+        "item_id": "d1:T1:education_resources:31",
+        "elegido": 0,
+        "logprobs": [
+          -6.399589996374238e-05,
+          -10.456681351246644,
+          -10.3964806600235,
+          -12.268251518788148
+        ],
+        "tokens_prompt": 87,
+        "tokens_procesados": 87
+      },
+      {
+        "item_id": "d1:T1:education_resources:37",
+        "elegido": 1,
+        "logprobs": [
+          -2.6448948290796674,
+          -0.45545696286873,
+          -1.262250175759355,
+          -4.438589325234453
+        ],
+        "tokens_prompt": 73,
+        "tokens_procesados": 73
+      },
+      {
+        "item_id": "d1:T2:neg:lifestyle_health:31",
+        "elegido": 0,
+        "logprobs": [
+          -0.0052093917212549384,
+          -5.2598957473120755
+        ],
+        "tokens_prompt": 43,
+        "tokens_procesados": 43
+      },
+      {
+        "item_id": "d1:T2:neg:shop_home:54",
+        "elegido": 0,
+        "logprobs": [
+          -0.17960410752413275,
+          -1.8054585997116328
+        ],
+        "tokens_prompt": 34,
+        "tokens_procesados": 34
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_sports:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.02341179918629049,
+          -3.7661982066569935
+        ],
+        "tokens_prompt": 51,
+        "tokens_procesados": 51
+      },
+      {
+        "item_id": "d1:T2:professional_work_location_style:16",
+        "elegido": 0,
+        "logprobs": [
+          -0.012656195856844167,
+          -4.375929816462313
+        ],
+        "tokens_prompt": 32,
+        "tokens_procesados": 32
+      },
+      {
+        "item_id": "d1:T2:education_resources:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.028377151971371348,
+          -3.576325989251645
+        ],
+        "tokens_prompt": 42,
+        "tokens_procesados": 42
+      },
+      {
+        "item_id": "d1:T2:entertain_games:25",
+        "elegido": 0,
+        "logprobs": [
+          -0.018079906396058432,
+          -4.02198043435016
+        ],
+        "tokens_prompt": 33,
+        "tokens_procesados": 33
+      },
+      {
+        "item_id": "d1:T2:entertain_sports:21",
+        "elegido": 0,
+        "logprobs": [
+          -0.0567144941107635,
+          -2.8979487012640837
+        ],
+        "tokens_prompt": 38,
+        "tokens_procesados": 38
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_games:26",
+        "elegido": 0,
+        "logprobs": [
+          -0.021829413942255342,
+          -3.835391807130732
+        ],
+        "tokens_prompt": 35,
+        "tokens_procesados": 35
+      },
+      {
+        "item_id": "d1:T2:travel_restaurant:2",
+        "elegido": 0,
+        "logprobs": [
+          -0.005441898672450825,
+          -5.216346973745693
+        ],
+        "tokens_prompt": 42,
+        "tokens_procesados": 42
+      },
+      {
+        "item_id": "d1:T2:travel_transportation:20",
+        "elegido": 0,
+        "logprobs": [
+          -0.016759500073085815,
+          -4.097158059643398
+        ],
+        "tokens_prompt": 41,
+        "tokens_procesados": 41
+      }
+    ],
+    "B": [
+      {
+        "item_id": "d1:T1:education_learning_styles:13",
+        "elegido": 2,
+        "logprobs": [
+          -9.273632348556117,
+          -12.156192124862269,
+          -0.00016242362935899024,
+          -9.667818368453577
+        ],
+        "tokens_prompt": 119,
+        "tokens_procesados": 119
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:30",
+        "elegido": 0,
+        "logprobs": [
+          -0.03785673379895693,
+          -4.201903975009895,
+          -5.850444471836067,
+          -3.947471296787238
+        ],
+        "tokens_prompt": 112,
+        "tokens_procesados": 112
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:23",
+        "elegido": 3,
+        "logprobs": [
+          -7.328284043321031,
+          -9.040608185777085,
+          -7.744519013413805,
+          -0.0012090387433940815
+        ],
+        "tokens_prompt": 113,
+        "tokens_procesados": 113
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:18",
+        "elegido": 0,
+        "logprobs": [
+          -0.0021450543886009582,
+          -8.21794152503069,
+          -6.627777340460378,
+          -7.505801441717702
+        ],
+        "tokens_prompt": 105,
+        "tokens_procesados": 105
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:17",
+        "elegido": 3,
+        "logprobs": [
+          -6.3029755592138725,
+          -8.986435794809575,
+          -8.393014812448735,
+          -0.0021847724707083093
+        ],
+        "tokens_prompt": 112,
+        "tokens_procesados": 112
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:5",
+        "elegido": 0,
+        "logprobs": [
+          -4.3816407982747685e-05,
+          -10.536372132142846,
+          -11.432355828126733,
+          -11.95554441913015
+        ],
+        "tokens_prompt": 114,
+        "tokens_procesados": 114
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:19",
+        "elegido": 2,
+        "logprobs": [
+          -6.527883318672393,
+          -8.718457964668486,
+          -0.003710535774442957,
+          -6.176337984810088
+        ],
+        "tokens_prompt": 114,
+        "tokens_procesados": 114
+      },
+      {
+        "item_id": "d1:T1:education_resources:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.0005937265850606238,
+          -8.508786742637307,
+          -8.15160042519346,
+          -9.17508560890928
+        ],
+        "tokens_prompt": 157,
+        "tokens_procesados": 157
+      },
+      {
+        "item_id": "d1:T1:education_resources:31",
+        "elegido": 0,
+        "logprobs": [
+          -2.6283637421279397e-05,
+          -11.117183266059296,
+          -11.688897667304413,
+          -12.702990112677949
+        ],
+        "tokens_prompt": 108,
+        "tokens_procesados": 108
+      },
+      {
+        "item_id": "d1:T1:education_resources:37",
+        "elegido": 1,
+        "logprobs": [
+          -9.268427033637275,
+          -0.00012220880817359142,
+          -10.81088747522663,
+          -11.778726716254463
+        ],
+        "tokens_prompt": 96,
+        "tokens_procesados": 96
+      },
+      {
+        "item_id": "d1:T2:neg:lifestyle_health:31",
+        "elegido": 1,
+        "logprobs": [
+          -2.5228262112292823,
+          -0.08363439299197772
+        ],
+        "tokens_prompt": 69,
+        "tokens_procesados": 69
+      },
+      {
+        "item_id": "d1:T2:neg:shop_home:54",
+        "elegido": 1,
+        "logprobs": [
+          -3.774581631187877,
+          -0.023214062218150425
+        ],
+        "tokens_prompt": 54,
+        "tokens_procesados": 54
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_sports:19",
+        "elegido": 1,
+        "logprobs": [
+          -0.9686365330380324,
+          -0.47739126326264175
+        ],
+        "tokens_prompt": 68,
+        "tokens_procesados": 68
+      },
+      {
+        "item_id": "d1:T2:professional_work_location_style:16",
+        "elegido": 0,
+        "logprobs": [
+          -0.0032923655216978297,
+          -5.717794700116424
+        ],
+        "tokens_prompt": 48,
+        "tokens_procesados": 48
+      },
+      {
+        "item_id": "d1:T2:education_resources:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.0011925514663550206,
+          -6.732256394239792
+        ],
+        "tokens_prompt": 68,
+        "tokens_procesados": 68
+      },
+      {
+        "item_id": "d1:T2:entertain_games:25",
+        "elegido": 0,
+        "logprobs": [
+          -0.0028701012421982275,
+          -5.854842681198253
+        ],
+        "tokens_prompt": 50,
+        "tokens_procesados": 50
+      },
+      {
+        "item_id": "d1:T2:entertain_sports:21",
+        "elegido": 0,
+        "logprobs": [
+          -0.0019573337194826565,
+          -6.237150586282959
+        ],
+        "tokens_prompt": 60,
+        "tokens_procesados": 60
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_games:26",
+        "elegido": 1,
+        "logprobs": [
+          -6.844259177638463,
+          -0.0010661234392442059
+        ],
+        "tokens_prompt": 68,
+        "tokens_procesados": 68
+      },
+      {
+        "item_id": "d1:T2:travel_restaurant:2",
+        "elegido": 0,
+        "logprobs": [
+          -0.0022102833686512184,
+          -6.115739488690917
+        ],
+        "tokens_prompt": 68,
+        "tokens_procesados": 68
+      },
+      {
+        "item_id": "d1:T2:travel_transportation:20",
+        "elegido": 0,
+        "logprobs": [
+          -0.00171349643478964,
+          -6.370075923192602
+        ],
+        "tokens_prompt": 66,
+        "tokens_procesados": 66
+      }
+    ],
+    "C": [
+      {
+        "item_id": "d1:T1:education_learning_styles:13",
+        "elegido": 3,
+        "logprobs": [
+          -1.2229799789926068,
+          -4.266391233875419,
+          -1.1203512711068646,
+          -1.0066237015267865
+        ],
+        "tokens_prompt": 208,
+        "tokens_procesados": 208
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:30",
+        "elegido": 0,
+        "logprobs": [
+          -0.01120857643886513,
+          -6.410656971214256,
+          -6.53348259377285,
+          -4.822317165611229
+        ],
+        "tokens_prompt": 191,
+        "tokens_procesados": 191
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:23",
+        "elegido": 2,
+        "logprobs": [
+          -5.458858508149624,
+          -7.692180651704311,
+          -0.005678195039272746,
+          -6.961885470429897
+        ],
+        "tokens_prompt": 223,
+        "tokens_procesados": 223
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:18",
+        "elegido": 3,
+        "logprobs": [
+          -6.35613422604353,
+          -3.351038744170971,
+          -3.54089813442976,
+          -0.0680339834287836
+        ],
+        "tokens_prompt": 203,
+        "tokens_procesados": 203
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:17",
+        "elegido": 3,
+        "logprobs": [
+          -4.063253480140498,
+          -5.239279824439814,
+          -1.480458337013056,
+          -0.2877226650159857
+        ],
+        "tokens_prompt": 217,
+        "tokens_procesados": 217
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:5",
+        "elegido": 3,
+        "logprobs": [
+          -5.464397703262842,
+          -6.958471571060693,
+          -7.221064840408838,
+          -0.005934034439599433
+        ],
+        "tokens_prompt": 219,
+        "tokens_procesados": 219
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:19",
+        "elegido": 2,
+        "logprobs": [
+          -4.1896688993871205,
+          -7.326605087131261,
+          -0.017185455173253313,
+          -6.701128249973058
+        ],
+        "tokens_prompt": 230,
+        "tokens_procesados": 230
+      },
+      {
+        "item_id": "d1:T1:education_resources:19",
+        "elegido": 0,
+        "logprobs": [
+          -9.947481526586467e-05,
+          -10.280454928306478,
+          -10.251602465537923,
+          -10.418587023643392
+        ],
+        "tokens_prompt": 243,
+        "tokens_procesados": 243
+      },
+      {
+        "item_id": "d1:T1:education_resources:31",
+        "elegido": 0,
+        "logprobs": [
+          -0.0029465689607715943,
+          -6.616333676809893,
+          -6.643369390005693,
+          -8.10749502324544
+        ],
+        "tokens_prompt": 201,
+        "tokens_procesados": 201
+      },
+      {
+        "item_id": "d1:T1:education_resources:37",
+        "elegido": 1,
+        "logprobs": [
+          -7.962731033695554,
+          -0.00048127783617910106,
+          -9.267539650333738,
+          -10.164317757023191
+        ],
+        "tokens_prompt": 198,
+        "tokens_procesados": 198
+      },
+      {
+        "item_id": "d1:T2:neg:lifestyle_health:31",
+        "elegido": 0,
+        "logprobs": [
+          -0.028034843615221777,
+          -3.588291801623034
+        ],
+        "tokens_prompt": 187,
+        "tokens_procesados": 187
+      },
+      {
+        "item_id": "d1:T2:neg:shop_home:54",
+        "elegido": 0,
+        "logprobs": [
+          -0.01504493065547702,
+          -4.204227212149617
+        ],
+        "tokens_prompt": 142,
+        "tokens_procesados": 142
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_sports:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.036172230435955965,
+          -3.337495167447675
+        ],
+        "tokens_prompt": 164,
+        "tokens_procesados": 164
+      },
+      {
+        "item_id": "d1:T2:professional_work_location_style:16",
+        "elegido": 0,
+        "logprobs": [
+          -0.0011918969482981297,
+          -6.732805056127986
+        ],
+        "tokens_prompt": 139,
+        "tokens_procesados": 139
+      },
+      {
+        "item_id": "d1:T2:education_resources:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.0008135494435950275,
+          -7.114510601445549
+        ],
+        "tokens_prompt": 176,
+        "tokens_procesados": 176
+      },
+      {
+        "item_id": "d1:T2:entertain_games:25",
+        "elegido": 0,
+        "logprobs": [
+          -0.0024963901601637636,
+          -5.994157461937507
+        ],
+        "tokens_prompt": 131,
+        "tokens_procesados": 131
+      },
+      {
+        "item_id": "d1:T2:entertain_sports:21",
+        "elegido": 0,
+        "logprobs": [
+          -0.0019467032766344583,
+          -6.242591158232689
+        ],
+        "tokens_prompt": 149,
+        "tokens_procesados": 149
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_games:26",
+        "elegido": 0,
+        "logprobs": [
+          -0.13101336047213474,
+          -2.097247567625455
+        ],
+        "tokens_prompt": 132,
+        "tokens_procesados": 132
+      },
+      {
+        "item_id": "d1:T2:travel_restaurant:2",
+        "elegido": 0,
+        "logprobs": [
+          -0.0019799418634006993,
+          -6.225677604216917
+        ],
+        "tokens_prompt": 159,
+        "tokens_procesados": 159
+      },
+      {
+        "item_id": "d1:T2:travel_transportation:20",
+        "elegido": 0,
+        "logprobs": [
+          -0.0016201211176783005,
+          -6.426064319726077
+        ],
+        "tokens_prompt": 160,
+        "tokens_procesados": 160
+      }
+    ],
+    "D": [
+      {
+        "item_id": "d1:T1:education_learning_styles:13",
+        "elegido": 2,
+        "logprobs": [
+          -6.121648550623147,
+          -7.871131659143654,
+          -0.003597021692482773,
+          -6.893730879419533
+        ],
+        "tokens_prompt": 4485,
+        "tokens_procesados": 90
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:30",
+        "elegido": 2,
+        "logprobs": [
+          -5.837930993424945,
+          -6.416910485612445,
+          -0.007309274064593186,
+          -5.901966409074359
+        ],
+        "tokens_prompt": 4486,
+        "tokens_procesados": 91
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:23",
+        "elegido": 2,
+        "logprobs": [
+          -4.6482963515871045,
+          -6.640673632776069,
+          -0.013311381494331505,
+          -6.057978625451851
+        ],
+        "tokens_prompt": 4488,
+        "tokens_procesados": 93
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:18",
+        "elegido": 3,
+        "logprobs": [
+          -5.311529415777294,
+          -1.4044640242367659,
+          -3.648072498968211,
+          -0.3236191450863753
+        ],
+        "tokens_prompt": 4477,
+        "tokens_procesados": 82
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:17",
+        "elegido": 3,
+        "logprobs": [
+          -2.918877560646118,
+          -5.069200474769653,
+          -1.9819001741715088,
+          -0.22075744345861814
+        ],
+        "tokens_prompt": 4487,
+        "tokens_procesados": 92
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.5960029270531786,
+          -2.650938382375444,
+          -1.429636349904741,
+          -1.9732135441186083
+        ],
+        "tokens_prompt": 4483,
+        "tokens_procesados": 88
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:19",
+        "elegido": 2,
+        "logprobs": [
+          -2.0433580806106537,
+          -3.4943649699539154,
+          -0.20889114640655232,
+          -3.555901758894345
+        ],
+        "tokens_prompt": 4489,
+        "tokens_procesados": 94
+      },
+      {
+        "item_id": "d1:T1:education_resources:19",
+        "elegido": 2,
+        "logprobs": [
+          -1.5445495546711885,
+          -2.0002666414631807,
+          -0.9680248201741182,
+          -1.3039394319905244
+        ],
+        "tokens_prompt": 4519,
+        "tokens_procesados": 124
+      },
+      {
+        "item_id": "d1:T1:education_resources:31",
+        "elegido": 2,
+        "logprobs": [
+          -3.2245990270257123,
+          -5.3211909764886025,
+          -0.05106272636653256,
+          -5.274155759203446
+        ],
+        "tokens_prompt": 4478,
+        "tokens_procesados": 83
+      },
+      {
+        "item_id": "d1:T1:education_resources:37",
+        "elegido": 2,
+        "logprobs": [
+          -2.4204443978666874,
+          -1.6233424233793825,
+          -0.35593405240770287,
+          -4.315435318887195
+        ],
+        "tokens_prompt": 4464,
+        "tokens_procesados": 69
+      },
+      {
+        "item_id": "d1:T2:neg:lifestyle_health:31",
+        "elegido": 0,
+        "logprobs": [
+          -0.00044457427679756934,
+          -7.718615693966739
+        ],
+        "tokens_prompt": 4434,
+        "tokens_procesados": 39
+      },
+      {
+        "item_id": "d1:T2:neg:shop_home:54",
+        "elegido": 0,
+        "logprobs": [
+          -0.0008427283661939913,
+          -7.07928720926219
+        ],
+        "tokens_prompt": 4425,
+        "tokens_procesados": 30
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_sports:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.0008900392911145892,
+          -7.024689935531349
+        ],
+        "tokens_prompt": 4442,
+        "tokens_procesados": 47
+      },
+      {
+        "item_id": "d1:T2:professional_work_location_style:16",
+        "elegido": 0,
+        "logprobs": [
+          -0.00038472289206000756,
+          -7.863179598990693
+        ],
+        "tokens_prompt": 4423,
+        "tokens_procesados": 28
+      },
+      {
+        "item_id": "d1:T2:education_resources:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.0004578020875192692,
+          -7.689302482873652
+        ],
+        "tokens_prompt": 4433,
+        "tokens_procesados": 38
+      },
+      {
+        "item_id": "d1:T2:entertain_games:25",
+        "elegido": 0,
+        "logprobs": [
+          -0.00028593771390349946,
+          -8.159879519867223
+        ],
+        "tokens_prompt": 4424,
+        "tokens_procesados": 29
+      },
+      {
+        "item_id": "d1:T2:entertain_sports:21",
+        "elegido": 0,
+        "logprobs": [
+          -0.0006673355182201662,
+          -7.312551261909822
+        ],
+        "tokens_prompt": 4429,
+        "tokens_procesados": 34
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_games:26",
+        "elegido": 0,
+        "logprobs": [
+          -0.0006794539055498775,
+          -7.29456087022635
+        ],
+        "tokens_prompt": 4426,
+        "tokens_procesados": 31
+      },
+      {
+        "item_id": "d1:T2:travel_restaurant:2",
+        "elegido": 0,
+        "logprobs": [
+          -0.001155079953904064,
+          -6.764163197629685
+        ],
+        "tokens_prompt": 4433,
+        "tokens_procesados": 38
+      },
+      {
+        "item_id": "d1:T2:travel_transportation:20",
+        "elegido": 0,
+        "logprobs": [
+          -0.006291019370400759,
+          -5.071776019980752
+        ],
+        "tokens_prompt": 4432,
+        "tokens_procesados": 37
+      }
+    ],
+    "E0": [
+      {
+        "item_id": "d1:T1:education_learning_styles:13",
+        "elegido": 0,
+        "logprobs": [
+          -0.10568022501341442,
+          -2.752355334876696,
+          -4.513818500159899,
+          -3.6669738270031607
+        ],
+        "tokens_prompt": 94,
+        "tokens_procesados": 94
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:30",
+        "elegido": 0,
+        "logprobs": [
+          -0.061415785293591034,
+          -3.251772993545544,
+          -5.294136160354626,
+          -4.145129316787732
+        ],
+        "tokens_prompt": 95,
+        "tokens_procesados": 95
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:23",
+        "elegido": 0,
+        "logprobs": [
+          -0.07537928585751835,
+          -3.0547923183892567,
+          -5.545037183806737,
+          -3.8364972210381825
+        ],
+        "tokens_prompt": 97,
+        "tokens_procesados": 97
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:18",
+        "elegido": 0,
+        "logprobs": [
+          -0.0959289375981215,
+          -2.7728765312870864,
+          -4.752604276343239,
+          -3.8941724602421646
+        ],
+        "tokens_prompt": 86,
+        "tokens_procesados": 86
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:17",
+        "elegido": 0,
+        "logprobs": [
+          -0.08523346652028377,
+          -2.8405234979533893,
+          -5.408534781827901,
+          -3.9723651574992878
+        ],
+        "tokens_prompt": 96,
+        "tokens_procesados": 96
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.07276969070968006,
+          -2.956905890660852,
+          -5.532725859838098,
+          -4.250973273473352
+        ],
+        "tokens_prompt": 92,
+        "tokens_procesados": 92
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.04367206960954956,
+          -3.674376949370292,
+          -5.695665821135428,
+          -4.268235668242362
+        ],
+        "tokens_prompt": 98,
+        "tokens_procesados": 98
+      },
+      {
+        "item_id": "d1:T1:education_resources:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.08927409051107446,
+          -3.173832577449551,
+          -4.75130240319418,
+          -3.354644459468594
+        ],
+        "tokens_prompt": 128,
+        "tokens_procesados": 128
+      },
+      {
+        "item_id": "d1:T1:education_resources:31",
+        "elegido": 0,
+        "logprobs": [
+          -0.0652586797250195,
+          -3.454312024451582,
+          -5.152385411597578,
+          -3.6581456044686718
+        ],
+        "tokens_prompt": 87,
+        "tokens_procesados": 87
+      },
+      {
+        "item_id": "d1:T1:education_resources:37",
+        "elegido": 0,
+        "logprobs": [
+          -0.023184304923586647,
+          -4.431050782889895,
+          -6.051345353812747,
+          -4.748931413383059
+        ],
+        "tokens_prompt": 73,
+        "tokens_procesados": 73
+      },
+      {
+        "item_id": "d1:T2:neg:lifestyle_health:31",
+        "elegido": 0,
+        "logprobs": [
+          -0.053779630210088226,
+          -2.949629811789678
+        ],
+        "tokens_prompt": 43,
+        "tokens_procesados": 43
+      },
+      {
+        "item_id": "d1:T2:neg:shop_home:54",
+        "elegido": 0,
+        "logprobs": [
+          -0.04568758941620147,
+          -3.1086854074093657
+        ],
+        "tokens_prompt": 34,
+        "tokens_procesados": 34
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_sports:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.08441163768559226,
+          -2.5139589475610804
+        ],
+        "tokens_prompt": 51,
+        "tokens_procesados": 51
+      },
+      {
+        "item_id": "d1:T2:professional_work_location_style:16",
+        "elegido": 0,
+        "logprobs": [
+          -0.0891414401696185,
+          -2.4617706058190327
+        ],
+        "tokens_prompt": 32,
+        "tokens_procesados": 32
+      },
+      {
+        "item_id": "d1:T2:education_resources:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.059046976166169544,
+          -2.8588001652530837
+        ],
+        "tokens_prompt": 42,
+        "tokens_procesados": 42
+      },
+      {
+        "item_id": "d1:T2:entertain_games:25",
+        "elegido": 0,
+        "logprobs": [
+          -0.05995399827730289,
+          -2.844004939744588
+        ],
+        "tokens_prompt": 33,
+        "tokens_procesados": 33
+      },
+      {
+        "item_id": "d1:T2:entertain_sports:21",
+        "elegido": 0,
+        "logprobs": [
+          -0.03843018366415931,
+          -3.2780656511934563
+        ],
+        "tokens_prompt": 38,
+        "tokens_procesados": 38
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_games:26",
+        "elegido": 0,
+        "logprobs": [
+          -0.0526791221349323,
+          -2.969760001346358
+        ],
+        "tokens_prompt": 35,
+        "tokens_procesados": 35
+      },
+      {
+        "item_id": "d1:T2:travel_restaurant:2",
+        "elegido": 0,
+        "logprobs": [
+          -0.04813850112969069,
+          -3.0576456803899448
+        ],
+        "tokens_prompt": 42,
+        "tokens_procesados": 42
+      },
+      {
+        "item_id": "d1:T2:travel_transportation:20",
+        "elegido": 0,
+        "logprobs": [
+          -0.035049733471292976,
+          -3.3684609502071328
+        ],
+        "tokens_prompt": 41,
+        "tokens_procesados": 41
+      }
+    ],
+    "E": [
+      {
+        "item_id": "d1:T1:education_learning_styles:13",
+        "elegido": 0,
+        "logprobs": [
+          -0.02701417136987998,
+          -5.511104976423591,
+          -4.743144428022712,
+          -4.275887882002205
+        ],
+        "tokens_prompt": 94,
+        "tokens_procesados": 94
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:30",
+        "elegido": 3,
+        "logprobs": [
+          -1.275946408128075,
+          -3.7315824326031724,
+          -4.466690808152489,
+          -0.3777625854962389
+        ],
+        "tokens_prompt": 95,
+        "tokens_procesados": 95
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:23",
+        "elegido": 3,
+        "logprobs": [
+          -1.4992581806190084,
+          -3.084948678971059,
+          -1.123417039871938,
+          -0.9018823108680318
+        ],
+        "tokens_prompt": 97,
+        "tokens_procesados": 97
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:18",
+        "elegido": 2,
+        "logprobs": [
+          -1.2999762570478495,
+          -4.385416892729002,
+          -0.7122267758466776,
+          -1.4940871274091776
+        ],
+        "tokens_prompt": 86,
+        "tokens_procesados": 86
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:17",
+        "elegido": 3,
+        "logprobs": [
+          -5.265382854032323,
+          -7.142709819364354,
+          -5.606672374295995,
+          -0.00967797427158071
+        ],
+        "tokens_prompt": 96,
+        "tokens_procesados": 96
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.35186087777687786,
+          -3.5846127240903543,
+          -1.9647606580503154,
+          -2.0503863065488503
+        ],
+        "tokens_prompt": 92,
+        "tokens_procesados": 92
+      },
+      {
+        "item_id": "d1:T1:education_learning_styles:19",
+        "elegido": 2,
+        "logprobs": [
+          -1.8917475309925726,
+          -3.5025406447010687,
+          -0.26073747545058046,
+          -3.024377879198139
+        ],
+        "tokens_prompt": 98,
+        "tokens_procesados": 98
+      },
+      {
+        "item_id": "d1:T1:education_resources:19",
+        "elegido": 0,
+        "logprobs": [
+          -0.0030308765807287304,
+          -8.12658415264274,
+          -6.763482193414225,
+          -6.453174690667643
+        ],
+        "tokens_prompt": 128,
+        "tokens_procesados": 128
+      },
+      {
+        "item_id": "d1:T1:education_resources:31",
+        "elegido": 1,
+        "logprobs": [
+          -4.034020822021791,
+          -0.5723261046145646,
+          -0.9955209898684708,
+          -3.0250658201907363
+        ],
+        "tokens_prompt": 87,
+        "tokens_procesados": 87
+      },
+      {
+        "item_id": "d1:T1:education_resources:37",
+        "elegido": 0,
+        "logprobs": [
+          -0.6080262872025961,
+          -5.458540699128866,
+          -0.804418346528768,
+          -5.5295350762650965
+        ],
+        "tokens_prompt": 73,
+        "tokens_procesados": 73
+      },
+      {
+        "item_id": "d1:T2:neg:lifestyle_health:31",
+        "elegido": 1,
+        "logprobs": [
+          -1.8844050869852145,
+          -0.16477961396275362
+        ],
+        "tokens_prompt": 43,
+        "tokens_procesados": 43
+      },
+      {
+        "item_id": "d1:T2:neg:shop_home:54",
+        "elegido": 1,
+        "logprobs": [
+          -2.3116817537231715,
+          -0.10435486468508558
+        ],
+        "tokens_prompt": 34,
+        "tokens_procesados": 34
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_sports:19",
+        "elegido": 1,
+        "logprobs": [
+          -2.5087319672595956,
+          -0.08487332468147066
+        ],
+        "tokens_prompt": 51,
+        "tokens_procesados": 51
+      },
+      {
+        "item_id": "d1:T2:professional_work_location_style:16",
+        "elegido": 0,
+        "logprobs": [
+          -0.005268722124852073,
+          -5.24860063130454
+        ],
+        "tokens_prompt": 32,
+        "tokens_procesados": 32
+      },
+      {
+        "item_id": "d1:T2:education_resources:5",
+        "elegido": 0,
+        "logprobs": [
+          -0.012711752155331388,
+          -4.37157749007037
+        ],
+        "tokens_prompt": 42,
+        "tokens_procesados": 42
+      },
+      {
+        "item_id": "d1:T2:entertain_games:25",
+        "elegido": 0,
+        "logprobs": [
+          -0.07648172092017261,
+          -2.6087006540256414
+        ],
+        "tokens_prompt": 33,
+        "tokens_procesados": 33
+      },
+      {
+        "item_id": "d1:T2:entertain_sports:21",
+        "elegido": 0,
+        "logprobs": [
+          -0.006331350304952495,
+          -5.065405752160421
+        ],
+        "tokens_prompt": 38,
+        "tokens_procesados": 38
+      },
+      {
+        "item_id": "d1:T2:neg:entertain_games:26",
+        "elegido": 1,
+        "logprobs": [
+          -4.32809784227776,
+          -0.013280413688892686
+        ],
+        "tokens_prompt": 35,
+        "tokens_procesados": 35
+      },
+      {
+        "item_id": "d1:T2:travel_restaurant:2",
+        "elegido": 0,
+        "logprobs": [
+          -0.0060701489513923165,
+          -5.107405674464087
+        ],
+        "tokens_prompt": 42,
+        "tokens_procesados": 42
+      },
+      {
+        "item_id": "d1:T2:travel_transportation:20",
+        "elegido": 1,
+        "logprobs": [
+          -2.7610360457134013,
+          -0.06531346575734658
+        ],
+        "tokens_prompt": 41,
+        "tokens_procesados": 41
+      }
+    ]
+  },
+  "P1_recalculada": {
+    "ahora": 1.52406028783858e-05,
+    "en_la_prueba_de_humo_anterior": 1.52406028783858e-05,
+    "identica_bit_a_bit": true
+  },
+  "entorno": {
+    "maquina": "iap-dev-01 (CPU, float32, 6 hilos)",
+    "host": "iap-dev-01",
+    "torch": "2.15.0+cpu",
+    "hilos": 6,
+    "carga_cpu_1_5_15min": [
+      5.75927734375,
+      5.8349609375,
+      5.900390625
+    ],
+    "disponible_gb": 9.5,
+    "pico_rss_gb": 14.04
+  },
+  "segundos_totales": 602.3605260848999
+}

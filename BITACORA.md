@@ -225,3 +225,49 @@ Una pasada de D **sin** reutilizar el prefijo costaría ~115 s (4.395 tokens): 6
 Supuestos: 600 ítems por persona (200 de T1 y 400 de T2). El rango depende de qué configuración de C salga elegida (la más barata es bge-small con n = 3, la más cara bge-base con n = 10). No incluye revisión entre tandas, repeticiones por fallos ni el brazo F (**no corrido: requiere GPU**). Una pasada de ~110 tokens ya va a ~250 GFLOPS con 6 hilos, cerca del tope de esta CPU, así que agrupar ítems en lotes no ayuda. Las palancas reales son reducir las configuraciones de C y E del desarrollo o usar los 8 hilos; ambas cambian lo que Victor aprobó o fijó (6 de 8), así que no se aplican sin su decisión.
 
 Pendiente antes de la tarea 12: decisión de Victor sobre la proyección y sobre el pico de memoria de D. Aún no están: tarea 10 (estadística y veredicto), el script `correr.py` de tandas por brazo y el cableado del presupuesto en el evaluador.
+
+## 2026-11-27 — revisión de Victor, respuestas y preparación de la tarea 12
+
+### Memoria: la vara correcta (anónima, no VmRSS)
+
+La corrida de D de la prueba de humo **sí** iba bajo el lanzador (las marcas, incluido `memory.max` 13.999.996.928 B, quedaron en sus JSON). La contradicción entre "el tope mata" y "D marcó 14,27 GB sin morir" viene de qué cuenta cada medida: `ru_maxrss`/`VmHWM` incluye `RssFile`, el archivo del modelo mapeado desde disco (4,7 GB durante la carga), que el kernel recupera cuando hace falta; lo que mata es la memoria anónima. Medido con `scripts/medir_memoria.py` (muestreo cada 50 ms de `/proc/self/status` y del cgroup), `oom_kill 0` en todas las fases.
+
+| Fase | Pico RssAnon | Pico RssFile | Pico VmRSS | `memory.peak` del cgroup |
+|---|---|---|---|---|
+| Carga del modelo | 10,97 GB | 4,76 GB | 14,66 GB | 14,00 GB (el archivo recuperable cuenta) |
+| Prefijo de D | 12,43 GB | 0,09 GB | 12,50 GB | 14,00 GB |
+| Un ítem de D, **con copia profunda** | **13,19 GB** | 0,08 GB | 13,26 GB | 14,00 GB |
+
+Regla de Victor: si el pico anónimo de D deja ≥ 1 GB bajo el tope, no se toca el código de D. Dejaba **0,81 GB**, así que se cambió. Una copia de trabajo persistente no habría bajado el pico (habría dos cachés a la vez); lo que lo baja es no mantener dos cachés completas. Cambio: la caché nativa del prefijo se usa **sin copiarla**; cada capa crea tensores nuevos con `torch.cat` al añadir la pregunta, y un hook devuelve la capa a sus tensores originales apenas termina su atención, así que nunca hay más de una capa extendida (~36 MB). Resultado: pico anónimo de D **12,34 GB** (el máximo lo da construir el prefijo; los ítems quedan en 12,24 GB), es decir **1,66 GB** bajo el tope.
+
+Presupuesto cableado en la tanda con esa misma métrica: `MedidorAnon` muestrea la memoria anónima en un hilo y `evaluar.correr_tanda` verifica el pico tras cada ítem; si pasa de 14 GB lanza `PresupuestoExcedido`, la tanda sale con código 2 y escribe `ALERTA.txt`, y la cadena para. `verificar_presupuesto` usa también la anónima. El tope no se subió.
+
+### Brazo D: caché contra prompt entero, cruzando la ventana (prefijo de 4.395 tokens)
+
+`scripts/verificar_d_ventana.py`, persona d1, 8 ítems (4 con la nota fuera de la ventana de 4.096 y 4 dentro, medido sobre la última posición de la pregunta; la condición se calculó aparte y coincide con la que registra el brazo en los 8).
+
+- Caché contra prompt entero sin caché: diferencia máxima de logits **2,7e-5**, de log-probabilidad 1,4e-5 (tolerancia 0,05); **misma opción en 8 de 8**; **no son idénticos bit a bit** (0 de 8), porque el prefijo se calcula por trozos de 512 y el prompt entero de una vez. La calibración de 20 ítems con prompts cortos (diferencia 0,0) no cruzaba la ventana; esta sí.
+- Resumen de lo comprobado para D: **8 ítems con prefijo largo** (4 dentro, 4 fuera) con el modelo real, más 20 ítems de prompts cortos; además una prueba con el modelo diminuto en float64 con prefijo más largo que su ventana (< 1e-9).
+- Sin fugas entre preguntas, modelo real: X, Y, X da X **idéntico bit a bit**; Y tras X es idéntica a Y tras Y; la suma de los tensores de la caché no cambia; cero hooks residuales. Con el modelo diminuto: caché intacta tras cada pregunta, independencia del orden, restauración aunque la pasada falle.
+- Pico anónimo del prompt entero de referencia (solo en esta verificación): 13,46 GB, 0,54 GB bajo el tope.
+- Esta verificación tardó unos 27 min, cerca del tope de 30; no es una tanda del experimento.
+- Cada respuesta de D registra `posicion_nota` (primer token de la nota dentro del prefijo) y `nota_en_ventana`; la tabla de desarrollo separa el acierto de D en "nota dentro" y "nota fuera".
+- **Aviso para T3:** al borrar 50 notas el prefijo de D pierde ~1.100 tokens (≈ 3.300) y vuelve a caber en la ventana de 4.096. El antes/después de D en T3 mezcla dos efectos: hay menos notas, y las notas más viejas pasan a verse en las capas deslizantes. Va al informe.
+
+### Las 12 configuraciones de C (tercer factor escrito antes de correr)
+
+Lo aprobado eran 3, 5 o 10 notas × 2 codificadores = 6. Hay un **tercer factor**: si la consulta de bge lleva el prefijo de búsqueda `Represent this sentence for searching relevant passages: ` (con o sin). Estaba en la decisión 7 original (el constructor elige "si la consulta lleva el prefijo") y duplica las configuraciones a **12** = {small, base} × {3, 5, 10} × {con, sin prefijo}. Victor pidió no recortar configuraciones de C. Regla de selección, fijada antes de correr (`seleccion.elegir_c`): mayor exactitud en T1 de desarrollo (d1 + d2, 400 ítems); empate exacto: se corre T2 de las empatadas y gana la mayor; empate otra vez: menor n, luego bge-small antes que bge-base, luego sin prefijo. Revisiones bge fijadas: small `5c38ec7c…`, base `a5beb1e3…`. Regla de la plantilla (`elegir_plantilla`): mayor exactitud de B en T1 de desarrollo; empate: la primera de las cuatro candidatas.
+
+### Control de versiones: nada más pisado, el código ya no viaja por rsync
+
+- Comparé los 23 archivos que preparé localmente con el commit del servidor: **idénticos** los 23. El único pisado fue `tests/test_brazos.py` (ya corregido y comprobado). Los archivos editados solo en el servidor (`limites.py`, `lectura.py`, `modelos.py`, `test_limites.py`) no tenían copia local que pudiera pisarlos. Desde entonces **el código se escribe en el servidor** (`ssh … 'cat > archivo'`), no con `rsync`.
+- Suite en el servidor: **236 pasan, 21 se saltan, 2 deseleccionadas**, cobertura 91 %. Las 21 saltadas: 20 de `tests/test_mps.py` (sin MPS en el servidor) y 1 de `tests/test_limites.py` (`sysctl`, solo macOS). Las 2 deseleccionadas son las pruebas con marca `real` (configuración oficial de Gemma y rechazo de carga sin memoria); se corrieron aparte y pasan.
+
+### Tarea 10 y validación de `correr.py`
+
+- Estadística, criterios y veredicto (`estadistica.py`, 30 pruebas) en el commit `22ae495`, **antes de cualquier número de desarrollo con las reglas finales**: bootstrap pareado de 10.000 remuestreos, semilla 0, dentro de cada persona; V0 (B − A ≥ 20), V1 (B − C ≥ 10), ventaja demostrada (E − C ≥ 10 con IC que excluye el cero), C2 (E ≥ C − 5), C3 corregido (P2 real y ninguna baja de ≥ 2 puntos con IC que excluya el cero en las notas no borradas, T1 ni T2), y el veredicto en el orden de Victor.
+- `correr.py` validado contra la prueba de humo: sobre los mismos 20 ítems (d1), los 6 brazos dan **idéntico bit a bit** (elegido, log-probabilidades, tokens) pasando por el camino de producción (tandas con JSONL, cortadas en 7 ítems y reanudadas). Como la prueba de humo original no guardó números por ítem, la referencia se regeneró por el camino directo (`humo.py --fase ref`); además la P1 recalculada da **1,52406028783858e-05, idéntica bit a bit** al valor guardado en la prueba de humo original. Pico anónimo de la validación: 12,29 GB.
+
+### Cadena de tandas
+
+`cadena.py` (sin torch) corre bloques y para si: una tanda sale con error (marcas, memoria disponible < 15 GB, presupuesto, nan/inf, excepción), una tanda no avanza, el commit o el código cambian a mitad, o el árbol del código tiene cambios sin confirmar. No cruza puntos de revisión: la cadena `desarrollo-A-D` termina en la tabla de desarrollo A–D. Las tandas saltan lo ya hecho y nunca recalculan; el `config_hash` impide mezclar configuraciones en un mismo archivo (en la prueba incluye el commit).
