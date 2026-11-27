@@ -45,7 +45,9 @@ def _vacia_contra_original(dtype):
 
 @pytest.mark.parametrize("dtype", [torch.float32, torch.float16, torch.bfloat16])
 def test_p3_memoria_vacia_contra_la_atencion_original(dtype):
-    assert _vacia_contra_original(dtype) < TOLERANCIA[dtype]
+    # Misma secuencia de operaciones que la original: se exige igualdad exacta (medido 0,0).
+    # Con tolerancia de 1e-3 una mutación (softmax en half) no se detectaba.
+    assert _vacia_contra_original(dtype) == 0.0
 
 
 def test_p3_float64_contra_la_original_dentro_del_suelo_de_softmax_fp32():
