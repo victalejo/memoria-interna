@@ -1,0 +1,26 @@
+[project]
+name = "memoria-interna"
+version = "0.1.0"
+description = "Memoria interna en modelos pequeños: primer experimento"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "torch==2.15.0",
+    "transformers==5.24.1",
+    "safetensors",
+    "numpy==2.5.5",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-cov"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real: usa el modelo real descargado (fuera de la corrida normal)"]
+addopts = "-m 'not real'"

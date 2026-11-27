@@ -1,0 +1,56 @@
+# Bitácora de `memoria-interna`
+
+Cada cambio respecto a `2026-11-27-memoria-interna-design.md`, con fecha y razón. También las notas que alguien necesitaría para entender por qué un número salió como salió.
+
+Estados: **decidido** (y por quién), **propuesto** (espera visto bueno de Victor), **nota** (no cambia el diseño).
+
+## 2026-11-27 — antes de escribir código
+
+| # | Qué | Razón | Estado |
+|---|---|---|---|
+| 1 | El diseño se trata como aprobado, aunque su encabezado dice "propuesta, pendiente de aprobación". | Victor lo indicó al arrancar la construcción. | Decidido por Victor |
+| 2 | Cambia el orden de 6.8: el mecanismo (leer, borrar y filtro) y las pruebas P1 a P4 con modelo diminuto van antes del día 1 y antes de descargar Gemma. El día 2 repite P1 a P4 con el modelo real. | Instrucción de Victor. El filtro se adelanta porque P4 compara E con E0. | Decidido por Victor |
+| 3 | Las dimensiones de Gemma se leyeron de `unsloth/gemma-2-2b-it`, una copia sin candado, y no del repositorio oficial. | El oficial responde 401 sin token y el Mac no tiene token de Hugging Face. La tarea 11 las compara contra el oficial. | Nota, pendiente de reverificar |
+| 4 | PrefEval tiene 1.000 unidades pero 990 preferencias distintas (9 textos repetidos, 19 filas) y 6 preguntas repetidas. Se mantienen 5 personas de 200 con reglas de reparto: sin repetidos dentro de una persona, grupos repetidos solo en personas de prueba y en personas distintas. | Sin la regla, una nota duplicada sobreviviría al borrado y un negativo de T2 podría ser un texto guardado. | Propuesto |
+| 5 | No se usa el texto de pregunta de opción múltiple de PrefEval; se usa una redacción propia. | El suyo dice "best matches my preferences" y el diseño (6.4) prohíbe mencionar que existe una preferencia. | Nota |
+| 6 | La salida "float32 en CPU" de la sección 4 no cabe con Gemma: 2.614 millones de parámetros en float32 son 10,5 GB, por encima del tope de 10 GB de RAM. Sí cabe con el modelo diminuto y con Qwen (6,2 GB). | Aritmética sobre el conteo oficial de parámetros. | Propuesto: preguntar a Victor qué se intenta si float16 falla |
+| 7 | La sección 6.5 no asigna veredicto a tres combinaciones: E supera a C por 10 o más con intervalo que incluye el cero; diferencia menor de 10 con C2 incumplido; C1 cumplido con C2 incumplido. | Se detectó al escribir la función de veredicto. No se inventa una regla. | Propuesto: lo define Victor antes de correr nada |
+| 8 | Tolerancias numéricas de P1 a P4 fijadas antes de correr (tabla en el plan). P2 y P4 exigen igualdad bit a bit; P1 y P3, < 1e-9 en float64, < 1e-4 en float32 y, con el modelo real, misma opción en 20 de 20 ítems y ≤ 0,05 de diferencia de log-probabilidad. | El diseño dice "coincide" e "idéntica" sin número; en float16 dos caminos de cálculo distintos no pueden dar bits iguales. | Propuesto |
+| 9 | En disco se guarda la memoria de una sola persona a la vez. | Cinco personas serían unos 3,2 GB; con Gemma (5,25 GB) y el entorno no queda margen bajo el tope de 10 GB. Reconstruir una persona son 200 pasadas cortas. | Nota |
+| 10 | Las tandas que lance Claude Code duran 9 minutos como máximo, más estricto que los 30 del diseño. | Sus comandos en primer plano tienen ese límite y el diseño prohíbe correr en segundo plano. | Nota |
+| 11 | Versiones: Python 3.13, `torch` 2.15.0, `transformers` 5.24.1. El brazo C usa `BAAI/bge-small-en-v1.5` con `transformers`, sin `sentence-transformers`. | Son las vigentes hoy; menos dependencias es menos disco. | Nota |
+| 12 | En T3 solo se repiten T1 y T2 en C, D y E. | A no depende de la memoria y B no interviene en ningún criterio. | Nota |
+
+## 2026-11-27 — plan aprobado por Victor, decisiones previas a correr nada
+
+Cierran las filas 4, 6, 7 y 8 de la tabla anterior. Todas decididas por Victor antes de ejecutar cualquier prueba.
+
+| # | Qué | Razón | Estado |
+|---|---|---|---|
+| 13 | Veredictos sin nombre resueltos. "Ventaja demostrada" = E supera a C por 10 o más en T1 con intervalo que excluye el cero. Ventaja demostrada + C2: Seguir; con C2 fallido: A medias. Sin ventaja demostrada (incluye 10 o más con intervalo que toca el cero) + C2: A medias; con C2 fallido: No seguir. E 10 o más por debajo de C: No seguir. V0, V1 y "C3 falla = No seguir" sin cambio. | Cierra el hueco de 6.5 (fila 7). | Decidido por Victor |
+| 14 | **Corrección del diseño, C3.** Se cumple si (a) P2 pasa con el modelo real y (b) en las notas no borradas E no baja 2 puntos o más con intervalo que excluya el cero, ni en T1 ni en T2. Las cifras de las notas borradas se reportan pero no deciden. | Sustituye el C3 de 6.5 (E dentro de 5 puntos de A, proporción de "sí" dentro de 5 puntos, cambio ≤ 2 sin intervalo). | Decidido por Victor |
+| 15 | Reparto (fila 4) aprobado. Además, las 6 preguntas repetidas tampoco cruzan entre desarrollo y prueba. | Evita que una pregunta vista en desarrollo reaparezca en prueba. | Decidido por Victor |
+| 16 | Precisión (fila 6): la prueba de humo corre float16 y bfloat16 en MPS sobre 20 ítems de desarrollo. float16 si sale sin nan/inf y coincide con bfloat16; si no, bfloat16; si ninguna sirve, Qwen. El tope de RAM no se sube. La precisión elegida vale para todos los brazos y P1 a P4 se repiten con ella. | Float32 con Gemma no cabe en 10 GB. | Decidido por Victor |
+| 17 | Tolerancias (fila 8) con dos ajustes: con Gemma, `tol = max(0,05, 2 × d)`, donde `d` es la diferencia entre prompt entero y caché nativa en los mismos 20 ítems; "misma opción" solo donde el margen entre las dos primeras supere `tol`. Antes de exigir `torch.equal` en P2 y P4 reales, se corre dos veces lo mismo en MPS; si no da bits iguales, usan `tol`. | Separa el ruido propio de MPS del error del mecanismo. | Decidido por Victor |
+| 18 | La nota de memoria pasa a primera persona: `I told you earlier: "<preferencia>"`. | Coincide con quien habla en la pregunta T2. | Decidido por Victor |
+| 19 | Brazo C: se añade `BAAI/bge-base-en-v1.5` como segunda opción, con la misma regla de selección (12 configuraciones en total). | Rival más fuerte, lección 2 del diseño. | Decidido por Victor |
+| 20 | Informe: se añade E menos C por persona de prueba, y A frente al 25% de azar. | Más contexto sobre los valores absolutos. | Decidido por Victor |
+
+## Datos vistos antes del reparto
+
+Durante la verificación del formato de PrefEval, el 27 nov, se leyeron 4 unidades completas (la primera de `education_learning_styles` y 3 al azar: `travel_hotel` 20, `lifestyle_dietary` 35, `shop_technology` 25) y los textos de las 9 preferencias y 6 preguntas repetidas. Fue antes de que existiera el reparto en personas y sin ninguna salida de modelo. Desde la tarea 5, el contenido de las personas de prueba no se imprime ni se lee hasta congelar.
+
+## Hallazgos de la verificación que no son desviaciones
+
+- **Licencia de PrefEval:** CC BY-NC 4.0. Sirve para esta exploración. No sirve para un producto ni para una demo comercial. Los datos no se copian al repositorio; se descargan fijados al commit `50795054b5ff5f418d2b768a331d71e480f93331`.
+- **Forma de las opciones:** en las 4 unidades vistas, la opción correcta es la distinta de las otras tres. Un modelo podría acertar por descarte sin conocer la preferencia. Lo mide el brazo A y lo decide V0; no se cambia nada.
+- **Gemma-2 2B:** 26 capas, ancho 2.304, 8 cabezas de consulta, 4 de llave-valor, `head_dim` 256, tope de logits de atención 50, ventana deslizante de 4.096 en capas alternas, contexto de 8.192. Descarga de 5,25 GB.
+- **Tamaño de la memoria:** 26 × 2 × 4 × 256 × 2 bytes ≈ 0,107 MB por token en float16. La estimación del diseño (0,1 MB) se confirma sobre el papel; se mide de verdad en la tarea 13.
+- **Brazo D:** 200 notas son unos 5.000 a 6.000 tokens. Caben en el contexto de 8.192, pero pasan la ventana de 4.096, así que la mitad de las capas no verá las notas más antiguas. Es el comportamiento propio del modelo y se reporta tal cual.
+- **Doc-to-LoRA:** el checkpoint `gemma_demo` pesa 1,26 GB y su modelo base es `google/gemma-2-2b-it`. Su código asume Linux con CUDA.
+- **Mac:** 34 GB libres, 16 GB de RAM, Python 3.11 y 3.13 y `uv` instalados. Sin `torch`, sin `transformers`, sin token de Hugging Face.
+
+## 2026-11-27 — ejecución
+
+- **Swap previo:** al medir el presupuesto por primera vez (tarea 0) el Mac ya tenía 6,45 GB de swap en uso, sin que corra nada del proyecto. El diseño prohíbe forzar el Mac. La regla del plan (parar si el swap crece más de 0,5 GB durante una tanda) se mantiene sobre ese punto de partida. Antes de cargar Gemma se medirá la memoria libre y se avisará a Victor si no hay margen. Nota, no cambia criterios.
+- **Disco del proyecto:** `limites.disco_proyecto_gb` cuenta todo el proyecto, incluido `.venv` (0,73 GB) y la caché de Hugging Face. Es la lectura más estricta de "disco total del proyecto, modelo incluido".

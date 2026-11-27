@@ -1,0 +1,90 @@
+"""Presupuestos de la sección 4 del diseño: reloj de tanda, RAM, disco y swap."""
+
+from __future__ import annotations
+
+import os
+import re
+import resource
+import subprocess
+import sys
+import time
+from collections.abc import Callable
+from pathlib import Path
+
+RAM_MAX_GB = 10.0
+DISCO_MAX_GB = 10.0
+TANDA_MAX_MIN = 30.0
+
+
+class PresupuestoExcedido(RuntimeError):
+    """Se pasó el tope de RAM o de disco del diseño."""
+
+
+class Reloj:
+    """Reloj de una tanda: avisa cuando se cumple el tope de minutos."""
+
+    def __init__(
+        self,
+        max_minutos: float,
+        ahora: Callable[[], float] = time.monotonic,
+    ) -> None:
+        if not 0 < max_minutos <= TANDA_MAX_MIN:
+            raise ValueError(
+                f"max_minutos debe estar en (0, {TANDA_MAX_MIN}]; recibido {max_minutos}"
+            )
+        self._ahora = ahora
+        self._limite = max_minutos * 60.0
+        self._inicio = ahora()
+
+    def agotado(self) -> bool:
+        return self._ahora() - self._inicio >= self._limite
+
+
+def ram_proceso_gb() -> float:
+    """Pico de RSS del proceso más la memoria del driver MPS, si torch ya está cargado."""
+    # En macOS ru_maxrss está en bytes.
+    pico = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    total = pico
+    torch = sys.modules.get("torch")
+    if torch is not None and torch.backends.mps.is_available():
+        total += torch.mps.driver_allocated_memory()
+    return total / 1e9
+
+
+def disco_proyecto_gb(raiz: Path) -> float:
+    """Bytes de todos los archivos bajo `raiz`, entorno virtual y caché incluidos."""
+    total = 0
+    for carpeta, _, archivos in os.walk(raiz):
+        for nombre in archivos:
+            ruta = Path(carpeta) / nombre
+            if not ruta.is_symlink():
+                total += ruta.stat().st_size
+    return total / 1e9
+
+
+def swap_usado_gb() -> float:
+    salida = subprocess.run(
+        ["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True, check=True
+    ).stdout
+    m = re.search(r"used = ([\d.]+)([MG])", salida)
+    if m is None:
+        raise RuntimeError(f"No pude leer vm.swapusage: {salida!r}")
+    valor = float(m.group(1))
+    return valor / 1024 if m.group(2) == "M" else valor
+
+
+def verificar_presupuesto(raiz: Path) -> None:
+    disco = disco_proyecto_gb(raiz)
+    if disco > DISCO_MAX_GB:
+        raise PresupuestoExcedido(f"disco {disco:.2f} GB > tope {DISCO_MAX_GB} GB")
+    ram = ram_proceso_gb()
+    if ram > RAM_MAX_GB:
+        raise PresupuestoExcedido(f"RAM {ram:.2f} GB > tope {RAM_MAX_GB} GB")
+
+
+def configurar_cache(raiz: Path) -> Path:
+    """Manda la caché de Hugging Face dentro del proyecto para que el tope de disco la cuente."""
+    destino = raiz / ".cache" / "hf"
+    destino.mkdir(parents=True, exist_ok=True)
+    os.environ["HF_HOME"] = str(destino)
+    return destino

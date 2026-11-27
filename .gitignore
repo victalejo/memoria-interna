@@ -1,0 +1,10 @@
+.venv/
+.cache/
+datos/
+memoria/
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+.superpowers/
+*.egg-info/
