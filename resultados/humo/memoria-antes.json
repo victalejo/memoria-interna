@@ -1,0 +1,131 @@
+{
+ "marcas": {
+  "oom_score_adj": 1000,
+  "nice": 19,
+  "hilos_torch": 6,
+  "memory_max": 13999996928,
+  "swap_max": 0
+ },
+ "fotos": [
+  {
+   "fase": "tras_cargar_el_modelo",
+   "pico_muestreado_gb": {
+    "RssAnon": 10.97,
+    "RssFile": 4.76,
+    "VmRSS": 14.66,
+    "cgroup.current": 14.0
+   },
+   "ahora_gb": {
+    "VmHWM": 14.66,
+    "VmRSS": 11.05,
+    "RssAnon": 10.97,
+    "RssFile": 0.09,
+    "RssShmem": 0.0
+   },
+   "cgroup": {
+    "memory.current": 13.99,
+    "memory.peak": 14.0,
+    "memory.max": "13999996928",
+    "oom_kill": [
+     "oom_kill 0"
+    ],
+    "stat.anon": 10.97,
+    "stat.file": 2.99,
+    "stat.kernel": 0.03,
+    "stat.shmem": 0.0,
+    "stat.file_mapped": 0.03,
+    "stat.slab": 0.01
+   }
+  },
+  {
+   "fase": "tras_construir_el_prefijo_de_D",
+   "pico_muestreado_gb": {
+    "RssAnon": 12.43,
+    "RssFile": 0.09,
+    "VmRSS": 12.5,
+    "cgroup.current": 14.0
+   },
+   "ahora_gb": {
+    "VmHWM": 14.66,
+    "VmRSS": 12.34,
+    "RssAnon": 12.26,
+    "RssFile": 0.08,
+    "RssShmem": 0.0
+   },
+   "cgroup": {
+    "memory.current": 13.8,
+    "memory.peak": 14.0,
+    "memory.max": "13999996928",
+    "oom_kill": [
+     "oom_kill 0"
+    ],
+    "stat.anon": 12.26,
+    "stat.file": 1.5,
+    "stat.kernel": 0.03,
+    "stat.shmem": 0.0,
+    "stat.file_mapped": 0.04,
+    "stat.slab": 0.01
+   }
+  },
+  {
+   "fase": "tras_1_item(s)_de_D",
+   "pico_muestreado_gb": {
+    "RssAnon": 13.19,
+    "RssFile": 0.08,
+    "VmRSS": 13.26,
+    "cgroup.current": 14.0
+   },
+   "ahora_gb": {
+    "VmHWM": 14.66,
+    "VmRSS": 12.35,
+    "RssAnon": 12.27,
+    "RssFile": 0.08,
+    "RssShmem": 0.0
+   },
+   "cgroup": {
+    "memory.current": 13.08,
+    "memory.peak": 14.0,
+    "memory.max": "13999996928",
+    "oom_kill": [
+     "oom_kill 0"
+    ],
+    "stat.anon": 12.27,
+    "stat.file": 0.78,
+    "stat.kernel": 0.03,
+    "stat.shmem": 0.0,
+    "stat.file_mapped": 0.04,
+    "stat.slab": 0.01
+   }
+  },
+  {
+   "fase": "tras_5_item(s)_de_D",
+   "pico_muestreado_gb": {
+    "RssAnon": 13.19,
+    "RssFile": 0.08,
+    "VmRSS": 13.26,
+    "cgroup.current": 14.0
+   },
+   "ahora_gb": {
+    "VmHWM": 14.66,
+    "VmRSS": 12.35,
+    "RssAnon": 12.27,
+    "RssFile": 0.08,
+    "RssShmem": 0.0
+   },
+   "cgroup": {
+    "memory.current": 13.08,
+    "memory.peak": 14.0,
+    "memory.max": "13999996928",
+    "oom_kill": [
+     "oom_kill 0"
+    ],
+    "stat.anon": 12.27,
+    "stat.file": 0.78,
+    "stat.kernel": 0.03,
+    "stat.shmem": 0.0,
+    "stat.file_mapped": 0.04,
+    "stat.slab": 0.01
+   }
+  }
+ ]
+}

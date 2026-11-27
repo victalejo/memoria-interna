@@ -11,15 +11,15 @@
    "fase": "tras_cargar_el_modelo",
    "pico_muestreado_gb": {
     "RssAnon": 10.97,
-    "RssFile": 4.76,
-    "VmRSS": 14.66,
+    "RssFile": 4.66,
+    "VmRSS": 14.55,
     "cgroup.current": 14.0
    },
    "ahora_gb": {
-    "VmHWM": 14.66,
-    "VmRSS": 11.05,
+    "VmHWM": 14.56,
+    "VmRSS": 11.06,
     "RssAnon": 10.97,
-    "RssFile": 0.09,
+    "RssFile": 0.1,
     "RssShmem": 0.0
    },
    "cgroup": {
@@ -30,26 +30,26 @@
      "oom_kill 0"
     ],
     "stat.anon": 10.97,
-    "stat.file": 2.99,
-    "stat.kernel": 0.03,
+    "stat.file": 3.0,
+    "stat.kernel": 0.02,
     "stat.shmem": 0.0,
-    "stat.file_mapped": 0.03,
-    "stat.slab": 0.01
+    "stat.file_mapped": 0.0,
+    "stat.slab": 0.0
    }
   },
   {
    "fase": "tras_construir_el_prefijo_de_D",
    "pico_muestreado_gb": {
-    "RssAnon": 12.43,
-    "RssFile": 0.09,
-    "VmRSS": 12.5,
+    "RssAnon": 12.34,
+    "RssFile": 0.1,
+    "VmRSS": 12.45,
     "cgroup.current": 14.0
    },
    "ahora_gb": {
-    "VmHWM": 14.66,
-    "VmRSS": 12.34,
-    "RssAnon": 12.26,
-    "RssFile": 0.08,
+    "VmHWM": 14.56,
+    "VmRSS": 12.25,
+    "RssAnon": 12.15,
+    "RssFile": 0.1,
     "RssShmem": 0.0
    },
    "cgroup": {
@@ -59,72 +59,72 @@
     "oom_kill": [
      "oom_kill 0"
     ],
-    "stat.anon": 12.26,
-    "stat.file": 1.5,
+    "stat.anon": 12.15,
+    "stat.file": 1.63,
     "stat.kernel": 0.03,
     "stat.shmem": 0.0,
-    "stat.file_mapped": 0.04,
-    "stat.slab": 0.01
+    "stat.file_mapped": 0.0,
+    "stat.slab": 0.0
    }
   },
   {
    "fase": "tras_1_item(s)_de_D",
    "pico_muestreado_gb": {
-    "RssAnon": 13.19,
-    "RssFile": 0.08,
-    "VmRSS": 13.26,
-    "cgroup.current": 14.0
+    "RssAnon": 12.24,
+    "RssFile": 0.1,
+    "VmRSS": 12.34,
+    "cgroup.current": 13.89
    },
    "ahora_gb": {
-    "VmHWM": 14.66,
-    "VmRSS": 12.35,
-    "RssAnon": 12.27,
-    "RssFile": 0.08,
+    "VmHWM": 14.56,
+    "VmRSS": 12.27,
+    "RssAnon": 12.17,
+    "RssFile": 0.1,
     "RssShmem": 0.0
    },
    "cgroup": {
-    "memory.current": 13.08,
+    "memory.current": 13.82,
     "memory.peak": 14.0,
     "memory.max": "13999996928",
     "oom_kill": [
      "oom_kill 0"
     ],
-    "stat.anon": 12.27,
-    "stat.file": 0.78,
+    "stat.anon": 12.17,
+    "stat.file": 1.63,
     "stat.kernel": 0.03,
     "stat.shmem": 0.0,
-    "stat.file_mapped": 0.04,
-    "stat.slab": 0.01
+    "stat.file_mapped": 0.0,
+    "stat.slab": 0.0
    }
   },
   {
    "fase": "tras_5_item(s)_de_D",
    "pico_muestreado_gb": {
-    "RssAnon": 13.19,
-    "RssFile": 0.08,
-    "VmRSS": 13.26,
-    "cgroup.current": 14.0
+    "RssAnon": 12.24,
+    "RssFile": 0.1,
+    "VmRSS": 12.34,
+    "cgroup.current": 13.89
    },
    "ahora_gb": {
-    "VmHWM": 14.66,
-    "VmRSS": 12.35,
-    "RssAnon": 12.27,
-    "RssFile": 0.08,
+    "VmHWM": 14.56,
+    "VmRSS": 12.27,
+    "RssAnon": 12.17,
+    "RssFile": 0.1,
     "RssShmem": 0.0
    },
    "cgroup": {
-    "memory.current": 13.08,
+    "memory.current": 13.82,
     "memory.peak": 14.0,
     "memory.max": "13999996928",
     "oom_kill": [
      "oom_kill 0"
     ],
-    "stat.anon": 12.27,
-    "stat.file": 0.78,
+    "stat.anon": 12.17,
+    "stat.file": 1.63,
     "stat.kernel": 0.03,
     "stat.shmem": 0.0,
-    "stat.file_mapped": 0.04,
-    "stat.slab": 0.01
+    "stat.file_mapped": 0.0,
+    "stat.slab": 0.0
    }
   }
  ]
