@@ -55,10 +55,14 @@ def _ids(tokenizador, texto: str) -> torch.Tensor:
     return torch.tensor(tokenizador(texto, add_special_tokens=False)["input_ids"], dtype=torch.long)
 
 
-def piezas(tokenizador, plantilla: Plantilla, item: Item, textos_de_notas) -> Piezas:
-    pre = torch.cat(
+def pre_ids(tokenizador, plantilla: Plantilla) -> torch.Tensor:
+    return torch.cat(
         [torch.tensor([tokenizador.bos_token_id]), _ids(tokenizador, INICIO_TURNO + plantilla.encabezado)]
     )
+
+
+def piezas(tokenizador, plantilla: Plantilla, item: Item, textos_de_notas) -> Piezas:
+    pre = pre_ids(tokenizador, plantilla)
     if item.examen == "T1":
         opciones = "\n".join(f"{letra}. {o}" for letra, o in zip(LETRAS, item.opciones))
         texto = plantilla.t1.format(pregunta=item.texto, opciones=opciones)

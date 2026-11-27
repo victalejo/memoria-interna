@@ -26,7 +26,7 @@ def modelo_diminuto(
         head_dim=16,
         query_pre_attn_scalar=16,
         sliding_window=ventana,
-        max_position_embeddings=512,
+        max_position_embeddings=2048,
         initializer_range=0.2,
     )
     torch.manual_seed(semilla)

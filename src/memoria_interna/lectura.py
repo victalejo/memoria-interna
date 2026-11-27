@@ -6,7 +6,7 @@ import torch
 from transformers.masking_utils import create_causal_mask, create_sliding_window_causal_mask
 
 from memoria_interna import atencion
-from memoria_interna.almacen import Almacen
+from memoria_interna.almacen import Almacen, Nota
 
 
 def posiciones(largo_pre: int, largo_ask: int, hueco: int) -> torch.Tensor:
@@ -30,6 +30,29 @@ def codificar_nota(
     llaves = tuple(ctx.grabado[i][0][:, n_pre:, :].clone() for i in capas)
     valores = tuple(ctx.grabado[i][1][:, n_pre:, :].clone() for i in capas)
     return llaves, valores
+
+
+def construir_almacen(modelo, ids_pre: torch.Tensor, ids_por_nota) -> Almacen:
+    """Una pasada por nota y un solo `cat` por capa; igual, bit a bit, que añadirlas una a una."""
+    llaves, valores, notas, inicio = [], [], [], 0
+    for id_, ids in ids_por_nota.items():
+        k, v = codificar_nota(modelo, ids_pre, ids)
+        llaves.append(k)
+        valores.append(v)
+        fin = inicio + int(k[0].shape[1])
+        notas.append(Nota(id_, inicio, fin))
+        inicio = fin
+    vacio = Almacen.vacio(modelo, len(ids_pre))
+    if not notas:
+        return vacio
+    capas = range(modelo.config.num_hidden_layers)
+    return Almacen(
+        llaves=tuple(torch.cat([n[c] for n in llaves], dim=1) for c in capas),
+        valores=tuple(torch.cat([n[c] for n in valores], dim=1) for c in capas),
+        notas=tuple(notas),
+        largo_pre=len(ids_pre),
+        hueco=max(n.fin - n.inicio for n in notas),
+    )
 
 
 def _mascaras_contiguas(modelo, ids: torch.Tensor) -> dict[str, torch.Tensor]:
@@ -73,8 +96,9 @@ def logits_con_memoria(
     almacen: Almacen,
     filtro: atencion.Filtro | None = None,
     capas: frozenset[int] | None = None,
+    solo_ultimo: bool = False,
 ) -> torch.Tensor:
-    """Logits `[len(ask), vocab]` de la pregunta leyendo los recuerdos del almacén."""
+    """Logits `[len(ask), vocab]` (o `[1, vocab]` con `solo_ultimo`) de la pregunta leyendo los recuerdos del almacén."""
     _validar(modelo, almacen)
     dispositivo = next(modelo.parameters()).device
     ids = torch.cat([ids_pre, ids_ask]).unsqueeze(0).to(dispositivo)
@@ -86,7 +110,8 @@ def logits_con_memoria(
             position_ids=pos,
             attention_mask=_mascaras_contiguas(modelo, ids),
             use_cache=False,
+            **({"logits_to_keep": 1} if solo_ultimo else {}),
         )
     if ctx.llamadas != modelo.config.num_hidden_layers:
         raise RuntimeError(f"la atención registrada se llamó {ctx.llamadas} veces")
-    return salida.logits[0, len(ids_pre):]
+    return salida.logits[0] if solo_ultimo else salida.logits[0, len(ids_pre):]
