@@ -10,6 +10,7 @@ from memoria_interna.lectura import codificar_nota, logits_con_memoria, posicion
 from memoria_interna.modelos import modelo_diminuto
 
 TOLERANCIA = {torch.float64: 1e-9, torch.float32: 1e-4}
+FACTOR_CONTROL = 100  # un control que debe fallar tiene que superar 100 veces la tolerancia
 
 
 def _ids(n: int, semilla: int) -> torch.Tensor:
@@ -47,25 +48,38 @@ def test_p1_paridad_una_nota(dtype):
     assert (obtenido - esperado).abs().max().item() < TOLERANCIA[dtype]
 
 
-def test_p1_falla_con_hueco_corrido():
+def test_p1_float64_contra_el_original_dentro_del_suelo_de_softmax_fp32():
     pre, nota, ask = _ids(5, 1), _ids(12, 2), _ids(20, 3)
     modelo = modelo_diminuto(torch.float64, semilla=0)
+    almacen = _almacen_con(modelo, pre, nota)
+    original = modelo_diminuto(torch.float64, semilla=0, con_memoria=False)
+    with torch.no_grad():
+        esperado = original(torch.cat([pre, nota, ask]).unsqueeze(0)).logits[0, 17:]
+        obtenido = logits_con_memoria(modelo, pre, ask, almacen)
+    assert (obtenido - esperado).abs().max().item() < 1e-4  # medido ~2e-6
+
+
+@pytest.mark.parametrize("dtype", [torch.float64, torch.float32])
+def test_p1_falla_con_hueco_corrido(dtype):
+    pre, nota, ask = _ids(5, 1), _ids(12, 2), _ids(20, 3)
+    modelo = modelo_diminuto(dtype, semilla=0)
     almacen = _almacen_con(modelo, pre, nota)
     corrido = dataclasses.replace(almacen, hueco=almacen.hueco + 1)
     with torch.no_grad():
         obtenido = logits_con_memoria(modelo, pre, ask, corrido)
-    esperado = _referencia(torch.float64, pre, nota, ask)
-    assert (obtenido - esperado).abs().max().item() > 1e-6
+    esperado = _referencia(dtype, pre, nota, ask)
+    assert (obtenido - esperado).abs().max().item() > FACTOR_CONTROL * TOLERANCIA[dtype]
 
 
-def test_p1_falla_con_nota_recortada():
+@pytest.mark.parametrize("dtype", [torch.float64, torch.float32])
+def test_p1_falla_con_nota_recortada(dtype):
     pre, nota, ask = _ids(5, 1), _ids(12, 2), _ids(20, 3)
-    modelo = modelo_diminuto(torch.float64, semilla=0)
+    modelo = modelo_diminuto(dtype, semilla=0)
     almacen = _almacen_con(modelo, pre, nota[:-1])
     with torch.no_grad():
         obtenido = logits_con_memoria(modelo, pre, ask, almacen)
-    esperado = _referencia(torch.float64, pre, nota, ask)
-    assert (obtenido - esperado).abs().max().item() > 1e-6
+    esperado = _referencia(dtype, pre, nota, ask)
+    assert (obtenido - esperado).abs().max().item() > FACTOR_CONTROL * TOLERANCIA[dtype]
 
 
 def test_codificar_nota_devuelve_un_tensor_por_capa():

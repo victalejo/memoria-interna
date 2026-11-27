@@ -61,3 +61,36 @@ Durante la verificación del formato de PrefEval, el 27 nov, se leyeron 4 unidad
 - **Revisión de la fase 0 (agente `python-reviewer`), 27 nov:** corregidos con prueba primero: (a) la caché de Hugging Face no se movía al proyecto si `transformers` se importaba antes (la descarga de Gemma habría quedado fuera del tope de 10 GB); ahora `import memoria_interna` fija `HF_HOME` y `configurar_cache` falla si ya hay otra caché; (b) pruebas del filtro demasiado débiles (sobrevivían mutaciones como `largest=False`); ahora comprueban qué recuerdos se conservan, con coseno y umbral intermedio; (c) leer con un modelo sin la atención registrada, o con otro dtype/dispositivo, lanza error claro y se verifica que la función se llamó una vez por capa.
 - **Ventana deslizante (hallazgo MEDIUM, sin cambio de código):** la memoria entra completa en las capas de ventana deslizante, aunque supere los 4.096 tokens, mientras que el brazo D (notas en el prompt) sí queda recortado por la ventana. Es una diferencia real entre E y D con 200 notas (~5.000 tokens) y entre E y la referencia de P1 solo cuando PRE + nota + ASK pasan de la ventana. P1 vale con prompts dentro de la ventana, que es el caso de la prueba real (20 pares). Se reporta en el informe. Pendiente de decisión de Victor si prefiere recortar la memoria con la ventana.
 - **Pendiente menor (LOW):** `Contexto` mutable, `guardar` no atómico, `logits` del vocabulario completo para PRE+ASK (se puede reducir con `logits_to_keep` si la RAM aprieta con Gemma). Se atienden si dan problemas.
+
+### Magnitudes reales de P1 y P3 (modelo diminuto, 27 nov)
+
+Diferencia máxima de logits. Tolerancia entre paréntesis.
+
+| Prueba | float64 | float32 | float16 | bfloat16 |
+|---|---|---|---|---|
+| P1 contra la misma función sobre el prompt completo | 0,0 (1e-9) | 5,0e-6 (1e-4) | no corrida | no corrida |
+| P1 contra la atención original | 2,0e-6 (1e-4) | 5,0e-6 (1e-4) | no corrida | no corrida |
+| P3 memoria vacía contra la atención original | 2,9e-6 (1e-4) | 0,0 (1e-4) | 0,0 (1e-3) | 0,0 (1e-3) |
+| Control P1: hueco corrido en 1 | 4,54 | 4,54 | | |
+| Control P1: nota con un token menos | 3,01 | 3,01 | | |
+
+- Los controles superan más de 1e6 veces la tolerancia de float64 (1e-9) y más de 3e4 veces la de float32 (1e-4). La prueba exige al menos 100 veces la tolerancia de cada precisión.
+- La función hace el softmax en float32 y vuelve al tipo del modelo en float16, bfloat16 y float32, igual que la original (P3 da 0,0 exacto, probado). En float64 lo hace en float64; contra la original eso deja ~3e-6, que es el suelo medido. Si la función volviera a usar el tipo del modelo en half, las pruebas de P3 en half fallan (comprobado con una mutación).
+- P3 ya no se compara contra sí misma: todas sus variantes comparan contra la atención `eager` original. P1 en float64 contra "la misma función sobre el prompt completo" valida la lógica del mecanismo a 1e-9; se añade P1 en float64 contra la original con tolerancia 1e-4. P1 en float32 compara contra la original.
+- Las pruebas de half solo cubren P3 (memoria vacía). P1 en half no se corrió con el modelo diminuto: queda para la prueba con Gemma, donde la tolerancia se mide (decisión 17).
+- Ventana deslizante: decisión de Victor (27 nov), se deja como está y se reporta en el informe como propiedad del mecanismo.
+
+### Hallazgos del revisor sin arreglar, y por qué
+
+| Hallazgo | Estado | Razón |
+|---|---|---|
+| MEDIUM ventana deslizante nunca se ejercita; la memoria no la respeta | Sin cambio de código | Decisión de Victor: se deja y se reporta en el informe. Falta una prueba que fije el comportamiento con ventana pequeña; se añade en la tarea del informe. |
+| MEDIUM tipado (`modelo` sin tipo, `usar` y `_leer_memoria` sin anotaciones) | Parcial | Solo se tipó `Contexto.almacen`. No hay `mypy` ni `ruff` instalados; pendiente. |
+| LOW `Contexto` mutable (`llamadas`, `grabado`) | Sin arreglar | Es un contador y un registro de una sola pasada; el diseño de la función de atención lo necesita. |
+| LOW `es_pre` usa índice absoluto: con caché y consulta de 1 token bloquearía la memoria | Sin arreglar | Hoy todo corre con `use_cache=False`. El brazo D con caché no usa memoria. Se añade guardia si algún brazo usa caché con memoria. |
+| LOW `batch` fijo en 1, `dropout` ignorado, `pesos` devuelve memoria + local columnas | Sin arreglar | El examen usa lotes de 1 y solo inferencia. |
+| LOW logits del vocabulario completo para PRE+ASK (256k) | Sin arreglar | Se reduce con `logits_to_keep` si la RAM de MPS aprieta con Gemma. |
+| LOW `guardar` no atómico | Sin arreglar | La memoria de una persona se reconstruye en minutos; se borra y rehace si queda a medias. |
+| LOW `con_nota` toma el largo solo de la capa 0 | Sin arreglar | Las notas salen de `codificar_nota`, que siempre da las mismas formas. |
+| LOW `disco_proyecto_gb` puede lanzar `FileNotFoundError` si un archivo desaparece mientras se recorre | Sin arreglar | No corre nada concurrente en el proyecto. |
+| LOW nombres `id`, `i` | Sin arreglar | Estilo; no afecta el comportamiento. |
