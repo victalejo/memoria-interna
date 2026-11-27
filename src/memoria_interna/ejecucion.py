@@ -1,0 +1,92 @@
+"""Ítems y recursos de cada trabajo: lo que `correr.py` necesita para ejecutar una tanda."""
+
+from __future__ import annotations
+
+import gc
+from pathlib import Path
+
+from memoria_interna import brazos, examen, personas
+from memoria_interna.almacen import Almacen
+from memoria_interna.atencion import Filtro
+from memoria_interna.bloques import ConfigC, Trabajo
+from memoria_interna.lectura import construir_almacen
+from memoria_interna.plantillas import CANDIDATAS
+
+
+def plantilla_de(nombre: str):
+    return next(p for p in CANDIDATAS if p.nombre == nombre)
+
+
+def unidades_de(persona: str, raiz: Path):
+    return personas.cargar_persona(persona, raiz)
+
+
+def items_de(t: Trabajo, raiz: Path):
+    us = unidades_de(t.persona, raiz)
+    if t.examen == "T1":
+        return examen.items_t1(t.persona, us, personas.SEMILLA)
+    conjunto = personas.DESARROLLO if t.persona in personas.DESARROLLO else personas.PRUEBA
+    otras = tuple(u for n in conjunto if n != t.persona for u in unidades_de(n, raiz))
+    return examen.items_t2(t.persona, us, otras, personas.SEMILLA)
+
+
+class Ejecutor:
+    """Prepara y guarda los recursos de cada brazo; libera los pesados al cambiar de persona."""
+
+    def __init__(self, modelo, tokenizador, raiz: Path) -> None:
+        self.modelo, self.tok, self.raiz = modelo, tokenizador, raiz
+        self._cache: dict = {}
+        self._codificadores: dict = {}
+
+    def codificador(self, c: ConfigC):
+        from memoria_interna import modelos
+        from memoria_interna.buscador import CodificadorBge
+
+        clave = (c.modelo, c.prefijo)
+        if clave not in self._codificadores:
+            nombre, revision = modelos.BGE[c.modelo]
+            self._codificadores[clave] = CodificadorBge(nombre, revision, prefijo_consulta=c.prefijo)
+        return self._codificadores[clave]
+
+    def _liberar_pesados(self, persona: str) -> None:
+        for clave in [k for k in self._cache if k[0] in ("D", "E", "E0") and k[1] != persona]:
+            del self._cache[clave]
+        gc.collect()
+
+    def almacen(self, persona: str, plantilla: str) -> Almacen:
+        """Memoria de una persona: se carga de disco si ya existe, si no se construye y se guarda."""
+        carpeta = self.raiz / "memoria" / f"{persona}__{plantilla}"
+        if (carpeta / "kv.safetensors").exists():
+            return Almacen.cargar(carpeta, "cpu")
+        pl = plantilla_de(plantilla)
+        pre = brazos.plantillas.pre_ids(self.tok, pl)
+        notas = {u.id: brazos._ids_nota(self.tok, u.preferencia) for u in unidades_de(persona, self.raiz)}
+        almacen = construir_almacen(self.modelo, pre, notas)
+        almacen.guardar(carpeta)
+        return almacen
+
+    def para(self, brazo: str, persona: str, plantilla: str, config_c: ConfigC | None = None,
+             filtro: Filtro | None = None, filtro_nombre: str = ""):
+        clave = (brazo, persona, plantilla, config_c.nombre if config_c else None, filtro_nombre)
+        if clave in self._cache:
+            return self._cache[clave]
+        if brazo in ("D", "E0", "E"):
+            self._liberar_pesados(persona)
+        us, pl = unidades_de(persona, self.raiz), plantilla_de(plantilla)
+        comun = dict(semilla=personas.SEMILLA)
+        if brazo in ("A", "B"):
+            rec = brazos.preparar(self.modelo, self.tok, pl, us, brazos=set(), **comun)
+        elif brazo == "C":
+            cod = self.codificador(config_c)
+            rec = brazos.preparar(self.modelo, self.tok, pl, us, brazos={"C"}, codificar_docs=cod.documentos,
+                                  codificar_consulta=cod.consulta, n_notas_c=config_c.n, **comun)
+        elif brazo == "D":
+            rec = brazos.preparar(self.modelo, self.tok, pl, us, brazos={"D"}, **comun)
+        else:  # E0 / E
+            base = brazos.preparar(self.modelo, self.tok, pl, us, brazos=set(), **comun)
+            rec = brazos.replace(base, almacen=self.almacen(persona, plantilla), filtro=filtro)
+        self._cache[clave] = rec
+        return rec
+
+    def recursos(self, t: Trabajo):
+        return self.para(t.brazo, t.persona, t.plantilla, t.config_c)

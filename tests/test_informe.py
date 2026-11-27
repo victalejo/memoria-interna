@@ -1,0 +1,123 @@
+import json
+
+import pytest
+
+from memoria_interna import bloques, informe
+
+PLANT = "asistente-a"
+CONF = "small-n5-pref"
+
+
+def escribir(raiz, brazo, persona, examen, aciertos, *, config=None, en_ventana=None, sis=None,
+             tokens=100, lat=2000.0):
+    """Un JSONL sintético: n ítems con los aciertos dados. En T2 los pares son 'guardada' (correcta 0)."""
+    t = bloques.Trabajo(brazo, persona, examen, PLANT, bloques.ConfigC.desde_nombre(config) if config else None)
+    ruta = t.ruta(raiz, "desarrollo")
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with ruta.open("w") as f:
+        for i, a in enumerate(aciertos):
+            correcta = (0 if i % 2 == 0 else 1) if examen == "T2" else i % 4
+            elegido = correcta if a else (1 - correcta if examen == "T2" else (correcta + 1) % 4)
+            if sis is not None and examen == "T2":
+                elegido = 0 if sis[i] else 1
+                a = elegido == correcta
+            r = {"item_id": f"{persona}:{examen}:{i}", "brazo": brazo, "fase": "base", "persona": persona,
+                 "examen": examen, "correcta": correcta, "elegido": elegido, "acierto": bool(a),
+                 "logprobs": [0.0], "tokens_prompt": tokens, "tokens_procesados": tokens // 2,
+                 "latencia_ms": lat, "config": "h"}
+            if en_ventana is not None:
+                r |= {"posicion_nota": 10, "nota_en_ventana": en_ventana[i]}
+            f.write(json.dumps(r) + "\n")
+
+
+@pytest.fixture
+def raiz(tmp_path):
+    n = 20
+    for p in ("d1", "d2"):
+        escribir(tmp_path, "A", p, "T1", [1] * 6 + [0] * 14)           # 30 %
+        escribir(tmp_path, "B", p, "T1", [1] * 16 + [0] * 4, lat=3000)  # 80 %
+        escribir(tmp_path, "D", p, "T1", [1] * 12 + [0] * 8, en_ventana=[i >= 10 for i in range(n)], tokens=4500)
+        for e in ("T2",):
+            escribir(tmp_path, "A", p, e, [1] * 10 + [0] * 10)
+            escribir(tmp_path, "B", p, e, [1] * 18 + [0] * 2)
+            escribir(tmp_path, "D", p, e, [1] * 15 + [0] * 5, en_ventana=[i >= 10 for i in range(n)])
+        for c in bloques.configs_c():
+            k = 10 + (c.n // 3) + (2 if c.modelo == "base" else 0)
+            escribir(tmp_path, "C", p, "T1", [1] * k + [0] * (n - k), config=c.nombre)
+        escribir(tmp_path, "C", p, "T2", [1] * 14 + [0] * 6, config=CONF)
+    return tmp_path
+
+
+def test_tabla_por_brazo_y_examen_con_n_acierto_ic_y_desglose_por_persona(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    a = t["por_brazo"]["A"]["T1"]
+    assert a["n"] == 40 and a["acierto"] == pytest.approx(0.30)
+    assert a["ic"][0] < 0.30 < a["ic"][1]
+    assert a["por_persona"] == {"d1": {"n": 20, "acierto": 0.30}, "d2": {"n": 20, "acierto": 0.30}}
+    assert t["por_brazo"]["B"]["T2"]["acierto"] == pytest.approx(0.90)
+    assert set(t["por_brazo"]) == {"A", "B", "C", "D"}
+
+
+def test_a_contra_el_azar_en_t1_25_y_en_t2_50(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    assert t["azar"]["T1"]["azar"] == 0.25 and t["azar"]["T1"]["acierto_A"] == pytest.approx(0.30)
+    assert t["azar"]["T2"]["azar"] == 0.50
+    assert isinstance(t["azar"]["T1"]["ic_incluye_el_azar"], bool)
+
+
+def test_tasa_de_si_en_t2_por_brazo_y_segun_la_nota_exista_o_no(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    si = t["tasa_si_t2"]["B"]
+    # B acierta 90 %: sobre guardadas (correcta = sí) dice "sí" casi siempre; sobre no guardadas casi nunca
+    assert 0.0 <= si["total"] <= 1.0 and si["si_cuando_guardada"] > si["si_cuando_no_guardada"]
+
+
+def test_diferencias_pareadas_b_menos_a_y_b_menos_c_con_ic(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    ba = t["pareadas"]["B-A"]["T1"]
+    assert ba["puntos"] == pytest.approx(50.0) and ba["ic"][0] <= 50 <= ba["ic"][1]
+    assert "T2" in t["pareadas"]["B-C"] and len(t["pareadas"]["B-C"]["T1"]["ic"]) == 2
+
+
+def test_las_12_configuraciones_de_c_con_la_elegida_marcada(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    cs = t["configuraciones_c"]
+    assert len(cs) == 12 and sum(c["elegida"] for c in cs) == 1
+    assert [c["nombre"] for c in cs if c["elegida"]] == [CONF]
+    assert all(c["T1"]["n"] == 40 for c in cs)
+    assert [c for c in cs if c["elegida"]][0]["T2"]["n"] == 40
+
+
+def test_tokens_y_latencia_por_brazo_con_la_etiqueta_de_maquina(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    assert t["maquina"].startswith("iap-dev-01")
+    assert t["costos"]["B"]["latencia_s_media"] == pytest.approx((3.0 * 40 + 2.0 * 40) / 80)
+    assert t["costos"]["D"]["tokens_prompt_media"] == pytest.approx((4500 * 40 + 100 * 40) / 80)
+
+
+def test_d_separado_por_nota_dentro_y_fuera_de_la_ventana(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    w = t["d_ventana"]
+    assert w["dentro"]["n"] == 40 and w["fuera"]["n"] == 40  # T1 y T2, dos personas
+    assert w["dentro"]["acierto"] == pytest.approx(14 / 40) and w["fuera"]["acierto"] == pytest.approx(1.0)
+    assert "nota" in w["aviso_t3"].lower() and "borrar 50" in w["aviso_t3"]
+
+
+def test_el_markdown_siempre_lleva_valores_absolutos(raiz):
+    md = informe.a_markdown(informe.tabla_desarrollo(raiz, PLANT, CONF))
+    assert "30.0 %" in md and "80.0 %" in md
+    assert "IC 95" in md and "iap-dev-01" in md and "azar" in md.lower()
+
+
+def test_falla_si_falta_un_archivo(raiz):
+    next(raiz.rglob("A/d1__T1__*.jsonl")).unlink()
+    with pytest.raises(FileNotFoundError):
+        informe.tabla_desarrollo(raiz, PLANT, CONF)
+
+
+def test_falla_si_los_brazos_no_comparten_los_mismos_items(raiz):
+    ruta = next(raiz.rglob("B/d1__T1__*.jsonl"))
+    lineas = ruta.read_text().splitlines()[:-1]
+    ruta.write_text("\n".join(lineas) + "\n")
+    with pytest.raises(ValueError, match="mismos ítems"):
+        informe.tabla_desarrollo(raiz, PLANT, CONF)

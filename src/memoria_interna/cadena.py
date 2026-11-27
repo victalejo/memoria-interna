@@ -1,0 +1,138 @@
+"""Cadena de tandas: corre bloques uno tras otro y se detiene ante cualquier problema.
+
+No importa torch: solo lanza procesos. Reglas de Victor (27 nov 2026):
+- si una tanda falla (marcas, memoria disponible, error, nan o inf, presupuesto) no arranca la siguiente;
+- ninguna cadena cruza un punto de revisión;
+- si el código cambia a mitad de la cadena, para.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+MEMORIA_MINIMA_GB = 15.0
+CODIGO = ("src", "scripts", "tests", "pyproject.toml", "uv.lock")
+
+
+@dataclass(frozen=True)
+class Etapa:
+    tipo: str  # "tanda" | "seleccionar" | "tabla" | "revision"
+    nombre: str
+
+
+@dataclass(frozen=True)
+class Resultado:
+    exito: bool
+    motivo: str
+
+
+ETAPAS = {
+    "desarrollo-A-D": [
+        Etapa("tanda", "plantilla"), Etapa("seleccionar", "plantilla"),
+        Etapa("tanda", "ab_t2"), Etapa("tanda", "d"),
+        Etapa("tanda", "c_t1"), Etapa("seleccionar", "c"),
+        Etapa("tanda", "c_t2"), Etapa("seleccionar", "c"),
+        Etapa("tabla", "A-D"), Etapa("revision", "tabla de desarrollo A-D"),
+    ],
+}
+
+
+def correr(etapas, entorno, max_tandas_por_bloque: int = 60, log=lambda *_: None) -> Resultado:
+    def falla(motivo: str) -> Resultado:
+        log(f"DETENIDA: {motivo}")
+        return Resultado(False, motivo)
+
+    if not entorno.arbol_limpio():
+        return falla("hay cambios sin confirmar en el código (git); no se arranca")
+    inicio = entorno.commit_actual()
+    for etapa in etapas:
+        if etapa.tipo == "revision":
+            return Resultado(True, "punto de revisión")
+        if etapa.tipo in ("seleccionar", "tabla"):
+            codigo = entorno.ejecutar([etapa.tipo, etapa.nombre])
+            if codigo != 0:
+                return falla(f"{etapa.tipo} {etapa.nombre} terminó con código {codigo}")
+            continue
+        for _ in range(max_tandas_por_bloque):
+            if entorno.memoria_disponible_gb() < MEMORIA_MINIMA_GB:
+                return falla(f"hay menos de {MEMORIA_MINIMA_GB:g} GB disponibles")
+            if entorno.commit_actual() != inicio or not entorno.arbol_limpio():
+                return falla("el código cambió a mitad de la cadena")
+            codigo = entorno.ejecutar(["tanda", etapa.nombre])
+            if codigo != 0:
+                return falla(f"la tanda {etapa.nombre} terminó con código {codigo}")
+            estado = entorno.leer_estado(etapa)
+            if estado.get("alerta"):
+                return falla(f"la tanda {etapa.nombre} escribió una alerta: {estado['alerta']}")
+            if estado.get("completo"):
+                log(f"bloque {etapa.nombre} completo")
+                break
+            if estado.get("nuevos", 1) == 0:
+                return falla(f"la tanda {etapa.nombre} no avanzó (sin progreso)")
+        else:
+            return falla(f"se alcanzó el tope de tandas del bloque {etapa.nombre}")
+    return Resultado(True, "punto de revisión")
+
+
+class EntornoReal:
+    def __init__(self, raiz: Path, conjunto: str, max_minutos: float = 28.0) -> None:
+        self.raiz, self.conjunto, self.max_minutos = raiz, conjunto, max_minutos
+        self.log_ruta = raiz / "resultados" / conjunto / "cadena.log"
+        self.log_ruta.parent.mkdir(parents=True, exist_ok=True)
+
+    def ejecutar(self, orden: list[str]) -> int:
+        cmd = [str(self.raiz / "scripts" / "lanzar.sh"), str(self.raiz / ".venv" / "bin" / "python"),
+               str(self.raiz / "scripts" / "correr.py"), orden[0], "--conjunto", self.conjunto]
+        cmd += ([orden[1]] if len(orden) > 1 else [])
+        if orden[0] == "tanda":
+            cmd += ["--max-minutos", str(self.max_minutos)]
+        with self.log_ruta.open("ab") as log:
+            log.write(f"\n$ {' '.join(orden)}\n".encode())
+            return subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=self.raiz).returncode
+
+    def leer_estado(self, etapa: Etapa) -> dict:
+        ruta = self.raiz / "resultados" / self.conjunto / "estado" / f"{etapa.nombre}.json"
+        return json.loads(ruta.read_text()) if ruta.exists() else {}
+
+    def _git(self, *args: str) -> str:
+        return subprocess.run(["git", *args], capture_output=True, text=True, cwd=self.raiz, check=True).stdout
+
+    def commit_actual(self) -> str:
+        return self._git("rev-parse", "HEAD").strip()
+
+    def arbol_limpio(self) -> bool:
+        return self._git("status", "--porcelain", "--", *CODIGO).strip() == ""
+
+    def memoria_disponible_gb(self) -> float:
+        for linea in Path("/proc/meminfo").read_text().splitlines():
+            if linea.startswith("MemAvailable:"):
+                return int(linea.split()[1]) * 1024 / 1e9
+        raise RuntimeError("no encuentro MemAvailable")
+
+
+def main() -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cadena", choices=sorted(ETAPAS))
+    ap.add_argument("--conjunto", default="desarrollo")
+    a = ap.parse_args()
+    raiz = Path(__file__).resolve().parents[2]
+    entorno = EntornoReal(raiz, a.conjunto)
+
+    def log(*m):
+        with entorno.log_ruta.open("a") as f:
+            f.write(" ".join(map(str, m)) + "\n")
+        print(*m, flush=True)
+
+    r = correr(ETAPAS[a.cadena], entorno, log=log)
+    log("FIN", "exito" if r.exito else "FALLO", r.motivo)
+    return 0 if r.exito else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

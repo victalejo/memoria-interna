@@ -218,14 +218,57 @@ def fase_dc():
     return out
 
 
+def fase_ref():
+    """Números por ítem de cada brazo por el camino directo (brazos.responder), para validar correr.py."""
+    from memoria_interna.almacen import Almacen
+
+    d1, items = items_humo()
+    modelo, tok = modelos.cargar_real()
+    comun = dict(semilla=personas.SEMILLA)
+    base = brazos.preparar(modelo, tok, PLANTILLA, d1, brazos=set(), **comun)
+    cod = CodificadorBge(*modelos.BGE["small"], prefijo_consulta=True)
+    recs = {
+        "A": base, "B": base,
+        "C": brazos.preparar(modelo, tok, PLANTILLA, d1, brazos={"C"}, codificar_docs=cod.documentos,
+                             codificar_consulta=cod.consulta, n_notas_c=5, **comun),
+        "D": brazos.preparar(modelo, tok, PLANTILLA, d1, brazos={"D"}, **comun),
+    }
+    almacen = Almacen.cargar(RAIZ / "memoria" / f"d1__{PLANTILLA.nombre}", "cpu")
+    recs["E0"] = brazos.replace(base, almacen=almacen)
+    recs["E"] = brazos.replace(base, almacen=almacen, filtro=Filtro(k=16, umbral=None, puntaje="nativo"))
+    out = {"items": [it.id for it in items], "brazos": {}}
+    for brazo, rec in recs.items():
+        filas = []
+        for it in items:
+            r = brazos.responder(brazo, it, rec)
+            filas.append({"item_id": it.id, "elegido": r.indice, "logprobs": list(r.logprobs),
+                          "tokens_prompt": r.tokens_prompt, "tokens_procesados": r.tokens_procesados})
+        out["brazos"][brazo] = filas
+    # Reproducibilidad frente a la prueba de humo anterior: P1 recalculada contra el valor guardado
+    antes = json.loads((SALIDA / "e.json").read_text())["P1"]["dif_logprob_max"]
+    difs = []
+    for it in items:
+        textos = brazos._textos_de("B", it, base)
+        una = construir_almacen(modelo, base.ids_pre, {"n": brazos._ids_nota(tok, textos[0])})
+        p = plantillas.piezas(tok, PLANTILLA, it, [])
+        e0 = logits_con_memoria(modelo, p.ids_pre, p.ids_ask, una, solo_ultimo=True)[-1]
+        b = brazos.logits_ultimo("B", it, base)
+        lpe, lpb = lp_opciones(e0, base, it), lp_opciones(b, base, it)
+        difs.append(max(abs(x - y) for x, y in zip(lpe, lpb)))
+    out["P1_recalculada"] = {"ahora": max(difs), "en_la_prueba_de_humo_anterior": antes,
+                             "identica_bit_a_bit": max(difs) == antes}
+    out["entorno"] = entorno_info()
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fase", choices=["a", "e", "dc"], required=True)
+    ap.add_argument("--fase", choices=["a", "e", "dc", "ref"], required=True)
     fase = ap.parse_args().fase
     entorno.fijar_hilos()
     marcas = entorno.comprobar_marcas()
     t0 = time.time()
-    resultado = {"fase": fase, "marcas": marcas, **{"a": fase_a, "e": fase_e, "dc": fase_dc}[fase]()}
+    resultado = {"fase": fase, "marcas": marcas, **{"a": fase_a, "e": fase_e, "dc": fase_dc, "ref": fase_ref}[fase]()}
     resultado["segundos_totales"] = time.time() - t0
     SALIDA.mkdir(parents=True, exist_ok=True)
     (SALIDA / f"{fase}.json").write_text(json.dumps(resultado, indent=2, default=str))

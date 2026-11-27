@@ -1,0 +1,84 @@
+"""Trabajos (brazo × persona × examen × plantilla × configuración) y bloques de la tarea 12."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from memoria_interna import personas
+from memoria_interna.plantillas import CANDIDATAS
+
+HILOS = 6
+PERSONAS_DESARROLLO = personas.DESARROLLO
+
+
+@dataclass(frozen=True)
+class ConfigC:
+    modelo: str  # "small" | "base"
+    n: int  # notas que trae la búsqueda
+    prefijo: bool  # ¿la consulta lleva el prefijo de búsqueda de bge?
+
+    @property
+    def nombre(self) -> str:
+        return f"{self.modelo}-n{self.n}-{'pref' if self.prefijo else 'sinpref'}"
+
+    @staticmethod
+    def desde_nombre(nombre: str) -> "ConfigC":
+        modelo, n, pref = nombre.split("-")
+        return ConfigC(modelo, int(n[1:]), pref == "pref")
+
+
+def configs_c() -> tuple[ConfigC, ...]:
+    """Las 12: 2 codificadores × 3 valores de n × con o sin prefijo de consulta."""
+    return tuple(ConfigC(m, n, p) for m in ("small", "base") for n in (3, 5, 10) for p in (True, False))
+
+
+@dataclass(frozen=True)
+class Trabajo:
+    brazo: str
+    persona: str
+    examen: str
+    plantilla: str
+    config_c: ConfigC | None = None
+    fase: str = "base"  # "base" | "borrado"
+
+    def ruta(self, raiz: Path, conjunto: str) -> Path:
+        carpeta = self.brazo if self.config_c is None else f"{self.brazo}__{self.config_c.nombre}"
+        sufijo = "" if self.fase == "base" else f"__{self.fase}"
+        return raiz / "resultados" / conjunto / carpeta / f"{self.persona}__{self.examen}__{self.plantilla}{sufijo}.jsonl"
+
+
+def trabajos(bloque: str, config: dict) -> list[Trabajo]:
+    dev = PERSONAS_DESARROLLO
+    if bloque == "plantilla":
+        return [Trabajo(b, p, "T1", pl.nombre) for pl in CANDIDATAS for p in dev for b in ("A", "B")]
+    plantilla = config["plantilla"]  # KeyError si todavía no se eligió
+    if bloque == "ab_t2":
+        return [Trabajo(b, p, "T2", plantilla) for p in dev for b in ("A", "B")]
+    if bloque == "d":
+        return [Trabajo("D", p, e, plantilla) for p in dev for e in ("T1", "T2")]
+    if bloque == "c_t1":
+        return [Trabajo("C", p, "T1", plantilla, c) for c in configs_c() for p in dev]
+    if bloque == "c_t2":
+        nombres = config.get("c_empate") or [config["c"]]
+        return [Trabajo("C", p, "T2", plantilla, ConfigC.desde_nombre(n)) for n in nombres for p in dev]
+    raise ValueError(f"bloque desconocido: {bloque!r}")
+
+
+def config_hash(trabajo: Trabajo, conjunto: str, commit: str) -> str:
+    """Identifica la configuración de una corrida. El commit solo cuenta en la prueba."""
+    from memoria_interna import modelos
+
+    import torch
+
+    datos = {
+        "brazo": trabajo.brazo, "c": trabajo.config_c.nombre if trabajo.config_c else None,
+        "plantilla": trabajo.plantilla, "conjunto": conjunto, "modelo": modelos.GEMMA,
+        "revision": modelos.GEMMA_REV, "dtype": "float32", "hilos": HILOS, "semilla": personas.SEMILLA,
+        "torch": torch.__version__,
+        "bge": modelos.BGE[trabajo.config_c.modelo] if trabajo.config_c else None,
+        "commit": commit if conjunto == "prueba" else None,
+    }
+    return hashlib.sha256(json.dumps(datos, sort_keys=True).encode()).hexdigest()[:16]

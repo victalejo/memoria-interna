@@ -1,0 +1,173 @@
+"""Corre tandas reanudables y las demás órdenes de la cadena. Lanzar con scripts/lanzar.sh.
+
+  correr.py tanda --conjunto desarrollo BLOQUE [--max-minutos 28]
+  correr.py seleccionar --conjunto desarrollo plantilla|c
+  correr.py tabla --conjunto desarrollo A-D
+  correr.py humo-validar            (compara, bit a bit, con la referencia de la prueba de humo)
+
+Una tanda procesa trabajos pendientes hasta agotar su reloj (nunca más de 30 minutos), escribe un
+estado en resultados/<conjunto>/estado/<bloque>.json y sale con código 2 si algo falla (marcas,
+memoria disponible, presupuesto, nan o inf, error); en ese caso escribe también ALERTA.txt.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+
+import memoria_interna  # noqa: F401  (fija la caché de Hugging Face dentro del proyecto)
+from memoria_interna import bloques, entorno, evaluar, informe, seleccion
+from memoria_interna.limites import Reloj
+
+RAIZ = Path(__file__).resolve().parent.parent
+CONFIG = RAIZ / "config" / "desarrollo.json"
+
+
+def leer_config() -> dict:
+    return json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
+
+
+def escribir_config(**cambios) -> None:
+    CONFIG.write_text(json.dumps(leer_config() | cambios, indent=2, sort_keys=True) + "\n")
+
+
+def commit() -> str:
+    return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=RAIZ).stdout.strip()
+
+
+def carpeta(conjunto: str) -> Path:
+    return RAIZ / "resultados" / conjunto
+
+
+def escribir_estado(conjunto: str, bloque: str, estado: dict) -> None:
+    ruta = carpeta(conjunto) / "estado" / f"{bloque}.json"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(estado, indent=1))
+
+
+def lineas(ruta: Path) -> int:
+    return sum(1 for l in ruta.read_text().splitlines() if l.strip()) if ruta.exists() else 0
+
+
+def pendientes(ts, conjunto: str):
+    from memoria_interna.ejecucion import items_de
+
+    return [t for t in ts if lineas(t.ruta(RAIZ, conjunto)) < len(items_de(t, RAIZ))]
+
+
+def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
+    from memoria_interna import modelos
+    from memoria_interna.ejecucion import Ejecutor, items_de
+
+    ts = bloques.trabajos(bloque, leer_config())
+    faltan = pendientes(ts, conjunto)
+    if not faltan:
+        escribir_estado(conjunto, bloque, {"completo": True, "nuevos": 0, "pendientes": 0, "commit": commit()})
+        return 0
+    entorno.fijar_hilos()
+    entorno.comprobar_marcas()
+    modelo, tok = modelos.cargar_real()
+    ej = Ejecutor(modelo, tok, RAIZ)
+    reloj = Reloj(max_minutos)
+    nuevos, pico = 0, 0.0
+    for t in faltan:
+        if reloj.agotado():
+            break
+        r = evaluar.correr_tanda(
+            t.brazo, items_de(t, RAIZ), ej.recursos(t), t.ruta(RAIZ, conjunto), max_minutos,
+            bloques.config_hash(t, conjunto, commit()), t.fase, reloj,
+        )
+        nuevos += r.nuevos
+        pico = max(pico, r.pico_anon_gb)
+    quedan = pendientes(ts, conjunto)
+    escribir_estado(conjunto, bloque, {"completo": not quedan, "nuevos": nuevos, "pendientes": len(quedan),
+                                       "pico_anon_gb": pico, "commit": commit()})
+    return 0
+
+
+def _registros(t: bloques.Trabajo) -> list[dict]:
+    ruta = t.ruta(RAIZ, "desarrollo")
+    return [json.loads(l) for l in ruta.read_text().splitlines() if l.strip()]
+
+
+def seleccionar(que: str) -> int:
+    cfg = leer_config()
+    if que == "plantilla":
+        res = {}
+        for p in [pl.nombre for pl in bloques.CANDIDATAS]:
+            regs = [r for per in bloques.PERSONAS_DESARROLLO for r in _registros(bloques.Trabajo("B", per, "T1", p))]
+            if len(regs) != 400:
+                raise RuntimeError(f"B en T1 con la plantilla {p} tiene {len(regs)} registros y se esperaban 400")
+            res[p] = regs
+        elegida = seleccion.elegir_plantilla(res)
+        escribir_config(plantilla=elegida, plantilla_exactitud_b_t1={p: sum(r["acierto"] for r in v) / len(v) for p, v in res.items()})
+        print("plantilla elegida:", elegida)
+        return 0
+    plantilla = cfg["plantilla"]
+
+    def juntar(examen: str, nombres):
+        out = {}
+        for n in nombres:
+            c = bloques.ConfigC.desde_nombre(n)
+            regs = [r for per in bloques.PERSONAS_DESARROLLO for r in _registros(bloques.Trabajo("C", per, examen, plantilla, c))]
+            if len(regs) != (400 if examen == "T1" else 800):
+                raise RuntimeError(f"C {n} en {examen} tiene {len(regs)} registros")
+            out[n] = regs
+        return out
+
+    t1 = juntar("T1", [c.nombre for c in bloques.configs_c()])
+    empate = cfg.get("c_empate")
+    t2 = juntar("T2", empate) if empate else None
+    elegida, empatadas = seleccion.elegir_c(t1, t2)
+    if elegida is None:
+        escribir_config(c=None, c_empate=empatadas)
+        print("empate en T1 entre:", empatadas, "-> falta T2 de esas")
+    else:
+        escribir_config(c=elegida, c_empate=None, c_exactitud_t1={n: sum(r["acierto"] for r in v) / len(v) for n, v in t1.items()})
+        print("configuración de C elegida:", elegida)
+    return 0
+
+
+def tabla(que: str) -> int:
+    cfg = leer_config()
+    t = informe.tabla_desarrollo(RAIZ, cfg["plantilla"], cfg["c"])
+    destino = carpeta("desarrollo")
+    (destino / "tabla_A-D.json").write_text(json.dumps(t, indent=1, default=list))
+    (destino / "tabla_A-D.md").write_text(informe.a_markdown(t))
+    (destino / "PUNTO_DE_REVISION_A-D.txt").write_text(
+        "La cadena terminó. Revisar resultados/desarrollo/tabla_A-D.md antes de seguir con E0.\n")
+    print((destino / "tabla_A-D.md").read_text())
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar"])
+    ap.add_argument("nombre", nargs="?")
+    ap.add_argument("--conjunto", default="desarrollo")
+    ap.add_argument("--max-minutos", type=float, default=28.0)
+    a = ap.parse_args()
+    try:
+        if a.orden == "tanda":
+            return tanda(a.conjunto, a.nombre, a.max_minutos)
+        if a.orden == "seleccionar":
+            return seleccionar(a.nombre)
+        if a.orden == "tabla":
+            return tabla(a.nombre)
+        from humo_validar import validar  # noqa: PLC0415
+
+        return validar()
+    except BaseException as e:  # noqa: BLE001  cualquier fallo detiene la cadena
+        traceback.print_exc()
+        ruta = carpeta(a.conjunto)
+        ruta.mkdir(parents=True, exist_ok=True)
+        (ruta / "ALERTA.txt").write_text(f"{a.orden} {a.nombre}: {type(e).__name__}: {e}\n")
+        if a.orden == "tanda":
+            escribir_estado(a.conjunto, a.nombre, {"completo": False, "nuevos": 0, "alerta": f"{type(e).__name__}: {e}"})
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
