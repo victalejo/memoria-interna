@@ -9,7 +9,7 @@ from pathlib import Path
 
 from memoria_interna.brazos import NoCabe, Recursos, responder
 from memoria_interna.examen import Item
-from memoria_interna.limites import Reloj
+from memoria_interna.limites import RAM_MAX_GB, MedidorAnon, Reloj
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,7 @@ class Resumen:
     restantes: int
     agotado: bool
     no_cabe: int = 0
+    pico_anon_gb: float = 0.0
 
 
 def _leer_registros(salida: Path) -> list[dict]:
@@ -35,7 +36,7 @@ def _leer_registros(salida: Path) -> list[dict]:
 
 def correr_tanda(
     brazo: str, items, rec: Recursos, salida: Path, max_minutos: float, config_hash: str,
-    fase: str = "base", reloj: Reloj | None = None,
+    fase: str = "base", reloj: Reloj | None = None, tope_anon_gb: float = RAM_MAX_GB,
 ) -> Resumen:
     reloj = reloj or Reloj(max_minutos)
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -45,7 +46,7 @@ def correr_tanda(
     hechos = {r["item_id"] for r in previos}
     pendientes = [i for i in items if i.id not in hechos]
     nuevos = no_cabe = 0
-    with salida.open("a", encoding="utf-8") as f:
+    with MedidorAnon() as medidor, salida.open("a", encoding="utf-8") as f:
         for item in pendientes:
             if reloj.agotado():
                 break
@@ -59,8 +60,11 @@ def correr_tanda(
                 base |= {"elegido": r.indice, "acierto": r.indice == item.correcta,
                          "logprobs": list(r.logprobs), "tokens_prompt": r.tokens_prompt,
                          "tokens_procesados": r.tokens_procesados, "latencia_ms": r.latencia_ms}
+                if r.posicion_nota is not None:
+                    base |= {"posicion_nota": r.posicion_nota, "nota_en_ventana": r.nota_en_ventana}
             f.write(json.dumps(base) + "\n")
             f.flush()
             nuevos += 1
+            medidor.verificar(tope_anon_gb)  # si se pasa, lanza y la cadena para
     restantes = len(pendientes) - nuevos
-    return Resumen(len(hechos) + nuevos, nuevos, restantes, restantes > 0, no_cabe)
+    return Resumen(len(hechos) + nuevos, nuevos, restantes, restantes > 0, no_cabe, round(medidor.pico_gb, 3))

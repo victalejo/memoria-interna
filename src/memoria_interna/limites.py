@@ -7,6 +7,7 @@ import re
 import resource
 import subprocess
 import sys
+import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -51,6 +52,52 @@ def ram_proceso_gb() -> float:
     if torch is not None and torch.backends.mps.is_available():
         total += torch.mps.driver_allocated_memory()
     return total / 1e9
+
+
+def ram_anonima_gb() -> float:
+    """Memoria anónima residente ahora (RssAnon): la que el kernel no puede soltar y por la que mata.
+
+    VmRSS y el pico de `ru_maxrss` incluyen además el archivo del modelo mapeado desde disco
+    (RssFile), que el kernel recupera cuando hace falta; por eso no sirven para el tope.
+    En macOS, que no tiene RssAnon, devuelve el pico de RSS.
+    """
+    if sys.platform != "linux":
+        return ram_proceso_gb()
+    for linea in Path("/proc/self/status").read_text().splitlines():
+        if linea.startswith("RssAnon:"):
+            return int(linea.split()[1]) * 1024 / 1e9
+    raise RuntimeError("no encuentro RssAnon en /proc/self/status")
+
+
+class MedidorAnon:
+    """Muestrea la memoria anónima cada `intervalo` s y guarda el pico (un hilo auxiliar)."""
+
+    def __init__(self, intervalo: float = 0.05) -> None:
+        self.intervalo = intervalo
+        self.pico_gb = 0.0
+        self._parar = threading.Event()
+        self._hilo = threading.Thread(target=self._correr, daemon=True)
+
+    def _correr(self) -> None:
+        while not self._parar.is_set():
+            self.pico_gb = max(self.pico_gb, ram_anonima_gb())
+            self._parar.wait(self.intervalo)
+
+    def __enter__(self) -> "MedidorAnon":
+        self.pico_gb = ram_anonima_gb()
+        self._hilo.start()
+        return self
+
+    def __exit__(self, *a) -> None:
+        self._parar.set()
+        self._hilo.join()
+        self.pico_gb = max(self.pico_gb, ram_anonima_gb())
+
+    def verificar(self, tope_gb: float = RAM_MAX_GB) -> None:
+        if self.pico_gb > tope_gb:
+            raise PresupuestoExcedido(
+                f"pico de memoria anónima {self.pico_gb:.2f} GB > tope {tope_gb:g} GB"
+            )
 
 
 def disco_proyecto_gb(raiz: Path) -> float:
@@ -109,7 +156,7 @@ def verificar_presupuesto(raiz: Path) -> None:
     disco = disco_proyecto_gb(raiz)
     if disco > DISCO_MAX_GB:
         raise PresupuestoExcedido(f"disco {disco:.2f} GB > tope {DISCO_MAX_GB} GB")
-    ram = ram_proceso_gb()
+    ram = ram_anonima_gb()
     if ram > RAM_MAX_GB:
         raise PresupuestoExcedido(f"RAM {ram:.2f} GB > tope {RAM_MAX_GB} GB")
 

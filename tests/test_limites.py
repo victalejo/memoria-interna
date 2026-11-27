@@ -36,21 +36,21 @@ def test_reloj_se_agota_al_cumplir_el_tope():
 
 def test_verificar_presupuesto_lanza_si_el_disco_pasa_de_10(monkeypatch, tmp_path):
     monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 15.1)
-    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 1.0)
+    monkeypatch.setattr(limites, "ram_anonima_gb", lambda: 1.0)
     with pytest.raises(PresupuestoExcedido, match="disco"):
         limites.verificar_presupuesto(tmp_path)
 
 
 def test_verificar_presupuesto_lanza_si_la_ram_pasa_de_10(monkeypatch, tmp_path):
     monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 1.0)
-    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 14.5)
+    monkeypatch.setattr(limites, "ram_anonima_gb", lambda: 14.5)
     with pytest.raises(PresupuestoExcedido, match="RAM"):
         limites.verificar_presupuesto(tmp_path)
 
 
 def test_verificar_presupuesto_pasa_dentro_de_los_topes(monkeypatch, tmp_path):
     monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 14.9)
-    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 13.9)
+    monkeypatch.setattr(limites, "ram_anonima_gb", lambda: 13.9)
     limites.verificar_presupuesto(tmp_path)
 
 
@@ -122,3 +122,33 @@ def test_ram_del_proceso_coincide_con_el_pico_de_proc_status():
 def test_swap_y_memoria_disponible_en_linux():
     assert limites.swap_usado_gb() == 0.0  # iap-dev-01 no tiene swap
     assert limites.memoria_disponible_gb() > 0
+
+
+linux_only = pytest.mark.skipif(sys.platform != "linux", reason="lee /proc/self/status")
+
+
+@linux_only
+def test_ram_anonima_coincide_con_rssanon_de_proc():
+    kb = next(int(l.split()[1]) for l in open("/proc/self/status") if l.startswith("RssAnon:"))
+    assert limites.ram_anonima_gb() == pytest.approx(kb * 1024 / 1e9, rel=0.2, abs=0.02)
+
+
+@linux_only
+def test_el_medidor_registra_el_pico_anonimo_aunque_se_libere():
+    with limites.MedidorAnon(intervalo=0.01) as m:
+        antes = limites.ram_anonima_gb()
+        b = bytearray(300_000_000)
+        b[::4096] = b"x" * len(b[::4096])  # tocar las páginas para que cuenten como residentes
+        import time as _t; _t.sleep(0.1)
+        del b
+    assert m.pico_gb >= antes + 0.25
+    assert limites.ram_anonima_gb() < m.pico_gb
+
+
+@linux_only
+def test_el_medidor_lanza_si_el_pico_pasa_del_tope():
+    with limites.MedidorAnon(intervalo=0.01) as m:
+        pass
+    with pytest.raises(PresupuestoExcedido, match="anónima"):
+        m.verificar(tope_gb=0.001)
+    m.verificar(tope_gb=1000)

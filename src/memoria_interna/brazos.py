@@ -3,7 +3,7 @@ E0 memoria sin filtro y E memoria con filtro. Mismo modelo, mismas plantillas.""
 
 from __future__ import annotations
 
-import copy
+import contextlib
 import random
 import time
 from collections.abc import Callable, Collection, Mapping
@@ -31,8 +31,38 @@ class NoCabe:
 
 @dataclass(frozen=True)
 class PrefijoD:
+    """Caché nativa de `PRE + todas las notas`, y dónde cae cada nota dentro de ella.
+
+    La caché se usa sin copiarla: cada capa crea tensores nuevos al añadir la pregunta
+    (`torch.cat`), y un hook devuelve la capa a sus tensores originales apenas termina su
+    atención. Así nunca hay más de una capa extendida a la vez, en vez de dos cachés completas.
+    """
+
     cache: DynamicCache
     n_tokens: int
+    posiciones: Mapping[str, tuple[int, int]] = field(default_factory=dict)  # id -> [inicio, fin)
+    instantanea: tuple = ()  # (keys, values, cumulative_length) por capa; referencias, sin copiar
+
+    def _restaurar(self, capa: int) -> None:
+        k, v, largo = self.instantanea[capa]
+        layer = self.cache.layers[capa]
+        layer.keys, layer.values = k, v
+        if largo is not None:
+            layer.cumulative_length = largo
+
+    @contextlib.contextmanager
+    def usar(self, modelo):
+        hooks = [
+            c.self_attn.register_forward_hook(lambda m, a, o, i=i: self._restaurar(i))
+            for i, c in enumerate(modelo.model.layers)
+        ]
+        try:
+            yield self.cache
+        finally:
+            for h in hooks:
+                h.remove()
+            for i in range(len(self.instantanea)):
+                self._restaurar(i)
 
 
 @dataclass(frozen=True)
@@ -42,6 +72,8 @@ class Respuesta:
     tokens_prompt: int  # tokens que ve el modelo como contexto (en D incluye las notas)
     tokens_procesados: int  # tokens que realmente pasan por el modelo en esta pregunta
     latencia_ms: float
+    posicion_nota: int | None = None  # solo D: primer token de la nota del ítem dentro del prefijo
+    nota_en_ventana: bool | None = None  # solo D: ¿la ve entera la última posición de la pregunta?
 
 
 @dataclass(frozen=True)
@@ -88,8 +120,17 @@ def _ids_nota(tokenizador, texto: str) -> torch.Tensor:
 
 
 def construir_prefijo_d(modelo, ids_pre, ids_notas, trozo: int = 512) -> PrefijoD | NoCabe:
-    """Caché nativa de `PRE + todas las notas`, calculada por trozos para no gastar RAM."""
-    ids = torch.cat([ids_pre, *ids_notas]) if ids_notas else ids_pre
+    """Caché nativa de `PRE + todas las notas`, calculada por trozos para no gastar RAM.
+
+    `ids_notas` es un mapa id -> ids (o una lista, y entonces los ids son 0, 1, 2...).
+    """
+    if not isinstance(ids_notas, Mapping):
+        ids_notas = {str(i): t for i, t in enumerate(ids_notas)}
+    ids = torch.cat([ids_pre, *ids_notas.values()]) if ids_notas else ids_pre
+    posiciones, inicio = {}, len(ids_pre)
+    for id_, t in ids_notas.items():
+        posiciones[id_] = (inicio, inicio + len(t))
+        inicio += len(t)
     contexto = modelo.config.max_position_embeddings
     if len(ids) + MARGEN_ASK > contexto:
         return NoCabe(f"{len(ids)} tokens de notas + {MARGEN_ASK} de pregunta superan el contexto de {contexto}", len(ids))
@@ -97,11 +138,14 @@ def construir_prefijo_d(modelo, ids_pre, ids_notas, trozo: int = 512) -> Prefijo
     with torch.no_grad():
         for i in range(0, len(ids), trozo):
             modelo(input_ids=ids[i : i + trozo][None], cache=cache, use_cache=True, logits_to_keep=1)
-    return PrefijoD(cache, len(ids))
+    instantanea = tuple(
+        (l.keys, l.values, getattr(l, "cumulative_length", None)) for l in cache.layers
+    )
+    return PrefijoD(cache, len(ids), posiciones, instantanea)
 
 
 def _prefijo(modelo, tokenizador, ids_pre, textos, trozo):
-    return construir_prefijo_d(modelo, ids_pre, [_ids_nota(tokenizador, t) for t in textos.values()], trozo)
+    return construir_prefijo_d(modelo, ids_pre, {i: _ids_nota(tokenizador, t) for i, t in textos.items()}, trozo)
 
 
 def preparar(
@@ -139,18 +183,25 @@ def ids_prompt(brazo: str, item: Item, rec: Recursos) -> torch.Tensor:
     return torch.cat([p.ids_pre, *p.ids_notas, p.ids_ask])
 
 
-def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int, int]:
+def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int, int, dict]:
     m = rec.modelo
     with torch.no_grad():
         if brazo in ("A", "B", "C"):
             ids = ids_prompt(brazo, item, rec)
             logits = m(input_ids=ids[None], use_cache=False, logits_to_keep=1).logits[0, -1]
-            return logits, len(ids), len(ids)
+            return logits, len(ids), len(ids), {}
         p = plantillas.piezas(rec.tokenizador, rec.plantilla, item, [])
         if brazo == "D":
-            cache = copy.deepcopy(rec.prefijo_d.cache)
-            logits = m(input_ids=p.ids_ask[None], cache=cache, use_cache=True, logits_to_keep=1).logits[0, -1]
-            return logits, rec.prefijo_d.n_tokens + len(p.ids_ask), len(p.ids_ask)
+            pref = rec.prefijo_d
+            with pref.usar(m) as cache:
+                logits = m(input_ids=p.ids_ask[None], cache=cache, use_cache=True, logits_to_keep=1).logits[0, -1]
+            extra = {}
+            if item.id_nota in pref.posiciones:
+                inicio = pref.posiciones[item.id_nota][0]
+                ultima = pref.n_tokens + len(p.ids_ask) - 1  # posición de la última pregunta
+                extra = {"posicion_nota": inicio,
+                         "nota_en_ventana": inicio >= ultima - m.config.sliding_window + 1}
+            return logits, pref.n_tokens + len(p.ids_ask), len(p.ids_ask), extra
         filtro = None
         if brazo == "E":
             if rec.filtro is None:
@@ -158,7 +209,7 @@ def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int,
             filtro = rec.filtro
         logits = logits_con_memoria(m, p.ids_pre, p.ids_ask, rec.almacen, filtro, solo_ultimo=True)[-1]
         n = len(p.ids_pre) + len(p.ids_ask)
-        return logits, n, n
+        return logits, n, n, {}
 
 
 def logits_ultimo(brazo: str, item: Item, rec: Recursos) -> torch.Tensor:
@@ -171,6 +222,8 @@ def responder(brazo: str, item: Item, rec: Recursos) -> Respuesta | NoCabe:
     if brazo == "D" and isinstance(rec.prefijo_d, NoCabe):
         return rec.prefijo_d
     t0 = time.perf_counter()
-    logits, n_prompt, n_proc = _calcular(brazo, item, rec)
+    logits, n_prompt, n_proc, extra = _calcular(brazo, item, rec)
+    if not torch.isfinite(logits).all():
+        raise FloatingPointError(f"logits no finitos en {brazo} para {item.id}")
     indice, lp = puntuacion.elegir(logits, rec.ids_opciones(item))
-    return Respuesta(indice, tuple(lp), n_prompt, n_proc, (time.perf_counter() - t0) * 1000)
+    return Respuesta(indice, tuple(lp), n_prompt, n_proc, (time.perf_counter() - t0) * 1000, **extra)

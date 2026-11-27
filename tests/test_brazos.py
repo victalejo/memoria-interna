@@ -148,3 +148,94 @@ def test_solo_ultimo_devuelve_la_ultima_fila():
     todo = lectura.logits_con_memoria(modelo, pre, ask, al)
     ultimo = lectura.logits_con_memoria(modelo, pre, ask, al, solo_ultimo=True)
     assert ultimo.shape == (1, 128) and torch.allclose(ultimo[0], todo[-1], atol=1e-5)
+
+
+# --- D sin copiar la caché: el estado del prefijo no cambia entre preguntas -----------------
+
+def _snapshot(prefijo):
+    """Copia profunda de los tensores del prefijo, para comparar después."""
+    return [
+        (l.keys.clone(), l.values.clone(), getattr(l, "cumulative_length", None))
+        for l in prefijo.cache.layers
+    ]
+
+
+def _igual(prefijo, snap):
+    return all(
+        torch.equal(l.keys, k) and torch.equal(l.values, v) and getattr(l, "cumulative_length", None) == c
+        for l, (k, v, c) in zip(prefijo.cache.layers, snap)
+    )
+
+
+def _rec_d(dtype=torch.float32):
+    return _rec(dtype=dtype, brazos_=("D",), trozo_prefijo=50)
+
+
+def test_d_deja_la_cache_del_prefijo_intacta_despues_de_cada_pregunta():
+    rec = _rec_d()
+    snap = _snapshot(rec.prefijo_d)
+    for u in US[:4]:
+        brazos.responder("D", item_t1(u), rec)
+        assert _igual(rec.prefijo_d, snap)
+
+
+def test_d_x_y_x_da_x_identico_bit_a_bit():
+    rec = _rec_d()
+    x, y = item_t1(US[2]), item_t1(US[9])
+    a = brazos.logits_ultimo("D", x, rec)
+    brazos.logits_ultimo("D", y, rec)
+    b = brazos.logits_ultimo("D", x, rec)
+    assert torch.equal(a, b)
+
+
+def test_d_el_resultado_no_depende_de_que_items_se_corrieron_antes():
+    x = item_t1(US[2])
+    solo = brazos.logits_ultimo("D", x, _rec_d())
+    rec = _rec_d()
+    for u in (US[7], US[0], US[11]):
+        brazos.responder("D", item_t1(u), rec)
+    assert torch.equal(brazos.logits_ultimo("D", x, rec), solo)
+
+
+def test_d_restaura_la_cache_aunque_la_pasada_falle(monkeypatch):
+    rec = _rec_d()
+    snap = _snapshot(rec.prefijo_d)
+    original = rec.modelo.forward
+
+    def falla(*a, **k):
+        original(*a, **k)  # llega a actualizar la caché
+        raise RuntimeError("fallo simulado")
+
+    monkeypatch.setattr(rec.modelo, "forward", falla)
+    with pytest.raises(RuntimeError):
+        brazos.responder("D", item_t1(US[1]), rec)
+    monkeypatch.undo()
+    assert _igual(rec.prefijo_d, snap)
+
+
+def test_d_no_deja_hooks_registrados():
+    rec = _rec_d()
+    brazos.responder("D", item_t1(US[1]), rec)
+    for capa in rec.modelo.model.layers:
+        assert len(capa.self_attn._forward_hooks) == 0
+
+
+def test_d_guarda_la_posicion_de_cada_nota_y_su_cercania_a_la_ventana():
+    # La pregunta del juguete mide ~165 tokens: con ventana 300 la última nota cabe y la primera no.
+    modelo = modelo_diminuto(torch.float32, semilla=0, ventana=300)
+    rec = brazos.preparar(modelo, TOK, PLANTILLA, US, brazos={"D"}, semilla=3, trozo_prefijo=50)
+    pos = rec.prefijo_d.posiciones
+    assert list(pos) == [u.id for u in US]
+    assert pos[US[0].id][0] == len(rec.ids_pre)
+    assert all(pos[a.id][1] == pos[b.id][0] for a, b in zip(US, US[1:]))
+    assert pos[US[-1].id][1] == rec.prefijo_d.n_tokens
+    primera, ultima = item_t1(US[0]), item_t1(US[-1])
+    r0, r1 = brazos.responder("D", primera, rec), brazos.responder("D", ultima, rec)
+    assert r0.posicion_nota == pos[US[0].id][0] and r1.posicion_nota == pos[US[-1].id][0]
+    assert r0.nota_en_ventana is False and r1.nota_en_ventana is True
+
+
+def test_d_sin_nota_no_tiene_posicion():
+    rec = _rec_d()
+    r = brazos.responder("D", item_t2("never stored statement", None), rec)
+    assert r.posicion_nota is None and r.nota_en_ventana is None

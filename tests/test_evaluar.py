@@ -87,3 +87,21 @@ def test_d_que_no_cabe_se_registra_como_no_cabe(tmp_path):
     r = evaluar.correr_tanda("D", tuple(item_t1(u) for u in us[:3]), r_, salida, max_minutos=5, config_hash="h")
     assert r.no_cabe == 3
     assert all("no_cabe" in x for x in _lineas(salida))
+
+
+def test_si_el_pico_anonimo_pasa_el_tope_la_tanda_para_con_error_y_deja_el_archivo_consistente(tmp_path, rec):
+    from memoria_interna.limites import PresupuestoExcedido
+
+    salida = tmp_path / "A.jsonl"
+    with pytest.raises(PresupuestoExcedido, match="anónima"):
+        evaluar.correr_tanda("A", ITEMS, rec, salida, max_minutos=5, config_hash="h", tope_anon_gb=0.001)
+    assert len(_lineas(salida)) == 1  # el primer ítem quedó escrito entero; los demás no se corrieron
+
+
+def test_un_logit_no_finito_para_la_tanda(tmp_path, rec, monkeypatch):
+    def rota(*a, **k):
+        return torch.full((1, 1, 128), float("nan"))
+
+    monkeypatch.setattr(rec.modelo, "forward", lambda *a, **k: type("S", (), {"logits": rota()})())
+    with pytest.raises(FloatingPointError):
+        evaluar.correr_tanda("A", ITEMS, rec, tmp_path / "A.jsonl", max_minutos=5, config_hash="h")
