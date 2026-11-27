@@ -24,3 +24,12 @@ where = ["src"]
 testpaths = ["tests"]
 markers = ["real: usa el modelo real descargado (fuera de la corrida normal)"]
 addopts = "-m 'not real'"
+
+# En Linux (iap-dev-01) torch va en su compilación solo para CPU; en macOS, la de PyPI.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]

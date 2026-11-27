@@ -11,8 +11,10 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
-RAM_MAX_GB = 10.0
-DISCO_MAX_GB = 10.0
+# iap-dev-01 (desviación de §4, 27 nov 2026): antes 10 GB de RAM y 10 GB de disco en el Mac.
+RAM_MAX_GB = 14.0
+DISCO_MAX_GB = 15.0
+MEMORIA_MINIMA_CARGA_GB = 15.0
 TANDA_MAX_MIN = 30.0
 
 
@@ -42,9 +44,9 @@ class Reloj:
 
 def ram_proceso_gb() -> float:
     """Pico de RSS del proceso más la memoria del driver MPS, si torch ya está cargado."""
-    # En macOS ru_maxrss está en bytes.
-    pico = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    total = pico
+    # ru_maxrss está en bytes en macOS y en kilobytes en Linux.
+    unidad = 1 if sys.platform == "darwin" else 1024
+    total = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * unidad
     torch = sys.modules.get("torch")
     if torch is not None and torch.backends.mps.is_available():
         total += torch.mps.driver_allocated_memory()
@@ -62,7 +64,37 @@ def disco_proyecto_gb(raiz: Path) -> float:
     return total / 1e9
 
 
+def leer_meminfo(texto: str) -> dict[str, int]:
+    """Claves de /proc/meminfo con su valor en kB."""
+    datos = {}
+    for linea in texto.splitlines():
+        clave, _, resto = linea.partition(":")
+        if resto.split():
+            datos[clave] = int(resto.split()[0])
+    return datos
+
+
+def disponible_gb_de(meminfo: str) -> float:
+    return leer_meminfo(meminfo)["MemAvailable"] * 1024 / 1e9
+
+
+def memoria_disponible_gb() -> float:
+    return disponible_gb_de(Path("/proc/meminfo").read_text())
+
+
+def verificar_carga(minimo_gb: float = MEMORIA_MINIMA_CARGA_GB) -> None:
+    """No se carga un modelo con menos memoria disponible que el mínimo."""
+    libre = memoria_disponible_gb()
+    if libre < minimo_gb:
+        raise PresupuestoExcedido(
+            f"solo hay {libre:.1f} GB disponibles; no se carga con menos de {minimo_gb:g} GB"
+        )
+
+
 def swap_usado_gb() -> float:
+    if sys.platform == "linux":
+        m = leer_meminfo(Path("/proc/meminfo").read_text())
+        return (m["SwapTotal"] - m["SwapFree"]) * 1024 / 1e9
     salida = subprocess.run(
         ["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True, check=True
     ).stdout

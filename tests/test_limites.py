@@ -9,8 +9,8 @@ from memoria_interna.limites import PresupuestoExcedido, Reloj
 
 
 def test_constantes_del_diseno():
-    assert limites.RAM_MAX_GB == 10.0
-    assert limites.DISCO_MAX_GB == 10.0
+    assert limites.RAM_MAX_GB == 14.0
+    assert limites.DISCO_MAX_GB == 15.0
     assert limites.TANDA_MAX_MIN == 30.0
 
 
@@ -35,7 +35,7 @@ def test_reloj_se_agota_al_cumplir_el_tope():
 
 
 def test_verificar_presupuesto_lanza_si_el_disco_pasa_de_10(monkeypatch, tmp_path):
-    monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 10.1)
+    monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 15.1)
     monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 1.0)
     with pytest.raises(PresupuestoExcedido, match="disco"):
         limites.verificar_presupuesto(tmp_path)
@@ -43,14 +43,14 @@ def test_verificar_presupuesto_lanza_si_el_disco_pasa_de_10(monkeypatch, tmp_pat
 
 def test_verificar_presupuesto_lanza_si_la_ram_pasa_de_10(monkeypatch, tmp_path):
     monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 1.0)
-    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 10.5)
+    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 14.5)
     with pytest.raises(PresupuestoExcedido, match="RAM"):
         limites.verificar_presupuesto(tmp_path)
 
 
 def test_verificar_presupuesto_pasa_dentro_de_los_topes(monkeypatch, tmp_path):
-    monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 9.9)
-    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 9.9)
+    monkeypatch.setattr(limites, "disco_proyecto_gb", lambda raiz: 14.9)
+    monkeypatch.setattr(limites, "ram_proceso_gb", lambda: 13.9)
     limites.verificar_presupuesto(tmp_path)
 
 
@@ -70,13 +70,13 @@ def test_disco_proyecto_incluye_el_entorno_virtual(tmp_path):
 
 
 def test_configurar_cache_falla_si_hf_ya_se_importo_con_otra_cache(tmp_path):
-    # transformers ya está importado en esta sesión con la caché del proyecto.
+    import huggingface_hub.constants  # noqa: F401  (la prueba no depende del orden)
     with pytest.raises(RuntimeError, match="importa memoria_interna primero"):
         limites.configurar_cache(tmp_path)
 
 
 def test_ram_es_un_numero_razonable():
-    assert 0 < limites.ram_proceso_gb() < 10
+    assert 0.01 < limites.ram_proceso_gb() < 14
 
 
 def test_importar_el_paquete_manda_la_cache_de_hf_dentro_del_proyecto():
@@ -107,3 +107,18 @@ def test_el_token_de_hf_se_busca_fuera_del_proyecto():
     ruta = Path(salida.stdout.strip())
     assert ruta == Path.home() / ".cache" / "huggingface" / "token", salida.stdout + salida.stderr
     assert not ruta.resolve().is_relative_to(raiz)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="compara con /proc de Linux")
+def test_ram_del_proceso_coincide_con_el_pico_de_proc_status():
+    pico_kb = next(
+        int(l.split()[1]) for l in open("/proc/self/status") if l.startswith("VmHWM:")
+    )
+    esperado = pico_kb * 1024 / 1e9
+    assert limites.ram_proceso_gb() == pytest.approx(esperado, rel=0.1)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="lee /proc/meminfo")
+def test_swap_y_memoria_disponible_en_linux():
+    assert limites.swap_usado_gb() == 0.0  # iap-dev-01 no tiene swap
+    assert limites.memoria_disponible_gb() > 0
