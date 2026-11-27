@@ -114,3 +114,10 @@ Modelo diminuto en MPS (`tests/test_mps.py`, se salta si no hay MPS). Diferencia
 - No se corrió P1 a P4 en bfloat16 ni MPS con Gemma; eso es de la tarea 11 y siguientes.
 - **Guardas ruidosas:** (a) leer memoria no vacía con caché de generación lanza `RuntimeError` (`atencion._leer_memoria`: la consulta debe tener tantas filas como la clave y más filas que `PRE`). Límite conocido: el primer paso con `use_cache=True` no se puede distinguir de una pasada normal y sí se lee bien; el error salta en el paso siguiente con caché. (b) `Almacen.con_nota` comprueba que todas las capas, llaves y valores, tengan el mismo número de tokens y que la nota no esté vacía; el error nombra la capa.
 - **Ventana pequeña, fijada antes de la prueba real** (`tests/test_guardas.py`): (1) la función de atención lee los 10 recuerdos aunque se le pase `sliding_window=4`; (2) con el modelo diminuto en ventana 8, la memoria difiere de tener la nota en el prompt en más de 1e-2 (float64; el revisor midió 6,46); (3) con ventana 64 vuelve la paridad a 1e-9. Es una propiedad del mecanismo: E lee toda la memoria en las capas deslizantes, y D (notas en el prompt) queda recortado por la ventana de 4.096. Va al informe.
+
+### Tarea 11, preparación (27 nov)
+
+- **Fila 3 resuelta:** con el token de Victor se leyó `config.json` del repositorio oficial `google/gemma-2-2b-it`: 26 capas, ancho 2.304, 8 cabezas, 4 de llave-valor, `head_dim` 256, tope de atención 50, ventana 4.096, contexto 8.192. Coincide con la copia de `unsloth` usada antes.
+- **Descarga:** revisión `299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8`, solo `*.json`, `*.safetensors` y `tokenizer.model`, en primer plano (7 min), dentro de `.cache/hf`. Disco del proyecto: 6,03 GB de 10.
+- **Token:** `hf auth login` guarda en `~/.cache/huggingface/token`; el código lo busca ahí (`HF_TOKEN_PATH`), nunca dentro del proyecto.
+- **Memoria del Mac antes de cargar el modelo:** swap usado 7,4 GB de 8 GB (600 MB libres), unos 3,8 GB de RAM libre más inactiva. Cargar Gemma en float16 son ~5,2 GB. Con el swap casi lleno, cargarlo forzaría al Mac, que el diseño prohíbe. No se carga hasta que Victor libere memoria.
