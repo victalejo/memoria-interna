@@ -121,3 +121,31 @@ Modelo diminuto en MPS (`tests/test_mps.py`, se salta si no hay MPS). Diferencia
 - **Descarga:** revisión `299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8`, solo `*.json`, `*.safetensors` y `tokenizer.model`, en primer plano (7 min), dentro de `.cache/hf`. Disco del proyecto: 6,03 GB de 10.
 - **Token:** `hf auth login` guarda en `~/.cache/huggingface/token`; el código lo busca ahí (`HF_TOKEN_PATH`), nunca dentro del proyecto.
 - **Memoria del Mac antes de cargar el modelo:** swap usado 7,4 GB de 8 GB (600 MB libres), unos 3,8 GB de RAM libre más inactiva. Cargar Gemma en float16 son ~5,2 GB. Con el swap casi lleno, cargarlo forzaría al Mac, que el diseño prohíbe. No se carga hasta que Victor libere memoria.
+
+## 2026-11-27 — Desviación de §4: el experimento se muda del Mac a iap-dev-01
+
+Decisión de Victor, tomada antes de que exista un solo número con el modelo real (Gemma nunca se cargó en el Mac). Sustituye a la parte de plataforma de la sección 4 del diseño y al orden de precisión de la decisión 16 (float16 → bfloat16 → Qwen), que era del Mac. Criterios, umbrales, examen y reparto no cambian.
+
+| Tema | Antes (§4, Mac) | Ahora (iap-dev-01) |
+|---|---|---|
+| Plataforma | MacBook Air M4, 16 GB, MPS | iap-dev-01, solo CPU |
+| Motivo | El Mac tenía el swap casi lleno (7,4 de 8 GB) y 3,8 GB de RAM libre más inactiva; cargar Gemma lo habría forzado, y el diseño prohíbe forzar el Mac. | Máquina con más memoria, sin tocar el Mac. |
+| Precisión | float16 en MPS, con bfloat16 y Qwen como salidas | **float32 en CPU** para todos los brazos y para P1 a P4 |
+| Hilos | no fijados | **6 de 8, fijo** en toda corrida que cuente |
+| RAM del proceso | ≤ 10 GB | **≤ 14 GB**, y no cargar con menos de **15 GB disponibles** |
+| Disco del proyecto | ≤ 10 GB | **≤ 15 GB** |
+| Tandas | ≤ 30 min, reanudables, nada en segundo plano permanente | ≤ 30 min, reanudables, **dentro de tmux**; al cerrar cada fase no queda nada cargado |
+| Prioridad | — | `nice` bajo; proceso marcado para morir primero si falta memoria (servidor sin swap) |
+| Latencias | del Mac | **llevan la etiqueta de la máquina donde se midieron**; no son latencias del Mac |
+| Brazo F (Doc-to-LoRA) | Mac, tope de 4 h | **"no corrido: requiere GPU"**, salvo que Victor decida alquilar una |
+
+Reglas de la infraestructura (decisión de Victor): entrar solo por Tailscale como `victor`; nada con `sudo` ni instalado a nivel de sistema; ningún puerto abierto; ningún secreto en el servidor. Gemma se copia desde el Mac con `rsync` (ya está dentro del proyecto) en vez de dejar el token de Hugging Face en el servidor; PrefEval y bge son públicos. Si algo exige `sudo` o tocar la configuración del servidor, se para y se pregunta.
+
+Una sola máquina: desarrollo, ajuste, prueba y P1 a P4 reales corren en iap-dev-01. No se mezclan números del Mac con números del servidor. Los números con el modelo diminuto en MPS (sección "MPS y guardas") son de cordura del código, no del experimento, y no se reutilizan.
+
+Una sola copia manda: tras copiar, se edita y se hace commit en el repo del servidor; el del Mac queda de respaldo. Commits locales, sin `push`.
+
+Consecuencias que se vigilan:
+- **Brazo D:** en CPU, una pasada con las 200 notas (~6.000 tokens) son minutos. Si no se reutiliza el prefijo por persona con la caché nativa, D no termina. Ya estaba previsto en la tarea 8; se mide.
+- **Prueba de humo (tarea 11):** además de comprobar que no hay NaN, calibra tolerancias (prompt completo contra caché nativa), repite la corrida dos veces para ver si los bits coinciden, y mide segundos por pasada en cada brazo. Con esa medida se proyectan las horas de reloj de todo el plan y se le llevan a Victor antes de la tarea 12.
+- **float32 de Gemma:** ~10,5 GB en memoria; cabe en el tope de 14 GB pero deja poco margen para la memoria de una persona (~0,6 GB), las activaciones y el brazo D. Se mide antes de seguir.
