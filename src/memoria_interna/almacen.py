@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import json
+from collections.abc import Collection
 from dataclasses import dataclass
+from pathlib import Path
 
 import torch
+from safetensors.torch import load_file, save_file
 
 
 @dataclass(frozen=True)
@@ -57,4 +61,53 @@ class Almacen:
             notas=self.notas + (Nota(id, inicio, inicio + n),),
             largo_pre=self.largo_pre,
             hueco=max(self.hueco, n),
+        )
+
+    def sin_notas(self, ids: Collection[str]) -> "Almacen":
+        """Devuelve un almacén sin esas notas; nada más cambia. KeyError si falta alguna."""
+        ids = set(ids)
+        desconocidas = ids - {n.id for n in self.notas}
+        if desconocidas:
+            raise KeyError(sorted(desconocidas))
+        quedan = [n for n in self.notas if n.id not in ids]
+        trozos = [torch.arange(n.inicio, n.fin) for n in quedan]
+        indice = torch.cat(trozos) if trozos else torch.arange(0)
+        indice = indice.to(self.llaves[0].device)
+        notas, inicio = [], 0
+        for n in quedan:
+            largo = n.fin - n.inicio
+            notas.append(Nota(n.id, inicio, inicio + largo))
+            inicio += largo
+        return Almacen(
+            llaves=tuple(k.index_select(1, indice) for k in self.llaves),
+            valores=tuple(v.index_select(1, indice) for v in self.valores),
+            notas=tuple(notas),
+            largo_pre=self.largo_pre,
+            hueco=max((n.fin - n.inicio for n in notas), default=0),
+        )
+
+    def guardar(self, carpeta: Path) -> None:
+        """`kv.safetensors` con los tensores e `indice.json` con las notas."""
+        carpeta.mkdir(parents=True, exist_ok=True)
+        tensores = {f"k{i}": k.contiguous() for i, k in enumerate(self.llaves)}
+        tensores |= {f"v{i}": v.contiguous() for i, v in enumerate(self.valores)}
+        save_file(tensores, str(carpeta / "kv.safetensors"))
+        indice = {
+            "largo_pre": self.largo_pre,
+            "hueco": self.hueco,
+            "notas": [[n.id, n.inicio, n.fin] for n in self.notas],
+        }
+        (carpeta / "indice.json").write_text(json.dumps(indice), encoding="utf-8")
+
+    @staticmethod
+    def cargar(carpeta: Path, dispositivo: str) -> "Almacen":
+        tensores = load_file(str(carpeta / "kv.safetensors"), device=dispositivo)
+        indice = json.loads((carpeta / "indice.json").read_text(encoding="utf-8"))
+        capas = len(tensores) // 2
+        return Almacen(
+            llaves=tuple(tensores[f"k{i}"] for i in range(capas)),
+            valores=tuple(tensores[f"v{i}"] for i in range(capas)),
+            notas=tuple(Nota(i, a, b) for i, a, b in indice["notas"]),
+            largo_pre=indice["largo_pre"],
+            hueco=indice["hueco"],
         )
