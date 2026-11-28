@@ -27,8 +27,12 @@ case "${1:-}" in
       --exclude '.pytest_cache' --exclude '.coverage' --exclude '*.log' --exclude '/datos/' \
       -e "$SSH_E" "$RAIZ/" "root@$SES:$REMOTO/";;
   pesos)
-    remoto "mkdir -p $REMOTO/.cache/hf/hub"
-    rsync -a --partial --progress -e "$SSH_E" "$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it" "root@$SES:$REMOTO/.cache/hf/hub/";;
+    M="$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it"; D="$REMOTO/.cache/hf/hub/models--google--gemma-2-2b-it"
+    remoto "mkdir -p $D/blobs"
+    # Los blobs del caché de HF son enlaces a otro sitio del caché (xet): -L copia su contenido real. Los enlaces de
+    # snapshots/ (relativos a blobs/) se envían como enlaces.
+    rsync -aL --partial --progress -e "$SSH_E" "$M/blobs/" "root@$SES:$D/blobs/"
+    rsync -a -e "$SSH_E" "$M/snapshots" "$M/refs" "root@$SES:$D/";;
   entorno)
     remoto "git config --global --add safe.directory $REMOTO; cd $REMOTO && uv venv --python 3.13 --seed .venv -q && uv pip install -q --python .venv/bin/python -r scripts/colab/requisitos.txt && uv pip install -q --python .venv/bin/python -e . --no-deps && .venv/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())' && uv pip freeze --python .venv/bin/python > /content/freeze.txt && wc -l /content/freeze.txt";;
   ejecutar) shift; remoto "cd $REMOTO && $*";;
