@@ -2,6 +2,7 @@
 # Ayudante de la sesión de Colab; se ejecuta en el Mac. Ninguna orden imprime tokens ni claves.
 #   colab.sh nueva              crea la sesión (GPU L4 por defecto) y anota las unidades
 #   colab.sh enviar             envía el código (con .git) y los resultados de referencia
+#   colab.sh reanudar           envía los resultados oficiales ya traídos (para continuar en una VM nueva)
 #   colab.sh pesos              envía los pesos de Gemma (rsync; sin ningún token)
 #   colab.sh entorno            crea el entorno con las versiones fijadas del lock (torch con CUDA)
 #   colab.sh ejecutar CMD...    ejecuta CMD en /content/memoria-interna (esperando)
@@ -23,9 +24,15 @@ case "${1:-}" in
     colab new -s "$SES" --gpu "$GPU" 2>&1 | tail -3; unidades "nueva $GPU";;
   enviar)
     remoto "mkdir -p $REMOTO"
-    rsync -a --exclude '.venv' --exclude '.cache' --exclude '/memoria/' --exclude '__pycache__' \
+    # De resultados/ solo viaja el piloto de CPU (la referencia de regresión): nunca resultados oficiales, que una
+    # tanda daría por hechos. Para reanudar una sesión nueva con resultados oficiales existe `reanudar`.
+    rsync -a --include '/resultados/' --include '/resultados/piloto-cpu/' --include '/resultados/piloto-cpu/**' \
+      --exclude '/resultados/*' --exclude '.venv' --exclude '.cache' --exclude '/memoria/' --exclude '__pycache__' \
       --exclude '.pytest_cache' --exclude '.coverage' --exclude '*.log' --exclude '/datos/' \
       -e "$SSH_E" "$RAIZ/" "root@$SES:$REMOTO/";;
+  reanudar)
+    # Envía también los resultados oficiales ya copiados al Mac, para continuar una cadena en una VM nueva.
+    rsync -a --exclude 'piloto-cpu' --exclude '*.log' -e "$SSH_E" "$RAIZ/resultados/" "root@$SES:$REMOTO/resultados/";;
   pesos)
     M="$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it"; D="$REMOTO/.cache/hf/hub/models--google--gemma-2-2b-it"
     remoto "mkdir -p $D/blobs"

@@ -35,6 +35,15 @@ def _leer_registros(salida: Path) -> list[dict]:
     return [json.loads(l) for l in datos.decode().splitlines() if l.strip()]
 
 
+def avance(salida: Path, config_hash: str) -> int:
+    """Ítems ya hechos en un archivo. Falla si algún registro es de otra configuración (p. ej. CPU en una corrida de
+    GPU): un archivo ajeno nunca se da por hecho."""
+    previos = _leer_registros(salida)
+    if any(r.get("config") != config_hash for r in previos):
+        raise ValueError(f"{salida} tiene registros de otra configuración; no se cuentan como hechos")
+    return len(previos)
+
+
 def correr_tanda(
     brazo: str, items, rec: Recursos, salida: Path, max_minutos: float, config_hash: str,
     fase: str = "base", reloj: Reloj | None = None, tope_anon_gb: float = ALERTA_ANON_GB,

@@ -150,3 +150,25 @@ def test_un_pico_de_vram_sobre_el_tope_para_la_tanda(tmp_path, rec, monkeypatch)
     monkeypatch.setattr(limites, "vram_pico_gb", lambda: 22.0)
     with pytest.raises(limites.PresupuestoExcedido, match="VRAM"):
         evaluar.correr_tanda("A", ITEMS, rec, tmp_path / "A.jsonl", max_minutos=5, config_hash="h")
+
+
+# --- el avance de un archivo solo cuenta si sus registros son de esta configuración ---------------
+
+def test_avance_cuenta_las_lineas_de_un_archivo_de_la_misma_configuracion(tmp_path, rec):
+    salida = tmp_path / "A.jsonl"
+    assert evaluar.avance(salida, "h") == 0  # no existe: nada hecho
+    evaluar.correr_tanda("A", ITEMS[:5], rec, salida, max_minutos=5, config_hash="h")
+    assert evaluar.avance(salida, "h") == 5
+
+
+def test_avance_rechaza_un_archivo_de_otra_configuracion_en_vez_de_darlo_por_hecho(tmp_path, rec):
+    salida = tmp_path / "A.jsonl"
+    evaluar.correr_tanda("A", ITEMS[:5], rec, salida, max_minutos=5, config_hash="cpu")
+    with pytest.raises(ValueError, match="otra configuración"):
+        evaluar.avance(salida, "gpu")
+
+
+def test_avance_ignora_una_ultima_linea_truncada(tmp_path):
+    salida = tmp_path / "A.jsonl"
+    salida.write_text('{"item_id": "a", "config": "h"}\n{"item_id": "b", "config"')
+    assert evaluar.avance(salida, "h") == 1

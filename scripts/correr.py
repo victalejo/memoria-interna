@@ -52,25 +52,31 @@ def lineas(ruta: Path) -> int:
     return sum(1 for l in ruta.read_text().splitlines() if l.strip()) if ruta.exists() else 0
 
 
-def pendientes(ts, conjunto: str):
+def pendientes(ts, conjunto: str, hash_de):
+    """Trabajos incompletos. Un archivo de otra configuración (otra plataforma/GPU) lanza ValueError: no se salta."""
     from memoria_interna.ejecucion import items_de
 
-    return [t for t in ts if lineas(t.ruta(RAIZ, conjunto)) < len(items_de(t, RAIZ))]
+    return [t for t in ts if evaluar.avance(t.ruta(RAIZ, conjunto), hash_de(t)) < len(items_de(t, RAIZ))]
 
 
 def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     from memoria_interna import modelos
     from memoria_interna.ejecucion import Ejecutor, items_de
 
-    ts = bloques.trabajos(bloque, leer_config())
-    faltan = pendientes(ts, conjunto)
-    if not faltan:
-        escribir_estado(conjunto, bloque, {"completo": True, "nuevos": 0, "pendientes": 0, "commit": commit()})
-        return 0
     entorno.fijar_hilos()
     marcas = entorno.comprobar_marcas()
     desc = entorno.descripcion()
     gpu = desc["gpu"]
+    ts = bloques.trabajos(bloque, leer_config())
+
+    def hash_de(t):
+        return bloques.config_hash(t, conjunto, commit(), desc if gpu else None)
+
+    faltan = pendientes(ts, conjunto, hash_de)
+    if not faltan:
+        escribir_estado(conjunto, bloque, {"completo": True, "nuevos": 0, "pendientes": 0, "commit": commit(),
+                                           "plataforma": desc, "marcas": marcas})
+        return 0
     modelo, tok = modelos.cargar_real()
     ej = Ejecutor(modelo, tok, RAIZ)
     reloj = Reloj(max_minutos)
@@ -80,11 +86,11 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
             break
         r = evaluar.correr_tanda(
             t.brazo, items_de(t, RAIZ), ej.recursos(t), t.ruta(RAIZ, conjunto), max_minutos,
-            bloques.config_hash(t, conjunto, commit(), desc if gpu else None), t.fase, reloj, gpu=gpu,
+            hash_de(t), t.fase, reloj, gpu=gpu,
         )
         nuevos += r.nuevos
         pico = max(pico, r.pico_anon_gb)
-    quedan = pendientes(ts, conjunto)
+    quedan = pendientes(ts, conjunto, hash_de)
     escribir_estado(conjunto, bloque, {"completo": not quedan, "nuevos": nuevos, "pendientes": len(quedan),
                                        "pico_anon_gb": pico, "pico_vram_gb": round(limites.vram_pico_gb(), 2),
                                        "commit": commit(), "plataforma": desc, "marcas": marcas})
