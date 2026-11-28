@@ -117,8 +117,13 @@ def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str, reglas: list | N
     t["costos"] = {b: _costos(rs) for b, rs in todos.items()}
     d_regs = [r for r in todos["D"] if r.get("nota_en_ventana") is not None]
     t["d_ventana"] = {
-        "dentro": _resumen([r for r in d_regs if r["nota_en_ventana"]]),
-        "fuera": _resumen([r for r in d_regs if not r["nota_en_ventana"]]),
+        # por examen: mezclar T1 y T2 infla «dentro» (en T2 D dice «sí» a todo)
+        e: {
+            "dentro": _resumen([r for r in d_regs if r["examen"] == e and r["nota_en_ventana"]]),
+            "fuera": _resumen([r for r in d_regs if r["examen"] == e and not r["nota_en_ventana"]]),
+        }
+        for e in EXAMENES
+    } | {
         "aviso_t3": (
             "Al borrar 50 notas el prefijo de D pierde ~1.100 tokens y vuelve a caber en la ventana de "
             "4.096: el antes/después de D en T3 mezcla dos efectos (hay menos notas y las notas más "
@@ -253,9 +258,10 @@ def a_markdown(t: dict) -> str:
         )
     w = t["d_ventana"]
     L += ["", "## D según la nota esté dentro o fuera de la ventana deslizante", "",
-          "| Nota | n | Acierto | IC 95 % | Por persona |", "|---|---|---|---|---|"]
-    for k in ("dentro", "fuera"):
-        L.append(f"| {k} | {_celda(w[k])} |")
+          "| Examen | Nota | n | Acierto | IC 95 % | Por persona |", "|---|---|---|---|---|---|"]
+    for e in EXAMENES:
+        for k in ("dentro", "fuera"):
+            L.append(f"| {e} | {k} | {_celda(w[e][k])} |")
     L += ["", f"> {w['aviso_t3']}", ""]
     if t.get("reglas"):
         L += ["## Reglas de selección (fijadas antes de ver resultados; commit = donde quedó escrita)", ""]

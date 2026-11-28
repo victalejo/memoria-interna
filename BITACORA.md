@@ -271,3 +271,44 @@ Lo aprobado eran 3, 5 o 10 notas × 2 codificadores = 6. Hay un **tercer factor*
 ### Cadena de tandas
 
 `cadena.py` (sin torch) corre bloques y para si: una tanda sale con error (marcas, memoria disponible < 15 GB, presupuesto, nan/inf, excepción), una tanda no avanza, el commit o el código cambian a mitad, o el árbol del código tiene cambios sin confirmar. No cruza puntos de revisión: la cadena `desarrollo-A-D` termina en la tabla de desarrollo A–D. Las tandas saltan lo ya hecho y nunca recalculan; el `config_hash` impide mezclar configuraciones en un mismo archivo (en la prueba incluye el commit).
+
+### 2026-11-28 — durante la cadena A–D (anotado sin commit para no parar la cadena)
+
+**Autonomía de la cadena.** La cadena `desarrollo-A-D` es un solo proceso en la sesión tmux `memoria-cadena` del servidor (lanzada el 2026-11-27 23:58:40 UTC con el commit `949cf15`). Recorre sola todos los bloques hasta `tabla_A-D.md` y no depende de esta sesión, del Mac ni de que nadie lance cada bloque. Riesgo conocido: `victor` tiene `Linger=no`. El gestor de usuario `user@1001.service` lleva activo desde el 2026-11-08 y hay sesiones abiertas desde hace semanas que lo mantienen vivo, pero si se cerraran **todas** las sesiones de `victor` en iap-dev-01, systemd pararía el gestor y mataría la tanda en curso (las tandas corren en un scope de usuario). La cadena se detendría con un error y se reanudaría sin perder datos (las tandas son reanudables). `loginctl enable-linger victor` lo evitaría, pero es configuración del servidor y no se toca sin permiso de Victor.
+
+**Regla de commits mientras corre una cadena.** La cadena para si cambia el commit o el código (`src/`, `scripts/`, `tests/`, `pyproject.toml`, `uv.lock`), aunque el cambio sea de documentación. Por eso no hay commits ni cambios de código en el repositorio de la cadena hasta que termine; la bitácora se edita sin confirmar. El trabajo de código pendiente se prepara en un clon aparte y se incorpora en la parada.
+
+**Límite de tiempo (decisión de Victor).** Los 30 minutos eran para no forzar el Mac. En iap-dev-01 siguen valiendo solo para las **tandas del experimento** (28 minutos de reloj, ≤ 30). Las verificaciones y pruebas pueden durar **hasta 60 minutos** si corren bajo el lanzador (`scripts/lanzar.sh`) con todas las marcas (tope de 14 GB sin swap, `nice 19`, `oom_score_adj` 1000, 6 hilos, comprobadas por `entorno.comprobar_marcas()`). Va junto a la desviación de plataforma de §4 (fila "Tandas" de la tabla del 27 nov).
+
+**Umbral de alerta de memoria anónima.** 14 GB es el mismo punto en que mata el cgroup, así que la alerta nunca llegaba antes. Se baja a **13 GB** (`ALERTA_ANON_GB`), manteniendo 14 GB como tope duro. Se aplica en la próxima parada, no a mitad de cadena. Picos medidos hasta ahora: 12,34 GB (construir el prefijo de D), 12,29 GB (validación de `correr.py`), 11,06 GB (tandas de A y B); la verificación de D contra el prompt entero (que no es parte del experimento) llegó a 13,46 GB.
+
+**El «bloque de la plantilla» (3.200 ítems)** es la **elección de plantilla en desarrollo**: 4 candidatas (`sin-encabezado-a`, `sin-encabezado-b`, `asistente-a`, `asistente-b`) × brazos A y B × T1 × personas d1 y d2 × 200 ítems = 3.200 pasadas (16 trabajos). Regla: gana la plantilla con mayor exactitud de **B** en T1 de desarrollo (d1 + d2, 400 ítems); empate: la primera de las cuatro. La regla («Gana la de mayor exactitud de B») está en el plan desde el commit `20dfb97` (2026-11-27 14:31 -0500) y el desempate en `seleccion.py`, commit `4e304bd` (2026-11-27 23:37 UTC), y en esta bitácora, commit `949cf15` (23:57 UTC); todos anteriores al primer resultado de desarrollo (la cadena se lanzó a las 23:58 UTC). La tabla de desarrollo debe mostrar las 4 candidatas con A y B, no solo la ganadora, la regla y estos commits.
+
+**Reglas de selección que debe copiar la tabla, tal como están escritas:**
+- Plantilla: ver arriba.
+- C (12 configuraciones): `seleccion.elegir_c`, commit `4e304bd`; texto en la bitácora, commit `949cf15`.
+- E: tal como está en el plan, párrafo «Regla de selección, fija desde ahora» de la tarea 15, escrito en el commit `20dfb97`: *«entre las que tienen T2 de desarrollo no más de 5 puntos por debajo de C, la de mayor T1. Si ninguna lo cumple, la de mayor T1. Empate dentro de 0,5 puntos: menor `k`, luego menos capas. E0 compite como candidata.»*, con las etapas de la búsqueda (k en {4, 8, 16, 32}; umbral y puntaje; capas) y «las etapas se deciden con T1 de desarrollo; T2 se corre para las 3 mejores y para E0». Aún no existe código de `elegir_e`; se escribe y se prueba antes de correr el ajuste de E.
+
+**Prueba (a) de D corrió con el código final, con el hook.** `scripts/verificar_d_ventana.py` terminó el 2026-11-27 23:36:26 UTC, después del commit `5ee29ec` (23:07:47 UTC), que introdujo el hook de restauración por capa. `git diff 5ee29ec HEAD -- brazos.py lectura.py atencion.py` está vacío: ni `brazos.py` ni `lectura.py` ni `atencion.py` cambiaron desde ese commit. Las 8 comparaciones y la prueba de no fugas son, por tanto, del código con el que corre la cadena.
+
+**Plan para el cambio de la tabla.** La cadena genera `tabla_A-D.md` con el código vigente al lanzarla (que solo muestra la plantilla elegida y no las reglas). En la parada se incorpora la tabla completa (4 candidatas con A y B, reglas de plantilla, C y E con sus commits) y el umbral de 13 GB, y se **regenera la tabla** (función pura de los resultados) antes de la revisión de Victor. Los resultados de desarrollo no dependen de esos cambios.
+
+## 2026-11-28 — parada en el punto de revisión: tabla de desarrollo A–D
+
+La cadena `desarrollo-A-D` terminó sola con éxito (inicio 2026-11-27 23:58 UTC, fin 2026-11-28 12:53 UTC, unas 13 h de reloj; la proyección para estos bloques era de 11,6 a 12,2 h) sin alertas ni detenciones. Todas las tandas corrieron con el commit `949cf15`; los picos de memoria anónima por bloque fueron 11,0 a 11,1 GB (A, B, C) y 12,29 GB (D). Resultados en `resultados/desarrollo/`; tabla en `resultados/desarrollo/tabla_A-D.md`.
+
+**Parada.** Se incorporó el clon (`ffcf19e`: alerta de memoria anónima a 13 GB y tabla con las 4 candidatas y las reglas) y se corrigió además el desglose de D por ventana, que mezclaba T1 y T2: ahora va por examen. Suite: 243 pasan, 21 se saltan (20 de MPS y 1 de `sysctl`), 2 deseleccionadas (marca `real`). La tabla se regeneró con el código final; los datos no cambian.
+
+**Elecciones (según las reglas escritas antes de correr)**
+- Plantilla: `asistente-a`, B en T1 = 88,25 % (400 ítems); le siguen `sin-encabezado-a` 86,0 %, `asistente-b` 85,5 % y `sin-encabezado-b` 79,75 %. Sin empate.
+- C: `base-n10-sinpref`, T1 = 73,0 % (400 ítems); las otras 11 van de 68,0 % a 72,8 %. Sin empate, así que T2 solo se corrió para la elegida.
+
+**Lectura de la tabla (sin cambiar ningún criterio)**
+- **V0 en desarrollo se cumple:** B − A en T1 = +48,8 puntos, IC [+43,8, +53,5].
+- **V1 en desarrollo se cumple en estimación puntual:** B − C en T1 = +15,2 puntos, IC [+11,0, +19,8].
+- **A no está en el azar en T1:** 39,5 % [34,8, 44,2] frente al 25 %. El modelo sin memoria ya acierta 14,5 puntos por encima del azar; el examen deja ver una parte de la respuesta sin la nota (probablemente por cómo se construyen las opciones: la correcta es la distinta de las otras tres). Con `sin-encabezado-b` A cae a 27,0 %, pero esa plantilla da el peor B y la regla manda sobre B.
+- **T2 casi no discrimina para A, C y D por un sesgo hacia «sí»:** tasa de «sí» A 99,8 %, C 96,5 %, D 100,0 %; solo B discrimina (100,0 % de «sí» si la nota existe y 30,2 % si nunca se guardó). Por eso A y D dan 50,0 % en T2 (el azar) y C 53,5 %. Efecto para el veredicto: C2 (E ≥ C − 5 en T2) se comparará contra un C de 53,5 %, lo que lo hace fácil de cumplir; no se cambia el criterio, pero el informe debe decirlo.
+- **D (todas las notas en el prompt, 4.395 tokens) rinde mucho menos que C en T1:** 51,7 % frente a 73,0 %. Por ventana en T1: nota dentro 53,0 % (n = 362), nota fuera 39,5 % (n = 38; IC [23,7, 55,3], muestra pequeña). En T2 D acierta 100 % en las notas guardadas y 0 % en las nunca guardadas (dice siempre «sí»), dentro y fuera de la ventana.
+- **Costos (iap-dev-01, CPU, float32, 6 hilos):** latencia media por pasada A 2,23 s, B 2,55 s, C 6,11 s, D 3,31 s; tokens de prompt medios A 68, B 90, C 289, D 4.501 (procesados 57).
+
+**Pendiente a partir de aquí (no se hizo):** el siguiente punto de revisión es «P1–P4 reales + E0». Falta escribir y probar `elegir_e` (regla de E, ya copiada en la tabla) antes del ajuste de E.

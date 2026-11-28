@@ -100,11 +100,14 @@ def test_tokens_y_latencia_por_brazo_con_la_etiqueta_de_maquina(raiz):
     assert t["costos"]["D"]["tokens_prompt_media"] == pytest.approx((4500 * 40 + 100 * 40) / 80)
 
 
-def test_d_separado_por_nota_dentro_y_fuera_de_la_ventana(raiz):
+def test_d_separado_por_examen_y_por_nota_dentro_y_fuera_de_la_ventana(raiz):
     t = informe.tabla_desarrollo(raiz, PLANT, CONF)
     w = t["d_ventana"]
-    assert w["dentro"]["n"] == 40 and w["fuera"]["n"] == 40  # T1 y T2, dos personas
-    assert w["dentro"]["acierto"] == pytest.approx(14 / 40) and w["fuera"]["acierto"] == pytest.approx(1.0)
+    # T1: dentro (i >= 10) acierta 2 de 10 por persona; fuera, 10 de 10
+    assert w["T1"]["dentro"]["n"] == 20 and w["T1"]["dentro"]["acierto"] == pytest.approx(0.2)
+    assert w["T1"]["fuera"]["n"] == 20 and w["T1"]["fuera"]["acierto"] == pytest.approx(1.0)
+    # T2: dentro acierta 5 de 10 por persona; fuera, 10 de 10
+    assert w["T2"]["dentro"]["acierto"] == pytest.approx(0.5) and w["T2"]["fuera"]["acierto"] == pytest.approx(1.0)
     assert "nota" in w["aviso_t3"].lower() and "borrar 50" in w["aviso_t3"]
 
 

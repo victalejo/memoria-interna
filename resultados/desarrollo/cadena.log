@@ -1,0 +1,208 @@
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<05:33,  1.16s/it]Loading weights:  55%|█████▍    | 157/288 [00:01<00:00, 165.17it/s]Loading weights:  78%|███████▊  | 226/288 [00:01<00:00, 137.11it/s]Loading weights:  93%|█████████▎| 268/288 [00:02<00:00, 96.87it/s] Loading weights: 100%|██████████| 288/288 [00:02<00:00, 97.42it/s]
+
+$ tanda plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<08:13,  1.72s/it]Loading weights:  47%|████▋     | 135/288 [00:01<00:01, 99.66it/s]Loading weights:  66%|██████▌   | 189/288 [00:02<00:00, 106.11it/s]Loading weights:  78%|███████▊  | 224/288 [00:02<00:00, 100.13it/s]Loading weights:  86%|████████▋ | 249/288 [00:03<00:00, 68.41it/s] Loading weights:  92%|█████████▏| 266/288 [00:03<00:00, 68.30it/s]Loading weights:  97%|█████████▋| 280/288 [00:04<00:00, 59.12it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 68.68it/s]
+
+$ tanda plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<06:24,  1.34s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:01, 135.50it/s]Loading weights:  73%|███████▎  | 209/288 [00:01<00:00, 136.62it/s]Loading weights:  87%|████████▋ | 250/288 [00:02<00:00, 100.27it/s]Loading weights:  96%|█████████▌| 277/288 [00:03<00:00, 86.59it/s] Loading weights: 100%|██████████| 288/288 [00:03<00:00, 86.31it/s]
+
+$ tanda plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<07:09,  1.50s/it]Loading weights:  42%|████▏     | 121/288 [00:01<00:01, 101.47it/s]Loading weights:  59%|█████▉    | 171/288 [00:02<00:01, 104.19it/s]Loading weights:  70%|███████   | 203/288 [00:02<00:00, 105.11it/s]Loading weights:  79%|███████▉  | 227/288 [00:02<00:00, 102.44it/s]Loading weights:  85%|████████▌ | 246/288 [00:03<00:00, 61.17it/s] Loading weights:  90%|████████▉ | 259/288 [00:03<00:00, 61.06it/s]Loading weights:  94%|█████████▍| 270/288 [00:03<00:00, 59.06it/s]Loading weights:  97%|█████████▋| 279/288 [00:04<00:00, 54.87it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 69.63it/s]
+
+$ tanda plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<07:33,  1.58s/it]Loading weights:  52%|█████▏    | 150/288 [00:01<00:01, 123.75it/s]Loading weights:  82%|████████▏ | 236/288 [00:02<00:00, 95.16it/s] Loading weights:  99%|█████████▉| 286/288 [00:03<00:00, 72.99it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 72.78it/s]
+
+$ tanda plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<09:17,  1.94s/it]Loading weights:  47%|████▋     | 136/288 [00:02<00:01, 92.37it/s]Loading weights:  73%|███████▎  | 209/288 [00:02<00:00, 101.09it/s]Loading weights:  88%|████████▊ | 254/288 [00:04<00:00, 50.50it/s] Loading weights:  98%|█████████▊| 282/288 [00:05<00:00, 52.23it/s]Loading weights: 100%|██████████| 288/288 [00:05<00:00, 55.35it/s]
+
+$ tanda plantilla
+bloque plantilla completo
+plantilla elegida: asistente-a
+
+$ seleccionar plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<08:38,  1.81s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:01, 105.18it/s]Loading weights:  76%|███████▌  | 218/288 [00:02<00:00, 96.28it/s] Loading weights:  91%|█████████ | 261/288 [00:03<00:00, 70.11it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 65.81it/s]
+
+$ tanda ab_t2
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<05:02,  1.05s/it]Loading weights:  46%|████▌     | 132/288 [00:01<00:01, 154.99it/s]Loading weights:  70%|██████▉   | 201/288 [00:01<00:00, 153.25it/s]Loading weights:  85%|████████▌ | 246/288 [00:02<00:00, 126.11it/s]Loading weights:  96%|█████████▌| 277/288 [00:02<00:00, 87.19it/s] Loading weights: 100%|██████████| 288/288 [00:03<00:00, 94.56it/s]
+
+$ tanda ab_t2
+bloque ab_t2 completo
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<09:10,  1.92s/it]Loading weights:  55%|█████▍    | 157/288 [00:02<00:01, 104.81it/s]Loading weights:  76%|███████▌  | 218/288 [00:02<00:00, 105.17it/s]Loading weights:  89%|████████▉ | 256/288 [00:03<00:00, 66.16it/s] Loading weights:  97%|█████████▋| 280/288 [00:04<00:00, 63.95it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 66.59it/s]
+
+$ tanda d
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<08:17,  1.73s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:01, 108.98it/s]Loading weights:  75%|███████▌  | 216/288 [00:02<00:00, 110.37it/s]Loading weights:  90%|████████▉ | 259/288 [00:03<00:00, 94.83it/s] Loading weights: 100%|██████████| 288/288 [00:03<00:00, 91.93it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 83.10it/s]
+
+$ tanda d
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<07:08,  1.49s/it]Loading weights:  46%|████▌     | 133/288 [00:01<00:01, 115.87it/s]Loading weights:  73%|███████▎  | 210/288 [00:02<00:00, 123.95it/s]Loading weights:  90%|████████▉ | 258/288 [00:03<00:00, 74.54it/s] Loading weights: 100%|██████████| 288/288 [00:03<00:00, 75.31it/s]
+
+$ tanda d
+bloque d completo
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<06:38,  1.39s/it]Loading weights:  52%|█████▏    | 149/288 [00:01<00:01, 137.04it/s]Loading weights:  79%|███████▉  | 227/288 [00:02<00:00, 134.51it/s]Loading weights:  95%|█████████▌| 275/288 [00:02<00:00, 111.66it/s]Loading weights: 100%|██████████| 288/288 [00:02<00:00, 98.98it/s] 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  61%|██████    | 121/199 [00:00<00:00, 1208.81it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1188.95it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2974.27it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<08:38,  1.81s/it]Loading weights:  40%|███▉      | 114/288 [00:01<00:02, 82.89it/s]Loading weights:  61%|██████▏   | 177/288 [00:02<00:01, 105.25it/s]Loading weights:  76%|███████▌  | 219/288 [00:02<00:00, 106.92it/s]Loading weights:  86%|████████▋ | 249/288 [00:03<00:00, 67.67it/s] Loading weights:  93%|█████████▎| 269/288 [00:04<00:00, 65.01it/s]Loading weights:  99%|█████████▊| 284/288 [00:04<00:00, 67.64it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 68.47it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3471.87it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3064.51it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<05:54,  1.24s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:00, 147.60it/s]Loading weights:  75%|███████▌  | 217/288 [00:01<00:00, 134.14it/s]Loading weights:  91%|█████████ | 261/288 [00:02<00:00, 105.60it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 95.17it/s] 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 48/199 [00:00<00:00, 426.83it/s]Loading weights:  63%|██████▎   | 125/199 [00:00<00:00, 597.14it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 742.19it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<05:20,  1.12s/it]Loading weights:  43%|████▎     | 124/288 [00:01<00:01, 137.94it/s]Loading weights:  65%|██████▌   | 188/288 [00:01<00:00, 148.55it/s]Loading weights:  80%|███████▉  | 230/288 [00:01<00:00, 137.80it/s]Loading weights:  90%|█████████ | 260/288 [00:02<00:00, 75.38it/s] Loading weights:  98%|█████████▊| 281/288 [00:03<00:00, 83.92it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 92.27it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 84/199 [00:00<00:00, 794.54it/s]Loading weights:  91%|█████████ | 181/199 [00:00<00:00, 862.79it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 932.77it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2217.58it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<08:11,  1.71s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:01, 111.57it/s]Loading weights:  78%|███████▊  | 226/288 [00:02<00:00, 109.81it/s]Loading weights:  95%|█████████▌| 275/288 [00:03<00:00, 75.28it/s] Loading weights: 100%|██████████| 288/288 [00:03<00:00, 73.27it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3176.61it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2269.27it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<06:13,  1.30s/it]Loading weights:  55%|█████▍    | 157/288 [00:01<00:00, 148.58it/s]Loading weights:  77%|███████▋  | 221/288 [00:01<00:00, 140.28it/s]Loading weights:  91%|█████████ | 262/288 [00:02<00:00, 109.66it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 90.64it/s] 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3234.23it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3448.00it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<06:58,  1.46s/it]Loading weights:  43%|████▎     | 125/288 [00:01<00:01, 108.78it/s]Loading weights:  64%|██████▎   | 183/288 [00:01<00:00, 120.97it/s]Loading weights:  77%|███████▋  | 222/288 [00:02<00:00, 118.18it/s]Loading weights:  87%|████████▋ | 250/288 [00:03<00:00, 71.54it/s] Loading weights:  93%|█████████▎| 269/288 [00:03<00:00, 68.77it/s]Loading weights:  99%|█████████▊| 284/288 [00:03<00:00, 71.01it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 76.39it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3710.80it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<07:24,  1.55s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:01, 115.69it/s]Loading weights:  68%|██████▊   | 195/288 [00:02<00:00, 124.94it/s]Loading weights:  80%|███████▉  | 229/288 [00:02<00:00, 104.85it/s]Loading weights:  88%|████████▊ | 252/288 [00:03<00:00, 75.89it/s] Loading weights:  93%|█████████▎| 268/288 [00:04<00:00, 39.97it/s]Loading weights:  97%|█████████▋| 279/288 [00:04<00:00, 38.68it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 58.28it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  41%|████      | 82/199 [00:00<00:00, 819.49it/s]Loading weights:  84%|████████▍ | 168/199 [00:00<00:00, 836.79it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 914.13it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 111/199 [00:00<00:00, 974.63it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1044.31it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<09:03,  1.89s/it]Loading weights:  47%|████▋     | 135/288 [00:02<00:01, 93.23it/s]Loading weights:  70%|███████   | 202/288 [00:02<00:00, 104.83it/s]Loading weights:  85%|████████▍ | 244/288 [00:03<00:00, 74.95it/s] Loading weights:  94%|█████████▍| 271/288 [00:04<00:00, 66.95it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 67.71it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3243.70it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3301.96it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<05:51,  1.22s/it]Loading weights:  47%|████▋     | 135/288 [00:01<00:01, 139.47it/s]Loading weights:  72%|███████▏  | 208/288 [00:01<00:00, 153.27it/s]Loading weights:  89%|████████▉ | 256/288 [00:02<00:00, 97.81it/s] Loading weights: 100%|█████████▉| 287/288 [00:03<00:00, 90.41it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 92.53it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2930.96it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3437.81it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<06:35,  1.38s/it]Loading weights:  47%|████▋     | 134/288 [00:01<00:01, 125.10it/s]Loading weights:  73%|███████▎  | 209/288 [00:02<00:00, 125.11it/s]Loading weights:  89%|████████▉ | 256/288 [00:03<00:00, 73.57it/s] Loading weights:  99%|█████████▉| 286/288 [00:03<00:00, 74.39it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 76.44it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2557.33it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3135.47it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<07:37,  1.59s/it]Loading weights:  58%|█████▊    | 168/288 [00:01<00:00, 135.62it/s]Loading weights:  87%|████████▋ | 250/288 [00:02<00:00, 104.71it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 83.76it/s] 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 91/199 [00:00<00:00, 902.26it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1090.44it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2589.55it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<08:03,  1.68s/it]Loading weights:  51%|█████     | 146/288 [00:01<00:01, 107.62it/s]Loading weights:  68%|██████▊   | 195/288 [00:02<00:00, 114.09it/s]Loading weights:  79%|███████▉  | 228/288 [00:02<00:00, 108.26it/s]Loading weights:  88%|████████▊ | 252/288 [00:03<00:00, 70.43it/s] Loading weights:  93%|█████████▎| 268/288 [00:03<00:00, 61.91it/s]Loading weights:  97%|█████████▋| 280/288 [00:04<00:00, 60.97it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 71.09it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2859.66it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3208.49it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<07:14,  1.51s/it]Loading weights:  55%|█████▍    | 158/288 [00:01<00:00, 135.09it/s]Loading weights:  85%|████████▍ | 244/288 [00:02<00:00, 110.51it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 83.90it/s] 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 134/199 [00:00<00:00, 1323.49it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1421.19it/s]
+
+$ tanda c_t1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:02<09:39,  2.02s/it]Loading weights:  51%|█████     | 146/288 [00:02<00:01, 93.25it/s]Loading weights:  71%|███████   | 204/288 [00:02<00:00, 96.51it/s]Loading weights:  84%|████████▎ | 241/288 [00:03<00:00, 68.33it/s]Loading weights:  92%|█████████▏| 265/288 [00:04<00:00, 64.41it/s]Loading weights:  98%|█████████▊| 282/288 [00:04<00:00, 58.74it/s]Loading weights: 100%|██████████| 288/288 [00:04<00:00, 62.03it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2539.42it/s]
+
+$ tanda c_t1
+bloque c_t1 completo
+configuración de C elegida: base-n10-sinpref
+
+$ seleccionar c
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:02<10:13,  2.14s/it]Loading weights:  58%|█████▊    | 168/288 [00:02<00:01, 104.33it/s]Loading weights:  89%|████████▉ | 257/288 [00:03<00:00, 83.45it/s] Loading weights: 100%|██████████| 288/288 [00:04<00:00, 65.70it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 71/199 [00:00<00:00, 702.96it/s]Loading weights:  71%|███████▏  | 142/199 [00:00<00:00, 671.32it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 932.35it/s]
+
+$ tanda c_t2
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:04<22:42,  4.75s/it]Loading weights:  58%|█████▊    | 168/288 [00:05<00:02, 46.42it/s]Loading weights:  70%|███████   | 202/288 [00:05<00:01, 46.37it/s]Loading weights:  77%|███████▋  | 223/288 [00:06<00:01, 44.21it/s]Loading weights:  82%|████████▏ | 237/288 [00:06<00:01, 42.05it/s]Loading weights:  86%|████████▌ | 247/288 [00:08<00:01, 26.16it/s]Loading weights:  89%|████████▉ | 256/288 [00:08<00:01, 24.28it/s]Loading weights:  92%|█████████▏| 265/288 [00:08<00:00, 27.19it/s]Loading weights:  94%|█████████▍| 271/288 [00:09<00:00, 20.76it/s]Loading weights:  97%|█████████▋| 278/288 [00:09<00:00, 21.45it/s]Loading weights: 100%|██████████| 288/288 [00:09<00:00, 29.01it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 51/199 [00:00<00:00, 509.40it/s]Loading weights:  56%|█████▋    | 112/199 [00:00<00:00, 535.86it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 668.94it/s]
+
+$ tanda c_t2
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:02<12:46,  2.67s/it]Loading weights:  47%|████▋     | 135/288 [00:02<00:02, 68.16it/s]Loading weights:  73%|███████▎  | 210/288 [00:03<00:00, 85.23it/s]Loading weights:  89%|████████▉ | 257/288 [00:04<00:00, 60.59it/s]Loading weights: 100%|█████████▉| 287/288 [00:05<00:00, 62.95it/s]Loading weights: 100%|██████████| 288/288 [00:05<00:00, 56.17it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3225.35it/s]
+
+$ tanda c_t2
+bloque c_t2 completo
+configuración de C elegida: base-n10-sinpref
+
+$ seleccionar c
+# Tabla de desarrollo A–D
+
+Máquina: **iap-dev-01 (CPU, float32, 6 hilos)**. Plantilla: `asistente-a`. Configuración de C elegida: `base-n10-sinpref`. Personas de desarrollo d1 y d2. IC 95 % por bootstrap (10.000 remuestreos dentro de cada persona, semilla 0).
+
+## Acierto por brazo y examen
+
+| Brazo | Examen | n | Acierto | IC 95 % | Por persona |
+|---|---|---|---|---|---|
+| A | T1 | 400 | 39.5 % | [34.8 %, 44.2 %] | d1 41.0 % (n=200) · d2 38.0 % (n=200) |
+| A | T2 | 800 | 50.0 % | [46.5 %, 53.4 %] | d1 49.8 % (n=400) · d2 50.2 % (n=400) |
+| B | T1 | 400 | 88.2 % | [85.0 %, 91.2 %] | d1 87.0 % (n=200) · d2 89.5 % (n=200) |
+| B | T2 | 800 | 84.9 % | [82.4 %, 87.2 %] | d1 84.8 % (n=400) · d2 85.0 % (n=400) |
+| C | T1 | 400 | 73.0 % | [68.5 %, 77.2 %] | d1 69.5 % (n=200) · d2 76.5 % (n=200) |
+| C | T2 | 800 | 53.5 % | [50.1 %, 56.9 %] | d1 53.2 % (n=400) · d2 53.8 % (n=400) |
+| D | T1 | 400 | 51.7 % | [46.8 %, 56.8 %] | d1 53.0 % (n=200) · d2 50.5 % (n=200) |
+| D | T2 | 800 | 50.0 % | [46.5 %, 53.4 %] | d1 50.0 % (n=400) · d2 50.0 % (n=400) |
+
+## A frente al azar
+
+- T1: A = 39.5 % (n=400), IC [34.8 %, 44.2 %]; azar = 25.0 %; el IC no incluye el azar.
+- T2: A = 50.0 % (n=800), IC [46.5 %, 53.4 %]; azar = 50.0 %; el IC incluye el azar.
+
+## Tasa de «sí» en T2
+
+| Brazo | Total | Si la nota existe | Si nunca se guardó |
+|---|---|---|---|
+| A | 99.8 % | 99.8 % | 99.8 % |
+| B | 65.1 % | 100.0 % | 30.2 % |
+| C | 96.5 % | 100.0 % | 93.0 % |
+| D | 100.0 % | 100.0 % | 100.0 % |
+
+## Diferencias pareadas (puntos porcentuales)
+
+| Diferencia | Examen | n | Puntos | IC 95 % |
+|---|---|---|---|---|
+| B-A | T1 | 400 | +48.8 | [+43.8, +53.5] |
+| B-A | T2 | 800 | +34.9 | [+31.6, +38.2] |
+| B-C | T1 | 400 | +15.2 | [+11.0, +19.8] |
+| B-C | T2 | 800 | +31.4 | [+28.1, +34.8] |
+
+## Las 12 configuraciones de C (la elegida marcada con ★)
+
+| Configuración | n T1 | T1 | IC T1 | Por persona T1 | T2 |
+|---|---|---|---|---|---|
+| small-n3-pref | 400 | 68.0 % | [63.5 %, 72.5 %] | d1 68.0 % (n=200) · d2 68.0 % (n=200) | no corrida |
+| small-n3-sinpref | 400 | 70.0 % | [65.5 %, 74.2 %] | d1 68.5 % (n=200) · d2 71.5 % (n=200) | no corrida |
+| small-n5-pref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 69.0 % (n=200) · d2 72.5 % (n=200) | no corrida |
+| small-n5-sinpref | 400 | 71.2 % | [66.8 %, 75.8 %] | d1 71.5 % (n=200) · d2 71.0 % (n=200) | no corrida |
+| small-n10-pref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 70.5 % (n=200) · d2 71.0 % (n=200) | no corrida |
+| small-n10-sinpref | 400 | 72.8 % | [68.2 %, 77.0 %] | d1 72.5 % (n=200) · d2 73.0 % (n=200) | no corrida |
+| base-n3-pref | 400 | 71.2 % | [66.8 %, 75.8 %] | d1 70.5 % (n=200) · d2 72.0 % (n=200) | no corrida |
+| base-n3-sinpref | 400 | 71.0 % | [66.5 %, 75.2 %] | d1 69.5 % (n=200) · d2 72.5 % (n=200) | no corrida |
+| base-n5-pref | 400 | 70.2 % | [65.8 %, 74.8 %] | d1 71.5 % (n=200) · d2 69.0 % (n=200) | no corrida |
+| base-n5-sinpref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 69.5 % (n=200) · d2 72.0 % (n=200) | no corrida |
+| base-n10-pref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 70.0 % (n=200) · d2 71.5 % (n=200) | no corrida |
+| ★ base-n10-sinpref | 400 | 73.0 % | [68.5 %, 77.2 %] | d1 69.5 % (n=200) · d2 76.5 % (n=200) | 53.5 % (n=800) |
+
+## Tokens de prompt y latencia (medidos en iap-dev-01 (CPU, float32, 6 hilos))
+
+| Brazo | n | Tokens de prompt (media) | Tokens procesados (media) | Latencia s (media / mediana) |
+|---|---|---|---|---|
+| A | 1200 | 68 | 68 | 2.23 / 2.10 |
+| B | 1200 | 90 | 90 | 2.55 / 2.30 |
+| C | 1200 | 289 | 289 | 6.11 / 5.96 |
+| D | 1200 | 4501 | 57 | 3.31 / 2.97 |
+
+## D según la nota esté dentro o fuera de la ventana deslizante
+
+| Nota | n | Acierto | IC 95 % | Por persona |
+|---|---|---|---|---|
+| dentro | 729 | 76.7 % | [73.5 %, 79.7 %] | d1 77.3 % (n=365) · d2 76.1 % (n=364) |
+| fuera | 71 | 67.6 % | [56.3 %, 77.5 %] | d1 68.6 % (n=35) · d2 66.7 % (n=36) |
+
+> Al borrar 50 notas el prefijo de D pierde ~1.100 tokens y vuelve a caber en la ventana de 4.096: el antes/después de D en T3 mezcla dos efectos (hay menos notas y las notas más viejas pasan a verse en las capas deslizantes).
+
+
+$ tabla A-D
+FIN exito punto de revisión
