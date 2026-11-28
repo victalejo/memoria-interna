@@ -11,3 +11,5 @@ __pycache__/
 .DS_Store
 resultados/humo/*.log
 resultados/desarrollo/cadena.out
+resultados/**/*.out
+resultados/piloto-cpu/humo/*.log
