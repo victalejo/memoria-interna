@@ -390,3 +390,33 @@ Entiendo por la enmienda de C2 lo declarado el 28 nov: C2 sigue decidiéndose **
 **Efecto sobre los datos.** Ninguno: los resultados de E0 de d1 se produjeron con el código anterior, y la construcción nueva da exactamente los mismos tensores. Los archivos de resultados no cambian de formato; el `config_hash` de desarrollo no incluye el commit, así que la tanda reanuda sin recalcular nada.
 
 **Cadena de reanudación.** `desarrollo-E0-reanudar` (tanda de E0 → tabla de E0 → punto de revisión): no repite P1–P4 reales, que ya pasaron (`resultados/verificacion/p1_p4_reales.json`). Es la última en CPU.
+
+## 2026-11-28 — cierre del piloto de CPU y puerta de regresión (a) en Colab
+
+### Piloto de CPU terminado y servidor desmontado
+
+La cadena de reanudación de E0 terminó con éxito en iap-dev-01 (**la última en CPU**): E0 completo en d1 y d2, `tabla_P1-P4_E0.md` generada. Sin alertas (con la corrección de memoria, el pico anónimo de E0 fue 11,13 GB). **Todo lo de CPU es piloto y referencia de regresión; no se mezcla con los números oficiales.**
+
+- **Copia verificada:** los 94 archivos de `resultados/` del servidor se copiaron al Mac y coinciden por SHA-256 (94 de 94, manifiesto generado en el servidor); la historia del código (`c5a31ec`) ya estaba en el Mac. En el servidor no había cambios de código sin confirmar (solo resultados).
+- **Desmontaje:** del servidor se eliminó todo salvo `resultados/` (de 9,1 GB a 5,1 MB, 94 archivos), junto con `~/memoria-preparacion` y archivos temporales. No quedó ningún proceso ni sesión de tmux del experimento. No se tocaron la caché de `uv` ni el Python gestionado por `uv` (son del usuario y de otros usos).
+- **La copia que manda vuelve al Mac** (el código viaja Mac → Colab con `rsync` por el puente SSH del CLI de Colab).
+- **Organización:** los resultados del piloto quedaron bajo `resultados/piloto-cpu/` (`desarrollo/`, `verificacion/`, `humo/`, `humo-validar/`) y su configuración en `config/piloto-cpu-desarrollo.json`; `config/desarrollo.json` queda solo con lo estático (commit de PrefEval, semilla y hashes de las personas) para que las selecciones oficiales se deriven de cero en GPU.
+
+**Resultados de E0 en CPU (piloto, desarrollo, plantilla `asistente-a`):** T1 **26,5 %** [22,2, 31,0] (n = 400) y T2 50,1 % [46,6, 53,5] (n = 800). E0 − C = −46,5 puntos en T1 [−52,8, −40,0] y −3,4 en T2; E0 − D = −25,2 en T1. En T1, E0 elige la letra A el **91,0 %** de las veces (la correcta está repartida 25 % por letra), y en T2 dice «sí» el 99,9 %. AUC de T2 de E0 = 0,505. P1–P4 reales pasaron (tolerancia 0,05); el control «hueco corrido en 1» de P1 no se detectó (12/20 con la regla de 18/20). Es un hallazgo del piloto que no cambia ningún criterio: E0 es el control del filtro (memoria entera, sin top-k) y P1–P4 pasan; la lectura de 4.391 tokens de memoria por capa sin filtrar degrada el modelo por debajo de A. Se repetirá en GPU como parte de la puerta de regresión.
+
+### Colab: puerta de regresión (a) con el modelo diminuto en CUDA — **pasa**
+
+Sesión `memoria`, GPU **NVIDIA L4** (23 GB, capacidad 8.9), Colab, Python 3.13.16, `torch 2.15.0+cu132` (CUDA 13.2, driver 580.82), `transformers 5.24.1` y el resto de versiones del `uv.lock` (`scripts/colab/requisitos.txt`; solo cambia torch a la compilación CUDA de la misma versión). float32 con TF32 apagado, precisión de matmul `highest`, `torch.use_deterministic_algorithms(True, warn_only=True)` y `CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+- **Batería con el modelo diminuto en CUDA** (`tests/test_cuda.py`, `test_dispositivo.py`, `test_plataforma_gpu.py`): **52 de 52**, incluidas las comparaciones **bit a bit** de P2, P3 y P4 y la repetibilidad con la misma entrada, en float32 y float64.
+- **Misma corrida dos veces en procesos distintos** (`scripts/repetibilidad.py`, huella SHA-256 de los logits de A, B, D, E0, E, la memoria K/V y el borrado, en float32 y float64): las **14 huellas coinciden** entre los dos procesos (`7d235af2…`). Por tanto **los bits se repiten en CUDA en esta GPU** y P2 y P4 se exigen **bit a bit** (no hace falta la tolerancia de P1).
+- Suite completa en la CPU de la VM: 325 pasan, 24 se saltan (20 de MPS, 1 de `sysctl` y 3 del systemd de usuario del servidor), 2 deseleccionadas.
+- Unidades: la sonda y esta puerta gastaron 0,27 unidades (L4: **2,33 unidades/hora**; saldo inicial 240).
+
+### Hallazgos operativos de Colab (para quien repita esto)
+- `colab upload` (API de contenidos de Jupyter) falla con 500 con archivos de 200 MB y va a ~1 MB/s: no sirve para los pesos. Sirve **`rsync` por el puente SSH del CLI** (`ProxyCommand=colab ssh --proxy-mode`) con una clave desechable `~/.ssh/colab_memoria` creada para esto; 200 MB con hash idéntico.
+- `colab new --gpu L4` devolvió «Service Unavailable» una vez y funcionó al reintentar.
+- Los blobs del caché de Hugging Face son enlaces a otro sitio del caché (xet): hay que enviarlos con `rsync -L` o llegan como enlaces rotos.
+- Un mensaje de error del CLI imprimió la URL con el token de proxy de esa sesión efímera (ya terminada); desde entonces las salidas se truncan.
+
+### Pesos de Gemma
+Se suben desde el Mac por `rsync` (sin ningún token) y se verifica el SHA-256 de cada blob en la VM (el nombre del blob es su SHA-256).
