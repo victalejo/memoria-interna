@@ -122,3 +122,40 @@ def test_la_cadena_de_p1_p4_y_e0_esta_definida_y_termina_en_un_punto_de_revision
 def test_la_cadena_de_reanudacion_de_e0_no_repite_las_verificaciones():
     et = cadena.ETAPAS["desarrollo-E0-reanudar"]
     assert [e.tipo for e in et] == ["tanda", "tabla", "revision"] and et[0].nombre == "e0"
+
+
+def test_una_regresion_que_falla_detiene_la_cadena():
+    et = [cadena.Etapa("tanda", "d"), cadena.Etapa("regresion", "d"), cadena.Etapa("tanda", "c_t1")]
+    f = Falso([(0, {"completo": True}), (3, {})])
+    r = cadena.correr(et, f)
+    assert not r.exito and "regresion d" in r.motivo and [l[0] for l in f.llamadas] == ["tanda", "regresion"]
+
+
+def test_las_cadenas_de_gpu_estan_definidas_con_regresion_tras_cada_bloque_y_terminan_en_revision():
+    ad = cadena.ETAPAS["gpu-desarrollo-A-D"]
+    nombres = [(e.tipo, e.nombre) for e in ad]
+    assert nombres[0] == ("tanda", "plantilla") and ("regresion", "plantilla") in nombres
+    for bloque in ("plantilla", "ab_t2", "d", "c_t1", "c_t2"):
+        i = nombres.index(("tanda", bloque))
+        assert nombres[i + 1] == ("regresion", bloque), bloque
+    assert ("regresion", "seleccion") in nombres and ad[-1].tipo == "revision"
+    pe = [(e.tipo, e.nombre) for e in cadena.ETAPAS["gpu-desarrollo-P1P4-E0"]]
+    assert pe == [("verificar", "p1-p4"), ("tanda", "e0"), ("regresion", "e0"), ("tabla", "E0"),
+                  ("revision", "P1-P4 reales y E0 en desarrollo (GPU)")]
+
+
+def test_el_comando_de_una_tanda_usa_el_lanzador_de_la_plataforma(tmp_path, monkeypatch):
+    monkeypatch.delenv("MEMORIA_PLATAFORMA", raising=False)
+    srv = cadena.EntornoReal(tmp_path, "desarrollo")._comando(["tanda", "e0"])
+    assert srv[0].endswith("scripts/lanzar.sh") and srv[-3:] == ["e0", "--max-minutos", "28.0"]
+    monkeypatch.setenv("MEMORIA_PLATAFORMA", "colab-gpu")
+    gpu = cadena.EntornoReal(tmp_path, "desarrollo")._comando(["tanda", "e0"])
+    assert gpu[0].endswith("scripts/colab/lanzar_colab.sh")
+
+
+def test_los_subcomandos_de_verificar_y_regresion(tmp_path, monkeypatch):
+    monkeypatch.delenv("MEMORIA_PLATAFORMA", raising=False)
+    e = cadena.EntornoReal(tmp_path, "desarrollo")
+    assert e._comando(["verificar", "p1-p4"])[3:] == ["p1-p4", "--conjunto", "desarrollo"]
+    assert e._comando(["regresion", "d"])[3:] == ["regresion", "--conjunto", "desarrollo", "d"]
+    assert e._comando(["tabla", "E0"])[3:] == ["tabla", "--conjunto", "desarrollo", "E0"]

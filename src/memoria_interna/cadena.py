@@ -9,6 +9,7 @@ No importa torch: solo lanza procesos. Reglas de Victor (27 nov 2026):
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -38,6 +39,19 @@ ETAPAS = {
     "desarrollo-E0-reanudar": [  # tras una parada de la cadena anterior; P1–P4 reales ya pasaron
         Etapa("tanda", "e0"), Etapa("tabla", "E0"), Etapa("revision", "P1-P4 reales y E0 en desarrollo"),
     ],
+    # Colab con GPU (plataforma oficial desde el 2026-11-28): la regresión contra el piloto de CPU va tras cada bloque
+    "gpu-desarrollo-A-D": [
+        Etapa("tanda", "plantilla"), Etapa("regresion", "plantilla"), Etapa("seleccionar", "plantilla"),
+        Etapa("tanda", "ab_t2"), Etapa("regresion", "ab_t2"),
+        Etapa("tanda", "d"), Etapa("regresion", "d"),
+        Etapa("tanda", "c_t1"), Etapa("regresion", "c_t1"), Etapa("seleccionar", "c"),
+        Etapa("tanda", "c_t2"), Etapa("regresion", "c_t2"), Etapa("seleccionar", "c"),
+        Etapa("regresion", "seleccion"), Etapa("tabla", "A-D"), Etapa("revision", "tabla de desarrollo A-D (GPU)"),
+    ],
+    "gpu-desarrollo-P1P4-E0": [
+        Etapa("verificar", "p1-p4"), Etapa("tanda", "e0"), Etapa("regresion", "e0"), Etapa("tabla", "E0"),
+        Etapa("revision", "P1-P4 reales y E0 en desarrollo (GPU)"),
+    ],
     "desarrollo-A-D": [
         Etapa("tanda", "plantilla"), Etapa("seleccionar", "plantilla"),
         Etapa("tanda", "ab_t2"), Etapa("tanda", "d"),
@@ -59,7 +73,7 @@ def correr(etapas, entorno, max_tandas_por_bloque: int = 60, log=lambda *_: None
     for etapa in etapas:
         if etapa.tipo == "revision":
             return Resultado(True, "punto de revisión")
-        if etapa.tipo in ("seleccionar", "tabla", "verificar"):
+        if etapa.tipo in ("seleccionar", "tabla", "verificar", "regresion"):
             codigo = entorno.ejecutar([etapa.tipo, etapa.nombre])
             if codigo != 0:
                 return falla(f"{etapa.tipo} {etapa.nombre} terminó con código {codigo}")
@@ -91,16 +105,21 @@ class EntornoReal:
         self.log_ruta = raiz / "resultados" / conjunto / "cadena.log"
         self.log_ruta.parent.mkdir(parents=True, exist_ok=True)
 
-    def ejecutar(self, orden: list[str]) -> int:
-        subcomando = orden[1] if orden[0] == "verificar" else orden[0]  # "verificar p1-p4" -> correr.py p1-p4
-        cmd = [str(self.raiz / "scripts" / "lanzar.sh"), str(self.raiz / ".venv" / "bin" / "python"),
-               str(self.raiz / "scripts" / "correr.py"), subcomando, "--conjunto", self.conjunto]
-        cmd += ([orden[1]] if len(orden) > 1 and orden[0] != "verificar" else [])
+    def _comando(self, orden: list[str]) -> list[str]:
+        colab = os.environ.get("MEMORIA_PLATAFORMA") == "colab-gpu"
+        lanzador = self.raiz / "scripts" / ("colab/lanzar_colab.sh" if colab else "lanzar.sh")
+        cmd = [str(lanzador), str(self.raiz / ".venv" / "bin" / "python"), str(self.raiz / "scripts" / "correr.py")]
+        if orden[0] == "verificar":  # "verificar p1-p4" -> correr.py p1-p4
+            return cmd + [orden[1], "--conjunto", self.conjunto]
+        cmd += [orden[0], "--conjunto", self.conjunto] + orden[1:]
         if orden[0] == "tanda":
             cmd += ["--max-minutos", str(self.max_minutos)]
+        return cmd
+
+    def ejecutar(self, orden: list[str]) -> int:
         with self.log_ruta.open("ab") as log:
             log.write(f"\n$ {' '.join(orden)}\n".encode())
-            return subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=self.raiz).returncode
+            return subprocess.run(self._comando(orden), stdout=log, stderr=subprocess.STDOUT, cwd=self.raiz).returncode
 
     def leer_estado(self, etapa: Etapa) -> dict:
         ruta = self.raiz / "resultados" / self.conjunto / "estado" / f"{etapa.nombre}.json"

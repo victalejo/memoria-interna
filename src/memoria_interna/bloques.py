@@ -69,7 +69,7 @@ def trabajos(bloque: str, config: dict) -> list[Trabajo]:
     raise ValueError(f"bloque desconocido: {bloque!r}")
 
 
-def config_hash(trabajo: Trabajo, conjunto: str, commit: str) -> str:
+def config_hash(trabajo: Trabajo, conjunto: str, commit: str, plataforma: dict | None = None) -> str:
     """Identifica la configuración de una corrida. El commit solo cuenta en la prueba."""
     from memoria_interna import modelos
 
@@ -83,4 +83,6 @@ def config_hash(trabajo: Trabajo, conjunto: str, commit: str) -> str:
         "bge": modelos.BGE[trabajo.config_c.modelo] if trabajo.config_c else None,
         "commit": commit if conjunto == "prueba" else None,
     }
+    if plataforma:  # GPU: el modelo, CUDA y torch cuentan; así CPU y GPU no se mezclan en un archivo
+        datos["plataforma"] = plataforma
     return hashlib.sha256(json.dumps(datos, sort_keys=True).encode()).hexdigest()[:16]

@@ -262,3 +262,14 @@ def test_tabla_e0_incluye_los_analisis_secundarios_de_a_a_d_y_e0(raiz_e0):
     assert a["t2"]["E0"]["si_no_guardada"] < a["t2"]["E0"]["si_guardada"]
     md = informe.a_markdown_e0(t)
     assert "AUC" in md and "fuga" in md.lower() and "letra" in md.lower() and "recuperadas" in md.lower()
+
+
+def test_la_etiqueta_de_maquina_sale_de_los_registros_si_hay_gpu(raiz):
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    assert t["maquina"].startswith("iap-dev-01")
+    for ruta in (raiz / "resultados" / "desarrollo").rglob("*.jsonl"):
+        filas = [json.loads(l) for l in ruta.read_text().splitlines()]
+        ruta.write_text("\n".join(json.dumps(f | {"gpu": "NVIDIA L4"}) for f in filas) + "\n")
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    assert t["maquina"].startswith("Colab (NVIDIA L4")
+    assert "NVIDIA L4" in informe.a_markdown(t)

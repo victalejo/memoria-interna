@@ -97,3 +97,12 @@ def test_bloque_e0_son_4_trabajos_e0_por_persona_y_examen_con_la_plantilla_elegi
     assert len(ts) == 4 and {t.brazo for t in ts} == {"E0"} and {t.persona for t in ts} == {"d1", "d2"}
     assert {t.examen for t in ts} == {"T1", "T2"} and {t.plantilla for t in ts} == {"asistente-a"}
     assert all(t.config_c is None for t in ts)
+
+
+def test_el_hash_distingue_cpu_de_gpu_y_un_tipo_de_gpu_de_otro():
+    t = Trabajo("A", "d1", "T1", "asistente-a")
+    cpu = bloques.config_hash(t, "desarrollo", "x")
+    l4 = bloques.config_hash(t, "desarrollo", "x", {"plataforma": "colab-gpu", "gpu": "NVIDIA L4", "cuda": "13.2"})
+    a100 = bloques.config_hash(t, "desarrollo", "x", {"plataforma": "colab-gpu", "gpu": "NVIDIA A100", "cuda": "13.2"})
+    assert len({cpu, l4, a100}) == 3
+    assert l4 == bloques.config_hash(t, "desarrollo", "x", {"plataforma": "colab-gpu", "gpu": "NVIDIA L4", "cuda": "13.2"})

@@ -18,7 +18,8 @@ import traceback
 from pathlib import Path
 
 import memoria_interna  # noqa: F401  (fija la caché de Hugging Face dentro del proyecto)
-from memoria_interna import bloques, entorno, evaluar, informe, seleccion
+from memoria_interna import bloques, entorno, evaluar, informe, regresion, seleccion
+from memoria_interna import limites
 from memoria_interna.limites import Reloj
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -67,7 +68,9 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
         escribir_estado(conjunto, bloque, {"completo": True, "nuevos": 0, "pendientes": 0, "commit": commit()})
         return 0
     entorno.fijar_hilos()
-    entorno.comprobar_marcas()
+    marcas = entorno.comprobar_marcas()
+    desc = entorno.descripcion()
+    gpu = desc["gpu"]
     modelo, tok = modelos.cargar_real()
     ej = Ejecutor(modelo, tok, RAIZ)
     reloj = Reloj(max_minutos)
@@ -77,13 +80,14 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
             break
         r = evaluar.correr_tanda(
             t.brazo, items_de(t, RAIZ), ej.recursos(t), t.ruta(RAIZ, conjunto), max_minutos,
-            bloques.config_hash(t, conjunto, commit()), t.fase, reloj,
+            bloques.config_hash(t, conjunto, commit(), desc if gpu else None), t.fase, reloj, gpu=gpu,
         )
         nuevos += r.nuevos
         pico = max(pico, r.pico_anon_gb)
     quedan = pendientes(ts, conjunto)
     escribir_estado(conjunto, bloque, {"completo": not quedan, "nuevos": nuevos, "pendientes": len(quedan),
-                                       "pico_anon_gb": pico, "commit": commit()})
+                                       "pico_anon_gb": pico, "pico_vram_gb": round(limites.vram_pico_gb(), 2),
+                                       "commit": commit(), "plataforma": desc, "marcas": marcas})
     return 0
 
 
@@ -156,6 +160,28 @@ def tabla(que: str) -> int:
     return 0
 
 
+def regresion_cmd(conjunto: str, bloque: str) -> int:
+    """Puerta de regresión CPU ↔ GPU de un bloque (o de las selecciones). Código 3 si hay un desacuerdo."""
+    cfg = leer_config()
+    destino = carpeta(conjunto) / "regresion"
+    destino.mkdir(parents=True, exist_ok=True)
+    if bloque == "seleccion":
+        piloto = json.loads((RAIZ / "config" / "piloto-cpu-desarrollo.json").read_text())
+        r = regresion.comparar_selecciones(cfg, piloto)
+        (destino / "seleccion.json").write_text(json.dumps(r, indent=1))
+        print(json.dumps(r, indent=1))
+        return 0  # manda la GPU; solo se reporta
+    r = regresion.comparar(bloques.trabajos(bloque, cfg), RAIZ, conjunto, f"piloto-cpu/{conjunto}")
+    (destino / f"{bloque}.json").write_text(json.dumps(r, indent=1))
+    (destino / f"{bloque}.md").write_text(regresion.a_markdown(r, bloque))
+    print(regresion.a_markdown(r, bloque))
+    if not r["pasa"]:
+        (carpeta(conjunto) / "ALERTA.txt").write_text(
+            f"regresión {bloque}: {len(r['fallos'])} desacuerdo(s) con margen de CPU > {regresion.MARGEN_MINIMO}\n")
+        return 3
+    return 0
+
+
 def recuperadas() -> int:
     """Recalcula las notas que C trajo en T1 (A–D no las guardaba). No carga Gemma."""
     from memoria_interna import modelos
@@ -172,7 +198,7 @@ def recuperadas() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas"])
+    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion"])
     ap.add_argument("nombre", nargs="?")
     ap.add_argument("--conjunto", default="desarrollo")
     ap.add_argument("--max-minutos", type=float, default=28.0)
@@ -190,6 +216,8 @@ def main() -> int:
             return p1_p4_reales(RAIZ)
         if a.orden == "recuperadas":
             return recuperadas()
+        if a.orden == "regresion":
+            return regresion_cmd(a.conjunto, a.nombre)
         from humo_validar import validar  # noqa: PLC0415
 
         return validar()

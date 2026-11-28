@@ -71,6 +71,14 @@ def _costos(regs: list[dict]) -> dict:
     }
 
 
+def _maquina(datos: dict) -> str:
+    """Etiqueta de la máquina donde se midió, sacada de los propios registros (campo `gpu` si existe)."""
+    gpus = {r["gpu"] for regs in datos.values() for r in regs if r.get("gpu")}
+    if len(gpus) > 1:
+        raise ValueError(f"los registros mezclan GPU distintas: {sorted(gpus)}")
+    return f"Colab ({gpus.pop()}, float32)" if gpus else MAQUINA
+
+
 def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str, reglas: list | None = None) -> dict:
     datos: dict[tuple[str, str], list[dict]] = {}
     for brazo in ("A", "B", "D"):
@@ -83,7 +91,7 @@ def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str, reglas: list | N
         for brazo in ("B", "C", "D"):
             if [r["item_id"] for r in datos[(brazo, e)]] != referencia:
                 raise ValueError(f"los brazos A y {brazo} no tienen los mismos ítems en {e}")
-    t: dict = {"maquina": MAQUINA, "plantilla": plantilla, "config_c": config_c, "reglas": reglas}
+    t: dict = {"maquina": _maquina(datos), "plantilla": plantilla, "config_c": config_c, "reglas": reglas}
     t["plantillas"] = [  # todas las candidatas con A y B en T1, no solo la ganadora
         {"nombre": p.nombre, "elegida": p.nombre == plantilla,
          "A": _resumen(_registros(raiz, "A", "T1", p.nombre)), "B": _resumen(_registros(raiz, "B", "T1", p.nombre))}
@@ -291,7 +299,7 @@ def tabla_e0(raiz: Path, plantilla: str, config_c: str) -> dict:
         for brazo in ("B", "C", "D", "E0"):
             if [r["item_id"] for r in datos[(brazo, e)]] != referencia:
                 raise ValueError(f"los brazos A y {brazo} no tienen los mismos ítems en {e}")
-    t: dict = {"maquina": MAQUINA, "plantilla": plantilla, "config_c": config_c,
+    t: dict = {"maquina": _maquina(datos), "plantilla": plantilla, "config_c": config_c,
                "p1_p4": json.loads(ruta.read_text())}
     t["e0"] = {e: _resumen(datos[("E0", e)]) for e in EXAMENES}
     t["tasa_si_t2"] = {b: _tasa_si(datos[(b, "T2")]) for b in ("A", "B", "C", "D", "E0")}
