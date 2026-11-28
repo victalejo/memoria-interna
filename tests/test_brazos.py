@@ -239,3 +239,16 @@ def test_d_sin_nota_no_tiene_posicion():
     rec = _rec_d()
     r = brazos.responder("D", item_t2("never stored statement", None), rec)
     assert r.posicion_nota is None and r.nota_en_ventana is None
+
+
+def test_c_registra_las_notas_recuperadas_la_mas_parecida_primero():
+    rec = _rec(brazos_=("C",))
+    it = item_t1(US[4])
+    r = brazos.responder("C", it, rec)
+    buscador = Buscador.construir(embeddings_falsos, {u.id: u.preferencia for u in US})
+    assert list(r.recuperadas) == list(buscador.buscar(embeddings_falsos([it.texto])[0], 3))
+
+
+def test_los_otros_brazos_no_registran_recuperadas():
+    rec = _rec()
+    assert brazos.responder("B", item_t1(US[1]), rec).recuperadas is None

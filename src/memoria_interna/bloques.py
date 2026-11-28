@@ -59,6 +59,8 @@ def trabajos(bloque: str, config: dict) -> list[Trabajo]:
         return [Trabajo(b, p, "T2", plantilla) for p in dev for b in ("A", "B")]
     if bloque == "d":
         return [Trabajo("D", p, e, plantilla) for p in dev for e in ("T1", "T2")]
+    if bloque == "e0":
+        return [Trabajo("E0", p, e, plantilla) for p in dev for e in ("T1", "T2")]
     if bloque == "c_t1":
         return [Trabajo("C", p, "T1", plantilla, c) for c in configs_c() for p in dev]
     if bloque == "c_t2":

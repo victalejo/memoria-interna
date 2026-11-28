@@ -31,6 +31,10 @@ class Resultado:
 
 
 ETAPAS = {
+    "desarrollo-P1P4-E0": [
+        Etapa("verificar", "p1-p4"), Etapa("tanda", "e0"), Etapa("tabla", "E0"),
+        Etapa("revision", "P1-P4 reales y E0 en desarrollo"),
+    ],
     "desarrollo-A-D": [
         Etapa("tanda", "plantilla"), Etapa("seleccionar", "plantilla"),
         Etapa("tanda", "ab_t2"), Etapa("tanda", "d"),
@@ -52,7 +56,7 @@ def correr(etapas, entorno, max_tandas_por_bloque: int = 60, log=lambda *_: None
     for etapa in etapas:
         if etapa.tipo == "revision":
             return Resultado(True, "punto de revisión")
-        if etapa.tipo in ("seleccionar", "tabla"):
+        if etapa.tipo in ("seleccionar", "tabla", "verificar"):
             codigo = entorno.ejecutar([etapa.tipo, etapa.nombre])
             if codigo != 0:
                 return falla(f"{etapa.tipo} {etapa.nombre} terminó con código {codigo}")
@@ -85,9 +89,10 @@ class EntornoReal:
         self.log_ruta.parent.mkdir(parents=True, exist_ok=True)
 
     def ejecutar(self, orden: list[str]) -> int:
+        subcomando = orden[1] if orden[0] == "verificar" else orden[0]  # "verificar p1-p4" -> correr.py p1-p4
         cmd = [str(self.raiz / "scripts" / "lanzar.sh"), str(self.raiz / ".venv" / "bin" / "python"),
-               str(self.raiz / "scripts" / "correr.py"), orden[0], "--conjunto", self.conjunto]
-        cmd += ([orden[1]] if len(orden) > 1 else [])
+               str(self.raiz / "scripts" / "correr.py"), subcomando, "--conjunto", self.conjunto]
+        cmd += ([orden[1]] if len(orden) > 1 and orden[0] != "verificar" else [])
         if orden[0] == "tanda":
             cmd += ["--max-minutos", str(self.max_minutos)]
         with self.log_ruta.open("ab") as log:

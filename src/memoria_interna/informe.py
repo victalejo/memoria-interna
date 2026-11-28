@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from memoria_interna import bloques
+from memoria_interna import analisis, bloques
 from memoria_interna.estadistica import Medida, bootstrap_pareado, ic_bootstrap
 from memoria_interna.plantillas import CANDIDATAS
 
@@ -270,3 +270,86 @@ def a_markdown(t: dict) -> str:
             L += [f"### {nombres[r['que']]}", "", *[f"> {l}" for l in r["regla"].splitlines()], ""]
             L += [f"- {c['donde']}: commit `{c['hash']}` ({c['fecha']})" for c in r["commits"]] + [""]
     return "\n".join(L)
+
+
+def _recuperadas_c(raiz: Path, config_c: str) -> dict | None:
+    ruta = raiz / "resultados" / "desarrollo" / f"C__{config_c}" / "recuperadas.json"
+    return json.loads(ruta.read_text()) if ruta.exists() else None
+
+
+def tabla_e0(raiz: Path, plantilla: str, config_c: str) -> dict:
+    """P1–P4 reales con sus controles, E0 en desarrollo, E0 − C y E0 − D pareados y los análisis secundarios."""
+    ruta = raiz / "resultados" / "verificacion" / "p1_p4_reales.json"
+    if not ruta.exists():
+        raise FileNotFoundError(ruta)
+    datos = {}
+    for brazo, cfg in (("A", None), ("B", None), ("C", config_c), ("D", None), ("E0", None)):
+        for e in EXAMENES:
+            datos[(brazo, e)] = _registros(raiz, brazo, e, plantilla, cfg)
+    for e in EXAMENES:
+        referencia = [r["item_id"] for r in datos[("A", e)]]
+        for brazo in ("B", "C", "D", "E0"):
+            if [r["item_id"] for r in datos[(brazo, e)]] != referencia:
+                raise ValueError(f"los brazos A y {brazo} no tienen los mismos ítems en {e}")
+    t: dict = {"maquina": MAQUINA, "plantilla": plantilla, "config_c": config_c,
+               "p1_p4": json.loads(ruta.read_text())}
+    t["e0"] = {e: _resumen(datos[("E0", e)]) for e in EXAMENES}
+    t["tasa_si_t2"] = {b: _tasa_si(datos[(b, "T2")]) for b in ("A", "B", "C", "D", "E0")}
+    t["pareadas"] = {}
+    for otro in ("C", "D"):
+        t["pareadas"][f"E0-{otro}"] = {}
+        for e in EXAMENES:
+            d, lo, hi = bootstrap_pareado(_medida(datos[("E0", e)]), _medida(datos[(otro, e)]))
+            t["pareadas"][f"E0-{otro}"][e] = {"puntos": 100 * d, "ic": (100 * lo, 100 * hi), "n": len(datos[("E0", e)])}
+    t["costos"] = {b: _costos([r for e in EXAMENES for r in datos[(b, e)]]) for b in ("A", "B", "C", "D", "E0")}
+    brazos_ = ("A", "B", "C", "D", "E0")
+    t["analisis"] = analisis.analisis_completo(
+        {b: datos[(b, "T1")] for b in brazos_}, {b: datos[(b, "T2")] for b in brazos_}, _recuperadas_c(raiz, config_c)
+    )
+    return t
+
+
+def a_markdown_e0(t: dict) -> str:
+    p = t["p1_p4"]
+    L = ["# P1–P4 reales y E0 en desarrollo", "",
+         f"Máquina: **{t['maquina']}**. Plantilla: `{t['plantilla']}`. C de referencia: `{t['config_c']}`. "
+         "IC 95 % por bootstrap (10.000 remuestreos dentro de cada persona, semilla 0).", "",
+         f"## P1–P4 reales (d1, {p['n_items']} ítems; tolerancia {p['tolerancia']:.2f}, d prompt-entero/caché = "
+         f"{p['d_prompt_vs_cache']:.2g})", "",
+         f"Resultado: **{'PASAN' if p['pasa'] else 'NO PASAN'}**; controles negativos "
+         f"{'detectados todos' if p['controles_detectados'] else 'NO TODOS detectados (ver abajo)'}.", ""]
+    L += [f"- **P1** {'pasa' if p['P1']['pasa'] else 'NO PASA'}: diferencia honesta máxima {p['P1']['dif_honesta_max']:.3g}; "
+          f"misma opción {p['P1']['misma_opcion']}."]
+    for nombre, c in p["P1"]["controles"].items():
+        L.append(f"  - control {nombre}: supera la tolerancia en {c['items_sobre_tolerancia']}/{c['n']} ítems "
+                 f"(mediana {c['mediana_dif']:.3g}, {c['razon_mediana_sobre_honesta']:.3g}× la honesta): "
+                 f"{'detectado' if c['detectado'] else 'NO detectado'}.")
+    L += [f"- **P2** {'pasa' if p['P2']['pasa'] else 'NO PASA'}: tensores {'iguales' if p['P2']['tensores_iguales'] else 'DISTINTOS'}, "
+          f"logits iguales bit a bit {p['P2']['logits_iguales_bit_a_bit']}, repetible {p['P2']['repetible']}.",
+          f"  - control ({p['P2']['control']['descripcion']}): logits distintos {p['P2']['control']['logits_distintos']}: "
+          f"{'detectado' if p['P2']['control']['detectado'] else 'NO detectado'}.",
+          f"- **P3** {'pasa' if p['P3']['pasa'] else 'NO PASA'}: memoria vacía igual a la original bit a bit {p['P3']['iguales_bit_a_bit']}.",
+          f"  - control (con una nota en memoria): logits distintos {p['P3']['control']['logits_distintos']}, supera la tolerancia en "
+          f"{p['P3']['control']['items_sobre_tolerancia']}/{p['P3']['control']['n']}: "
+          f"{'detectado' if p['P3']['control']['detectado'] else 'NO detectado'}.",
+          f"- **P4** {'pasa' if p['P4']['pasa'] else 'NO PASA'}: filtro neutro igual a E0 bit a bit {p['P4']['iguales_bit_a_bit']} "
+          f"(memoria de {p['P4']['tokens_en_memoria']} tokens), E0 repetible {p['P4']['repetible']}.",
+          f"  - control ({p['P4']['control']['descripcion']}): logits distintos {p['P4']['control']['logits_distintos']}: "
+          f"{'detectado' if p['P4']['control']['detectado'] else 'NO detectado'}.", ""]
+    L += ["## E0 en desarrollo", "", "| Examen | n | Acierto | IC 95 % | Por persona |", "|---|---|---|---|---|"]
+    for e, r in t["e0"].items():
+        L.append(f"| {e} | {_celda(r)} |")
+    L += ["", "## Diferencias pareadas (puntos porcentuales)", "", "| Diferencia | Examen | n | Puntos | IC 95 % |", "|---|---|---|---|---|"]
+    for par, ex in t["pareadas"].items():
+        for e, r in ex.items():
+            L.append(f"| {par} | {e} | {r['n']} | {r['puntos']:+.1f} | [{r['ic'][0]:+.1f}, {r['ic'][1]:+.1f}] |")
+    L += ["", "## Tasa de «sí» en T2", "", "| Brazo | Total | Si la nota existe | Si nunca se guardó |", "|---|---|---|---|"]
+    for b, s in t["tasa_si_t2"].items():
+        L.append(f"| {b} | {_pct(s['total'])} | {_pct(s['si_cuando_guardada'])} | {_pct(s['si_cuando_no_guardada'])} |")
+    L += ["", f"## Tokens de prompt y latencia (medidos en {t['maquina']})", "",
+          "| Brazo | n | Tokens de prompt (media) | Tokens procesados (media) | Latencia s (media / mediana) |", "|---|---|---|---|---|"]
+    for b, c in t["costos"].items():
+        proc = "-" if c["tokens_procesados_media"] is None else f"{c['tokens_procesados_media']:.0f}"
+        L.append(f"| {b} | {c['n']} | {c['tokens_prompt_media']:.0f} | {proc} | {c['latencia_s_media']:.2f} / {c['latencia_s_mediana']:.2f} |")
+    L += [""]
+    return "\n".join(L) + "\n" + analisis.a_markdown(t["analisis"], "Análisis secundarios (A–D y E0; no deciden el veredicto)")

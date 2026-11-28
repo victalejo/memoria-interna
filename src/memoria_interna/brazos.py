@@ -72,6 +72,7 @@ class Respuesta:
     tokens_prompt: int  # tokens que ve el modelo como contexto (en D incluye las notas)
     tokens_procesados: int  # tokens que realmente pasan por el modelo en esta pregunta
     latencia_ms: float
+    recuperadas: tuple[str, ...] | None = None  # solo C: ids de las notas que trajo, la más parecida primero
     posicion_nota: int | None = None  # solo D: primer token de la nota del ítem dentro del prefijo
     nota_en_ventana: bool | None = None  # solo D: ¿la ve entera la última posición de la pregunta?
 
@@ -165,6 +166,10 @@ def preparar(
                     codificar_consulta, buscador, almacen, filtro, prefijo, trozo_prefijo)
 
 
+def _recuperadas(item: Item, rec: Recursos) -> tuple[str, ...]:
+    return rec.buscador.buscar(rec.consulta([item.texto])[0], rec.n_notas_c)
+
+
 def _textos_de(brazo: str, item: Item, rec: Recursos) -> list[str]:
     if brazo == "A":
         return []
@@ -173,8 +178,7 @@ def _textos_de(brazo: str, item: Item, rec: Recursos) -> list[str]:
             return [rec.textos[item.id_nota]]
         azar = random.Random(f"{rec.semilla}:{item.id}:B")
         return [rec.textos[azar.choice(sorted(rec.textos))]]
-    ids = rec.buscador.buscar(rec.consulta([item.texto])[0], rec.n_notas_c)
-    return [rec.textos[i] for i in reversed(ids)]  # la más parecida, junto a la pregunta
+    return [rec.textos[i] for i in reversed(_recuperadas(item, rec))]  # la más parecida, junto a la pregunta
 
 
 def ids_prompt(brazo: str, item: Item, rec: Recursos) -> torch.Tensor:
@@ -189,7 +193,8 @@ def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int,
         if brazo in ("A", "B", "C"):
             ids = ids_prompt(brazo, item, rec)
             logits = m(input_ids=ids[None], use_cache=False, logits_to_keep=1).logits[0, -1]
-            return logits, len(ids), len(ids), {}
+            extra = {"recuperadas": _recuperadas(item, rec)} if brazo == "C" else {}
+            return logits, len(ids), len(ids), extra
         p = plantillas.piezas(rec.tokenizador, rec.plantilla, item, [])
         if brazo == "D":
             pref = rec.prefijo_d

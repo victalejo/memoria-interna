@@ -1,3 +1,5 @@
+import json
+
 import pytest
 import torch
 
@@ -76,3 +78,22 @@ def test_cambiar_de_persona_libera_los_recursos_pesados_de_la_anterior(ej_chico)
     ej_chico.para("E0", "d2", PL)
     assert not any(k[0] in ("D", "E", "E0") and k[1] == "d1" for k in ej_chico._cache)
     assert any(k[0] == "E0" and k[1] == "d2" for k in ej_chico._cache)
+
+
+def test_calcular_recuperadas_es_determinista_y_coincide_con_la_busqueda_del_brazo_c(raiz, tmp_path):
+    from memoria_interna.buscador import Buscador
+    from tests.toy import embeddings_falsos
+
+    class Cod:
+        documentos = staticmethod(embeddings_falsos)
+        consulta = staticmethod(embeddings_falsos)
+
+    out = ejecucion.calcular_recuperadas(raiz, PL, 5, Cod())
+    assert len(out) == 400 and all(len(v) == 5 for v in out.values())
+    assert out == ejecucion.calcular_recuperadas(raiz, PL, 5, Cod())
+    us = ejecucion.unidades_de("d1", raiz)
+    item = ejecucion.items_de(Trabajo("A", "d1", "T1", PL), raiz)[7]
+    b = Buscador.construir(embeddings_falsos, {u.id: u.preferencia for u in us})
+    assert out[item.id] == list(b.buscar(embeddings_falsos([item.texto])[0], 5))
+    ruta = ejecucion.guardar_recuperadas(raiz, "base-n10-sinpref", out)
+    assert ruta.name == "recuperadas.json" and json.loads(ruta.read_text()) == out

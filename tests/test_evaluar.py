@@ -122,3 +122,14 @@ def test_un_pico_anonimo_de_13_5_gb_para_la_tanda_con_el_umbral_por_defecto(tmp_
     monkeypatch.setattr(limites, "ram_anonima_gb", lambda: 13.5)
     with pytest.raises(limites.PresupuestoExcedido, match="anónima"):
         evaluar.correr_tanda("A", ITEMS, rec, tmp_path / "A.jsonl", max_minutos=5, config_hash="h")
+
+
+def test_la_tanda_de_c_escribe_las_notas_recuperadas(tmp_path):
+    from tests.toy import embeddings_falsos
+
+    rc = brazos.preparar(modelo_diminuto(torch.float32, 0), Toy(), plantillas.CANDIDATAS[0], US, brazos={"C"},
+                         semilla=1, codificar_docs=embeddings_falsos, codificar_consulta=embeddings_falsos, n_notas_c=3)
+    salida = tmp_path / "C.jsonl"
+    evaluar.correr_tanda("C", ITEMS[:4], rc, salida, max_minutos=5, config_hash="h")
+    reg = _lineas(salida)
+    assert all(len(x["recuperadas"]) == 3 for x in reg)

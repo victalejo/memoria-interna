@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import json
 from pathlib import Path
 
 from memoria_interna import brazos, examen, personas
@@ -28,6 +29,29 @@ def items_de(t: Trabajo, raiz: Path):
     conjunto = personas.DESARROLLO if t.persona in personas.DESARROLLO else personas.PRUEBA
     otras = tuple(u for n in conjunto if n != t.persona for u in unidades_de(n, raiz))
     return examen.items_t2(t.persona, us, otras, personas.SEMILLA)
+
+
+def calcular_recuperadas(raiz: Path, plantilla: str, n: int, codificador, conjunto=personas.DESARROLLO) -> dict:
+    """Notas que C trae en cada pregunta de T1 (la más parecida primero), sin cargar el modelo de lenguaje.
+
+    Es la misma operación que hace el brazo C (índice de la persona, consulta = la pregunta, top-n), por lo que
+    reproduce lo que trajo en una corrida que no guardó las recuperadas.
+    """
+    from memoria_interna.buscador import Buscador
+
+    salida = {}
+    for persona in conjunto:
+        buscador = Buscador.construir(codificador.documentos, {u.id: u.preferencia for u in unidades_de(persona, raiz)})
+        for item in items_de(Trabajo("A", persona, "T1", plantilla), raiz):
+            salida[item.id] = list(buscador.buscar(codificador.consulta([item.texto])[0], n))
+    return salida
+
+
+def guardar_recuperadas(raiz: Path, config_c: str, recuperadas: dict, conjunto: str = "desarrollo") -> Path:
+    ruta = raiz / "resultados" / conjunto / f"C__{config_c}" / "recuperadas.json"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(recuperadas))
+    return ruta
 
 
 class Ejecutor:

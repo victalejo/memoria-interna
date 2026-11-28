@@ -23,7 +23,7 @@ def escribir(raiz, brazo, persona, examen, aciertos, *, config=None, en_ventana=
                 a = elegido == correcta
             r = {"item_id": f"{persona}:{examen}:{i}", "brazo": brazo, "fase": "base", "persona": persona,
                  "examen": examen, "correcta": correcta, "elegido": elegido, "acierto": bool(a),
-                 "logprobs": [0.0], "tokens_prompt": tokens, "tokens_procesados": tokens // 2,
+                 "logprobs": ([-0.1, -2.3] if elegido == 0 else [-2.3, -0.1]) if examen == "T2" else [-1.0] * 4, "tokens_prompt": tokens, "tokens_procesados": tokens // 2,
                  "latencia_ms": lat, "config": "h"}
             if en_ventana is not None:
                 r |= {"posicion_nota": 10, "nota_en_ventana": en_ventana[i]}
@@ -197,3 +197,68 @@ def test_el_markdown_pone_las_reglas_de_plantilla_c_y_e_con_sus_commits(raiz):
     for que in ("Plantilla", "C", "E"):
         assert f"### {que}" in sec
     assert "aaa1111" in sec and "Regla de selección, fija desde ahora" in sec
+
+
+# --- tabla de P1–P4 reales + E0 -------------------------------------------------------------
+
+P1P4 = {
+    "tolerancia": 0.05, "d_prompt_vs_cache": 0.0, "pasa": True, "controles_detectados": True, "n_items": 20,
+    "P1": {"pasa": True, "dif_honesta_max": 1.5e-05, "misma_opcion": "20/20 con margen > tol",
+           "controles": {"hueco_corrido_en_1": {"items_sobre_tolerancia": 20, "n": 20, "mediana_dif": 0.9,
+                                                "razon_mediana_sobre_honesta": 6e4, "detectado": True}}},
+    "P2": {"pasa": True, "tensores_iguales": True, "logits_iguales_bit_a_bit": "5/5", "repetible": True,
+           "control": {"descripcion": "completa difiere", "logits_distintos": "5/5", "detectado": True}},
+    "P3": {"pasa": True, "iguales_bit_a_bit": "20/20",
+           "control": {"items_sobre_tolerancia": 20, "n": 20, "logits_distintos": "20/20", "detectado": True}},
+    "P4": {"pasa": True, "iguales_bit_a_bit": "10/10", "repetible": True, "tokens_en_memoria": 4391,
+           "control": {"descripcion": "k = 1 difiere", "logits_distintos": "5/5", "detectado": True}},
+}
+
+
+@pytest.fixture
+def raiz_e0(raiz):
+    n = 20
+    for p in ("d1", "d2"):
+        escribir(raiz, "E0", p, "T1", [1] * 15 + [0] * 5, tokens=70, lat=3100)
+        # E0 en T2: dice «sí» siempre salvo en los 4 primeros enunciados nunca guardados
+        sis = [True] * n
+        sis[1], sis[3], sis[5], sis[7] = False, False, False, False
+        escribir(raiz, "E0", p, "T2", [1] * n, sis=sis, tokens=70, lat=3100)
+    recup = {f"{p}:T1:{i}": [] for p in ("d1", "d2") for i in range(20)}
+    (raiz / "resultados" / "desarrollo" / f"C__{CONF}" / "recuperadas.json").write_text(json.dumps(recup))
+    (raiz / "resultados" / "verificacion").mkdir(parents=True)
+    (raiz / "resultados" / "verificacion" / "p1_p4_reales.json").write_text(json.dumps(P1P4))
+    return raiz
+
+
+def test_tabla_e0_incluye_e0_por_examen_y_persona_con_ic(raiz_e0):
+    t = informe.tabla_e0(raiz_e0, PLANT, CONF)
+    e = t["e0"]["T1"]
+    assert e["n"] == 40 and e["acierto"] == pytest.approx(0.75) and e["ic"][0] < 0.75 < e["ic"][1]
+    assert set(e["por_persona"]) == {"d1", "d2"} and t["e0"]["T2"]["n"] == 40
+
+
+def test_tabla_e0_da_e0_menos_c_y_e0_menos_d_pareados_en_t1_y_t2(raiz_e0):
+    t = informe.tabla_e0(raiz_e0, PLANT, CONF)
+    assert set(t["pareadas"]) == {"E0-C", "E0-D"}
+    ec = t["pareadas"]["E0-C"]["T1"]
+    assert ec["n"] == 40 and len(ec["ic"]) == 2 and ec["ic"][0] <= ec["puntos"] <= ec["ic"][1]
+    assert "T2" in t["pareadas"]["E0-D"]
+
+
+def test_tabla_e0_trae_p1_p4_con_sus_controles_y_la_tolerancia(raiz_e0):
+    t = informe.tabla_e0(raiz_e0, PLANT, CONF)
+    assert t["p1_p4"]["pasa"] is True and t["p1_p4"]["tolerancia"] == 0.05
+    md = informe.a_markdown_e0(t)
+    for texto in ("P1", "P2", "P3", "P4", "control", "hueco_corrido_en_1", "0.05"):
+        assert texto in md
+
+
+def test_tabla_e0_incluye_los_analisis_secundarios_de_a_a_d_y_e0(raiz_e0):
+    t = informe.tabla_e0(raiz_e0, PLANT, CONF)
+    a = t["analisis"]
+    assert set(a["t2"]) == {"A", "B", "C", "D", "E0"} and set(a["fuga"]) == {"B", "C", "D", "E0"}
+    assert a["premisa_c"]["pct_trajo"] == 0.0
+    assert a["t2"]["E0"]["si_no_guardada"] < a["t2"]["E0"]["si_guardada"]
+    md = informe.a_markdown_e0(t)
+    assert "AUC" in md and "fuga" in md.lower() and "letra" in md.lower() and "recuperadas" in md.lower()

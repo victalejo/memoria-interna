@@ -97,3 +97,23 @@ def test_tope_de_tandas_por_bloque_evita_bucles():
     f = Falso([(0, {"completo": False, "nuevos": 1})] * 10)
     r = correr(f, max_tandas_por_bloque=3)
     assert not r.exito and "tope de tandas" in r.motivo
+
+
+def test_una_verificacion_que_falla_detiene_la_cadena_antes_de_las_tandas():
+    et = [cadena.Etapa("verificar", "p1-p4"), cadena.Etapa("tanda", "e0")]
+    f = Falso([(1, {})])
+    r = cadena.correr(et, f)
+    assert not r.exito and "verificar p1-p4" in r.motivo and len(f.llamadas) == 1
+
+
+def test_una_verificacion_que_pasa_deja_seguir_a_las_tandas():
+    et = [cadena.Etapa("verificar", "p1-p4"), cadena.Etapa("tanda", "e0"), cadena.Etapa("revision", "x")]
+    f = Falso([(0, {}), (0, {"completo": True})])
+    r = cadena.correr(et, f)
+    assert r.exito and [l[0] for l in f.llamadas] == ["verificar", "tanda"]
+
+
+def test_la_cadena_de_p1_p4_y_e0_esta_definida_y_termina_en_un_punto_de_revision():
+    et = cadena.ETAPAS["desarrollo-P1P4-E0"]
+    assert [e.tipo for e in et] == ["verificar", "tanda", "tabla", "revision"]
+    assert et[0].nombre == "p1-p4" and et[1].nombre == "e0" and et[2].nombre == "E0"

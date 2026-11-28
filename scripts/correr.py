@@ -130,7 +130,21 @@ def seleccionar(que: str) -> int:
     return 0
 
 
+def tabla_e0() -> int:
+    cfg = leer_config()
+    t = informe.tabla_e0(RAIZ, cfg["plantilla"], cfg["c"])
+    destino = carpeta("desarrollo")
+    (destino / "tabla_P1-P4_E0.json").write_text(json.dumps(t, indent=1, default=list))
+    (destino / "tabla_P1-P4_E0.md").write_text(informe.a_markdown_e0(t))
+    (destino / "PUNTO_DE_REVISION_P1-P4_E0.txt").write_text(
+        "La cadena terminó. Revisar resultados/desarrollo/tabla_P1-P4_E0.md antes de seguir con el ajuste de E.\n")
+    print((destino / "tabla_P1-P4_E0.md").read_text())
+    return 0
+
+
 def tabla(que: str) -> int:
+    if que == "E0":
+        return tabla_e0()
     cfg = leer_config()
     t = informe.tabla_desarrollo(RAIZ, cfg["plantilla"], cfg["c"], informe.reglas_de_seleccion(RAIZ))
     destino = carpeta("desarrollo")
@@ -142,9 +156,23 @@ def tabla(que: str) -> int:
     return 0
 
 
+def recuperadas() -> int:
+    """Recalcula las notas que C trajo en T1 (A–D no las guardaba). No carga Gemma."""
+    from memoria_interna import modelos
+    from memoria_interna.bloques import ConfigC
+    from memoria_interna.ejecucion import Ejecutor, calcular_recuperadas, guardar_recuperadas
+
+    cfg = leer_config()
+    c = ConfigC.desde_nombre(cfg["c"])
+    ej = Ejecutor(None, None, RAIZ)
+    out = calcular_recuperadas(RAIZ, cfg["plantilla"], c.n, ej.codificador(c))
+    print("guardado en", guardar_recuperadas(RAIZ, c.nombre, out), "-", len(out), "preguntas")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar"])
+    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas"])
     ap.add_argument("nombre", nargs="?")
     ap.add_argument("--conjunto", default="desarrollo")
     ap.add_argument("--max-minutos", type=float, default=28.0)
@@ -156,6 +184,12 @@ def main() -> int:
             return seleccionar(a.nombre)
         if a.orden == "tabla":
             return tabla(a.nombre)
+        if a.orden == "p1-p4":
+            from memoria_interna.verificacion import p1_p4_reales
+
+            return p1_p4_reales(RAIZ)
+        if a.orden == "recuperadas":
+            return recuperadas()
         from humo_validar import validar  # noqa: PLC0415
 
         return validar()

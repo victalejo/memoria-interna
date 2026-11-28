@@ -90,3 +90,10 @@ def test_c_empate_tambien_en_t2_desempata_menor_n_luego_small_luego_sin_prefijo(
     assert seleccion.elegir_c(t1, t2)[0] == "small-n5-sinpref"
     t1 = {nombre: mismo for nombre in ("base-n3-sinpref", "small-n3-pref", "small-n10-sinpref")}
     assert seleccion.elegir_c(t1, {n: mismo for n in t1})[0] == "small-n3-pref"
+
+
+def test_bloque_e0_son_4_trabajos_e0_por_persona_y_examen_con_la_plantilla_elegida():
+    ts = bloques.trabajos("e0", {"plantilla": "asistente-a"})
+    assert len(ts) == 4 and {t.brazo for t in ts} == {"E0"} and {t.persona for t in ts} == {"d1", "d2"}
+    assert {t.examen for t in ts} == {"T1", "T2"} and {t.plantilla for t in ts} == {"asistente-a"}
+    assert all(t.config_c is None for t in ts)

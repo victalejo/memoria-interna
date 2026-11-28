@@ -60,6 +60,8 @@ def correr_tanda(
                 base |= {"elegido": r.indice, "acierto": r.indice == item.correcta,
                          "logprobs": list(r.logprobs), "tokens_prompt": r.tokens_prompt,
                          "tokens_procesados": r.tokens_procesados, "latencia_ms": r.latencia_ms}
+                if r.recuperadas is not None:
+                    base |= {"recuperadas": list(r.recuperadas)}
                 if r.posicion_nota is not None:
                     base |= {"posicion_nota": r.posicion_nota, "nota_en_ventana": r.nota_en_ventana}
             f.write(json.dumps(base) + "\n")
