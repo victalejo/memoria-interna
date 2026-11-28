@@ -1,0 +1,45 @@
+{
+ "n_comparados": 800,
+ "max_dif_logprob": 3.0277463340944166e-05,
+ "fallos": [],
+ "cambios_bajo_margen": [],
+ "solo_cpu": 0,
+ "solo_gpu": 0,
+ "sin_referencia": [],
+ "por_brazo": {
+  "C__base-n10-sinpref": {
+   "n_comparados": 800,
+   "max_dif_logprob": 3.0277463340944166e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true,
+   "n": 800,
+   "exactamente_cero": 68,
+   "fraccion_cero": 0.085,
+   "mediana": 5.717790114267984e-06,
+   "p95": 1.71507079169686e-05,
+   "maximo": 3.0277463340944166e-05
+  }
+ },
+ "registros_gpu_incompletos": 0,
+ "misma_configuracion": 0,
+ "dif": {
+  "n": 800,
+  "exactamente_cero": 68,
+  "fraccion_cero": 0.085,
+  "mediana": 5.717790114267984e-06,
+  "p95": 1.71507079169686e-05,
+  "maximo": 3.0277463340944166e-05
+ },
+ "sospecha_mismo_origen": false,
+ "pasa": true,
+ "hora_utc": "2026-11-28T18:49:54Z",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "plantilla": {
+  "gpu": "asistente-a",
+  "cpu": "asistente-a"
+ },
+ "c": {
+  "gpu": "base-n10-sinpref",
+  "cpu": "base-n10-sinpref"
+ },
+ "cambio": false
+}

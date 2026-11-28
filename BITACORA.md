@@ -442,3 +442,27 @@ Solo en **desarrollo** (d1 y d2), solo T1, plantilla elegida. **Sin efecto en el
 - **Qué debe cumplirse:** con **1 nota** debe coincidir con B (es P1): misma opción donde el margen de B supere 0,05 y diferencia de log-probabilidad ≤ 0,05 en los 400 ítems. Con **200 notas** debe dar, bit a bit, lo mismo que E0 en T1 ya calculado (comprobación del mecanismo de subconjuntos).
 - **Qué se reporta:** acierto de T1 por número de notas (n, IC 95 % por bootstrap dentro de cada persona, por persona), la letra elegida por n (sesgo de letra), el acierto de B y de A en los mismos ítems como referencia, y la diferencia con B con 1 nota. **La lectura** es descriptiva: si el mecanismo **se rompe con pocas notas** o **se degrada poco a poco**, y si hay un fallo que **solo aparezca con varias notas**. No se infiere causa.
 - **Cadena:** `gpu-diagnostico-E0` (tanda de `diag_e0` → tabla → punto de revisión), después de las cadenas de A–D y de P1–P4 + E0 y antes de entregar el punto de revisión 2 a Victor.
+
+## 2026-11-28 — desarrollo A–D oficial en GPU (punto de revisión 1) y puerta de regresión (b)
+
+**Plataforma:** Colab, **NVIDIA L4** (23,7 GB, capacidad 8.9), `torch 2.15.0+cu132` (CUDA 13.2), float32 con TF32 apagado, cálculo determinista; versiones del `uv.lock` salvo torch con CUDA (`resultados/colab-freeze.txt`). Commit del código: `c6ecd89`. Cadena `gpu-desarrollo-A-D`, **2026-11-28 18:19:16 → 18:49:49 UTC** (30 min de reloj, unas 11.600 pasadas), pico de VRAM 10,62 GB, pico de memoria anónima del anfitrión 1,15 GB.
+
+**Corrida 0 (no oficial) y corrida oficial.** La primera corrida completa de A–D en GPU (`resultados/gpu-corrida-0/`, 17:50 → 18:15 UTC) no guardaba la hora de cálculo; se conservó apartada y se repitió entera con el código que sí la guarda (`resultados/desarrollo/`). **Repetición contra la corrida 0: 11.600 de 11.600 ítems idénticos bit a bit** (elegido y todas las log-probabilidades), en procesos distintos. Es más evidencia de repetibilidad de la GPU, a escala.
+
+**Puerta de regresión (b), A–D contra el piloto de CPU — PASA en los cinco bloques** (código con las comprobaciones nuevas):
+
+| Bloque | Ítems | Fallos (margen CPU > 0,05) | Cambios de opción con margen ≤ 0,05 | Exactamente 0 | Mediana | p95 | Máximo |
+|---|---|---|---|---|---|---|---|
+| plantilla (A, B en T1; 4 plantillas) | 3.200 | 0 | 0 | 1 (0,03 %) | 9,5e-6 | 3,1e-5 | 1,55e-4 |
+| A y B en T2 | 1.600 | 0 | 0 | 123 (7,69 %) | 5,7e-6 | 2,2e-5 | 5,6e-5 |
+| D | 1.200 | 0 | 0 | 16 (1,33 %) | 1,3e-5 | 3,6e-5 | 7,4e-5 |
+| C, 12 configuraciones en T1 | 4.800 | 0 | 0 | 1 (0,02 %) | 9,5e-6 | 2,9e-5 | 1,07e-4 |
+| C elegida en T2 | 800 | 0 | 0 | 68 (8,50 %) | 5,7e-6 | 1,7e-5 | 3,0e-5 |
+
+Total 11.600 comparaciones. La diferencia entre CPU y GPU es pequeña pero no cero (los ceros de T2 vienen de log-probabilidades saturadas), sin sospecha de comparar el piloto consigo mismo, **todos los registros llevan el modelo de GPU y la hora** (11.600 de 11.600) y ninguno comparte configuración con la CPU. **Las selecciones se rederivaron en GPU con las mismas reglas y no cambiaron:** plantilla `asistente-a`, C `base-n10-sinpref`. La tabla `resultados/desarrollo/tabla_A-D.md` coincide con la del piloto de CPU **en todas sus cifras de acierto, IC, tasas de «sí», diferencias pareadas, configuraciones de C y D por ventana**; solo cambian las latencias (GPU 0,07–0,23 s por pasada, frente a 2,2–6,1 s en CPU).
+
+**Unidades:** saldo inicial 240,00 → **235,66 al cerrar este bloque; llevo gastadas 4,34** (incluye la sonda, la puerta (a), 40 minutos de subida de pesos, la corrida 0 y la oficial).
+
+**Incidentes operativos de esta parte** (todos corregidos, ninguno afectó a datos oficiales): (1) una primera cadena en GPU arrancó sobre archivos del piloto de CPU que habían quedado en la VM y los dio por hechos; se detuvo en segundos, no se copió nada al Mac, y desde entonces una tanda no da por hecho un archivo de otra configuración y `enviar` no manda resultados oficiales; (2) el vigilante se colgó dos veces por llamadas de Colab que no volvían; ahora cada llamada tiene límite de tiempo con `kill -9` de respaldo.
+
+**Pendiente (no se hizo):** P1–P4 reales y E0 en GPU (cadena `gpu-desarrollo-P1P4-E0`), luego el diagnóstico secundario de E0 (`gpu-diagnostico-E0`). Se paró en el punto de revisión 1 y la sesión de Colab se detiene para no gastar unidades mientras Victor revisa; la sesión siguiente exige volver a subir los pesos (~40 min).
