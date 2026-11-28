@@ -74,6 +74,8 @@ def correr_tanda(
                 base |= {"elegido": r.indice, "acierto": r.indice == item.correcta,
                          "logprobs": list(r.logprobs), "tokens_prompt": r.tokens_prompt,
                          "tokens_procesados": r.tokens_procesados, "latencia_ms": r.latencia_ms}
+                if r.memoria_notas is not None:
+                    base |= {"memoria_notas": r.memoria_notas}
                 if gpu:
                     base["gpu"] = gpu
                 if r.recuperadas is not None:

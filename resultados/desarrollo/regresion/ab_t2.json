@@ -1,0 +1,26 @@
+{
+ "n_comparados": 1600,
+ "max_dif_logprob": 5.586267121682198e-05,
+ "fallos": [],
+ "cambios_bajo_margen": [],
+ "solo_cpu": 0,
+ "solo_gpu": 0,
+ "sin_referencia": [],
+ "por_brazo": {
+  "A": {
+   "n_comparados": 800,
+   "max_dif_logprob": 2.822001154001441e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "B": {
+   "n_comparados": 800,
+   "max_dif_logprob": 5.586267121682198e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  }
+ },
+ "pasa": true
+}

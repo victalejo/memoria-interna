@@ -19,7 +19,7 @@ from memoria_interna.buscador import Buscador
 from memoria_interna.examen import Item
 from memoria_interna.lectura import construir_almacen, logits_con_memoria
 
-BRAZOS = ("A", "B", "C", "D", "E0", "E")
+BRAZOS = ("A", "B", "C", "D", "E0", "E", "E0N")  # E0N: diagnóstico secundario de E0 (n notas en memoria)
 MARGEN_ASK = 400  # tokens que se reservan para la pregunta al decidir si D cabe
 
 
@@ -73,6 +73,7 @@ class Respuesta:
     tokens_procesados: int  # tokens que realmente pasan por el modelo en esta pregunta
     latencia_ms: float
     recuperadas: tuple[str, ...] | None = None  # solo C: ids de las notas que trajo, la más parecida primero
+    memoria_notas: int | None = None  # solo E0N: cuántas notas había en la memoria de esta pregunta
     posicion_nota: int | None = None  # solo D: primer token de la nota del ítem dentro del prefijo
     nota_en_ventana: bool | None = None  # solo D: ¿la ve entera la última posición de la pregunta?
 
@@ -91,6 +92,7 @@ class Recursos:
     almacen: Almacen | None = None
     filtro: Filtro | None = None
     prefijo_d: PrefijoD | NoCabe | None = None
+    n_memoria: int | None = None  # solo E0N: notas que se dejan en memoria (la correcta siempre incluida)
     trozo_prefijo: int = 512
     _memo_opciones: dict = field(default_factory=dict, compare=False, repr=False)
 
@@ -171,6 +173,17 @@ def preparar(
                     codificar_consulta, buscador, almacen, filtro, prefijo, trozo_prefijo)
 
 
+def notas_del_diagnostico(id_nota: str, ids: list[str], n: int, semilla: int, id_item: str) -> list[str]:
+    """Notas de la memoria del diagnóstico de E0: la correcta y `n − 1` más al azar con semilla.
+
+    El orden al azar depende solo de la semilla y del ítem, así que los conjuntos son anidados: las de n = 10 son
+    las primeras de las de n = 50. Con `n` mayor que las notas disponibles se devuelven todas.
+    """
+    otras = [i for i in ids if i != id_nota]
+    random.Random(f"{semilla}:{id_item}:E0N").shuffle(otras)
+    return [id_nota] + otras[: max(n - 1, 0)]
+
+
 def _recuperadas(item: Item, rec: Recursos) -> tuple[str, ...]:
     return rec.buscador.buscar(rec.consulta([item.texto])[0], rec.n_notas_c)
 
@@ -212,14 +225,22 @@ def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int,
                 extra = {"posicion_nota": inicio,
                          "nota_en_ventana": inicio >= ultima - m.config.sliding_window + 1}
             return logits, pref.n_tokens + len(p.ids_ask), len(p.ids_ask), extra
-        filtro = None
+        filtro, almacen, extra = None, rec.almacen, {}
         if brazo == "E":
             if rec.filtro is None:
                 raise ValueError("el brazo E necesita un filtro configurado")
             filtro = rec.filtro
-        logits = logits_con_memoria(m, p.ids_pre, p.ids_ask, rec.almacen, filtro, solo_ultimo=True)[-1]
+        if brazo == "E0N":
+            todas = [x.id for x in almacen.notas]
+            if item.id_nota not in todas:
+                raise ValueError(f"E0N necesita la nota correcta del ítem {item.id} en la memoria")
+            if rec.n_memoria < len(todas):
+                conservar = set(notas_del_diagnostico(item.id_nota, todas, rec.n_memoria, rec.semilla, item.id))
+                almacen = almacen.sin_notas(set(todas) - conservar)
+            extra = {"memoria_notas": len(almacen.notas)}
+        logits = logits_con_memoria(m, p.ids_pre, p.ids_ask, almacen, filtro, solo_ultimo=True)[-1]
         n = len(p.ids_pre) + len(p.ids_ask)
-        return logits, n, n, {}
+        return logits, n, n, extra
 
 
 def logits_ultimo(brazo: str, item: Item, rec: Recursos) -> torch.Tensor:

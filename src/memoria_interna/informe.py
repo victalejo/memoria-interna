@@ -361,3 +361,73 @@ def a_markdown_e0(t: dict) -> str:
         L.append(f"| {b} | {c['n']} | {c['tokens_prompt_media']:.0f} | {proc} | {c['latencia_s_media']:.2f} / {c['latencia_s_mediana']:.2f} |")
     L += [""]
     return "\n".join(L) + "\n" + analisis.a_markdown(t["analisis"], "Análisis secundarios (A–D y E0; no deciden el veredicto)")
+
+
+NS_DIAGNOSTICO = (1, 10, 50, 200)
+LETRAS = ("A", "B", "C", "D")
+
+
+def _t1_diag(raiz: Path, brazo: str, plantilla: str, n: int | None = None) -> list[dict]:
+    out: list[dict] = []
+    for p in PERSONAS:
+        out += _leer(bloques.Trabajo(brazo, p, "T1", plantilla, n_notas=n), raiz)
+    return out
+
+
+def tabla_diagnostico_e0(raiz: Path, plantilla: str) -> dict:
+    """Diagnóstico secundario de E0 (declarado el 2026-11-28): T1 con 1, 10, 50 y 200 notas en memoria, la correcta
+    siempre incluida. Solo desarrollo; no decide el veredicto ni la selección de E."""
+    por_n = {n: _t1_diag(raiz, "E0N", plantilla, n) for n in NS_DIAGNOSTICO}
+    refs = {b: _t1_diag(raiz, b, plantilla) for b in ("A", "B", "E0")}
+    ids = [r["item_id"] for r in refs["A"]]
+    for nombre, regs in list(por_n.items()) + list(refs.items()):
+        if [r["item_id"] for r in regs] != ids:
+            raise ValueError(f"{nombre}: no tiene los mismos ítems que A en T1")
+    t: dict = {"maquina": _maquina({**{f"n{n}": r for n, r in por_n.items()}, **refs}), "plantilla": plantilla}
+    t["por_n"] = []
+    for n, regs in por_n.items():
+        cuenta = {LETRAS[k]: sum(1 for r in regs if r["elegido"] == k) for k in range(4)}
+        t["por_n"].append({"n_notas": n, "resumen": _resumen(regs), "letra_elegida": cuenta,
+                           "notas_en_memoria_media": float(np.mean([r.get("memoria_notas", 0) for r in regs]))})
+    t["referencias"] = {b: _resumen(regs) for b, regs in refs.items()}
+    uno, b = por_n[1], refs["B"]
+    con_margen = misma = dentro = 0
+    dif_max = 0.0
+    for r1, rb in zip(uno, b):
+        d = max(abs(x - y) for x, y in zip(r1["logprobs"], rb["logprobs"]))
+        dif_max = max(dif_max, d)
+        dentro += d <= 0.05
+        if round(sorted(rb["logprobs"], reverse=True)[0] - sorted(rb["logprobs"], reverse=True)[1], 9) > 0.05:
+            con_margen += 1
+            misma += r1["elegido"] == rb["elegido"]
+    t["n1_contra_b"] = {"items": len(uno), "items_con_margen": con_margen, "misma_opcion": misma,
+                        "dif_logprob_max": dif_max, "dentro_de_0_05": int(dentro)}
+    t["n200_contra_e0"] = {
+        "items": len(ids),
+        "identicos_bit_a_bit": sum(1 for r2, r0 in zip(por_n[200], refs["E0"])
+                                   if r2["logprobs"] == r0["logprobs"] and r2["elegido"] == r0["elegido"]),
+    }
+    return t
+
+
+def a_markdown_diagnostico(t: dict) -> str:
+    L = ["# Diagnóstico secundario de E0: notas en memoria (T1, desarrollo)", "",
+         f"Máquina: **{t['maquina']}**. Plantilla: `{t['plantilla']}`. E0 = memoria entera, **sin filtro**. En cada pregunta la "
+         "memoria incluye siempre la nota correcta; las demás, al azar con semilla y anidadas. Es descriptivo: **no decide el "
+         "veredicto ni la selección de E**. IC 95 % por bootstrap (10.000 remuestreos dentro de cada persona, semilla 0).", "",
+         "## Acierto por número de notas en memoria", "",
+         "| Notas | n | Acierto | IC 95 % | Por persona | letra elegida (A / B / C / D) |", "|---|---|---|---|---|---|"]
+    for r in t["por_n"]:
+        res, c = r["resumen"], r["letra_elegida"]
+        letras = " / ".join(f"{100 * c[l] / res['n']:.0f} %" for l in LETRAS)
+        etiqueta = "1 nota" if r["n_notas"] == 1 else f"{r['n_notas']} notas"
+        L.append(f"| {etiqueta} | {_celda(res)} | {letras} |")
+    L += ["", "Referencias en los mismos ítems: " + "; ".join(
+        f"{b} {_pct(v['acierto'])} (IC [{_pct(v['ic'][0])}, {_pct(v['ic'][1])}])" for b, v in t["referencias"].items()) + ".", ""]
+    u = t["n1_contra_b"]
+    L += ["## Comprobaciones del mecanismo", "",
+          f"- **1 nota contra B** (es P1): misma opción en {u['misma_opcion']} de {u['items_con_margen']} ítems con margen de B > 0,05; "
+          f"diferencia máxima de log-probabilidad {u['dif_logprob_max']:.3g}; {u['dentro_de_0_05']} de {u['items']} ítems dentro de 0,05.",
+          f"- **200 notas contra E0 de T1**: idénticos bit a bit en {t['n200_contra_e0']['identicos_bit_a_bit']} de {t['n200_contra_e0']['items']} ítems "
+          "(comprueba que el mecanismo de subconjuntos no cambia nada con la memoria entera).", ""]
+    return "\n".join(L) + "\n"

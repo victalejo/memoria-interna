@@ -43,9 +43,12 @@ class Trabajo:
     plantilla: str
     config_c: ConfigC | None = None
     fase: str = "base"  # "base" | "borrado"
+    n_notas: int | None = None  # solo E0N: notas en memoria
 
     def ruta(self, raiz: Path, conjunto: str) -> Path:
         carpeta = self.brazo if self.config_c is None else f"{self.brazo}__{self.config_c.nombre}"
+        if self.n_notas is not None:
+            carpeta = f"{self.brazo}__n{self.n_notas}"
         sufijo = "" if self.fase == "base" else f"__{self.fase}"
         return raiz / "resultados" / conjunto / carpeta / f"{self.persona}__{self.examen}__{self.plantilla}{sufijo}.jsonl"
 
@@ -61,6 +64,8 @@ def trabajos(bloque: str, config: dict) -> list[Trabajo]:
         return [Trabajo("D", p, e, plantilla) for p in dev for e in ("T1", "T2")]
     if bloque == "e0":
         return [Trabajo("E0", p, e, plantilla) for p in dev for e in ("T1", "T2")]
+    if bloque == "diag_e0":  # diagnóstico secundario declarado el 2026-11-28; no decide nada
+        return [Trabajo("E0N", p, "T1", plantilla, n_notas=n) for n in (1, 10, 50, 200) for p in dev]
     if bloque == "c_t1":
         return [Trabajo("C", p, "T1", plantilla, c) for c in configs_c() for p in dev]
     if bloque == "c_t2":
@@ -77,6 +82,7 @@ def config_hash(trabajo: Trabajo, conjunto: str, commit: str, plataforma: dict |
 
     datos = {
         "brazo": trabajo.brazo, "c": trabajo.config_c.nombre if trabajo.config_c else None,
+        "n_notas": trabajo.n_notas,
         "plantilla": trabajo.plantilla, "conjunto": conjunto, "modelo": modelos.GEMMA,
         "revision": modelos.GEMMA_REV, "dtype": "float32", "hilos": HILOS, "semilla": personas.SEMILLA,
         "torch": torch.__version__,

@@ -52,6 +52,10 @@ ETAPAS = {
         Etapa("verificar", "p1-p4"), Etapa("tanda", "e0"), Etapa("regresion", "e0"), Etapa("tabla", "E0"),
         Etapa("revision", "P1-P4 reales y E0 en desarrollo (GPU)"),
     ],
+    "gpu-diagnostico-E0": [  # secundario: después de pasar la puerta de regresión; no decide nada
+        Etapa("tanda", "diag_e0"), Etapa("tabla", "DIAG"),
+        Etapa("revision", "diagnóstico secundario de E0 (GPU)"),
+    ],
     "desarrollo-A-D": [
         Etapa("tanda", "plantilla"), Etapa("seleccionar", "plantilla"),
         Etapa("tanda", "ab_t2"), Etapa("tanda", "d"),

@@ -155,7 +155,22 @@ def tabla_e0() -> int:
     return 0
 
 
+def tabla_diag() -> int:
+    cfg = leer_config()
+    t = informe.tabla_diagnostico_e0(RAIZ, cfg["plantilla"])
+    destino = carpeta("desarrollo")
+    t |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion()}
+    (destino / "tabla_diagnostico_E0.json").write_text(json.dumps(t, indent=1, default=list))
+    (destino / "tabla_diagnostico_E0.md").write_text(informe.a_markdown_diagnostico(t))
+    (destino / "PUNTO_DE_REVISION_diagnostico_E0.txt").write_text(
+        "La cadena terminó. Revisar resultados/desarrollo/tabla_diagnostico_E0.md (secundario; no decide nada).\n")
+    print((destino / "tabla_diagnostico_E0.md").read_text())
+    return 0
+
+
 def tabla(que: str) -> int:
+    if que == "DIAG":
+        return tabla_diag()
     if que == "E0":
         return tabla_e0()
     cfg = leer_config()

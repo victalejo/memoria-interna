@@ -1,0 +1,19 @@
+{
+ "n_comparados": 1200,
+ "max_dif_logprob": 7.381134213524376e-05,
+ "fallos": [],
+ "cambios_bajo_margen": [],
+ "solo_cpu": 0,
+ "solo_gpu": 0,
+ "sin_referencia": [],
+ "por_brazo": {
+  "D": {
+   "n_comparados": 1200,
+   "max_dif_logprob": 7.381134213524376e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  }
+ },
+ "pasa": true
+}

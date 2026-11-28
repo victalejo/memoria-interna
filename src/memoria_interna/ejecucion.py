@@ -65,6 +65,7 @@ class Ejecutor:
     def __init__(self, modelo, tokenizador, raiz: Path) -> None:
         self.modelo, self.tok, self.raiz = modelo, tokenizador, raiz
         self._cache: dict = {}
+        self._almacenes: dict = {}  # memoria completa por (persona, plantilla), compartida por E0, E y E0N
         self._codificadores: dict = {}
 
     def codificador(self, c: ConfigC):
@@ -78,8 +79,10 @@ class Ejecutor:
         return self._codificadores[clave]
 
     def _liberar_pesados(self, persona: str) -> None:
-        for clave in [k for k in self._cache if k[0] in ("D", "E", "E0") and k[1] != persona]:
+        for clave in [k for k in self._cache if k[0] in ("D", "E", "E0", "E0N") and k[1] != persona]:
             del self._cache[clave]
+        for clave in [k for k in self._almacenes if k[1] != persona]:
+            del self._almacenes[clave]
         devolver_memoria()
 
     def almacen(self, persona: str, plantilla: str) -> Almacen:
@@ -95,12 +98,18 @@ class Ejecutor:
         devolver_memoria()
         return almacen
 
+    def _almacen_compartido(self, persona: str, plantilla: str):
+        clave = ("ALM", persona, plantilla)
+        if clave not in self._almacenes:
+            self._almacenes[clave] = self.almacen(persona, plantilla)
+        return self._almacenes[clave]
+
     def para(self, brazo: str, persona: str, plantilla: str, config_c: ConfigC | None = None,
-             filtro: Filtro | None = None, filtro_nombre: str = ""):
-        clave = (brazo, persona, plantilla, config_c.nombre if config_c else None, filtro_nombre)
+             filtro: Filtro | None = None, filtro_nombre: str = "", n: int | None = None):
+        clave = (brazo, persona, plantilla, config_c.nombre if config_c else None, filtro_nombre, n)
         if clave in self._cache:
             return self._cache[clave]
-        if brazo in ("D", "E0", "E"):
+        if brazo in ("D", "E0", "E", "E0N"):
             self._liberar_pesados(persona)
         us, pl = unidades_de(persona, self.raiz), plantilla_de(plantilla)
         comun = dict(semilla=personas.SEMILLA)
@@ -114,9 +123,9 @@ class Ejecutor:
             rec = brazos.preparar(self.modelo, self.tok, pl, us, brazos={"D"}, **comun)
         else:  # E0 / E
             base = brazos.preparar(self.modelo, self.tok, pl, us, brazos=set(), **comun)
-            rec = brazos.replace(base, almacen=self.almacen(persona, plantilla), filtro=filtro)
+            rec = brazos.replace(base, almacen=self._almacen_compartido(persona, plantilla), filtro=filtro, n_memoria=n)
         self._cache[clave] = rec
         return rec
 
     def recursos(self, t: Trabajo):
-        return self.para(t.brazo, t.persona, t.plantilla, t.config_c)
+        return self.para(t.brazo, t.persona, t.plantilla, t.config_c, n=t.n_notas)

@@ -1,0 +1,67 @@
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:47,  2.67it/s]Loading weights:  43%|████▎     | 124/288 [00:00<00:00, 337.23it/s]Loading weights:  67%|██████▋   | 194/288 [00:00<00:00, 348.03it/s]Loading weights:  86%|████████▋ | 249/288 [00:00<00:00, 351.82it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 315.62it/s]
+
+$ tanda plantilla
+bloque plantilla completo
+## Regresión CPU ↔ GPU: bloque `plantilla` — **PASA**
+
+Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
+
+- Ítems comparados: 3200; diferencia máxima de log-probabilidad: 0.000155.
+- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
+- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
+- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
+
+| Brazo | Ítems | Dif. máx. logp | Fallos | Cambios bajo margen |
+|---|---|---|---|---|
+| A | 1600 | 9.93e-05 | 0 | 0 |
+| B | 1600 | 0.000155 | 0 | 0 |
+
+
+$ regresion plantilla
+plantilla elegida: asistente-a
+
+$ seleccionar plantilla
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:58,  2.42it/s]Loading weights:  43%|████▎     | 124/288 [00:00<00:00, 307.99it/s]Loading weights:  66%|██████▌   | 189/288 [00:00<00:00, 328.12it/s]Loading weights:  84%|████████▎ | 241/288 [00:00<00:00, 324.12it/s]Loading weights:  99%|█████████▉| 285/288 [00:00<00:00, 333.17it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 289.40it/s]
+
+$ tanda ab_t2
+bloque ab_t2 completo
+## Regresión CPU ↔ GPU: bloque `ab_t2` — **PASA**
+
+Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
+
+- Ítems comparados: 1600; diferencia máxima de log-probabilidad: 5.59e-05.
+- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
+- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
+- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
+
+| Brazo | Ítems | Dif. máx. logp | Fallos | Cambios bajo margen |
+|---|---|---|---|---|
+| A | 800 | 2.82e-05 | 0 | 0 |
+| B | 800 | 5.59e-05 | 0 | 0 |
+
+
+$ regresion ab_t2
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:40,  2.86it/s]Loading weights:  36%|███▌      | 103/288 [00:00<00:00, 297.35it/s]Loading weights:  57%|█████▋    | 163/288 [00:00<00:00, 326.38it/s]Loading weights:  74%|███████▍  | 213/288 [00:00<00:00, 323.79it/s]Loading weights:  89%|████████▉ | 256/288 [00:00<00:00, 326.61it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 299.03it/s]
+
+$ tanda d
+bloque d completo
+## Regresión CPU ↔ GPU: bloque `d` — **PASA**
+
+Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
+
+- Ítems comparados: 1200; diferencia máxima de log-probabilidad: 7.38e-05.
+- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
+- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
+- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
+
+| Brazo | Ítems | Dif. máx. logp | Fallos | Cambios bajo margen |
+|---|---|---|---|---|
+| D | 1200 | 7.38e-05 | 0 | 0 |
+
+
+$ regresion d
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:51,  2.57it/s]Loading weights:  39%|███▉      | 113/288 [00:00<00:00, 300.61it/s]Loading weights:  62%|██████▏   | 178/288 [00:00<00:00, 330.34it/s]Loading weights:  80%|████████  | 231/288 [00:00<00:00, 340.96it/s]Loading weights:  96%|█████████▌| 277/288 [00:00<00:00, 345.11it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 301.54it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6349.16it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6384.17it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5338.41it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5269.59it/s]
