@@ -420,3 +420,25 @@ Sesión `memoria`, GPU **NVIDIA L4** (23 GB, capacidad 8.9), Colab, Python 3.13.
 
 ### Pesos de Gemma
 Se suben desde el Mac por `rsync` (sin ningún token) y se verifica el SHA-256 de cada blob en la VM (el nombre del blob es su SHA-256).
+
+## 2026-11-28 — declaraciones previas: enmienda de C2, comprobación CPU↔GPU y diagnóstico secundario de E0
+
+### Cronología de la enmienda de C2 (anotada tal cual)
+
+- **Enmienda:** «C2 se sigue decidiendo con exactitud, como está escrito; el informe debe decir que C está casi en el azar en T2 y que por eso C2 es fácil de cumplir» (junto a la AUC de T2 como análisis aparte). Quedó escrita en el commit **`5e1828d`, 2026-11-28 15:02:23 UTC** (sección «Análisis secundarios», punto (a)).
+- **Apertura de E0 del piloto de CPU:** el código de E0 y de la cadena se confirmó en `54b0f9e` a las 15:13:00; la cadena `desarrollo-P1P4-E0` se lanzó a las 15:14:19; P1–P4 reales terminaron a las 15:37:56 y E0 empezó justo después (su primer archivo, d1 T1, terminó de escribirse a las 15:58:07). **La enmienda quedó antes de abrir E0** (35 minutos antes del primer cálculo de E0).
+- **Lo que quedó después:** mi **nota de interpretación** «Entiendo por la enmienda de C2 lo declarado el 28 nov…» está en `c5a31ec`, **2026-11-28 16:40:47 UTC**, es decir, **después** de que E0 de d1 estuviera completo (16:26:25) y de que la cadena de E0 parara por la alerta de memoria (~16:36). Es una paráfrasis mía de la enmienda, no la enmienda; se anota tal cual. Victor no había contestado si «la enmienda de C2» era otra cosa.
+
+### Comprobación extra de la puerta de regresión (CPU ↔ GPU)
+
+La diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones) debe ser **pequeña pero no cero**. Se reporta en cada bloque cuántos ítems dan exactamente 0, la mediana, el p95 y el máximo. **Si casi todos dan 0 (más de la mitad, con al menos 50 ítems), se está comparando el piloto consigo mismo y la regresión falla** (la cadena para). También falla si algún registro de GPU no lleva el modelo de GPU y la hora de cálculo, o si un ítem tiene la misma configuración (`config`) en CPU y GPU. **Cada registro y cada JSON oficial lleva el dispositivo (modelo de GPU) y la hora de cálculo UTC** (`hora` en cada línea de resultados; `hora_utc` y `plataforma` en los estados, las verificaciones, las regresiones y las tablas).
+- Primera medida (cadena de GPU en marcha, bloques de plantilla, A/B en T2, D y parte de C; 8.314 ítems): exactamente 0 en 140 (1,68 %), mediana 9,5e-6, p95 3,0e-5, máximo 1,55e-4; 0 registros sin modelo de GPU; 0 coincidencias de `config` con la CPU. Esa primera corrida **no lleva `hora`** (el campo se añadió después, a pedido de Victor), así que **no es oficial**: se conserva como corrida 0 y se repite completa con el código que sí la guarda; que la repetición dé bit a bit lo mismo que la corrida 0 será una comprobación más de repetibilidad en GPU.
+
+### Diagnóstico secundario de E0 (declarado antes de implementarlo y de correrlo)
+
+Solo en **desarrollo** (d1 y d2), solo T1, plantilla elegida. **Sin efecto en el veredicto ni en la selección de E.** Se corre **después de pasar la puerta de regresión** (A–D y E0 en GPU).
+- **Qué:** E0 (memoria completa, **sin filtro**) con **1, 10, 50 y 200 notas** en memoria. En cada pregunta, la memoria incluye **siempre la nota correcta**; las demás se eligen **al azar con semilla** entre las otras notas de la persona (`Random(f"{semilla}:{id del ítem}:E0N")`), **anidadas** (las 9 de n = 10 son las primeras de las 49 de n = 50, que son las primeras de las 199 de n = 200). Con n = 200 es la memoria completa de siempre.
+- **Cómo:** las notas se codifican por separado, así que el K/V de un subconjunto sale de la memoria de 200 notas de la persona quitando el resto (`Almacen.sin_notas`, ya probada bit a bit en P2); no hace falta reconstruirla.
+- **Qué debe cumplirse:** con **1 nota** debe coincidir con B (es P1): misma opción donde el margen de B supere 0,05 y diferencia de log-probabilidad ≤ 0,05 en los 400 ítems. Con **200 notas** debe dar, bit a bit, lo mismo que E0 en T1 ya calculado (comprobación del mecanismo de subconjuntos).
+- **Qué se reporta:** acierto de T1 por número de notas (n, IC 95 % por bootstrap dentro de cada persona, por persona), la letra elegida por n (sesgo de letra), el acierto de B y de A en los mismos ítems como referencia, y la diferencia con B con 1 nota. **La lectura** es descriptiva: si el mecanismo **se rompe con pocas notas** o **se degrada poco a poco**, y si hay un fallo que **solo aparezca con varias notas**. No se infiere causa.
+- **Cadena:** `gpu-diagnostico-E0` (tanda de `diag_e0` → tabla → punto de revisión), después de las cadenas de A–D y de P1–P4 + E0 y antes de entregar el punto de revisión 2 a Victor.
