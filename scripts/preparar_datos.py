@@ -26,6 +26,9 @@ def main() -> None:
     config = RAIZ / "config" / "desarrollo.json"
     config.parent.mkdir(exist_ok=True)
     actual = json.loads(config.read_text()) if config.exists() else {}
+    if "hashes_personas" in actual:  # en otra máquina: el reparto debe salir idéntico bit a bit
+        personas.comparar_hashes(hashes, actual["hashes_personas"])
+        print("hashes idénticos a los guardados en config/desarrollo.json")
     actual |= {"prefeval_commit": prefeval.COMMIT, "semilla_reparto": personas.SEMILLA, "hashes_personas": hashes}
     config.write_text(json.dumps(actual, indent=2, sort_keys=True) + "\n")
     print("reparto válido y guardado")

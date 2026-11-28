@@ -124,3 +124,12 @@ def test_guardar_reparto_devuelve_hashes_estables(tmp_path, reparto):
 def test_cargar_persona_con_nombre_desconocido(tmp_path):
     with pytest.raises(ValueError):
         personas.cargar_persona("x9", tmp_path)
+
+
+def test_comparar_hashes_acepta_iguales_y_rechaza_cualquier_diferencia():
+    esperados = {"d1": "aa", "d2": "bb", "p1": "cc", "p2": "dd", "p3": "ee"}
+    personas.comparar_hashes(dict(esperados), esperados)
+    with pytest.raises(ValueError, match="d2"):
+        personas.comparar_hashes(esperados | {"d2": "xx"}, esperados)
+    with pytest.raises(ValueError, match="p3"):
+        personas.comparar_hashes({k: v for k, v in esperados.items() if k != "p3"}, esperados)

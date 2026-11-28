@@ -196,6 +196,13 @@ def guardar_reparto(reparto, raiz: Path) -> dict[str, str]:
     return hashes
 
 
+def comparar_hashes(nuevos: dict[str, str], esperados: dict[str, str]) -> None:
+    """Falla si el reparto regenerado no es idéntico, persona por persona, al guardado en la configuración."""
+    malos = [n for n in sorted(set(nuevos) | set(esperados)) if nuevos.get(n) != esperados.get(n)]
+    if malos:
+        raise ValueError(f"el reparto regenerado difiere del guardado en: {', '.join(malos)}")
+
+
 def cargar_persona(nombre: str, raiz: Path) -> tuple[Unidad, ...]:
     ruta = _ruta(raiz, nombre)
     if nombre in PRUEBA and not (raiz / "config" / "congelada.json").exists():

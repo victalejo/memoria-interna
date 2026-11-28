@@ -1,0 +1,127 @@
+# Generado de uv.lock (`uv export --frozen --no-hashes --no-emit-project`): mismas versiones fijadas.
+# Único cambio: torch 2.15.0 con CUDA (PyPI) en lugar de la compilación +cpu que usa el servidor.
+# Las versiones de los paquetes nvidia-* las resuelve pip para ese torch; se guardan con `pip freeze` en cada corrida.
+annotated-doc==0.0.7
+    # via typer
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0 ; sys_platform != 'emscripten'
+    # via httpx2
+click==8.5.1
+    # via huggingface-hub
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   pytest
+    #   tqdm
+    #   typer
+coverage==7.17.5
+    # via pytest-cov
+filelock==4.3.1
+    # via
+    #   huggingface-hub
+    #   torch
+fsspec==2026.9.0
+    # via
+    #   huggingface-hub
+    #   torch
+h11==0.16.0 ; sys_platform != 'emscripten'
+    # via httpcore2
+hf-xet==1.8.0 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+    # via huggingface-hub
+httpcore2==2.16.2 ; sys_platform != 'emscripten'
+    # via httpx2
+httpx2==2.16.2
+    # via huggingface-hub
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via httpx2
+huggingface-hub==2.5.0
+    # via
+    #   tokenizers
+    #   transformers
+idna==3.20
+    # via
+    #   anyio
+    #   httpx2
+iniconfig==2.3.1
+    # via pytest
+jinja2==3.1.6
+    # via torch
+markdown-it-py==4.3.0
+    # via rich
+markupsafe==3.0.4
+    # via jinja2
+mdurl==0.1.2
+    # via markdown-it-py
+mpmath==1.3.0
+    # via sympy
+networkx==3.7
+    # via torch
+numpy==2.5.5
+    # via
+    #   memoria-interna
+    #   transformers
+packaging==26.4
+    # via
+    #   huggingface-hub
+    #   pytest
+    #   transformers
+pluggy==1.7.0
+    # via
+    #   pytest
+    #   pytest-cov
+pydantic==2.14.4
+    # via typer
+pydantic-core==2.50.5
+    # via pydantic
+pygments==2.21.0
+    # via
+    #   pytest
+    #   rich
+pytest==9.2.0
+    # via pytest-cov
+pytest-cov==7.1.0
+pyyaml==6.0.4
+    # via
+    #   huggingface-hub
+    #   transformers
+regex==2026.11.25
+    # via transformers
+rich==15.0.0
+    # via typer
+safetensors==0.8.0
+    # via
+    #   memoria-interna
+    #   transformers
+setuptools==84.2.1
+    # via torch
+shellingham==1.5.4
+    # via typer
+sympy==1.14.0
+    # via torch
+tokenizers==0.23.3
+    # via transformers
+torch==2.15.0
+    # via memoria-interna
+    # via memoria-interna
+tqdm==4.70.1
+    # via
+    #   huggingface-hub
+    #   transformers
+transformers==5.24.1
+    # via memoria-interna
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   httpcore2
+    #   httpx2
+typer==0.29.3
+    # via transformers
+typing-extensions==4.16.0
+    # via
+    #   anyio
+    #   huggingface-hub
+    #   pydantic
+    #   pydantic-core
+    #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via pydantic
