@@ -1,0 +1,96 @@
+{
+ "n_comparados": 4800,
+ "max_dif_logprob": 0.00010701326895246055,
+ "fallos": [],
+ "cambios_bajo_margen": [],
+ "solo_cpu": 0,
+ "solo_gpu": 0,
+ "sin_referencia": [],
+ "por_brazo": {
+  "C__small-n3-pref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 0.00010701326895246055,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__small-n3-sinpref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 6.921954355565418e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__small-n5-pref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 5.891506357902365e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__small-n5-sinpref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 9.807923176441413e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__small-n10-pref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 7.940288752461555e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__small-n10-sinpref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 9.506181163176919e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__base-n3-pref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 5.499437296307974e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__base-n3-sinpref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 5.499437296307974e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__base-n5-pref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 7.531133231175602e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__base-n5-sinpref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 7.16236581270735e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__base-n10-pref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 5.4461547457584913e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  },
+  "C__base-n10-sinpref": {
+   "n_comparados": 400,
+   "max_dif_logprob": 7.789048941519994e-05,
+   "fallos": 0,
+   "cambios_bajo_margen": 0,
+   "pasa": true
+  }
+ },
+ "pasa": true
+}

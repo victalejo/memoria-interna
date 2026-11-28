@@ -1,0 +1,862 @@
+{
+ "maquina": "Colab (NVIDIA L4, float32)",
+ "plantilla": "asistente-a",
+ "config_c": "base-n10-sinpref",
+ "reglas": [
+  {
+   "que": "plantilla",
+   "regla": "Gana la plantilla con mayor exactitud de B en T1 de desarrollo (d1 + d2, 400 \u00edtems). Empate: la primera de las cuatro candidatas.",
+   "commits": [
+    {
+     "donde": "plan",
+     "hash": "20dfb97",
+     "fecha": "2026-11-27T14:31:29-05:00"
+    },
+    {
+     "donde": "c\u00f3digo (seleccion.py)",
+     "hash": "4e304bd",
+     "fecha": "2026-11-27T23:37:38+00:00"
+    },
+    {
+     "donde": "bit\u00e1cora",
+     "hash": "949cf15",
+     "fecha": "2026-11-27T23:57:21+00:00"
+    }
+   ]
+  },
+  {
+   "que": "C",
+   "regla": "Gana la configuraci\u00f3n de C (de las 12) con mayor exactitud en T1 de desarrollo (d1 + d2, 400 \u00edtems). Empate exacto: se corre T2 de las empatadas y gana la mayor. Empate otra vez: menor n, luego bge-small antes que bge-base, luego sin prefijo de consulta.",
+   "commits": [
+    {
+     "donde": "plan",
+     "hash": "20dfb97",
+     "fecha": "2026-11-27T14:31:29-05:00"
+    },
+    {
+     "donde": "c\u00f3digo (seleccion.py)",
+     "hash": "4e304bd",
+     "fecha": "2026-11-27T23:37:38+00:00"
+    },
+    {
+     "donde": "bit\u00e1cora",
+     "hash": "949cf15",
+     "fecha": "2026-11-27T23:57:21+00:00"
+    }
+   ]
+  },
+  {
+   "que": "E",
+   "regla": "B\u00fasqueda por etapas, como m\u00e1ximo 13 configuraciones m\u00e1s E0, todas sobre la misma memoria guardada:\n1. `k` en {4, 8, 16, 32} con puntaje nativo, sin umbral, todas las capas.\n2. Con el mejor `k`: nativo con umbral en {\u03bc, \u03bc + \u03c3} (media y desviaci\u00f3n del puntaje de memoria medidas en 20 preguntas de `d1`); coseno con umbral en {ninguno, 0,25, 0,5}.\n3. Con lo mejor: capas en {0\u201312, 13\u201325, 9\u201317}.\nLas etapas se deciden con T1 de desarrollo. T2 se corre para las 3 mejores y para E0.\nRegla de selecci\u00f3n, fija desde ahora: entre las que tienen T2 de desarrollo no m\u00e1s de 5 puntos por debajo de C, la de mayor T1. Si ninguna lo cumple, la de mayor T1. Empate dentro de 0,5 puntos: menor `k`, luego menos capas. E0 compite como candidata.",
+   "commits": [
+    {
+     "donde": "plan",
+     "hash": "20dfb97",
+     "fecha": "2026-11-27T14:31:29-05:00"
+    }
+   ]
+  }
+ ],
+ "plantillas": [
+  {
+   "nombre": "sin-encabezado-a",
+   "elegida": false,
+   "A": {
+    "n": 400,
+    "acierto": 0.405,
+    "ic": [
+     0.3575,
+     0.4525
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.43
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.38
+     }
+    }
+   },
+   "B": {
+    "n": 400,
+    "acierto": 0.86,
+    "ic": [
+     0.825,
+     0.8925
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.85
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.87
+     }
+    }
+   }
+  },
+  {
+   "nombre": "sin-encabezado-b",
+   "elegida": false,
+   "A": {
+    "n": 400,
+    "acierto": 0.27,
+    "ic": [
+     0.2275,
+     0.3125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.26
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.28
+     }
+    }
+   },
+   "B": {
+    "n": 400,
+    "acierto": 0.7975,
+    "ic": [
+     0.7575,
+     0.835
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.805
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.79
+     }
+    }
+   }
+  },
+  {
+   "nombre": "asistente-a",
+   "elegida": true,
+   "A": {
+    "n": 400,
+    "acierto": 0.395,
+    "ic": [
+     0.3475,
+     0.4425
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.41
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.38
+     }
+    }
+   },
+   "B": {
+    "n": 400,
+    "acierto": 0.8825,
+    "ic": [
+     0.85,
+     0.9125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.87
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.895
+     }
+    }
+   }
+  },
+  {
+   "nombre": "asistente-b",
+   "elegida": false,
+   "A": {
+    "n": 400,
+    "acierto": 0.305,
+    "ic": [
+     0.26,
+     0.35
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.29
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.32
+     }
+    }
+   },
+   "B": {
+    "n": 400,
+    "acierto": 0.855,
+    "ic": [
+     0.82,
+     0.8875
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.86
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.85
+     }
+    }
+   }
+  }
+ ],
+ "por_brazo": {
+  "A": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.395,
+    "ic": [
+     0.3475,
+     0.4425
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.41
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.38
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.5,
+    "ic": [
+     0.465,
+     0.53375
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.4975
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5025
+     }
+    }
+   }
+  },
+  "B": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.8825,
+    "ic": [
+     0.85,
+     0.9125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.87
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.895
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.84875,
+    "ic": [
+     0.82375,
+     0.8725
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.8475
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.85
+     }
+    }
+   }
+  },
+  "C": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.73,
+    "ic": [
+     0.685,
+     0.7725
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.695
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.765
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.535,
+    "ic": [
+     0.50125,
+     0.56875
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5325
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5375
+     }
+    }
+   }
+  },
+  "D": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.5175,
+    "ic": [
+     0.4675,
+     0.5675
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.53
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.505
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.5,
+    "ic": [
+     0.465,
+     0.53375
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5
+     }
+    }
+   }
+  }
+ },
+ "azar": {
+  "T1": {
+   "azar": 0.25,
+   "acierto_A": 0.395,
+   "ic": [
+    0.3475,
+    0.4425
+   ],
+   "n": 400,
+   "ic_incluye_el_azar": false
+  },
+  "T2": {
+   "azar": 0.5,
+   "acierto_A": 0.5,
+   "ic": [
+    0.465,
+    0.53375
+   ],
+   "n": 800,
+   "ic_incluye_el_azar": true
+  }
+ },
+ "tasa_si_t2": {
+  "A": {
+   "total": 0.9975,
+   "si_cuando_guardada": 0.9975,
+   "si_cuando_no_guardada": 0.9975
+  },
+  "B": {
+   "total": 0.65125,
+   "si_cuando_guardada": 1.0,
+   "si_cuando_no_guardada": 0.3025
+  },
+  "C": {
+   "total": 0.965,
+   "si_cuando_guardada": 1.0,
+   "si_cuando_no_guardada": 0.93
+  },
+  "D": {
+   "total": 1.0,
+   "si_cuando_guardada": 1.0,
+   "si_cuando_no_guardada": 1.0
+  }
+ },
+ "pareadas": {
+  "B-A": {
+   "T1": {
+    "puntos": 48.75,
+    "ic": [
+     43.75,
+     53.5
+    ],
+    "n": 400
+   },
+   "T2": {
+    "puntos": 34.875,
+    "ic": [
+     31.624999999999996,
+     38.25
+    ],
+    "n": 800
+   }
+  },
+  "B-C": {
+   "T1": {
+    "puntos": 15.25,
+    "ic": [
+     11.0,
+     19.75
+    ],
+    "n": 400
+   },
+   "T2": {
+    "puntos": 31.374999999999996,
+    "ic": [
+     28.125,
+     34.75
+    ],
+    "n": 800
+   }
+  }
+ },
+ "configuraciones_c": [
+  {
+   "nombre": "small-n3-pref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.68,
+    "ic": [
+     0.6349375,
+     0.725
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.68
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.68
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "small-n3-sinpref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7,
+    "ic": [
+     0.655,
+     0.7425
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.685
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.715
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "small-n5-pref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7075,
+    "ic": [
+     0.6625,
+     0.7525
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.69
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.725
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "small-n5-sinpref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7125,
+    "ic": [
+     0.6675,
+     0.7575
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.715
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.71
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "small-n10-pref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7075,
+    "ic": [
+     0.6625,
+     0.7525
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.705
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.71
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "small-n10-sinpref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7275,
+    "ic": [
+     0.6825,
+     0.77
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.725
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.73
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "base-n3-pref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7125,
+    "ic": [
+     0.6675,
+     0.7575
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.705
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.72
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "base-n3-sinpref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.71,
+    "ic": [
+     0.665,
+     0.7525
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.695
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.725
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "base-n5-pref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7025,
+    "ic": [
+     0.6575,
+     0.7475
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.715
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.69
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "base-n5-sinpref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7075,
+    "ic": [
+     0.6625,
+     0.7525
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.695
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.72
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "base-n10-pref",
+   "elegida": false,
+   "T1": {
+    "n": 400,
+    "acierto": 0.7075,
+    "ic": [
+     0.6625,
+     0.7525
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.7
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.715
+     }
+    }
+   },
+   "T2": null
+  },
+  {
+   "nombre": "base-n10-sinpref",
+   "elegida": true,
+   "T1": {
+    "n": 400,
+    "acierto": 0.73,
+    "ic": [
+     0.685,
+     0.7725
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.695
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.765
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.535,
+    "ic": [
+     0.50125,
+     0.56875
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5325
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5375
+     }
+    }
+   }
+  }
+ ],
+ "costos": {
+  "A": {
+   "n": 1200,
+   "tokens_prompt_media": 67.66833333333334,
+   "tokens_procesados_media": 67.66833333333334,
+   "latencia_s_media": 0.07478894092999933,
+   "latencia_s_mediana": 0.06358336700009204
+  },
+  "B": {
+   "n": 1200,
+   "tokens_prompt_media": 89.79333333333334,
+   "tokens_procesados_media": 89.79333333333334,
+   "latencia_s_media": 0.08867710712166589,
+   "latencia_s_mediana": 0.0852865164999912
+  },
+  "C": {
+   "n": 1200,
+   "tokens_prompt_media": 289.0466666666667,
+   "tokens_procesados_media": 289.0466666666667,
+   "latencia_s_media": 0.22639837425500672,
+   "latencia_s_mediana": 0.22683463949988436
+  },
+  "D": {
+   "n": 1200,
+   "tokens_prompt_media": 4500.668333333333,
+   "tokens_procesados_media": 56.66833333333334,
+   "latencia_s_media": 0.11624193093084462,
+   "latencia_s_mediana": 0.10526023150009678
+  }
+ },
+ "d_ventana": {
+  "T1": {
+   "dentro": {
+    "n": 362,
+    "acierto": 0.5303867403314917,
+    "ic": [
+     0.47790055248618785,
+     0.5828729281767956
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 181,
+      "acierto": 0.5414364640883977
+     },
+     "d2": {
+      "n": 181,
+      "acierto": 0.5193370165745856
+     }
+    }
+   },
+   "fuera": {
+    "n": 38,
+    "acierto": 0.39473684210526316,
+    "ic": [
+     0.23684210526315788,
+     0.5526315789473685
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 19,
+      "acierto": 0.42105263157894735
+     },
+     "d2": {
+      "n": 19,
+      "acierto": 0.3684210526315789
+     }
+    }
+   }
+  },
+  "T2": {
+   "dentro": {
+    "n": 367,
+    "acierto": 1.0,
+    "ic": [
+     1.0,
+     1.0
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 184,
+      "acierto": 1.0
+     },
+     "d2": {
+      "n": 183,
+      "acierto": 1.0
+     }
+    }
+   },
+   "fuera": {
+    "n": 33,
+    "acierto": 1.0,
+    "ic": [
+     1.0,
+     1.0
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 16,
+      "acierto": 1.0
+     },
+     "d2": {
+      "n": 17,
+      "acierto": 1.0
+     }
+    }
+   }
+  },
+  "aviso_t3": "Al borrar 50 notas el prefijo de D pierde ~1.100 tokens y vuelve a caber en la ventana de 4.096: el antes/despu\u00e9s de D en T3 mezcla dos efectos (hay menos notas y las notas m\u00e1s viejas pasan a verse en las capas deslizantes)."
+ }
+}
