@@ -30,7 +30,7 @@ case "${1:-}" in
     remoto "mkdir -p $REMOTO/.cache/hf/hub"
     rsync -a --partial --progress -e "$SSH_E" "$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it" "root@$SES:$REMOTO/.cache/hf/hub/";;
   entorno)
-    remoto "cd $REMOTO && uv venv --python 3.13 --seed .venv -q && uv pip install -q --python .venv/bin/python -r scripts/colab/requisitos.txt && uv pip install -q --python .venv/bin/python -e . --no-deps && .venv/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())' && uv pip freeze --python .venv/bin/python > /content/freeze.txt && wc -l /content/freeze.txt";;
+    remoto "git config --global --add safe.directory $REMOTO; cd $REMOTO && uv venv --python 3.13 --seed .venv -q && uv pip install -q --python .venv/bin/python -r scripts/colab/requisitos.txt && uv pip install -q --python .venv/bin/python -e . --no-deps && .venv/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())' && uv pip freeze --python .venv/bin/python > /content/freeze.txt && wc -l /content/freeze.txt";;
   ejecutar) shift; remoto "cd $REMOTO && $*";;
   segundo-plano) shift; remoto "cd $REMOTO && nohup setsid bash -c '$*' > /content/segundo-plano.log 2>&1 < /dev/null & echo lanzado";;
   traer)

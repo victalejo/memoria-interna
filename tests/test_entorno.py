@@ -80,7 +80,16 @@ def test_comprobar_marcas_pasa_con_todas_aplicadas(monkeypatch):
     entorno.comprobar_marcas()
 
 
-linux = pytest.mark.skipif(sys.platform != "linux", reason="marcas de Linux/systemd")
+def _systemd_de_usuario() -> bool:
+    try:
+        return subprocess.run(["systemd-run", "--user", "--scope", "-q", "true"], capture_output=True, timeout=20).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+linux = pytest.mark.skipif(
+    sys.platform != "linux" or not _systemd_de_usuario(), reason="marcas del servidor: requiere systemd de usuario"
+)
 
 
 @linux

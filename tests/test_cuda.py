@@ -16,6 +16,11 @@ from memoria_interna.modelos import modelo_diminuto
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="sin CUDA")
 
+if torch.cuda.is_available():  # las mismas marcas de cálculo que en producción
+    from memoria_interna import entorno
+
+    entorno.configurar_gpu()
+
 DTYPES = [torch.float32, torch.float64]
 TOL = {torch.float32: 1e-4, torch.float64: 1e-4}  # float64 contra la original: suelo del softmax en fp32 (~3e-6)
 FACTOR_CONTROL = 100
