@@ -345,3 +345,48 @@ Persona d1, plantilla elegida `asistente-a`, los mismos 20 ítems de la prueba d
 ### E0 en desarrollo
 
 E0 × {d1, d2} × {T1, T2}, plantilla `asistente-a`, sin filtro: 1.200 pasadas. La memoria de cada persona se construye con la plantilla elegida (cabecera distinta de la de la prueba de humo) y se guarda en `memoria/<persona>__asistente-a/`. Cadena `desarrollo-P1P4-E0`: P1–P4 reales → tandas de E0 → tabla de E0 con IC y por persona, E0 − C y E0 − D pareados, los análisis secundarios de A–D y de E0 y P1–P4 con sus controles → punto de revisión.
+
+## 2026-11-28 — Segunda desviación de plataforma: Colab con GPU (escrita antes de que exista un número de GPU)
+
+Decisión de Victor. La plataforma oficial pasa de iap-dev-01 (CPU) a **Google Colab con GPU**, usando el CLI oficial (`google-colab-cli`) y sus unidades de cómputo. Es la segunda desviación de plataforma de §4 (la primera fue Mac → iap-dev-01, 27 nov). Anotada y, apenas termine la cadena de E0, confirmada en un commit antes de cualquier número de GPU (no se confirma antes porque cualquier commit detiene la cadena en curso).
+
+**Qué pasa con el servidor.** La cadena `desarrollo-P1P4-E0` es la **última** que corre allí. Toda la corrida de CPU (A–D, P1–P4 reales, E0) queda como **piloto y referencia de regresión**; **no se mezcla ningún número de CPU con los oficiales**. Tras copiar los resultados, el experimento se desmonta del servidor (ver abajo).
+
+**Lo que no cambia:** código, versiones fijadas (torch 2.15.0, transformers 5.24.1; en Colab, la compilación de torch para CUDA de la misma versión), float32, examen, reparto, criterios (con la enmienda de C2, ver nota), reglas de selección, los cuatro puntos de revisión y «la prueba se corre una vez».
+
+**GPU.** Un solo tipo para todo (L4 o A100; **no T4**). Cada JSON guarda el modelo de GPU y la versión de CUDA/torch; se reportan las unidades de cómputo gastadas por bloque. float32 de verdad: precisión de multiplicación de matrices `highest`, TF32 desactivado (`torch.backends.cuda.matmul.allow_tf32 = False`, `torch.backends.cudnn.allow_tf32 = False`), `torch.use_deterministic_algorithms(True)` y `CUBLAS_WORKSPACE_CONFIG=:4096:8`; se registra todo en el JSON de cada corrida.
+
+**Secretos.** El inicio de sesión de Google lo hace Victor. El token de Gemma no pasa por el chat ni queda en logs; si no hay forma limpia de dárselo a Colab, se suben los pesos (están en el Mac, en `.cache/hf`, con SHA-256 verificado contra Hugging Face).
+
+### Puerta de regresión (fijada antes de correr; nada cuenta hasta pasarla)
+
+**(a) Batería con el modelo diminuto en CUDA, dos veces.** Toda la batería de pruebas con el modelo diminuto en CUDA y, aparte, la misma corrida de las pruebas de bits (P1–P4 y repetibilidad) **dos veces en procesos distintos**, comparando el SHA-256 de los logits de entradas fijas. Si los bits **no** se repiten, P2 y P4 van con la tolerancia de P1 (`max(0,05, 2·d)`, como ya está decidido) y se dice.
+
+**(b) Desarrollo completo repetido en GPU y comparado con CPU ítem por ítem.** Se repite en GPU todo el desarrollo A–D (las cuatro plantillas con A y B en T1; A y B en T2; D; las 12 configuraciones de C en T1 y T2 de la elegida) y E0, y se compara con los resultados de CPU:
+- Para cada ítem, margen de CPU = diferencia entre las dos mayores log-probabilidades de sus opciones (en T2, |logp(sí) − logp(no)|).
+- **Si el margen de CPU supera 0,05, la opción elegida en GPU debe ser la misma.** Un solo desacuerdo con margen mayor que 0,05 es **fallo**: la cadena para y se avisa. Los ítems con margen ≤ 0,05 que cambien de opción se reportan, no fallan.
+- Se reporta, por brazo y bloque, la **diferencia máxima de log-probabilidad** entre GPU y CPU y el número de ítems comparados.
+
+**Selecciones.** La plantilla y la configuración de C se **vuelven a derivar en GPU con las mismas reglas**. Si un casi-empate cambia de ganador, **manda la GPU** y se reporta con los dos resultados.
+
+**Efímero.** La máquina de Colab desaparece: resultados y logs se copian fuera al cerrar cada bloque, con su commit. Las cadenas siguen sin cruzar puntos de revisión.
+
+### Desmontaje del servidor y copia que manda
+
+Antes de borrar nada en iap-dev-01: copia **verificada** de todo el repositorio (historia de git en un `git bundle`), de `resultados/` (incluidos los logs de cadena) y de `BITACORA.md` al Mac, comprobando hashes y que el bundle clona y pasa su suite. **La copia que manda vuelve al Mac** (el código viaja Mac → Colab por git, no por `rsync` al servidor). Después se elimina el experimento del servidor y **solo quedan los resultados** (`resultados/`); no se toca nada que no sea de este proyecto (la caché de `uv` y el Python gestionado por `uv` son del usuario y de otros usos, y se dejan).
+
+### Nota sobre «la enmienda de C2»
+
+Entiendo por la enmienda de C2 lo declarado el 28 nov: C2 sigue decidiéndose **con exactitud** en T2, como está escrito, y el informe debe decir que C está casi en el azar en T2 (por su sesgo hacia «sí») y que por eso C2 es fácil de cumplir; la AUC se reporta aparte y no decide. Si la enmienda es otra, se corrige aquí antes de correr.
+
+### 2026-11-28 — la cadena de E0 paró por la alerta de 13 GB y se reanudó (última cadena en CPU)
+
+**Qué pasó.** Con E0 de d1 ya completo (T1 200 + T2 400), la tanda de E0 paró al empezar d2: `PresupuestoExcedido: pico de memoria anónima 13,04 GB > tope 13 GB` (código 2, `ALERTA.txt`, la cadena no arrancó nada más). El freno hizo lo que debía: el umbral de 13 GB fijado hoy a pedido de Victor saltó antes del tope duro de 14 GB. Quedaron escritos E0/d2 T1 con 1 ítem y T2 con 0.
+
+**Causa.** No era memoria viva. Al construir la memoria de d2 (200 notas × 21,96 tokens ≈ 4.391 tokens, 0,94 GB), `construir_almacen` guardaba una lista de tensores por nota y luego hacía un `cat` por capa (el doble de memoria viva durante la construcción), justo después de soltar la de d1; y el asignador de C no devuelve al sistema la memoria que se libera, de modo que la memoria anónima residente quedaba inflada (13,04 GB) aunque lo vivo fuera ~12,3 GB.
+
+**Corrección (sin tocar el umbral ni el tope).** (1) `construir_almacen` escribe cada nota en su sitio de una reserva única por capa; con Gemma real, **idéntico bit a bit** a añadir las notas una a una (12 notas de d2, 307 tokens, K y V de las 26 capas, notas y hueco; `scripts/comprobar_construccion.py`) y con el modelo diminuto en la suite. (2) `limites.devolver_memoria()` (`gc.collect()` y `malloc_trim` de glibc) se llama al soltar la memoria de otra persona, tras construir y guardar una memoria, y antes de empezar a medir cada trabajo, para que el pico medido parta de memoria viva. Suite: 272 pasan, 21 se saltan, 2 deseleccionadas.
+
+**Efecto sobre los datos.** Ninguno: los resultados de E0 de d1 se produjeron con el código anterior, y la construcción nueva da exactamente los mismos tensores. Los archivos de resultados no cambian de formato; el `config_hash` de desarrollo no incluye el commit, así que la tanda reanuda sin recalcular nada.
+
+**Cadena de reanudación.** `desarrollo-E0-reanudar` (tanda de E0 → tabla de E0 → punto de revisión): no repite P1–P4 reales, que ya pasaron (`resultados/verificacion/p1_p4_reales.json`). Es la última en CPU.

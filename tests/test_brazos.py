@@ -252,3 +252,14 @@ def test_c_registra_las_notas_recuperadas_la_mas_parecida_primero():
 def test_los_otros_brazos_no_registran_recuperadas():
     rec = _rec()
     assert brazos.responder("B", item_t1(US[1]), rec).recuperadas is None
+
+
+def test_construir_almacen_deja_una_sola_reserva_por_capa_y_conserva_la_forma():
+    modelo = modelo_diminuto(torch.float32, semilla=0)
+    pre = plantillas.pre_ids(TOK, PLANTILLA)
+    notas = {u.id: torch.tensor(TOK(plantillas.nota(u.preferencia))["input_ids"]) for u in US[:5]}
+    al = lectura.construir_almacen(modelo, pre, notas)
+    total = sum(len(t) for t in notas.values())
+    for k in al.llaves + al.valores:
+        assert k.shape == (2, total, 16) and k.is_contiguous()
+        assert k.untyped_storage().nbytes() == k.numel() * k.element_size()  # sin reserva sobrante

@@ -1,0 +1,79 @@
+{
+ "persona": "d1",
+ "plantilla": "asistente-a",
+ "n_items": 20,
+ "d_prompt_vs_cache": 0.0,
+ "tolerancia": 0.05,
+ "P1": {
+  "pasa": true,
+  "dif_honesta_max": 1.6205145112024866e-05,
+  "misma_opcion": "20/20 con margen > tol",
+  "controles": {
+   "hueco_corrido_en_1": {
+    "items_sobre_tolerancia": 12,
+    "n": 20,
+    "mediana_dif": 0.059889880914426374,
+    "razon_mediana_sobre_honesta": 3695.732466473607,
+    "detectado": false
+   },
+   "nota_con_un_token_menos": {
+    "items_sobre_tolerancia": 19,
+    "n": 20,
+    "mediana_dif": 0.4520113799690442,
+    "razon_mediana_sobre_honesta": 27893.07820721912,
+    "detectado": true
+   },
+   "nota_de_otro_item": {
+    "items_sobre_tolerancia": 19,
+    "n": 20,
+    "mediana_dif": 6.514610385685582,
+    "razon_mediana_sobre_honesta": 402008.76577473414,
+    "detectado": true
+   }
+  }
+ },
+ "P3": {
+  "pasa": true,
+  "iguales_bit_a_bit": "20/20",
+  "control": {
+   "items_sobre_tolerancia": 20,
+   "n": 20,
+   "mediana_dif": 3.9201291454485094,
+   "razon_mediana_sobre_honesta": 3920129145448.5093,
+   "detectado": true,
+   "logits_distintos": "20/20"
+  }
+ },
+ "P2": {
+  "pasa": true,
+  "tensores_iguales": true,
+  "logits_iguales_bit_a_bit": "5/5",
+  "repetible": true,
+  "control": {
+   "descripcion": "la memoria completa (sin borrar) difiere de la que se borr\u00f3",
+   "logits_distintos": "5/5",
+   "detectado": true
+  }
+ },
+ "P4": {
+  "pasa": true,
+  "iguales_bit_a_bit": "10/10",
+  "repetible": true,
+  "tokens_en_memoria": 4391,
+  "control": {
+   "descripcion": "k = 1 (nativo) difiere de E0",
+   "logits_distintos": "5/5",
+   "detectado": true
+  }
+ },
+ "pasa": true,
+ "controles_detectados": false,
+ "segundos": 1390.5976285934448,
+ "marcas": {
+  "oom_score_adj": 1000,
+  "nice": 19,
+  "hilos_torch": 6,
+  "memory_max": 13999996928,
+  "swap_max": 0
+ }
+}

@@ -33,25 +33,35 @@ def codificar_nota(
 
 
 def construir_almacen(modelo, ids_pre: torch.Tensor, ids_por_nota) -> Almacen:
-    """Una pasada por nota y un solo `cat` por capa; igual, bit a bit, que añadirlas una a una."""
-    llaves, valores, notas, inicio = [], [], [], 0
+    """Una pasada por nota, escribiendo cada una en su sitio de una reserva única por capa.
+
+    El resultado es idéntico, bit a bit, a añadir las notas una a una; pero no se guarda una lista de
+    tensores por nota para unirla después con `cat`, que dejaba el doble de memoria viva durante la
+    construcción (de ~1 GB por persona con Gemma).
+    """
+    vacio = Almacen.vacio(modelo, len(ids_pre))
+    if not ids_por_nota:
+        return vacio
+    largos = {id_: len(ids) for id_, ids in ids_por_nota.items()}
+    total = sum(largos.values())
+    capas = modelo.config.num_hidden_layers
+    forma = (vacio.llaves[0].shape[0], total, vacio.llaves[0].shape[2])
+    llaves = [torch.empty(forma, dtype=vacio.llaves[0].dtype, device=vacio.llaves[0].device) for _ in range(capas)]
+    valores = [torch.empty_like(l) for l in llaves]
+    notas, inicio = [], 0
     for id_, ids in ids_por_nota.items():
         k, v = codificar_nota(modelo, ids_pre, ids)
-        llaves.append(k)
-        valores.append(v)
-        fin = inicio + int(k[0].shape[1])
+        fin = inicio + largos[id_]
+        if int(k[0].shape[1]) != largos[id_]:
+            raise RuntimeError(f"la nota {id_} dio {int(k[0].shape[1])} tokens y se esperaban {largos[id_]}")
+        for c in range(capas):
+            llaves[c][:, inicio:fin] = k[c]
+            valores[c][:, inicio:fin] = v[c]
         notas.append(Nota(id_, inicio, fin))
         inicio = fin
-    vacio = Almacen.vacio(modelo, len(ids_pre))
-    if not notas:
-        return vacio
-    capas = range(modelo.config.num_hidden_layers)
     return Almacen(
-        llaves=tuple(torch.cat([n[c] for n in llaves], dim=1) for c in capas),
-        valores=tuple(torch.cat([n[c] for n in valores], dim=1) for c in capas),
-        notas=tuple(notas),
-        largo_pre=len(ids_pre),
-        hueco=max(n.fin - n.inicio for n in notas),
+        llaves=tuple(llaves), valores=tuple(valores), notas=tuple(notas), largo_pre=len(ids_pre),
+        hueco=max(largos.values()),
     )
 
 

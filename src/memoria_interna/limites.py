@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import ctypes
+import gc
 import os
 import re
 import resource
@@ -54,6 +56,20 @@ def ram_proceso_gb() -> float:
     if torch is not None and torch.backends.mps.is_available():
         total += torch.mps.driver_allocated_memory()
     return total / 1e9
+
+
+def devolver_memoria() -> None:
+    """Suelta al sistema la memoria liberada que el asignador de C aún retiene (glibc `malloc_trim`).
+
+    Sin esto, tras construir y soltar una memoria de ~1 GB la memoria anónima residente queda inflada
+    aunque nada la use, y la alerta de memoria salta por memoria que ya no está viva.
+    """
+    gc.collect()
+    if sys.platform == "linux":
+        try:
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass
 
 
 def ram_anonima_gb() -> float:

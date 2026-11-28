@@ -11,6 +11,7 @@ from memoria_interna.almacen import Almacen
 from memoria_interna.atencion import Filtro
 from memoria_interna.bloques import ConfigC, Trabajo
 from memoria_interna.lectura import construir_almacen
+from memoria_interna.limites import devolver_memoria
 from memoria_interna.plantillas import CANDIDATAS
 
 
@@ -75,7 +76,7 @@ class Ejecutor:
     def _liberar_pesados(self, persona: str) -> None:
         for clave in [k for k in self._cache if k[0] in ("D", "E", "E0") and k[1] != persona]:
             del self._cache[clave]
-        gc.collect()
+        devolver_memoria()
 
     def almacen(self, persona: str, plantilla: str) -> Almacen:
         """Memoria de una persona: se carga de disco si ya existe, si no se construye y se guarda."""
@@ -87,6 +88,7 @@ class Ejecutor:
         notas = {u.id: brazos._ids_nota(self.tok, u.preferencia) for u in unidades_de(persona, self.raiz)}
         almacen = construir_almacen(self.modelo, pre, notas)
         almacen.guardar(carpeta)
+        devolver_memoria()
         return almacen
 
     def para(self, brazo: str, persona: str, plantilla: str, config_c: ConfigC | None = None,

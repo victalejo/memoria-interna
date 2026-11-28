@@ -206,3 +206,35 @@ Máquina: **iap-dev-01 (CPU, float32, 6 hilos)**. Plantilla: `asistente-a`. Conf
 
 $ tabla A-D
 FIN exito punto de revisión
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:11<56:43, 11.86s/it]Loading weights:  58%|█████▊    | 168/288 [00:12<00:06, 19.77it/s]Loading weights:  91%|█████████ | 261/288 [00:15<00:01, 21.28it/s]Loading weights: 100%|██████████| 288/288 [00:16<00:00, 17.46it/s]
+{"tolerancia": 0.05, "pasa": true, "controles_detectados": false}
+P1 PASA
+P2 PASA
+P3 PASA
+P4 PASA
+
+$ verificar p1-p4
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:03<15:58,  3.34s/it]Loading weights:  51%|█████     | 146/288 [00:03<00:02, 59.67it/s]Loading weights:  79%|███████▉  | 228/288 [00:04<00:00, 71.05it/s]Loading weights:  96%|█████████▌| 277/288 [00:05<00:00, 55.97it/s]Loading weights: 100%|██████████| 288/288 [00:05<00:00, 49.19it/s]
+
+$ tanda e0
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:03<14:30,  3.03s/it]Loading weights:  55%|█████▍    | 157/288 [00:03<00:01, 68.45it/s]Loading weights:  74%|███████▍  | 213/288 [00:04<00:01, 62.40it/s]Loading weights:  85%|████████▌ | 246/288 [00:05<00:00, 51.12it/s]Loading weights:  93%|█████████▎| 267/288 [00:06<00:00, 42.24it/s]Loading weights:  98%|█████████▊| 282/288 [00:06<00:00, 42.89it/s]Loading weights: 100%|██████████| 288/288 [00:06<00:00, 43.94it/s]
+Traceback (most recent call last):
+  File "/home/victor/memoria-interna/scripts/correr.py", line 182, in main
+    return tanda(a.conjunto, a.nombre, a.max_minutos)
+  File "/home/victor/memoria-interna/scripts/correr.py", line 78, in tanda
+    r = evaluar.correr_tanda(
+        t.brazo, items_de(t, RAIZ), ej.recursos(t), t.ruta(RAIZ, conjunto), max_minutos,
+        bloques.config_hash(t, conjunto, commit()), t.fase, reloj,
+    )
+  File "/home/victor/memoria-interna/src/memoria_interna/evaluar.py", line 70, in correr_tanda
+    medidor.verificar(tope_anon_gb)  # si se pasa, lanza y la cadena para
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/victor/memoria-interna/src/memoria_interna/limites.py", line 100, in verificar
+    raise PresupuestoExcedido(
+        f"pico de memoria anónima {self.pico_gb:.2f} GB > tope {tope_gb:g} GB"
+    )
+memoria_interna.limites.PresupuestoExcedido: pico de memoria anónima 13.04 GB > tope 13 GB
+
+$ tanda e0
+DETENIDA: la tanda e0 terminó con código 2
+FIN FALLO la tanda e0 terminó con código 2

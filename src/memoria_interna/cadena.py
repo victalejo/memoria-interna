@@ -35,6 +35,9 @@ ETAPAS = {
         Etapa("verificar", "p1-p4"), Etapa("tanda", "e0"), Etapa("tabla", "E0"),
         Etapa("revision", "P1-P4 reales y E0 en desarrollo"),
     ],
+    "desarrollo-E0-reanudar": [  # tras una parada de la cadena anterior; P1–P4 reales ya pasaron
+        Etapa("tanda", "e0"), Etapa("tabla", "E0"), Etapa("revision", "P1-P4 reales y E0 en desarrollo"),
+    ],
     "desarrollo-A-D": [
         Etapa("tanda", "plantilla"), Etapa("seleccionar", "plantilla"),
         Etapa("tanda", "ab_t2"), Etapa("tanda", "d"),

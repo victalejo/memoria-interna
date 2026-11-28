@@ -9,7 +9,7 @@ from pathlib import Path
 
 from memoria_interna.brazos import NoCabe, Recursos, responder
 from memoria_interna.examen import Item
-from memoria_interna.limites import ALERTA_ANON_GB, MedidorAnon, Reloj
+from memoria_interna.limites import ALERTA_ANON_GB, MedidorAnon, Reloj, devolver_memoria
 
 
 @dataclass(frozen=True)
@@ -46,6 +46,7 @@ def correr_tanda(
     hechos = {r["item_id"] for r in previos}
     pendientes = [i for i in items if i.id not in hechos]
     nuevos = no_cabe = 0
+    devolver_memoria()  # que la medida parta de memoria viva, no de lo que el asignador retiene
     with MedidorAnon() as medidor, salida.open("a", encoding="utf-8") as f:
         for item in pendientes:
             if reloj.agotado():

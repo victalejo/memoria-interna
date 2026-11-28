@@ -1,0 +1,1 @@
+{"item_id": "d2:T1:education_learning_styles:26", "brazo": "E0", "fase": "base", "persona": "d2", "examen": "T1", "correcta": 0, "config": "d0d62b7465de7c27", "elegido": 0, "acierto": true, "logprobs": [-0.02002147908798697, -4.5653953957139635, -5.629673998314061, -5.145275156456151], "tokens_prompt": 89, "tokens_procesados": 89, "latencia_ms": 4108.011503936723}

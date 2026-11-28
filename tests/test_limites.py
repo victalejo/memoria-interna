@@ -157,3 +157,18 @@ def test_el_medidor_lanza_si_el_pico_pasa_del_tope():
 def test_umbral_de_alerta_de_memoria_anonima_es_13_gb_y_el_tope_duro_sigue_en_14():
     assert limites.ALERTA_ANON_GB == 13.0
     assert limites.RAM_MAX_GB == 14.0
+
+
+def test_devolver_memoria_no_falla_y_no_cambia_lo_que_esta_vivo():
+    viva = bytearray(10_000_000)
+    limites.devolver_memoria()
+    assert len(viva) == 10_000_000
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="malloc_trim es de glibc")
+def test_devolver_memoria_baja_la_memoria_anonima_tras_liberar_muchos_objetos_pequenos():
+    objetos = [bytearray(2000) for _ in range(120_000)]  # ~240 MB en el montón, no en mmap
+    antes = limites.ram_anonima_gb()
+    del objetos
+    limites.devolver_memoria()
+    assert limites.ram_anonima_gb() < antes - 0.1

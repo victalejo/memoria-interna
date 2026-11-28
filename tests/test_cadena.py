@@ -117,3 +117,8 @@ def test_la_cadena_de_p1_p4_y_e0_esta_definida_y_termina_en_un_punto_de_revision
     et = cadena.ETAPAS["desarrollo-P1P4-E0"]
     assert [e.tipo for e in et] == ["verificar", "tanda", "tabla", "revision"]
     assert et[0].nombre == "p1-p4" and et[1].nombre == "e0" and et[2].nombre == "E0"
+
+
+def test_la_cadena_de_reanudacion_de_e0_no_repite_las_verificaciones():
+    et = cadena.ETAPAS["desarrollo-E0-reanudar"]
+    assert [e.tipo for e in et] == ["tanda", "tabla", "revision"] and et[0].nombre == "e0"
