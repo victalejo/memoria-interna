@@ -172,3 +172,9 @@ def test_devolver_memoria_baja_la_memoria_anonima_tras_liberar_muchos_objetos_pe
     del objetos
     limites.devolver_memoria()
     assert limites.ram_anonima_gb() < antes - 0.1
+
+
+def test_ahora_utc_tiene_el_formato_iso_con_z():
+    import re
+
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", limites.ahora_utc())

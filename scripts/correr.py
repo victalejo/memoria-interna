@@ -45,7 +45,7 @@ def carpeta(conjunto: str) -> Path:
 def escribir_estado(conjunto: str, bloque: str, estado: dict) -> None:
     ruta = carpeta(conjunto) / "estado" / f"{bloque}.json"
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(json.dumps(estado, indent=1))
+    ruta.write_text(json.dumps(estado | {"hora_utc": limites.ahora_utc()}, indent=1))
 
 
 def lineas(ruta: Path) -> int:
@@ -63,6 +63,7 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     from memoria_interna import modelos
     from memoria_interna.ejecucion import Ejecutor, items_de
 
+    hora_inicio = limites.ahora_utc()
     entorno.fijar_hilos()
     marcas = entorno.comprobar_marcas()
     desc = entorno.descripcion()
@@ -93,7 +94,8 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     quedan = pendientes(ts, conjunto, hash_de)
     escribir_estado(conjunto, bloque, {"completo": not quedan, "nuevos": nuevos, "pendientes": len(quedan),
                                        "pico_anon_gb": pico, "pico_vram_gb": round(limites.vram_pico_gb(), 2),
-                                       "commit": commit(), "plataforma": desc, "marcas": marcas})
+                                       "commit": commit(), "plataforma": desc, "marcas": marcas,
+                                       "hora_inicio": hora_inicio})
     return 0
 
 
@@ -144,6 +146,7 @@ def tabla_e0() -> int:
     cfg = leer_config()
     t = informe.tabla_e0(RAIZ, cfg["plantilla"], cfg["c"])
     destino = carpeta("desarrollo")
+    t |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion()}
     (destino / "tabla_P1-P4_E0.json").write_text(json.dumps(t, indent=1, default=list))
     (destino / "tabla_P1-P4_E0.md").write_text(informe.a_markdown_e0(t))
     (destino / "PUNTO_DE_REVISION_P1-P4_E0.txt").write_text(
@@ -158,6 +161,7 @@ def tabla(que: str) -> int:
     cfg = leer_config()
     t = informe.tabla_desarrollo(RAIZ, cfg["plantilla"], cfg["c"], informe.reglas_de_seleccion(RAIZ))
     destino = carpeta("desarrollo")
+    t |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion()}
     (destino / "tabla_A-D.json").write_text(json.dumps(t, indent=1, default=list))
     (destino / "tabla_A-D.md").write_text(informe.a_markdown(t))
     (destino / "PUNTO_DE_REVISION_A-D.txt").write_text(
@@ -178,6 +182,7 @@ def regresion_cmd(conjunto: str, bloque: str) -> int:
         print(json.dumps(r, indent=1))
         return 0  # manda la GPU; solo se reporta
     r = regresion.comparar(bloques.trabajos(bloque, cfg), RAIZ, conjunto, f"piloto-cpu/{conjunto}")
+    r |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion()}
     (destino / f"{bloque}.json").write_text(json.dumps(r, indent=1))
     (destino / f"{bloque}.md").write_text(regresion.a_markdown(r, bloque))
     print(regresion.a_markdown(r, bloque))

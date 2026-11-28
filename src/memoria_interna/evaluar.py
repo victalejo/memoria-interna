@@ -65,7 +65,8 @@ def correr_tanda(
                 break
             r = responder(brazo, item, rec)
             base = {"item_id": item.id, "brazo": brazo, "fase": fase, "persona": item.persona,
-                    "examen": item.examen, "correcta": item.correcta, "config": config_hash}
+                    "examen": item.examen, "correcta": item.correcta, "config": config_hash,
+                    "hora": limites.ahora_utc()}
             if isinstance(r, NoCabe):
                 base |= {"no_cabe": r.motivo, "tokens_prompt": r.tokens}
                 no_cabe += 1

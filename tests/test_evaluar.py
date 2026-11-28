@@ -172,3 +172,12 @@ def test_avance_ignora_una_ultima_linea_truncada(tmp_path):
     salida = tmp_path / "A.jsonl"
     salida.write_text('{"item_id": "a", "config": "h"}\n{"item_id": "b", "config"')
     assert evaluar.avance(salida, "h") == 1
+
+
+def test_cada_registro_lleva_la_hora_de_calculo_en_utc(tmp_path, rec):
+    import re
+
+    salida = tmp_path / "A.jsonl"
+    evaluar.correr_tanda("A", ITEMS[:3], rec, salida, max_minutos=5, config_hash="h")
+    for x in _lineas(salida):
+        assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", x["hora"]), x["hora"]

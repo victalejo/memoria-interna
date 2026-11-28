@@ -60,6 +60,13 @@ def ram_proceso_gb() -> float:
     return total / 1e9
 
 
+def ahora_utc() -> str:
+    """Hora actual en UTC, `AAAA-MM-DDTHH:MM:SSZ` (hora de cálculo de cada registro y de cada JSON oficial)."""
+    from datetime import datetime, timezone
+
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def devolver_memoria() -> None:
     """Suelta al sistema la memoria liberada que el asignador de C aún retiene (glibc `malloc_trim`).
 

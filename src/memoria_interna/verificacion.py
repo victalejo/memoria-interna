@@ -184,7 +184,7 @@ def verificar_p1_p4(modelo, tok, ej, persona: str, plantilla: str, items, n_p2: 
 
 def p1_p4_reales(raiz: Path) -> int:
     """Corre el protocolo con Gemma sobre d1 y escribe resultados/verificacion/p1_p4_reales.json."""
-    from memoria_interna import entorno, modelos
+    from memoria_interna import entorno, limites, modelos
     from memoria_interna.bloques import Trabajo
     from memoria_interna.ejecucion import Ejecutor, items_de
 
@@ -195,6 +195,8 @@ def p1_p4_reales(raiz: Path) -> int:
     modelo, tok = modelos.cargar_real()
     r = verificar_p1_p4(modelo, tok, Ejecutor(modelo, tok, raiz), "d1", plantilla, items)
     r["marcas"] = marcas
+    r["plataforma"] = entorno.descripcion()
+    r["hora_utc"] = limites.ahora_utc()
     destino = raiz / "resultados" / "verificacion"
     destino.mkdir(parents=True, exist_ok=True)
     (destino / "p1_p4_reales.json").write_text(json.dumps(r, indent=1, default=float))

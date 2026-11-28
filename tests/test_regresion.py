@@ -9,6 +9,9 @@ PL = "asistente-a"
 
 
 def escribir(raiz, conjunto, trabajo, filas):
+    # los registros de GPU llevan su configuración, el modelo de GPU y la hora; los de CPU, la suya
+    extra = {"config": "gpu", "gpu": "NVIDIA L4", "hora": "2026-11-28T18:00:00Z"} if conjunto == GPU else {"config": "cpu"}
+    filas = [f | extra for f in filas]
     ruta = trabajo.ruta(raiz, conjunto)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text("\n".join(json.dumps(f) for f in filas) + "\n")
@@ -113,3 +116,54 @@ def test_selecciones_iguales_y_cambiadas():
     assert igual["cambio"] is False
     otra = regresion.comparar_selecciones({"plantilla": "asistente-b", "c": "x"}, {"plantilla": "asistente-a", "c": "x"})
     assert otra["cambio"] is True and otra["plantilla"] == {"gpu": "asistente-b", "cpu": "asistente-a"}
+
+
+def _muchos(n, desplazar=0.0):
+    return [fila(i, [-0.1 - desplazar, -3.0, -4.0, -5.0]) for i in range(n)]
+
+
+def test_se_reportan_cuantos_items_dan_diferencia_exactamente_cero_la_mediana_y_el_maximo(tmp_path):
+    cpu = _muchos(100)
+    gpu = [fila(i, [-0.1 - (0.0 if i < 10 else 1e-5 * (i % 7 + 1)), -3.0, -4.0, -5.0]) for i in range(100)]
+    escribir(tmp_path, CPU, T, cpu), escribir(tmp_path, GPU, T, gpu)
+    r = comparar(tmp_path)
+    assert r["pasa"] and r["dif"]["n"] == 100 and r["dif"]["exactamente_cero"] == 10
+    assert r["dif"]["fraccion_cero"] == pytest.approx(0.10)
+    assert 0 < r["dif"]["mediana"] <= r["dif"]["maximo"] and r["dif"]["maximo"] == pytest.approx(7e-5)
+    assert r["por_brazo"]["A"]["exactamente_cero"] == 10
+
+
+def test_si_casi_todo_da_cero_se_esta_comparando_el_piloto_consigo_mismo_y_falla(tmp_path):
+    f = _muchos(100)
+    escribir(tmp_path, CPU, T, f), escribir(tmp_path, GPU, T, f)
+    r = comparar(tmp_path)
+    assert not r["pasa"] and r["sospecha_mismo_origen"] is True and r["dif"]["fraccion_cero"] == 1.0
+
+
+def test_con_muy_pocos_items_no_se_dispara_la_sospecha(tmp_path):
+    f = _muchos(10)
+    escribir(tmp_path, CPU, T, f), escribir(tmp_path, GPU, T, f)
+    assert comparar(tmp_path)["pasa"]
+
+
+def test_un_registro_de_gpu_sin_modelo_de_gpu_o_sin_hora_es_fallo(tmp_path):
+    escribir(tmp_path, CPU, T, _muchos(3))
+    ruta = T.ruta(tmp_path, GPU)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text("\n".join(json.dumps(f | {"config": "gpu"}) for f in _muchos(3)) + "\n")
+    r = comparar(tmp_path)
+    assert not r["pasa"] and r["registros_gpu_incompletos"] == 3
+
+
+def test_la_misma_configuracion_en_cpu_y_gpu_es_fallo(tmp_path):
+    escribir(tmp_path, CPU, T, _muchos(3))
+    escribir(tmp_path, GPU, T, _muchos(3))
+    ruta = T.ruta(tmp_path, GPU)
+    ruta.write_text("\n".join(json.dumps(f | {"config": "cpu", "gpu": "NVIDIA L4", "hora": "x"}) for f in _muchos(3)) + "\n")
+    assert not comparar(tmp_path)["pasa"]
+
+
+def test_el_markdown_muestra_ceros_mediana_y_maximo(tmp_path):
+    escribir(tmp_path, CPU, T, _muchos(60)), escribir(tmp_path, GPU, T, _muchos(60, 1e-5))
+    md = regresion.a_markdown(comparar(tmp_path), "plantilla")
+    assert "exactamente 0" in md and "mediana" in md and "máxima" in md
