@@ -133,3 +133,20 @@ def test_la_tanda_de_c_escribe_las_notas_recuperadas(tmp_path):
     evaluar.correr_tanda("C", ITEMS[:4], rc, salida, max_minutos=5, config_hash="h")
     reg = _lineas(salida)
     assert all(len(x["recuperadas"]) == 3 for x in reg)
+
+
+def test_cada_registro_lleva_el_modelo_de_gpu_si_se_da(tmp_path, rec):
+    salida = tmp_path / "A.jsonl"
+    evaluar.correr_tanda("A", ITEMS[:3], rec, salida, max_minutos=5, config_hash="h", gpu="NVIDIA L4")
+    assert all(x["gpu"] == "NVIDIA L4" for x in _lineas(salida))
+    salida2 = tmp_path / "B.jsonl"
+    evaluar.correr_tanda("A", ITEMS[:3], rec, salida2, max_minutos=5, config_hash="h")
+    assert all("gpu" not in x for x in _lineas(salida2))
+
+
+def test_un_pico_de_vram_sobre_el_tope_para_la_tanda(tmp_path, rec, monkeypatch):
+    from memoria_interna import limites
+
+    monkeypatch.setattr(limites, "vram_pico_gb", lambda: 22.0)
+    with pytest.raises(limites.PresupuestoExcedido, match="VRAM"):
+        evaluar.correr_tanda("A", ITEMS, rec, tmp_path / "A.jsonl", max_minutos=5, config_hash="h")

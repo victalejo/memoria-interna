@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import os
+
 import torch
 from transformers import Gemma2Config, Gemma2ForCausalLM
 
 from memoria_interna import atencion
+
+
+def dispositivo_por_defecto() -> str:
+    """"cpu" salvo que `MEMORIA_DISPOSITIVO` diga otra cosa (en Colab, "cuda")."""
+    return os.environ.get("MEMORIA_DISPOSITIVO", "cpu")
 
 
 def modelo_diminuto(
@@ -13,6 +20,7 @@ def modelo_diminuto(
     semilla: int = 0,
     con_memoria: bool = True,
     ventana: int = 64,
+    dispositivo: str | None = None,
 ) -> Gemma2ForCausalLM:
     """Gemma-2 en miniatura, sin descargas. Mismos pesos para la misma semilla."""
     atencion.registrar()
@@ -32,7 +40,7 @@ def modelo_diminuto(
     torch.manual_seed(semilla)
     impl = atencion.NOMBRE if con_memoria else "eager"
     modelo = Gemma2ForCausalLM._from_config(config, attn_implementation=impl)
-    return modelo.to(dtype).eval()
+    return modelo.to(dtype).to(dispositivo or dispositivo_por_defecto()).eval()
 
 GEMMA = "google/gemma-2-2b-it"
 GEMMA_REV = "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
@@ -42,7 +50,8 @@ BGE = {
 }
 
 
-def cargar_real(nombre: str = GEMMA, revision: str = GEMMA_REV, dtype: torch.dtype = torch.float32):
+def cargar_real(nombre: str = GEMMA, revision: str = GEMMA_REV, dtype: torch.dtype = torch.float32,
+                dispositivo: str | None = None):
     """Modelo y tokenizador reales, en CPU y float32, con la atención registrada."""
     from transformers import AutoTokenizer
 
@@ -54,4 +63,4 @@ def cargar_real(nombre: str = GEMMA, revision: str = GEMMA_REV, dtype: torch.dty
     modelo = Gemma2ForCausalLM.from_pretrained(
         nombre, revision=revision, dtype=dtype, attn_implementation=atencion.NOMBRE
     )
-    return modelo.eval(), tokenizador
+    return modelo.to(dispositivo or dispositivo_por_defecto()).eval(), tokenizador

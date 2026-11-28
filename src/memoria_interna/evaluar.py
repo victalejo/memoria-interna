@@ -9,6 +9,7 @@ from pathlib import Path
 
 from memoria_interna.brazos import NoCabe, Recursos, responder
 from memoria_interna.examen import Item
+from memoria_interna import limites
 from memoria_interna.limites import ALERTA_ANON_GB, MedidorAnon, Reloj, devolver_memoria
 
 
@@ -37,6 +38,7 @@ def _leer_registros(salida: Path) -> list[dict]:
 def correr_tanda(
     brazo: str, items, rec: Recursos, salida: Path, max_minutos: float, config_hash: str,
     fase: str = "base", reloj: Reloj | None = None, tope_anon_gb: float = ALERTA_ANON_GB,
+    gpu: str | None = None,
 ) -> Resumen:
     reloj = reloj or Reloj(max_minutos)
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -46,6 +48,7 @@ def correr_tanda(
     hechos = {r["item_id"] for r in previos}
     pendientes = [i for i in items if i.id not in hechos]
     nuevos = no_cabe = 0
+    limites.reiniciar_vram()
     devolver_memoria()  # que la medida parta de memoria viva, no de lo que el asignador retiene
     with MedidorAnon() as medidor, salida.open("a", encoding="utf-8") as f:
         for item in pendientes:
@@ -61,6 +64,8 @@ def correr_tanda(
                 base |= {"elegido": r.indice, "acierto": r.indice == item.correcta,
                          "logprobs": list(r.logprobs), "tokens_prompt": r.tokens_prompt,
                          "tokens_procesados": r.tokens_procesados, "latencia_ms": r.latencia_ms}
+                if gpu:
+                    base["gpu"] = gpu
                 if r.recuperadas is not None:
                     base |= {"recuperadas": list(r.recuperadas)}
                 if r.posicion_nota is not None:
@@ -69,5 +74,6 @@ def correr_tanda(
             f.flush()
             nuevos += 1
             medidor.verificar(tope_anon_gb)  # si se pasa, lanza y la cadena para
+            limites.verificar_vram()
     restantes = len(pendientes) - nuevos
     return Resumen(len(hechos) + nuevos, nuevos, restantes, restantes > 0, no_cabe, round(medidor.pico_gb, 3))

@@ -20,5 +20,6 @@ def ids_de_opciones(tokenizador, etiquetas: Sequence[str]) -> list[int]:
 def elegir(logits_ultimo: torch.Tensor, ids: Sequence[int]) -> tuple[int, list[float]]:
     """Índice de la opción más probable (el menor si hay empate) y su log-probabilidad
     normalizada solo sobre las opciones."""
-    lp = torch.log_softmax(logits_ultimo[list(ids)].double(), dim=-1)
+    # los pasos finales van en CPU y en float64: igual en cualquier dispositivo (MPS no tiene float64)
+    lp = torch.log_softmax(logits_ultimo[list(ids)].detach().cpu().double(), dim=-1)
     return int(torch.argmax(lp).item()), lp.tolist()

@@ -20,6 +20,8 @@ DISCO_MAX_GB = 15.0
 MEMORIA_MINIMA_CARGA_GB = 15.0
 # La alerta salta antes que el tope duro: a 14 GB de memoria anónima ya mata el cgroup.
 ALERTA_ANON_GB = 13.0
+# Colab (L4: 23 GB de VRAM): se para si el pico de memoria de la GPU pasa de aquí.
+TOPE_VRAM_GB = 21.0
 TANDA_MAX_MIN = 30.0
 
 
@@ -70,6 +72,26 @@ def devolver_memoria() -> None:
             ctypes.CDLL("libc.so.6").malloc_trim(0)
         except OSError:
             pass
+
+
+def vram_pico_gb() -> float:
+    """Pico de memoria de la GPU asignada por torch desde el último reinicio (0 si no hay CUDA)."""
+    torch = sys.modules.get("torch")
+    if torch is None or not torch.cuda.is_available():
+        return 0.0
+    return torch.cuda.max_memory_allocated() / 1e9
+
+
+def reiniciar_vram() -> None:
+    torch = sys.modules.get("torch")
+    if torch is not None and torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
+
+
+def verificar_vram(tope_gb: float = TOPE_VRAM_GB) -> None:
+    pico = vram_pico_gb()
+    if pico > tope_gb:
+        raise PresupuestoExcedido(f"pico de VRAM {pico:.2f} GB > tope {tope_gb:g} GB")
 
 
 def ram_anonima_gb() -> float:

@@ -58,7 +58,7 @@ def tolerancia(modelo, tok, base, items, pl) -> tuple[float, float]:
         completo = brazos.logits_ultimo("B", it, base)
         pref = brazos.construir_prefijo_d(modelo, p.ids_pre, {"n": p.ids_notas[0]})
         with pref.usar(modelo) as cache:
-            cacheado = modelo(input_ids=p.ids_ask[None], cache=cache, use_cache=True, logits_to_keep=1).logits[0, -1]
+            cacheado = modelo(input_ids=brazos._en(modelo, p.ids_ask), cache=cache, use_cache=True, logits_to_keep=1).logits[0, -1]
         d = max(d, _dif(_lp(completo, base, it), _lp(cacheado, base, it)))
     return d, max(TOLERANCIA_MINIMA, 2 * d)
 
@@ -101,11 +101,11 @@ def _p3(modelo, tok, base, items, pl, tol) -> dict:
         with torch.no_grad():
             modelo.config._attn_implementation = "eager"
             try:
-                eager = modelo(input_ids=ids[None], use_cache=False, logits_to_keep=1).logits[0, -1]
+                eager = modelo(input_ids=brazos._en(modelo, ids), use_cache=False, logits_to_keep=1).logits[0, -1]
             finally:
                 modelo.config._attn_implementation = "memoria"
             with usar(Contexto(modo="leer", almacen=Almacen.vacio(modelo, len(pre)))):
-                vacia = modelo(input_ids=ids[None], use_cache=False, logits_to_keep=1).logits[0, -1]
+                vacia = modelo(input_ids=brazos._en(modelo, ids), use_cache=False, logits_to_keep=1).logits[0, -1]
         iguales += int(torch.equal(eager, vacia))
         p = plantillas.piezas(tok, pl, it, [])
         con_nota = logits_con_memoria(modelo, p.ids_pre, p.ids_ask, _una_nota(modelo, pre, _nota_de(it, base)),

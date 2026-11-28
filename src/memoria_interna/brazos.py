@@ -116,6 +116,11 @@ class Recursos:
         )
 
 
+def _en(modelo, ids: torch.Tensor) -> torch.Tensor:
+    """Ids con la dimensión de lote, en el dispositivo del modelo."""
+    return ids[None].to(next(modelo.parameters()).device)
+
+
 def _ids_nota(tokenizador, texto: str) -> torch.Tensor:
     return torch.tensor(tokenizador(plantillas.nota(texto), add_special_tokens=False)["input_ids"])
 
@@ -138,7 +143,7 @@ def construir_prefijo_d(modelo, ids_pre, ids_notas, trozo: int = 512) -> Prefijo
     cache = DynamicCache(config=modelo.config)
     with torch.no_grad():
         for i in range(0, len(ids), trozo):
-            modelo(input_ids=ids[i : i + trozo][None], cache=cache, use_cache=True, logits_to_keep=1)
+            modelo(input_ids=_en(modelo, ids[i : i + trozo]), cache=cache, use_cache=True, logits_to_keep=1)
     instantanea = tuple(
         (l.keys, l.values, getattr(l, "cumulative_length", None)) for l in cache.layers
     )
@@ -192,14 +197,14 @@ def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int,
     with torch.no_grad():
         if brazo in ("A", "B", "C"):
             ids = ids_prompt(brazo, item, rec)
-            logits = m(input_ids=ids[None], use_cache=False, logits_to_keep=1).logits[0, -1]
+            logits = m(input_ids=_en(m, ids), use_cache=False, logits_to_keep=1).logits[0, -1]
             extra = {"recuperadas": _recuperadas(item, rec)} if brazo == "C" else {}
             return logits, len(ids), len(ids), extra
         p = plantillas.piezas(rec.tokenizador, rec.plantilla, item, [])
         if brazo == "D":
             pref = rec.prefijo_d
             with pref.usar(m) as cache:
-                logits = m(input_ids=p.ids_ask[None], cache=cache, use_cache=True, logits_to_keep=1).logits[0, -1]
+                logits = m(input_ids=_en(m, p.ids_ask), cache=cache, use_cache=True, logits_to_keep=1).logits[0, -1]
             extra = {}
             if item.id_nota in pref.posiciones:
                 inicio = pref.posiciones[item.id_nota][0]

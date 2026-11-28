@@ -15,6 +15,10 @@ from memoria_interna.limites import devolver_memoria
 from memoria_interna.plantillas import CANDIDATAS
 
 
+def dispositivo_de(modelo) -> str:
+    return next(modelo.parameters()).device.type
+
+
 def plantilla_de(nombre: str):
     return next(p for p in CANDIDATAS if p.nombre == nombre)
 
@@ -82,7 +86,7 @@ class Ejecutor:
         """Memoria de una persona: se carga de disco si ya existe, si no se construye y se guarda."""
         carpeta = self.raiz / "memoria" / f"{persona}__{plantilla}"
         if (carpeta / "kv.safetensors").exists():
-            return Almacen.cargar(carpeta, "cpu")
+            return Almacen.cargar(carpeta, dispositivo_de(self.modelo))
         pl = plantilla_de(plantilla)
         pre = brazos.plantillas.pre_ids(self.tok, pl)
         notas = {u.id: brazos._ids_nota(self.tok, u.preferencia) for u in unidades_de(persona, self.raiz)}
