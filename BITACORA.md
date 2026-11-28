@@ -312,3 +312,36 @@ La cadena `desarrollo-A-D` terminó sola con éxito (inicio 2026-11-27 23:58 UTC
 - **Costos (iap-dev-01, CPU, float32, 6 hilos):** latencia media por pasada A 2,23 s, B 2,55 s, C 6,11 s, D 3,31 s; tokens de prompt medios A 68, B 90, C 289, D 4.501 (procesados 57).
 
 **Pendiente a partir de aquí (no se hizo):** el siguiente punto de revisión es «P1–P4 reales + E0». Falta escribir y probar `elegir_e` (regla de E, ya copiada en la tabla) antes del ajuste de E.
+
+## 2026-11-28 — declaraciones previas a «P1–P4 reales + E0» (antes de cualquier número de E)
+
+Decisiones de Victor tras la tabla A–D: V0 y V1 pasan; sigue con «P1–P4 reales + E0». **Linger:** no se activa (es configuración del servidor y entra por el repositorio `ia-portafolio-infra`, no a mano); el riesgo es recuperable porque la cadena se reanuda. **El ajuste de E no empieza** hasta que Victor revise y apruebe la regla de selección de E (copiada tal cual del plan en `tabla_A-D.md`); tampoco se escribe `elegir_e` hasta entonces.
+
+### Análisis secundarios (declarados ahora; no deciden el veredicto; ningún criterio cambia)
+
+Se reportan para **todos los brazos, en desarrollo y en prueba**. Intervalos al 95 % por bootstrap (10.000 remuestreos, semilla 0, dentro de cada persona; en (a), dentro de persona × clase).
+
+- **(a) T2 sin sesgo.** Margen por enunciado = log-probabilidad(«Yes») − log-probabilidad(«No») (sobre las dos opciones, ya guardada en `logprobs`). **AUC** = probabilidad de que un enunciado guardado tenga mayor margen que uno nunca guardado (empates cuentan 0,5), con IC; más la **tasa de «sí» separada por clase** (guardados / nunca guardados). **C2 se sigue decidiendo con exactitud**, como está escrito. El informe debe decir que C está casi en el azar en T2 (53,5 % en desarrollo, con 96,5 % de «sí») y que por eso C2 es fácil de cumplir.
+- **(b) Premisa de la apuesta (solo C).** En T1, porcentaje de preguntas donde la nota correcta está entre las **n recuperadas** (n de la configuración elegida de C), y acierto de C separado por «la trajo» y «no la trajo», con IC. Los registros de C **no guardaban** las notas recuperadas; para A–D se **recalculan** (la recuperación es determinista: mismo codificador, mismas notas, misma consulta) y se guardan en `resultados/desarrollo/C__<config>/recuperadas.json`. Desde ahora los registros de C llevan el campo `recuperadas` (ids, la más parecida primero).
+- **(c) Fuga de T1.** Acierto de cada brazo en T1 separado en ítems donde **A acierta** y donde **A falla**, con n e IC.
+- **(d) Sesgo de letra.** Distribución de la letra correcta y de la letra elegida por cada brazo en T1 (conteos y porcentajes). **Sí se barajó la posición de la opción correcta:** `examen.items_t1` coloca la correcta en cada letra exactamente n/4 veces por persona (50 de 200 en cada una) con una permutación sembrada, y baraja las incorrectas con la misma semilla.
+
+**Qué guardan hoy los JSON.** Todos los brazos guardan `logprobs` por opción, `elegido` y `correcta` (índice de opción; en T1 es la letra, en T2 0 = «Yes»); D guarda además `posicion_nota` y `nota_en_ventana`. No hay que rehacer nada de A–D salvo (b) para C, que se recalcula como se dijo. E0 usa el mismo formato.
+
+### Orden de las notas en el prompt de D
+
+**Es el del dataset, no aleatorio.** La lista de cada persona sale del reparto por tema (`personas._repartir_en` recorre los 20 temas en el orden de `TEMAS`), de modo que el prefijo de D va ordenado **por tema**. Por eso las 38 preguntas de T1 con la nota fuera de la ventana (notas de las primeras ~14 por persona) son de solo tres temas: `education_learning_styles` (13), `education_resources` (22) y `entertain_games` (3). El grupo «fuera» puede estar sesgado por tema. Control con los mismos 38 ítems: A 44,7 %, B 92,1 %, C 78,9 %, D 39,5 %; son ítems fáciles para B y C, así que la dificultad del tema no explica por sí sola el 39,5 % de D, pero la muestra es pequeña (n = 38). No se cambia el orden (invalidaría los datos de D); el aviso va al informe.
+
+### «P1–P4 reales», protocolo declarado antes de correr
+
+Persona d1, plantilla elegida `asistente-a`, los mismos 20 ítems de la prueba de humo (10 de T1 y 10 de T2). Corre bajo el lanzador como un paso de la cadena; si algo no pasa, la cadena para (si P1 no pasa no se avanza).
+- Tolerancia `tol = max(0,05, 2·d)`, con `d` = máxima diferencia de log-probabilidad entre el prompt entero y la caché nativa en esos 20 ítems **con esta plantilla** (decisión 4 de Victor).
+- **P1:** una sola nota en memoria (sin filtro) contra la nota en el prompt (brazo B). Pasa si la diferencia de log-probabilidad es ≤ `tol` en los 20 y elige la misma opción donde el margen entre las dos primeras supera `tol`. **Controles negativos:** (i) hueco corrido en 1; (ii) la nota con un token menos; (iii) la nota de **otro** ítem en la memoria. Un control está «detectado» si la diferencia supera `tol` en al menos 18 de los 20 ítems; además se reporta la razón entre la mediana de la diferencia del control y la mayor diferencia honesta. Si un control **no** se detecta, se dice: P1 con esa tolerancia no tiene potencia para esa falla.
+- **P2:** memoria de 12 notas de d1, borrar 3, contra construirla sin ellas; tensores y logits **bit a bit** en 5 ítems (la CPU repite bits; se comprueba de nuevo con la misma entrada dos veces). **Control:** la memoria completa de 12 (sin borrar) **no** es igual a la de 9: logits distintos en los 5 ítems.
+- **P3:** memoria vacía contra la atención `eager` original, **bit a bit** en los 20 ítems. **Control:** con una nota en memoria el resultado difiere (logits distintos en los 20 y diferencia de log-probabilidad > `tol` en al menos 18).
+- **P4:** filtro neutro (k = total + 5, nativo y coseno) contra E0 con la memoria de 200 notas de d1, **bit a bit** en 5 ítems. **Control:** k = 1 (nativo) da logits distintos de E0 en los 5.
+- Todo se guarda en `resultados/verificacion/p1_p4_reales.json`.
+
+### E0 en desarrollo
+
+E0 × {d1, d2} × {T1, T2}, plantilla `asistente-a`, sin filtro: 1.200 pasadas. La memoria de cada persona se construye con la plantilla elegida (cabecera distinta de la de la prueba de humo) y se guarda en `memoria/<persona>__asistente-a/`. Cadena `desarrollo-P1P4-E0`: P1–P4 reales → tandas de E0 → tabla de E0 con IC y por persona, E0 − C y E0 − D pareados, los análisis secundarios de A–D y de E0 y P1–P4 con sus controles → punto de revisión.
