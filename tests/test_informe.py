@@ -9,9 +9,9 @@ CONF = "small-n5-pref"
 
 
 def escribir(raiz, brazo, persona, examen, aciertos, *, config=None, en_ventana=None, sis=None,
-             tokens=100, lat=2000.0):
+             tokens=100, lat=2000.0, plant=PLANT):
     """Un JSONL sintético: n ítems con los aciertos dados. En T2 los pares son 'guardada' (correcta 0)."""
-    t = bloques.Trabajo(brazo, persona, examen, PLANT, bloques.ConfigC.desde_nombre(config) if config else None)
+    t = bloques.Trabajo(brazo, persona, examen, plant, bloques.ConfigC.desde_nombre(config) if config else None)
     ruta = t.ruta(raiz, "desarrollo")
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with ruta.open("w") as f:
@@ -33,6 +33,11 @@ def escribir(raiz, brazo, persona, examen, aciertos, *, config=None, en_ventana=
 @pytest.fixture
 def raiz(tmp_path):
     n = 20
+    # las otras tres candidatas: solo A y B en T1 (con la elegida ya están en el bloque siguiente)
+    for plant, k_b in (("sin-encabezado-a", 12), ("sin-encabezado-b", 14), ("asistente-b", 15)):
+        for p in ("d1", "d2"):
+            escribir(tmp_path, "A", p, "T1", [1] * 5 + [0] * 15, plant=plant)
+            escribir(tmp_path, "B", p, "T1", [1] * k_b + [0] * (20 - k_b), plant=plant)
     for p in ("d1", "d2"):
         escribir(tmp_path, "A", p, "T1", [1] * 6 + [0] * 14)           # 30 %
         escribir(tmp_path, "B", p, "T1", [1] * 16 + [0] * 4, lat=3000)  # 80 %
@@ -110,14 +115,82 @@ def test_el_markdown_siempre_lleva_valores_absolutos(raiz):
 
 
 def test_falla_si_falta_un_archivo(raiz):
-    next(raiz.rglob("A/d1__T1__*.jsonl")).unlink()
+    (raiz / "resultados" / "desarrollo" / "A" / f"d1__T1__{PLANT}.jsonl").unlink()
     with pytest.raises(FileNotFoundError):
         informe.tabla_desarrollo(raiz, PLANT, CONF)
 
 
 def test_falla_si_los_brazos_no_comparten_los_mismos_items(raiz):
-    ruta = next(raiz.rglob("B/d1__T1__*.jsonl"))
+    ruta = raiz / "resultados" / "desarrollo" / "B" / f"d1__T1__{PLANT}.jsonl"
     lineas = ruta.read_text().splitlines()[:-1]
     ruta.write_text("\n".join(lineas) + "\n")
     with pytest.raises(ValueError, match="mismos ítems"):
         informe.tabla_desarrollo(raiz, PLANT, CONF)
+
+
+def test_la_tabla_muestra_las_4_candidatas_con_a_y_b_y_marca_la_elegida(raiz):
+    from memoria_interna import plantillas
+
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF)
+    ps = t["plantillas"]
+    assert [p["nombre"] for p in ps] == [p.nombre for p in plantillas.CANDIDATAS]
+    assert [p["nombre"] for p in ps if p["elegida"]] == [PLANT]
+    por = {p["nombre"]: p for p in ps}
+    assert por["sin-encabezado-a"]["B"]["acierto"] == pytest.approx(0.60) and por["sin-encabezado-a"]["A"]["n"] == 40
+    assert por["asistente-a"]["B"]["acierto"] == pytest.approx(0.80)
+    assert por["asistente-b"]["B"]["acierto"] == pytest.approx(0.75)
+    assert all(p["A"]["n"] == p["B"]["n"] == 40 for p in ps)
+
+
+def test_el_markdown_lista_todas_las_candidatas_con_a_y_b(raiz):
+    md = informe.a_markdown(informe.tabla_desarrollo(raiz, PLANT, CONF))
+    sec = md.split("## Elección de plantilla")[1].split("\n## ")[0]
+    for nombre in ("sin-encabezado-a", "sin-encabezado-b", "asistente-a", "asistente-b"):
+        assert nombre in sec
+    assert "60.0 %" in sec and "75.0 %" in sec and "★" in sec
+
+
+PLAN = """### Tarea 15: ajuste de E
+
+Búsqueda por etapas, como máximo 13 configuraciones más E0, todas sobre la misma memoria guardada:
+
+1. `k` en {4, 8, 16, 32} con puntaje nativo, sin umbral, todas las capas.
+2. Con el mejor `k`: umbral.
+3. Con lo mejor: capas en {0–12, 13–25, 9–17}.
+
+Las etapas se deciden con T1 de desarrollo. T2 se corre para las 3 mejores y para E0.
+
+Regla de selección, fija desde ahora: entre las que tienen T2 de desarrollo no más de 5 puntos por debajo de C, la de mayor T1. Si ninguna lo cumple, la de mayor T1. Empate dentro de 0,5 puntos: menor `k`, luego menos capas. E0 compite como candidata.
+
+- [ ] Correr las etapas en tandas.
+"""
+
+
+def fake_git(*args):
+    # git log --format=%h %cI -S<texto> -- <ruta>: devuelve del más nuevo al más viejo
+    return "bbb2222 2026-11-27T23:37:38+00:00\naaa1111 2026-11-27T19:31:29+00:00\n"
+
+
+def test_reglas_de_seleccion_copian_la_regla_de_e_literal_del_plan_y_dan_los_commits(tmp_path):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "2026-11-27-plan-implementacion.md").write_text(PLAN, encoding="utf-8")
+    reglas = informe.reglas_de_seleccion(tmp_path, git=fake_git)
+    por = {r["que"]: r for r in reglas}
+    assert set(por) == {"plantilla", "C", "E"}
+    regla_e = por["E"]["regla"]
+    assert "Regla de selección, fija desde ahora: entre las que tienen T2 de desarrollo no más de 5 puntos" in regla_e
+    assert "Empate dentro de 0,5 puntos: menor `k`, luego menos capas. E0 compite como candidata." in regla_e
+    assert "`k` en {4, 8, 16, 32}" in regla_e and "T2 se corre para las 3 mejores y para E0" in regla_e
+    assert all(c["hash"] == "aaa1111" for r in reglas for c in r["commits"])  # el más viejo = donde quedó escrita
+    assert all(c["fecha"] == "2026-11-27T19:31:29+00:00" for r in reglas for c in r["commits"])
+
+
+def test_el_markdown_pone_las_reglas_de_plantilla_c_y_e_con_sus_commits(raiz):
+    (raiz / "docs").mkdir()
+    (raiz / "docs" / "2026-11-27-plan-implementacion.md").write_text(PLAN, encoding="utf-8")
+    t = informe.tabla_desarrollo(raiz, PLANT, CONF, reglas=informe.reglas_de_seleccion(raiz, git=fake_git))
+    md = informe.a_markdown(t)
+    sec = md.split("## Reglas de selección")[1]
+    for que in ("Plantilla", "C", "E"):
+        assert f"### {que}" in sec
+    assert "aaa1111" in sec and "Regla de selección, fija desde ahora" in sec

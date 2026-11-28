@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import numpy as np
 
 from memoria_interna import bloques
 from memoria_interna.estadistica import Medida, bootstrap_pareado, ic_bootstrap
+from memoria_interna.plantillas import CANDIDATAS
 
 MAQUINA = "iap-dev-01 (CPU, float32, 6 hilos)"
 PERSONAS = ("d1", "d2")
@@ -69,7 +71,7 @@ def _costos(regs: list[dict]) -> dict:
     }
 
 
-def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str) -> dict:
+def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str, reglas: list | None = None) -> dict:
     datos: dict[tuple[str, str], list[dict]] = {}
     for brazo in ("A", "B", "D"):
         for e in EXAMENES:
@@ -81,7 +83,12 @@ def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str) -> dict:
         for brazo in ("B", "C", "D"):
             if [r["item_id"] for r in datos[(brazo, e)]] != referencia:
                 raise ValueError(f"los brazos A y {brazo} no tienen los mismos ítems en {e}")
-    t: dict = {"maquina": MAQUINA, "plantilla": plantilla, "config_c": config_c}
+    t: dict = {"maquina": MAQUINA, "plantilla": plantilla, "config_c": config_c, "reglas": reglas}
+    t["plantillas"] = [  # todas las candidatas con A y B en T1, no solo la ganadora
+        {"nombre": p.nombre, "elegida": p.nombre == plantilla,
+         "A": _resumen(_registros(raiz, "A", "T1", p.nombre)), "B": _resumen(_registros(raiz, "B", "T1", p.nombre))}
+        for p in CANDIDATAS
+    ]
     t["por_brazo"] = {b: {e: _resumen(datos[(b, e)]) for e in EXAMENES} for b in ("A", "B", "C", "D")}
     t["azar"] = {}
     for e in EXAMENES:
@@ -121,6 +128,62 @@ def tabla_desarrollo(raiz: Path, plantilla: str, config_c: str) -> dict:
     return t
 
 
+PLAN = "docs/2026-11-27-plan-implementacion.md"
+REGLA_PLANTILLA = (
+    "Gana la plantilla con mayor exactitud de B en T1 de desarrollo (d1 + d2, 400 ítems). "
+    "Empate: la primera de las cuatro candidatas."
+)
+REGLA_C = (
+    "Gana la configuración de C (de las 12) con mayor exactitud en T1 de desarrollo (d1 + d2, 400 ítems). "
+    "Empate exacto: se corre T2 de las empatadas y gana la mayor. Empate otra vez: menor n, luego bge-small "
+    "antes que bge-base, luego sin prefijo de consulta."
+)
+
+
+def _git(raiz: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=raiz).stdout
+
+
+def _donde_quedo(raiz: Path, git, texto: str, ruta: str, donde: str) -> dict | None:
+    """Primer commit (el más viejo) cuyo cambio introduce `texto` en `ruta`."""
+    filas = [l for l in git(raiz, "log", "--format=%h %cI", f"-S{texto}", "--", ruta).splitlines() if l.strip()]
+    if not filas:
+        return None
+    h, fecha = filas[-1].split(" ", 1)
+    return {"donde": donde, "hash": h, "fecha": fecha}
+
+
+def _regla_e_del_plan(raiz: Path) -> str:
+    """Las etapas de la búsqueda y la regla de selección de E, literales como están en el plan."""
+    lineas = (raiz / PLAN).read_text(encoding="utf-8").splitlines()
+    ini = next(i for i, l in enumerate(lineas) if l.startswith("Búsqueda por etapas"))
+    fin = next(i for i, l in enumerate(lineas) if l.startswith("Regla de selección, fija desde ahora"))
+    return "\n".join(l for l in lineas[ini : fin + 1] if l.strip())
+
+
+def reglas_de_seleccion(raiz: Path, git=None) -> list[dict]:
+    """Reglas de plantilla, C y E con el commit donde quedó escrita cada una (el más viejo que la contiene)."""
+    git = git or _git
+    seleccion = "src/memoria_interna/seleccion.py"
+    cs = [
+        _donde_quedo(raiz, git, "Gana la de mayor exactitud de B", PLAN, "plan"),
+        _donde_quedo(raiz, git, "def elegir_plantilla", seleccion, "código (seleccion.py)"),
+        _donde_quedo(raiz, git, "Regla de la plantilla (`elegir_plantilla`)", "BITACORA.md", "bitácora"),
+    ]
+    cc = [
+        _donde_quedo(raiz, git, "empate, mayor T2", PLAN, "plan"),
+        _donde_quedo(raiz, git, "def elegir_c", seleccion, "código (seleccion.py)"),
+        _donde_quedo(raiz, git, "Las 12 configuraciones de C (tercer factor", "BITACORA.md", "bitácora"),
+    ]
+    ce = [_donde_quedo(raiz, git, "Regla de selección, fija desde ahora", PLAN, "plan")]
+    quitar = lambda xs: [x for x in xs if x]  # noqa: E731
+    return [
+        {"que": "plantilla", "regla": REGLA_PLANTILLA, "commits": quitar(cs)},
+        {"que": "C", "regla": REGLA_C, "commits": quitar(cc)},
+        {"que": "E", "regla": _regla_e_del_plan(raiz), "commits": quitar(ce)},
+    ]
+
+
 def _pct(x: float) -> str:
     return f"{100 * x:.1f} %"
 
@@ -137,6 +200,18 @@ def a_markdown(t: dict) -> str:
         f"Máquina: **{t['maquina']}**. Plantilla: `{t['plantilla']}`. Configuración de C elegida: "
         f"`{t['config_c']}`. Personas de desarrollo d1 y d2. IC 95 % por bootstrap (10.000 remuestreos "
         "dentro de cada persona, semilla 0).",
+        "",
+        "## Elección de plantilla (A y B en T1 de desarrollo, las 4 candidatas; la elegida marcada con ★)",
+        "",
+        "| Plantilla | n | A | IC 95 % A | B | IC 95 % B | B por persona |",
+        "|---|---|---|---|---|---|---|",
+        *[
+            f"| {'★ ' if p['elegida'] else ''}{p['nombre']} | {p['B']['n']} | {_pct(p['A']['acierto'])} | "
+            f"[{_pct(p['A']['ic'][0])}, {_pct(p['A']['ic'][1])}] | {_pct(p['B']['acierto'])} | "
+            f"[{_pct(p['B']['ic'][0])}, {_pct(p['B']['ic'][1])}] | "
+            + " · ".join(f"{k} {_pct(v['acierto'])}" for k, v in p["B"]["por_persona"].items()) + " |"
+            for p in t["plantillas"]
+        ],
         "",
         "## Acierto por brazo y examen",
         "",
@@ -182,4 +257,10 @@ def a_markdown(t: dict) -> str:
     for k in ("dentro", "fuera"):
         L.append(f"| {k} | {_celda(w[k])} |")
     L += ["", f"> {w['aviso_t3']}", ""]
+    if t.get("reglas"):
+        L += ["## Reglas de selección (fijadas antes de ver resultados; commit = donde quedó escrita)", ""]
+        nombres = {"plantilla": "Plantilla", "C": "C", "E": "E"}
+        for r in t["reglas"]:
+            L += [f"### {nombres[r['que']]}", "", *[f"> {l}" for l in r["regla"].splitlines()], ""]
+            L += [f"- {c['donde']}: commit `{c['hash']}` ({c['fecha']})" for c in r["commits"]] + [""]
     return "\n".join(L)

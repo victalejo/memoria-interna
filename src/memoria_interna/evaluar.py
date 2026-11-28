@@ -9,7 +9,7 @@ from pathlib import Path
 
 from memoria_interna.brazos import NoCabe, Recursos, responder
 from memoria_interna.examen import Item
-from memoria_interna.limites import RAM_MAX_GB, MedidorAnon, Reloj
+from memoria_interna.limites import ALERTA_ANON_GB, MedidorAnon, Reloj
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,7 @@ def _leer_registros(salida: Path) -> list[dict]:
 
 def correr_tanda(
     brazo: str, items, rec: Recursos, salida: Path, max_minutos: float, config_hash: str,
-    fase: str = "base", reloj: Reloj | None = None, tope_anon_gb: float = RAM_MAX_GB,
+    fase: str = "base", reloj: Reloj | None = None, tope_anon_gb: float = ALERTA_ANON_GB,
 ) -> Resumen:
     reloj = reloj or Reloj(max_minutos)
     salida.parent.mkdir(parents=True, exist_ok=True)

@@ -105,3 +105,20 @@ def test_un_logit_no_finito_para_la_tanda(tmp_path, rec, monkeypatch):
     monkeypatch.setattr(rec.modelo, "forward", lambda *a, **k: type("S", (), {"logits": rota()})())
     with pytest.raises(FloatingPointError):
         evaluar.correr_tanda("A", ITEMS, rec, tmp_path / "A.jsonl", max_minutos=5, config_hash="h")
+
+
+def test_el_umbral_por_defecto_de_la_tanda_es_el_de_alerta_de_13_gb():
+    import inspect
+
+    from memoria_interna import limites
+
+    por_defecto = inspect.signature(evaluar.correr_tanda).parameters["tope_anon_gb"].default
+    assert por_defecto == limites.ALERTA_ANON_GB == 13.0
+
+
+def test_un_pico_anonimo_de_13_5_gb_para_la_tanda_con_el_umbral_por_defecto(tmp_path, rec, monkeypatch):
+    from memoria_interna import limites
+
+    monkeypatch.setattr(limites, "ram_anonima_gb", lambda: 13.5)
+    with pytest.raises(limites.PresupuestoExcedido, match="anónima"):
+        evaluar.correr_tanda("A", ITEMS, rec, tmp_path / "A.jsonl", max_minutos=5, config_hash="h")

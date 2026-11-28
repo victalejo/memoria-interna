@@ -132,7 +132,7 @@ def seleccionar(que: str) -> int:
 
 def tabla(que: str) -> int:
     cfg = leer_config()
-    t = informe.tabla_desarrollo(RAIZ, cfg["plantilla"], cfg["c"])
+    t = informe.tabla_desarrollo(RAIZ, cfg["plantilla"], cfg["c"], informe.reglas_de_seleccion(RAIZ))
     destino = carpeta("desarrollo")
     (destino / "tabla_A-D.json").write_text(json.dumps(t, indent=1, default=list))
     (destino / "tabla_A-D.md").write_text(informe.a_markdown(t))

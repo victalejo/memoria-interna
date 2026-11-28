@@ -16,6 +16,8 @@ from pathlib import Path
 RAM_MAX_GB = 14.0
 DISCO_MAX_GB = 15.0
 MEMORIA_MINIMA_CARGA_GB = 15.0
+# La alerta salta antes que el tope duro: a 14 GB de memoria anónima ya mata el cgroup.
+ALERTA_ANON_GB = 13.0
 TANDA_MAX_MIN = 30.0
 
 

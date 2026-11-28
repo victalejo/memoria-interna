@@ -152,3 +152,8 @@ def test_el_medidor_lanza_si_el_pico_pasa_del_tope():
     with pytest.raises(PresupuestoExcedido, match="anónima"):
         m.verificar(tope_gb=0.001)
     m.verificar(tope_gb=1000)
+
+
+def test_umbral_de_alerta_de_memoria_anonima_es_13_gb_y_el_tope_duro_sigue_en_14():
+    assert limites.ALERTA_ANON_GB == 13.0
+    assert limites.RAM_MAX_GB == 14.0
