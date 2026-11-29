@@ -9,10 +9,22 @@ from pathlib import Path
 from memoria_interna import brazos, examen, personas
 from memoria_interna.almacen import Almacen
 from memoria_interna.atencion import Filtro
-from memoria_interna.bloques import ConfigC, Trabajo
+from memoria_interna.bloques import RANGOS_CAPAS, ConfigC, ConfigE, Trabajo
 from memoria_interna.lectura import construir_almacen
 from memoria_interna.limites import devolver_memoria
 from memoria_interna.plantillas import CANDIDATAS
+
+
+def filtro_de(c: ConfigE, mu: float | None = None, sigma: float | None = None) -> Filtro:
+    """El `Filtro` de una configuración de E. «mu» y «mu+sigma» se resuelven con la calibración del ajuste."""
+    if c.umbral in ("mu", "mu+sigma"):
+        if mu is None or sigma is None:
+            raise ValueError("el umbral μ/σ no está calibrado (correr `correr.py calibrar-e`)")
+        umbral = mu if c.umbral == "mu" else mu + sigma
+    else:
+        umbral = c.umbral
+    capas = None if c.capas is None else frozenset(range(RANGOS_CAPAS[c.capas][0], RANGOS_CAPAS[c.capas][1] + 1))
+    return Filtro(k=c.k, umbral=umbral, puntaje=c.puntaje, capas=capas)
 
 
 def dispositivo_de(modelo) -> str:
@@ -62,8 +74,9 @@ def guardar_recuperadas(raiz: Path, config_c: str, recuperadas: dict, conjunto: 
 class Ejecutor:
     """Prepara y guarda los recursos de cada brazo; libera los pesados al cambiar de persona."""
 
-    def __init__(self, modelo, tokenizador, raiz: Path) -> None:
+    def __init__(self, modelo, tokenizador, raiz: Path, config: dict | None = None) -> None:
         self.modelo, self.tok, self.raiz = modelo, tokenizador, raiz
+        self.config = config or {}  # e_mu y e_sigma para los umbrales relativos de E
         self._cache: dict = {}
         self._almacenes: dict = {}  # memoria completa por (persona, plantilla), compartida por E0, E y E0N
         self._codificadores: dict = {}
@@ -128,4 +141,7 @@ class Ejecutor:
         return rec
 
     def recursos(self, t: Trabajo):
+        if t.config_e is not None:
+            f = filtro_de(t.config_e, self.config.get("e_mu"), self.config.get("e_sigma"))
+            return self.para(t.brazo, t.persona, t.plantilla, filtro=f, filtro_nombre=t.config_e.nombre)
         return self.para(t.brazo, t.persona, t.plantilla, t.config_c, n=t.n_notas)

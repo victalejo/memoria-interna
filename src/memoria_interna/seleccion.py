@@ -41,6 +41,17 @@ def elegir_c(t1: Mapping[str, Sequence[dict]], t2: Mapping[str, Sequence[dict]] 
     return min((n for n in top if acc2[n] == mejor2), key=_desempate), []
 
 
+def mejor_de_etapa(pool: Sequence[tuple[object, int, int, float]]):
+    """Mejor de un grupo de configuraciones por T1: `pool` = (config, k, n_capas, t1) en el orden en que están listadas.
+
+    Mayor T1; las que quedan dentro de 0,5 puntos de la mejor empatan: menor `k`, luego menos capas, y por último el
+    orden de la lista (la más simple primero). Es la misma regla de desempate que la selección final de E.
+    """
+    mejor = max(round(100 * t1, 9) for *_, t1 in pool)
+    empatadas = [(i, p) for i, p in enumerate(pool) if mejor - round(100 * p[3], 9) <= 0.5]
+    return min(empatadas, key=lambda ip: (ip[1][1], ip[1][2], ip[0]))[1][0]
+
+
 # --- Selección de E (BITACORA.md: daf0d5f, 2026-11-29, con la enmienda de C2 del mismo día) ----------------------
 #
 # «Entre las que cumplen en desarrollo las dos condiciones de C2 (exactitud de T2 ≥ C − 5 puntos y AUC de T2 ≥

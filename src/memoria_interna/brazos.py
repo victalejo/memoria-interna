@@ -243,6 +243,18 @@ def _calcular(brazo: str, item: Item, rec: Recursos) -> tuple[torch.Tensor, int,
         return logits, n, n, extra
 
 
+def acumular_puntajes_de_memoria(item: Item, rec: Recursos, acum: dict) -> None:
+    """Suma al acumulador los puntajes nativos de memoria de esta pregunta con E0 (calibración de μ y σ del ajuste de E)."""
+    p = plantillas.piezas(rec.tokenizador, rec.plantilla, item, [])
+    logits_con_memoria(rec.modelo, p.ids_pre, p.ids_ask, rec.almacen, None, solo_ultimo=True, estadisticas=acum)
+
+
+def media_y_desviacion(acum: dict) -> tuple[float, float]:
+    n = acum["n"]
+    media = acum["suma"] / n
+    return media, max(acum["suma_cuadrados"] / n - media * media, 0.0) ** 0.5
+
+
 def logits_ultimo(brazo: str, item: Item, rec: Recursos) -> torch.Tensor:
     return _calcular(brazo, item, rec)[0]
 

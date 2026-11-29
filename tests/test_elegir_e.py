@@ -75,3 +75,12 @@ def test_entradas_invalidas():
         elegir_e([], C_T2, C_AUC)
     with pytest.raises(ValueError):
         elegir_e([cand("a", 0.5), cand("a", 0.6)], C_T2, C_AUC)
+
+
+def test_mejor_de_etapa_usa_la_misma_regla_de_desempate():
+    from memoria_interna.seleccion import mejor_de_etapa
+
+    assert mejor_de_etapa([("a", 16, 26, 0.70), ("b", 8, 26, 0.695), ("c", 4, 26, 0.60)]) == "b"
+    assert mejor_de_etapa([("a", 8, 26, 0.70), ("b", 8, 13, 0.70)]) == "b"
+    assert mejor_de_etapa([("a", 8, 26, 0.70), ("b", 8, 26, 0.70)]) == "a"  # persiste: el primero listado
+    assert mejor_de_etapa([("a", 4, 26, 0.50), ("b", 32, 26, 0.80)]) == "b"

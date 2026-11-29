@@ -30,6 +30,54 @@ class ConfigC:
         return ConfigC(modelo, int(n[1:]), pref == "pref")
 
 
+N_CAPAS = 26
+RANGOS_CAPAS = {"0-12": (0, 12), "13-25": (13, 25), "9-17": (9, 17)}
+KS_E = (4, 8, 16, 32)
+UMBRALES_COSENO = (None, 0.25, 0.5)
+
+
+@dataclass(frozen=True)
+class ConfigE:
+    """Una configuración del filtro de E (tarea 15). `umbral`: None, "mu", "mu+sigma" (nativo) o un número (coseno)."""
+
+    k: int
+    puntaje: str = "nativo"  # "nativo" | "coseno"
+    umbral: str | float | None = None
+    capas: str | None = None  # None = las 26; si no, una clave de RANGOS_CAPAS
+
+    @property
+    def nombre(self) -> str:
+        u = "sin" if self.umbral is None else str(self.umbral).replace("+", "mas")
+        return f"{self.puntaje}-k{self.k}-{u}-{'todas' if self.capas is None else 'c' + self.capas}"
+
+    @property
+    def n_capas(self) -> int:
+        if self.capas is None:
+            return N_CAPAS
+        lo, hi = RANGOS_CAPAS[self.capas]
+        return hi - lo + 1
+
+    def a_json(self) -> dict:
+        return {"k": self.k, "puntaje": self.puntaje, "umbral": self.umbral, "capas": self.capas}
+
+    @staticmethod
+    def desde_json(d: dict) -> "ConfigE":
+        return ConfigE(int(d["k"]), d["puntaje"], d["umbral"], d["capas"])
+
+
+def configs_e_etapa1() -> tuple[ConfigE, ...]:
+    return tuple(ConfigE(k) for k in KS_E)
+
+
+def configs_e_etapa2(k: int) -> tuple[ConfigE, ...]:
+    """Con el mejor k: nativo con umbral μ y μ + σ; coseno con umbral ninguno, 0,25 y 0,5."""
+    return (ConfigE(k, "nativo", "mu"), ConfigE(k, "nativo", "mu+sigma")) + tuple(ConfigE(k, "coseno", u) for u in UMBRALES_COSENO)
+
+
+def configs_e_etapa3(base: ConfigE) -> tuple[ConfigE, ...]:
+    return tuple(ConfigE(base.k, base.puntaje, base.umbral, c) for c in RANGOS_CAPAS)
+
+
 def configs_c() -> tuple[ConfigC, ...]:
     """Las 12: 2 codificadores × 3 valores de n × con o sin prefijo de consulta."""
     return tuple(ConfigC(m, n, p) for m in ("small", "base") for n in (3, 5, 10) for p in (True, False))
@@ -44,11 +92,14 @@ class Trabajo:
     config_c: ConfigC | None = None
     fase: str = "base"  # "base" | "borrado"
     n_notas: int | None = None  # solo E0N: notas en memoria
+    config_e: ConfigE | None = None  # solo E con filtro
 
     def ruta(self, raiz: Path, conjunto: str) -> Path:
         carpeta = self.brazo if self.config_c is None else f"{self.brazo}__{self.config_c.nombre}"
         if self.n_notas is not None:
             carpeta = f"{self.brazo}__n{self.n_notas}"
+        if self.config_e is not None:
+            carpeta = f"{self.brazo}__{self.config_e.nombre}"
         sufijo = "" if self.fase == "base" else f"__{self.fase}"
         return raiz / "resultados" / conjunto / carpeta / f"{self.persona}__{self.examen}__{self.plantilla}{sufijo}.jsonl"
 
@@ -66,6 +117,14 @@ def trabajos(bloque: str, config: dict) -> list[Trabajo]:
         return [Trabajo("E0", p, e, plantilla) for p in dev for e in ("T1", "T2")]
     if bloque == "diag_e0":  # diagnóstico secundario declarado el 2026-11-28; no decide nada
         return [Trabajo("E0N", p, "T1", plantilla, n_notas=n) for n in (1, 10, 50, 200) for p in dev]
+    if bloque == "e_s1":
+        return [Trabajo("E", p, "T1", plantilla, config_e=c) for c in configs_e_etapa1() for p in dev]
+    if bloque == "e_s2":
+        return [Trabajo("E", p, "T1", plantilla, config_e=c) for c in configs_e_etapa2(config["e_k"]) for p in dev]
+    if bloque == "e_s3":
+        return [Trabajo("E", p, "T1", plantilla, config_e=c) for c in configs_e_etapa3(ConfigE.desde_json(config["e_mejor_s2"])) for p in dev]
+    if bloque == "e_t2":  # T2 solo para las 3 mejores de T1 (E0 ya está medido)
+        return [Trabajo("E", p, "T2", plantilla, config_e=ConfigE.desde_json(c)) for c in config["e_top3"] for p in dev]
     if bloque == "c_t1":
         return [Trabajo("C", p, "T1", plantilla, c) for c in configs_c() for p in dev]
     if bloque == "c_t2":
@@ -82,7 +141,7 @@ def config_hash(trabajo: Trabajo, conjunto: str, commit: str, plataforma: dict |
 
     datos = {
         "brazo": trabajo.brazo, "c": trabajo.config_c.nombre if trabajo.config_c else None,
-        "n_notas": trabajo.n_notas,
+        "n_notas": trabajo.n_notas, "e": trabajo.config_e.a_json() if trabajo.config_e else None,
         "plantilla": trabajo.plantilla, "conjunto": conjunto, "modelo": modelos.GEMMA,
         "revision": modelos.GEMMA_REV, "dtype": "float32", "hilos": HILOS, "semilla": personas.SEMILLA,
         "torch": torch.__version__,

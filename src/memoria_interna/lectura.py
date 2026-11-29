@@ -107,13 +107,16 @@ def logits_con_memoria(
     filtro: atencion.Filtro | None = None,
     capas: frozenset[int] | None = None,
     solo_ultimo: bool = False,
+    estadisticas: dict | None = None,
 ) -> torch.Tensor:
     """Logits `[len(ask), vocab]` (o `[1, vocab]` con `solo_ultimo`) de la pregunta leyendo los recuerdos del almacén."""
     _validar(modelo, almacen)
     dispositivo = next(modelo.parameters()).device
     ids = torch.cat([ids_pre, ids_ask]).unsqueeze(0).to(dispositivo)
     pos = posiciones(len(ids_pre), len(ids_ask), almacen.hueco).to(dispositivo)
-    ctx = atencion.Contexto(modo="leer", almacen=almacen, filtro=filtro, capas=capas)
+    if capas is None and filtro is not None:
+        capas = filtro.capas
+    ctx = atencion.Contexto(modo="leer", almacen=almacen, filtro=filtro, capas=capas, estadisticas=estadisticas)
     with torch.no_grad(), atencion.usar(ctx):
         salida = modelo(
             input_ids=ids,

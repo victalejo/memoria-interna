@@ -52,6 +52,14 @@ ETAPAS = {
         Etapa("verificar", "p1-p4"), Etapa("tanda", "e0"), Etapa("regresion", "e0"), Etapa("tabla", "E0"),
         Etapa("revision", "P1-P4 reales y E0 en desarrollo (GPU)"),
     ],
+    "gpu-ajuste-E": [  # tarea 15: etapas con T1, T2 de las 3 mejores, selección con la regla fija y tabla del punto 3
+        Etapa("verificar", "calibrar-e"),
+        Etapa("tanda", "e_s1"), Etapa("seleccionar", "e_s1"),
+        Etapa("tanda", "e_s2"), Etapa("seleccionar", "e_s2"),
+        Etapa("tanda", "e_s3"), Etapa("seleccionar", "e_s3"),
+        Etapa("tanda", "e_t2"), Etapa("seleccionar", "e"),
+        Etapa("tabla", "AJUSTE-E"), Etapa("revision", "configuración de E antes de congelar (punto 3)"),
+    ],
     "gpu-diagnostico-E0": [  # secundario: después de pasar la puerta de regresión; no decide nada
         Etapa("tanda", "diag_e0"), Etapa("tabla", "DIAG"),
         Etapa("revision", "diagnóstico secundario de E0 (GPU)"),

@@ -38,6 +38,13 @@ def _grupos_auc(regs: list[dict]):
     return {k: np.asarray(v) for k, v in g.items()}
 
 
+def auc_puntual(regs: list[dict]) -> float:
+    """AUC del margen sí − no (guardado contra nunca guardado), estimación puntual sobre todas las personas."""
+    pos = [_margen(r) for r in regs if r["correcta"] == 0]
+    neg = [_margen(r) for r in regs if r["correcta"] == 1]
+    return auc(pos, neg)
+
+
 def auc_con_ic(regs: list[dict], n_boot: int = N_BOOTSTRAP, semilla: int = SEMILLA_BOOTSTRAP):
     g = _grupos_auc(regs)
     pos_g = [v for (p, c), v in sorted(g.items()) if c == 0]

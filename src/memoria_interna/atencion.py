@@ -27,6 +27,7 @@ class Filtro:
     k: int
     umbral: float | None
     puntaje: Literal["nativo", "coseno"]
+    capas: frozenset[int] | None = None  # capas que leen memoria (None = todas)
 
 
 @dataclass
@@ -36,6 +37,7 @@ class Contexto:
     filtro: Filtro | None = None
     capas: frozenset[int] | None = None
     llamadas: int = 0
+    estadisticas: dict | None = None  # si no es None: acumula n, suma y suma de cuadrados del puntaje nativo de memoria
     grabado: dict[int, tuple[torch.Tensor, torch.Tensor]] = field(default_factory=dict)
 
 
@@ -94,12 +96,18 @@ def _leer_memoria(ctx, module, query, largo_clave, scaling, softcap):
     s_mem = torch.matmul(query, k_mem.transpose(2, 3)) * scaling
     if softcap is not None:
         s_mem = torch.tanh(s_mem / softcap) * softcap
+    es_pre = torch.arange(query.shape[2], device=query.device) < ctx.almacen.largo_pre
+    if ctx.estadisticas is not None:  # calibración de los umbrales μ y σ: solo filas de la pregunta, antes de filtrar
+        v = s_mem[:, :, ~es_pre, :].double()
+        e = ctx.estadisticas
+        e["n"] = e.get("n", 0) + v.numel()
+        e["suma"] = e.get("suma", 0.0) + float(v.sum())
+        e["suma_cuadrados"] = e.get("suma_cuadrados", 0.0) + float((v * v).sum())
     bloqueado = torch.finfo(s_mem.dtype).min
     if ctx.filtro is not None:
         conserva = _seleccion(ctx.filtro, s_mem, query, k_mem)
         s_mem = s_mem.masked_fill(~conserva, bloqueado)
     # Las filas de PRE no leen la memoria: en el prompt original no ven las notas.
-    es_pre = torch.arange(query.shape[2], device=query.device) < ctx.almacen.largo_pre
     s_mem = s_mem.masked_fill(es_pre[None, None, :, None], bloqueado)
     return s_mem, v_mem
 

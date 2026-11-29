@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 import memoria_interna  # noqa: F401  (fija la caché de Hugging Face dentro del proyecto)
-from memoria_interna import bloques, entorno, evaluar, informe, regresion, seleccion
+from memoria_interna import bloques, entorno, evaluar, informe, informe_e, regresion, seleccion
 from memoria_interna import limites
 from memoria_interna.limites import Reloj
 
@@ -79,7 +79,7 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
                                            "plataforma": desc, "marcas": marcas})
         return 0
     modelo, tok = modelos.cargar_real()
-    ej = Ejecutor(modelo, tok, RAIZ)
+    ej = Ejecutor(modelo, tok, RAIZ, leer_config())
     reloj = Reloj(max_minutos)
     nuevos, pico = 0, 0.0
     for t in faltan:
@@ -104,8 +104,50 @@ def _registros(t: bloques.Trabajo) -> list[dict]:
     return [json.loads(l) for l in ruta.read_text().splitlines() if l.strip()]
 
 
+def calibrar_e() -> int:
+    """μ y σ del puntaje nativo de memoria: 20 primeras preguntas de T1 de d1 con E0. Se calibra una sola vez."""
+    from memoria_interna import brazos, modelos
+    from memoria_interna.bloques import Trabajo
+    from memoria_interna.ejecucion import Ejecutor, items_de
+
+    cfg = leer_config()
+    if "e_mu" in cfg:
+        raise RuntimeError(f"ya calibrado (mu={cfg['e_mu']}, sigma={cfg['e_sigma']}); no se vuelve a calibrar")
+    entorno.fijar_hilos()
+    entorno.comprobar_marcas()
+    t = Trabajo("E0", "d1", "T1", cfg["plantilla"])
+    items = items_de(t, RAIZ)[:20]
+    modelo, tok = modelos.cargar_real()
+    rec = Ejecutor(modelo, tok, RAIZ).recursos(t)
+    acum: dict = {}
+    for it in items:
+        brazos.acumular_puntajes_de_memoria(it, rec, acum)
+    mu, sigma = brazos.media_y_desviacion(acum)
+    escribir_config(e_mu=mu, e_sigma=sigma)
+    destino = carpeta("desarrollo")
+    (destino / "ajuste_e_calibracion.json").write_text(json.dumps(
+        {"preguntas": len(items), "valores": acum["n"], "mu": mu, "sigma": sigma, "hora_utc": limites.ahora_utc(),
+         "plataforma": entorno.descripcion(), "commit": commit()}, indent=1))
+    print(f"calibración de los umbrales: mu={mu:.4f} sigma={sigma:.4f} sobre {acum['n']} valores de {len(items)} preguntas")
+    return 0
+
+
 def seleccionar(que: str) -> int:
     cfg = leer_config()
+    if que in ("e_s1", "e_s2", "e_s3"):
+        from memoria_interna import ajuste_e
+
+        cambios = ajuste_e.aplicar_etapa(que, RAIZ, cfg)
+        escribir_config(**cambios)
+        print(que, "->", json.dumps(cambios, ensure_ascii=False))
+        return 0
+    if que == "e":
+        from memoria_interna import ajuste_e
+
+        cambios = ajuste_e.elegir_final(RAIZ, cfg)
+        escribir_config(**cambios)
+        print("E elegida:", json.dumps(cambios, ensure_ascii=False))
+        return 0
     if que == "plantilla":
         res = {}
         for p in [pl.nombre for pl in bloques.CANDIDATAS]:
@@ -173,7 +215,22 @@ def tabla_diag() -> int:
     return 0
 
 
+def tabla_ajuste() -> int:
+    cfg = leer_config()
+    t = informe_e.tabla_ajuste_e(RAIZ, cfg)
+    destino = carpeta("desarrollo")
+    t |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion()}
+    (destino / "tabla_punto3_ajuste_E.json").write_text(json.dumps(t, indent=1, default=list))
+    (destino / "tabla_punto3_ajuste_E.md").write_text(informe_e.a_markdown_ajuste_e(t))
+    (destino / "PUNTO_DE_REVISION_3_ajuste_E.txt").write_text(
+        "La cadena terminó. Revisar resultados/desarrollo/tabla_punto3_ajuste_E.md antes de congelar.\n")
+    print((destino / "tabla_punto3_ajuste_E.md").read_text())
+    return 0
+
+
 def tabla(que: str) -> int:
+    if que == "AJUSTE-E":
+        return tabla_ajuste()
     if que == "DIAG":
         return tabla_diag()
     if que == "E0":
@@ -229,7 +286,7 @@ def recuperadas() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion"])
+    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion", "calibrar-e"])
     ap.add_argument("nombre", nargs="?")
     ap.add_argument("--conjunto", default="desarrollo")
     ap.add_argument("--max-minutos", type=float, default=28.0)
@@ -245,6 +302,8 @@ def main() -> int:
             from memoria_interna.verificacion import p1_p4_reales
 
             return p1_p4_reales(RAIZ)
+        if a.orden == "calibrar-e":
+            return calibrar_e()
         if a.orden == "recuperadas":
             return recuperadas()
         if a.orden == "regresion":
