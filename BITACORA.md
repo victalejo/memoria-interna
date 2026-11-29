@@ -507,3 +507,15 @@ Solo añade una condición: puede endurecer el veredicto de E, nunca ablandarlo.
 **Diagnóstico de E0: «1 nota = B» con la tolerancia de P1.** La comprobación usa 0,001 (no 0,05): se reporta la diferencia máxima, los ítems que superan 0,001 y la misma opción donde el margen de B supera 0,001. **Si algún ítem la supera, o la opción cambia, `tabla DIAG` sale con error y la cadena para.**
 
 **Antes de lanzar `gpu-desarrollo-P1P4-E0`:** suite completa en verde con el cambio de P1 y el C2 de dos partes (360 pasan, 40 se saltan, 2 deseleccionadas).
+
+## 2026-11-29 — P1–P4 reales, E0 y diagnóstico de E0 en GPU (punto de revisión 2)
+
+**Plataforma:** Colab, NVIDIA L4, `torch 2.15.0+cu132`; código `c2fb06f`; pesos verificados por SHA-256 tras la subida. Cadenas `gpu-desarrollo-P1P4-E0` (≈17:55–18:00 UTC) y `gpu-diagnostico-E0`, ambas lanzadas con el código ya confirmado. **P1 con tolerancia 0,001 y C2 de dos partes declarados antes (`daf0d5f`, `c2fb06f`).**
+
+**Incidentes operativos** (sin efecto en datos): (1) el primer intento de `verificar p1-p4` paró en un segundo porque la VM nueva no tenía `datos/` (`enviar` no los manda); se regeneraron con `scripts/preparar_datos.py` y sus hashes coinciden con los fijados en `config/desarrollo.json`; la selecciones (plantilla `asistente-a`, C `base-n10-sinpref`) se regeneraron en la VM a partir de los resultados oficiales de A–D y coinciden; (2) la llamada de lanzamiento se colgó y retuvo la única conexión SSH; se cerraron los procesos del Mac y la cadena siguió sin interrupción en la VM.
+
+**P1–P4 reales: pasan.** P1 (0,001): diferencia honesta máxima 5,0e-5, misma opción 20/20; los tres controles detectados 20/20 (medianas 0,060, 0,45 y 6,5). P2, P3 y P4 pasan bit a bit con sus controles detectados.
+
+**E0 (GPU):** T1 26,5 % [22,2; 31,0], T2 50,1 % [46,6; 53,5], AUC de T2 0,505. E0 − C: −46,5 puntos en T1, −3,4 en T2. Elige la letra A en el 91 % de T1. Con la enmienda, **E0 no cumpliría C2** (AUC 0,505 < 0,892 − 0,05). Regresión CPU↔GPU de E0: 1.200 ítems, 0 fallos, 0 cambios de opción, ceros exactos 0,9 %, mediana 2,2e-5, máximo 1,5e-4.
+
+**Diagnóstico de E0 (secundario, no decide nada), T1 con n notas en memoria:** 1 nota 88,2 %, 10 notas 80,0 %, 50 notas 68,5 %, 200 notas 26,5 % (B 88,2 %, A 39,5 %). Con 1 nota es igual que B: misma opción en 400/400 ítems, diferencia máxima 7,5e-5, 0 de 400 superan 0,001. Con 200 notas es idéntico bit a bit a E0 (400/400). **El mecanismo no se rompe con pocas notas: se degrada gradualmente** al crecer la memoria, y la letra elegida se concentra en A solo con la memoria entera (23/24/26/26 % con 1 nota; 11/20/37/32 % con 50; 91/0/2/8 % con 200). Descarta un fallo que aparezca solo con varias notas en el sentido de que el sesgo ya se nota con 50 y se agrava, pero la lectura con una sola nota es correcta.

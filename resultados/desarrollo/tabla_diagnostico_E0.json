@@ -1,0 +1,195 @@
+{
+ "maquina": "Colab (NVIDIA L4, float32)",
+ "plantilla": "asistente-a",
+ "por_n": [
+  {
+   "n_notas": 1,
+   "resumen": {
+    "n": 400,
+    "acierto": 0.8825,
+    "ic": [
+     0.85,
+     0.9125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.87
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.895
+     }
+    }
+   },
+   "letra_elegida": {
+    "A": 91,
+    "B": 98,
+    "C": 106,
+    "D": 105
+   },
+   "notas_en_memoria_media": 1.0
+  },
+  {
+   "n_notas": 10,
+   "resumen": {
+    "n": 400,
+    "acierto": 0.8,
+    "ic": [
+     0.76,
+     0.8375
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.785
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.815
+     }
+    }
+   },
+   "letra_elegida": {
+    "A": 79,
+    "B": 91,
+    "C": 109,
+    "D": 121
+   },
+   "notas_en_memoria_media": 10.0
+  },
+  {
+   "n_notas": 50,
+   "resumen": {
+    "n": 400,
+    "acierto": 0.685,
+    "ic": [
+     0.6375,
+     0.73
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.685
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.685
+     }
+    }
+   },
+   "letra_elegida": {
+    "A": 43,
+    "B": 81,
+    "C": 147,
+    "D": 129
+   },
+   "notas_en_memoria_media": 50.0
+  },
+  {
+   "n_notas": 200,
+   "resumen": {
+    "n": 400,
+    "acierto": 0.265,
+    "ic": [
+     0.2225,
+     0.31
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.27
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.26
+     }
+    }
+   },
+   "letra_elegida": {
+    "A": 364,
+    "B": 0,
+    "C": 6,
+    "D": 30
+   },
+   "notas_en_memoria_media": 200.0
+  }
+ ],
+ "referencias": {
+  "A": {
+   "n": 400,
+   "acierto": 0.395,
+   "ic": [
+    0.3475,
+    0.4425
+   ],
+   "por_persona": {
+    "d1": {
+     "n": 200,
+     "acierto": 0.41
+    },
+    "d2": {
+     "n": 200,
+     "acierto": 0.38
+    }
+   }
+  },
+  "B": {
+   "n": 400,
+   "acierto": 0.8825,
+   "ic": [
+    0.85,
+    0.9125
+   ],
+   "por_persona": {
+    "d1": {
+     "n": 200,
+     "acierto": 0.87
+    },
+    "d2": {
+     "n": 200,
+     "acierto": 0.895
+    }
+   }
+  },
+  "E0": {
+   "n": 400,
+   "acierto": 0.265,
+   "ic": [
+    0.2225,
+    0.31
+   ],
+   "por_persona": {
+    "d1": {
+     "n": 200,
+     "acierto": 0.27
+    },
+    "d2": {
+     "n": 200,
+     "acierto": 0.26
+    }
+   }
+  }
+ },
+ "n1_contra_b": {
+  "items": 400,
+  "items_con_margen": 400,
+  "misma_opcion": 400,
+  "dif_logprob_max": 7.46851461501663e-05,
+  "tolerancia": 0.001,
+  "superan_tolerancia": 0
+ },
+ "n200_contra_e0": {
+  "items": 400,
+  "identicos_bit_a_bit": 400
+ },
+ "hora_utc": "2026-11-29T18:05:02Z",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ }
+}
