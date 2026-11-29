@@ -165,6 +165,11 @@ def tabla_diag() -> int:
     (destino / "PUNTO_DE_REVISION_diagnostico_E0.txt").write_text(
         "La cadena terminó. Revisar resultados/desarrollo/tabla_diagnostico_E0.md (secundario; no decide nada).\n")
     print((destino / "tabla_diagnostico_E0.md").read_text())
+    u = t["n1_contra_b"]
+    if u["superan_tolerancia"] or u["misma_opcion"] != u["items_con_margen"]:
+        print(f"PARA: 1 nota difiere de B: {u['superan_tolerancia']} ítems superan {u['tolerancia']:g}, "
+              f"máximo {u['dif_logprob_max']:.3g}, misma opción {u['misma_opcion']}/{u['items_con_margen']}", flush=True)
+        return 1
     return 0
 
 

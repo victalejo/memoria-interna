@@ -125,7 +125,7 @@ def test_la_tabla_del_diagnostico_da_el_acierto_por_numero_de_notas_con_ic_y_per
 def test_con_una_nota_se_compara_con_b_y_con_200_con_e0_bit_a_bit(raiz_diag):
     t = informe.tabla_diagnostico_e0(raiz_diag, "asistente-a")
     assert t["n1_contra_b"]["items"] == 40 and t["n1_contra_b"]["misma_opcion"] == t["n1_contra_b"]["items_con_margen"] == 40
-    assert t["n1_contra_b"]["dif_logprob_max"] == 0.0 and t["n1_contra_b"]["dentro_de_0_05"] == 40
+    assert t["n1_contra_b"]["dif_logprob_max"] == 0.0 and t["n1_contra_b"]["superan_tolerancia"] == 0 and t["n1_contra_b"]["tolerancia"] == 0.001
     assert t["n200_contra_e0"]["identicos_bit_a_bit"] == 40 and t["n200_contra_e0"]["items"] == 40
 
 
@@ -147,3 +147,15 @@ def test_la_cadena_de_diagnostico_esta_definida():
 
     et = [(e.tipo, e.nombre) for e in cadena.ETAPAS["gpu-diagnostico-E0"]]
     assert et[:2] == [("tanda", "diag_e0"), ("tabla", "DIAG")] and et[-1][0] == "revision"
+
+
+def test_si_una_nota_difiere_de_b_mas_que_la_tolerancia_de_p1_se_marca_y_se_para(raiz_diag):
+    # cambia los logprobs de un ítem de E0N n=1 en 0,01 (> 0,001) sin cambiar la opción
+    ruta = raiz_diag / "resultados" / "desarrollo" / "E0N__n1" / "d1__T1__asistente-a.jsonl"
+    filas = [json.loads(l) for l in ruta.read_text().splitlines()]
+    filas[0]["logprobs"] = [x + 0.01 for x in filas[0]["logprobs"]]
+    filas[0]["logprobs"][filas[0]["elegido"]] -= 0.0  # misma opción
+    ruta.write_text("\n".join(json.dumps(f) for f in filas) + "\n")
+    t = informe.tabla_diagnostico_e0(raiz_diag, "asistente-a")
+    assert t["n1_contra_b"]["superan_tolerancia"] == 1 and t["n1_contra_b"]["dif_logprob_max"] == pytest.approx(0.01, abs=1e-9)
+    assert "FALLA" in informe.a_markdown_diagnostico(t)

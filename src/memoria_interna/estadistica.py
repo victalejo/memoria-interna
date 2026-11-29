@@ -83,11 +83,15 @@ def _diferencia(nombre: str, a: Medida, b: Medida) -> tuple[float, tuple[float, 
     return _pts(d), (_pts(lo), _pts(hi))
 
 
-def criterios(m: dict[str, Medida], p2_real: bool) -> dict[str, Criterio]:
+def criterios(m: dict[str, Medida], p2_real: bool, auc_t2: tuple[float, float]) -> dict[str, Criterio]:
     """Criterios de 6.5 sobre medidas alineadas de la prueba.
 
     Claves de `m`: A_T1, B_T1, C_T1, E_T1, C_T2, E_T2 y, para C3, las medidas de E en las notas
     no borradas antes y después de borrar: E_T1_antes, E_T1_despues, E_T2_antes, E_T2_despues.
+
+    `auc_t2` = (AUC de E, AUC de C) en T2 (estimaciones puntuales del análisis (a)). C2 lleva dos condiciones, enmienda
+    aprobada el 2026-11-29: (i) exactitud de E ≥ C − 5 puntos y (ii) AUC de E ≥ AUC de C − 0,05. Se cumple si se cumplen
+    ambas; la segunda solo puede endurecer el veredicto.
     """
     out: dict[str, Criterio] = {}
     d, ic = _diferencia("V0", m["B_T1"], m["A_T1"])
@@ -99,7 +103,14 @@ def criterios(m: dict[str, Medida], p2_real: bool) -> dict[str, Criterio]:
         "ventaja demostrada", d >= 10 and ic[0] > 0, d, ic, "E − C en T1 ≥ 10 puntos y el intervalo excluye el cero"
     )
     d, ic = _diferencia("C2", m["E_T2"], m["C_T2"])
-    out["C2"] = Criterio("C2 no pierde en lo directo", d >= -5, d, ic, "E ≥ C − 5 puntos en T2")
+    out["C2_exactitud"] = Criterio("C2 (i) exactitud en T2", d >= -5, d, ic, "exactitud de E ≥ exactitud de C − 5 puntos en T2")
+    auc_e, auc_c = auc_t2
+    dif_auc = round(auc_e - auc_c, 9)  # evita que el borde exacto (−0,05) caiga por error de coma flotante
+    out["C2_auc"] = Criterio("C2 (ii) AUC en T2", dif_auc >= -0.05, dif_auc, None, "AUC de E ≥ AUC de C − 0,05 en T2")
+    out["C2"] = Criterio(
+        "C2 no pierde en lo directo", out["C2_exactitud"].cumple and out["C2_auc"].cumple, d, ic,
+        "(i) exactitud de E ≥ C − 5 puntos y (ii) AUC de E ≥ AUC de C − 0,05, ambas en T2",
+    )
     peor, fallos = 0.0, []
     for examen in ("T1", "T2"):
         d, ic = _diferencia("C3", m[f"E_{examen}_despues"], m[f"E_{examen}_antes"])

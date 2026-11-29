@@ -484,3 +484,26 @@ Esto reemplaza la indicación anterior de Victor de no tocarla, que dio sin habe
 **5. Piloto: la alerta de 13 GB de la tanda de E0 y lo que cambió entre las dos corridas.** (Ya anotado en la sección de `c5a31ec`; se resume aquí.) La primera corrida paró al empezar d2 con `PresupuestoExcedido: 13,04 GB > 13 GB` (alerta que Victor pidió bajar de 14 a 13). Entre esa corrida y la que terminó cambiaron **solo dos cosas, sin tocar umbral ni tope:** (1) `construir_almacen` escribe cada nota en su sitio de una reserva única por capa en vez de guardar una lista de tensores y hacer un `cat` por capa (el doble de memoria viva durante la construcción), idéntico bit a bit con Gemma real (`scripts/comprobar_construccion.py`); (2) `limites.devolver_memoria()` (`gc.collect()` + `malloc_trim`) al soltar la memoria de otra persona, tras construir y antes de medir cada trabajo. La causa era memoria anónima residente inflada por el asignador, no memoria viva (~12,3 GB). Los archivos de E0/d1 ya hechos se conservaron y d2 se reanudó (`desarrollo-E0-reanudar`), con el mismo hash de configuración. En GPU el pico de memoria del anfitrión de A–D fue de 1,15 GB y este problema no aplica.
 
 **6. Plataforma y orden.** La sesión de Colab **no se cierra entre los puntos de revisión de hoy** (2,33 unidades/h; evita volver a subir pesos); se siguen copiando resultados al Mac al cerrar cada bloque. Orden: P1–P4 reales + E0 en GPU → diagnóstico de E0 (1, 10, 50 y 200 notas) → punto de revisión 2. Las tablas las lee la revisión directamente de `resultados/` en el Mac.
+
+### 2026-11-29 — CORRECCIÓN al punto 4 de las decisiones de hoy y a la «Cronología de la enmienda de C2» (lo anterior no se borra)
+
+**Lo que dije estaba mal.** El commit `5e1828d` (15:02:23 UTC del 28 nov) **no es la enmienda de C2**: es la *declaración previa* (C2 se decide por exactitud; el AUC va aparte como análisis (a)). Yo había tomado esa declaración por la enmienda y la cronología «antes de E0» que escribí describe la declaración, no la enmienda. Mi nota de `c5a31ec` («entiendo por la enmienda de C2…») tampoco la recogía.
+
+**La enmienda (aprobada por Victor al pegarla, 2026-11-29).** C2 (veredicto, sobre la prueba, estimaciones puntuales) se cumple si se cumplen las dos:
+- (i) exactitud de E en T2 ≥ exactitud de C − 5 puntos (como estaba);
+- (ii) AUC de E en T2 ≥ AUC de C − 0,05 (el AUC del análisis (a)).
+
+Solo añade una condición: puede endurecer el veredicto de E, nunca ablandarlo. El informe muestra C2 en sus dos partes.
+
+**Cronología, tal cual me la dio Victor.**
+- La revisión la propuso Victor el 28-nov entre las 15:15 y las 15:51 UTC, tras ver en A–D que C tiene AUC 0,892 con exactitud 53,5 %, y antes de que existiera ningún número de E0 (primer archivo de E0 del piloto: 15:58 UTC).
+- Ese bloque de la revisión no se pegó en la sesión; por eso no quedó escrito en su momento.
+- **Se registra hoy, 2026-11-29, después de conocer E0 del piloto (T2 50,1 %, AUC 0,505) y antes de cualquier número de E en GPU y de cualquier E con filtro.** Es decir: la enmienda *no* quedó escrita antes de ver E0 del piloto; solo se propuso antes de que existiera. El efecto práctico es conocido: con E0 del piloto, que dice «sí» casi siempre, la condición (ii) no se cumpliría.
+
+**Cláusula de T2 de la regla de selección de E** (escrita en `daf0d5f`): queda igual; ahora sí coincide con C2.
+
+**Código del veredicto.** `estadistica.criterios(m, p2_real, auc_t2)` aplica las dos condiciones (`C2_exactitud`, `C2_auc` y `C2` = ambas), con pruebas (bordes ±0,05 de AUC, solo exactitud mala, solo AUC mala, y que la enmienda solo endurece: el mismo caso pasa de «Seguir» a «A medias»). `auc_t2` es obligatorio: no se puede calcular el veredicto sin el AUC. Falta cablear el informe final para mostrar C2 en sus dos partes (se hace en la tarea del informe, antes de congelar).
+
+**Diagnóstico de E0: «1 nota = B» con la tolerancia de P1.** La comprobación usa 0,001 (no 0,05): se reporta la diferencia máxima, los ítems que superan 0,001 y la misma opción donde el margen de B supera 0,001. **Si algún ítem la supera, o la opción cambia, `tabla DIAG` sale con error y la cadena para.**
+
+**Antes de lanzar `gpu-desarrollo-P1P4-E0`:** suite completa en verde con el cambio de P1 y el C2 de dos partes (360 pasan, 40 se saltan, 2 deseleccionadas).

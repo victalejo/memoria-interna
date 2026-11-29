@@ -140,8 +140,8 @@ def a_markdown(a: dict, titulo: str = "Análisis secundarios (no deciden el vere
     for b, x in a["t2"].items():
         L.append(f"| {b} | {x['auc']:.3f} | [{x['ic'][0]:.3f}, {x['ic'][1]:.3f}] | {_pct(x['si_guardada'])} | "
                  f"{_pct(x['si_no_guardada'])} | {x['n_guardada']} / {x['n_no_guardada']} |")
-    L += ["", "> C2 se decide con la exactitud de T2, como está escrito. Un brazo que dice «sí» casi siempre queda cerca "
-          "del 50 % de exactitud en T2 aunque su AUC sea alto; por eso C2 es fácil de cumplir cuando C está casi en el azar.", ""]
+    L += ["", "> C2 tiene dos condiciones (enmienda del 29 nov: exactitud de E en T2 ≥ C − 5 puntos y AUC de E ≥ AUC de C − 0,05). Un brazo que dice «sí» casi siempre queda cerca "
+          "del 50 % de exactitud en T2 aunque su AUC sea alto; por eso la exactitud sola es fácil de cumplir cuando C está casi en el azar y la segunda condición mira el AUC.", ""]
     p = a.get("premisa_c")
     if p:
         L += ["### (b) Premisa de la apuesta: ¿la nota correcta está entre las recuperadas por C? (T1)", "",

@@ -23,6 +23,10 @@ def par_con_victorias(n: int, solo_a: int, solo_b: int, ambos: int) -> tuple[Med
     return med(a), med(b)
 
 
+def criterios(m, p2_real, auc_t2=(0.9, 0.9)):
+    return est.criterios(m, p2_real, auc_t2)
+
+
 # --- bootstrap ---------------------------------------------------------------------------
 
 def test_exactitud():
@@ -75,56 +79,56 @@ def tabla(**cambios):
 
 @pytest.mark.parametrize("puntos,cumple", [(19, False), (20, True)])
 def test_v0_19_no_y_20_si(puntos, cumple):
-    c = est.criterios(tabla(A_T1=con_exactitud(30), B_T1=con_exactitud(30 + puntos)), True)
+    c = criterios(tabla(A_T1=con_exactitud(30), B_T1=con_exactitud(30 + puntos)), True)
     assert c["V0"].cumple is cumple
 
 
 @pytest.mark.parametrize("puntos,cumple", [(9, False), (10, True)])
 def test_v1_9_no_y_10_si(puntos, cumple):
-    c = est.criterios(tabla(B_T1=con_exactitud(70), C_T1=con_exactitud(70 - puntos)), True)
+    c = criterios(tabla(B_T1=con_exactitud(70), C_T1=con_exactitud(70 - puntos)), True)
     assert c["V1"].cumple is cumple
 
 
 @pytest.mark.parametrize("puntos,cumple", [(4, True), (5, True), (6, False)])
 def test_c2_acepta_hasta_5_puntos_por_debajo(puntos, cumple):
-    c = est.criterios(tabla(C_T2=con_exactitud(80), E_T2=con_exactitud(80 - puntos)), True)
+    c = criterios(tabla(C_T2=con_exactitud(80), E_T2=con_exactitud(80 - puntos)), True)
     assert c["C2"].cumple is cumple
 
 
 def test_ventaja_no_demostrada_con_12_puntos_si_el_intervalo_toca_el_cero():
     c_, e_ = par_con_victorias(100, solo_a=18, solo_b=30, ambos=30)  # E - C = 12 puntos
-    c = est.criterios(tabla(C_T1=c_, E_T1=e_), True)
+    c = criterios(tabla(C_T1=c_, E_T1=e_), True)
     assert c["ventaja"].valor == pytest.approx(12.0)
     assert c["ventaja"].ic[0] < 0 and c["ventaja"].cumple is False
 
 
 def test_ventaja_demostrada_con_12_puntos_sin_discrepancias_en_contra():
     c_, e_ = par_con_victorias(100, solo_a=0, solo_b=12, ambos=50)
-    c = est.criterios(tabla(C_T1=c_, E_T1=e_), True)
+    c = criterios(tabla(C_T1=c_, E_T1=e_), True)
     assert c["ventaja"].cumple is True
 
 
 # --- C3 corregido ------------------------------------------------------------------------
 
 def test_c3_falla_si_p2_real_no_pasa_aunque_las_cifras_esten_bien():
-    assert est.criterios(tabla(), p2_real=False)["C3"].cumple is False
+    assert criterios(tabla(), p2_real=False)["C3"].cumple is False
 
 
 def test_c3_no_falla_con_una_baja_de_3_puntos_cuyo_intervalo_incluye_el_cero():
     antes, despues = par_con_victorias(100, solo_a=9, solo_b=6, ambos=60)  # -3 puntos, poca evidencia
-    c = est.criterios(tabla(E_T1_antes=antes, E_T1_despues=despues), True)
+    c = criterios(tabla(E_T1_antes=antes, E_T1_despues=despues), True)
     assert c["C3"].cumple is True
 
 
 def test_c3_falla_con_una_baja_de_3_puntos_con_intervalo_que_excluye_el_cero():
     antes, despues = par_con_victorias(1000, solo_a=30, solo_b=0, ambos=500)  # -3 puntos, claro
-    c = est.criterios(tabla(E_T1_antes=antes, E_T1_despues=despues), True)
+    c = criterios(tabla(E_T1_antes=antes, E_T1_despues=despues), True)
     assert c["C3"].cumple is False
 
 
 def test_c3_mira_tambien_t2():
     antes, despues = par_con_victorias(1000, solo_a=30, solo_b=0, ambos=500)
-    assert est.criterios(tabla(E_T2_antes=antes, E_T2_despues=despues), True)["C3"].cumple is False
+    assert criterios(tabla(E_T2_antes=antes, E_T2_despues=despues), True)["C3"].cumple is False
 
 
 # --- las filas del veredicto -------------------------------------------------------------
@@ -155,3 +159,23 @@ def test_veredicto(kw, esperado):
 
 def test_e_justo_9_9_por_debajo_de_c_no_es_no_seguir_por_si_solo():
     assert est.veredicto(crit(ventaja=False, diff_e_c=-9.9)) == "A medias"
+
+
+@pytest.mark.parametrize("auc_e,cumple", [(0.85, True), (0.849, False), (0.9, True), (0.5, False)])
+def test_c2_segunda_condicion_auc_de_e_no_menos_de_0_05_bajo_c(auc_e, cumple):
+    c = criterios(tabla(C_T2=con_exactitud(80), E_T2=con_exactitud(80)), True, auc_t2=(auc_e, 0.9))
+    assert c["C2_exactitud"].cumple is True
+    assert c["C2_auc"].cumple is cumple and c["C2"].cumple is cumple
+
+
+def test_c2_con_exactitud_mala_y_auc_buena_tampoco_se_cumple():
+    c = criterios(tabla(C_T2=con_exactitud(80), E_T2=con_exactitud(70)), True, auc_t2=(0.95, 0.9))
+    assert c["C2_exactitud"].cumple is False and c["C2_auc"].cumple is True and c["C2"].cumple is False
+
+
+def test_la_enmienda_solo_endurece_el_veredicto():
+    """E al azar en AUC pero con exactitud igual a C: antes C2 se cumplía (Seguir/A medias); ahora no."""
+    m = tabla(C_T1=con_exactitud(50), E_T1=con_exactitud(75), C_T2=con_exactitud(50), E_T2=con_exactitud(50))
+    antes = est.veredicto({k: v for k, v in criterios(m, True, (0.9, 0.9)).items()})
+    ahora = est.veredicto(criterios(m, True, (0.505, 0.892)))
+    assert antes == "Seguir" and ahora == "A medias"

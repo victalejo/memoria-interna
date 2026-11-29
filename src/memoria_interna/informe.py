@@ -363,6 +363,8 @@ def a_markdown_e0(t: dict) -> str:
     return "\n".join(L) + "\n" + analisis.a_markdown(t["analisis"], "Análisis secundarios (A–D y E0; no deciden el veredicto)")
 
 
+from memoria_interna.verificacion import TOLERANCIA_P1  # noqa: E402  (la comprobación «1 nota = B» usa la tolerancia de P1)
+
 NS_DIAGNOSTICO = (1, 10, 50, 200)
 LETRAS = ("A", "B", "C", "D")
 
@@ -396,12 +398,13 @@ def tabla_diagnostico_e0(raiz: Path, plantilla: str) -> dict:
     for r1, rb in zip(uno, b):
         d = max(abs(x - y) for x, y in zip(r1["logprobs"], rb["logprobs"]))
         dif_max = max(dif_max, d)
-        dentro += d <= 0.05
-        if round(sorted(rb["logprobs"], reverse=True)[0] - sorted(rb["logprobs"], reverse=True)[1], 9) > 0.05:
+        dentro += d <= TOLERANCIA_P1
+        if round(sorted(rb["logprobs"], reverse=True)[0] - sorted(rb["logprobs"], reverse=True)[1], 9) > TOLERANCIA_P1:
             con_margen += 1
             misma += r1["elegido"] == rb["elegido"]
     t["n1_contra_b"] = {"items": len(uno), "items_con_margen": con_margen, "misma_opcion": misma,
-                        "dif_logprob_max": dif_max, "dentro_de_0_05": int(dentro)}
+                        "dif_logprob_max": dif_max, "tolerancia": TOLERANCIA_P1,
+                        "superan_tolerancia": len(uno) - int(dentro)}
     t["n200_contra_e0"] = {
         "items": len(ids),
         "identicos_bit_a_bit": sum(1 for r2, r0 in zip(por_n[200], refs["E0"])
@@ -426,8 +429,9 @@ def a_markdown_diagnostico(t: dict) -> str:
         f"{b} {_pct(v['acierto'])} (IC [{_pct(v['ic'][0])}, {_pct(v['ic'][1])}])" for b, v in t["referencias"].items()) + ".", ""]
     u = t["n1_contra_b"]
     L += ["## Comprobaciones del mecanismo", "",
-          f"- **1 nota contra B** (es P1): misma opción en {u['misma_opcion']} de {u['items_con_margen']} ítems con margen de B > 0,05; "
-          f"diferencia máxima de log-probabilidad {u['dif_logprob_max']:.3g}; {u['dentro_de_0_05']} de {u['items']} ítems dentro de 0,05.",
+          f"- **1 nota contra B** (es P1): misma opción en {u['misma_opcion']} de {u['items_con_margen']} ítems con margen de B > {u['tolerancia']:g}; "
+          f"diferencia máxima de log-probabilidad {u['dif_logprob_max']:.3g}; **{u['superan_tolerancia']} de {u['items']} ítems superan la tolerancia de P1 ({u['tolerancia']:g})**"
+          f"{' → LA COMPROBACIÓN FALLA' if u['superan_tolerancia'] or u['misma_opcion'] != u['items_con_margen'] else ''}.",
           f"- **200 notas contra E0 de T1**: idénticos bit a bit en {t['n200_contra_e0']['identicos_bit_a_bit']} de {t['n200_contra_e0']['items']} ítems "
           "(comprueba que el mecanismo de subconjuntos no cambia nada con la memoria entera).", ""]
     return "\n".join(L) + "\n"
