@@ -22,6 +22,9 @@ from memoria_interna.ejecucion import plantilla_de
 from memoria_interna.lectura import construir_almacen, logits_con_memoria
 
 TOLERANCIA_MINIMA = 0.05
+# P1 se endureció el 2026-11-29 (BITACORA.md): en el piloto el control «hueco corrido en 1» no se detectó con 0,05
+# (mediana 0,06) y la diferencia honesta fue 1,6e-5; con 0,001 hay unos 60× de margen hacia cada lado.
+TOLERANCIA_P1 = 0.001
 FRACCION_DETECCION = 0.9  # un control se detecta si supera la tolerancia en al menos el 90 % de los ítems
 
 
@@ -63,7 +66,7 @@ def tolerancia(modelo, tok, base, items, pl) -> tuple[float, float]:
     return d, max(TOLERANCIA_MINIMA, 2 * d)
 
 
-def _p1(modelo, tok, base, items, pl, tol) -> dict:
+def _p1(modelo, tok, base, items, pl, tol=TOLERANCIA_P1) -> dict:
     pre = base.ids_pre
     honestas, controles = [], {"hueco_corrido_en_1": [], "nota_con_un_token_menos": [], "nota_de_otro_item": []}
     misma, con_margen = 0, 0
@@ -169,7 +172,8 @@ def verificar_p1_p4(modelo, tok, ej, persona: str, plantilla: str, items, n_p2: 
     d, tol = tolerancia(modelo, tok, base, items, pl)
     sub = items[:items_p2_p4]
     r = {"persona": persona, "plantilla": plantilla, "n_items": len(items), "d_prompt_vs_cache": d, "tolerancia": tol}
-    r["P1"] = _p1(modelo, tok, base, items, pl, tol)
+    r["tolerancia_p1"] = TOLERANCIA_P1
+    r["P1"] = _p1(modelo, tok, base, items, pl, TOLERANCIA_P1)
     r["P3"] = _p3(modelo, tok, base, items, pl, tol)
     r["P2"] = _p2(modelo, tok, base, sub, pl, n_p2, borradas)
     r["P4"] = _p4(modelo, tok, base, sub, pl, ej.almacen(persona, plantilla))
@@ -203,4 +207,4 @@ def p1_p4_reales(raiz: Path) -> int:
     print(json.dumps({k: r[k] for k in ("tolerancia", "pasa", "controles_detectados")}), flush=True)
     for p in ("P1", "P2", "P3", "P4"):
         print(p, "PASA" if r[p]["pasa"] else "NO PASA", flush=True)
-    return 0 if r["pasa"] else 1
+    return 0 if (r["pasa"] and r["controles_detectados"]) else 1

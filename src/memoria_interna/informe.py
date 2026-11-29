@@ -322,7 +322,7 @@ def a_markdown_e0(t: dict) -> str:
     L = ["# P1–P4 reales y E0 en desarrollo", "",
          f"Máquina: **{t['maquina']}**. Plantilla: `{t['plantilla']}`. C de referencia: `{t['config_c']}`. "
          "IC 95 % por bootstrap (10.000 remuestreos dentro de cada persona, semilla 0).", "",
-         f"## P1–P4 reales (d1, {p['n_items']} ítems; tolerancia {p['tolerancia']:.2f}, d prompt-entero/caché = "
+         f"## P1–P4 reales (d1, {p['n_items']} ítems; tolerancia de P2–P4 {p['tolerancia']:.2f}, de P1 {p.get('tolerancia_p1', p['tolerancia']):g}, d prompt-entero/caché = "
          f"{p['d_prompt_vs_cache']:.2g})", "",
          f"Resultado: **{'PASAN' if p['pasa'] else 'NO PASAN'}**; controles negativos "
          f"{'detectados todos' if p['controles_detectados'] else 'NO TODOS detectados (ver abajo)'}.", ""]

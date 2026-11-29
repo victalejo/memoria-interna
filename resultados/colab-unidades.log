@@ -8,3 +8,4 @@ Current balance: 237.02 compute units Usage rate: 2.33/hr Active assignments: 1
 Current balance: 237.02 compute units Usage rate: 2.33/hr Active assignments: 1 
 2026-11-28T18:18:57Z | inicio cadena OFICIAL gpu-desarrollo-A-D (con hora) | Current balance: 237.02 compute units Usage rate: 2.33/hr Active assignments: 1 
 2026-11-28T18:51:38Z | sesión detenida tras el punto de revisión 1 (GPU) | Current balance: 235.66 compute units Usage rate: 0.00/hr Active assignments: 0 
+2026-11-29T17:10:59Z | nueva sesión L4 (punto de revisión 2) | Current balance: 235.66 compute units Usage rate: 2.33/hr Active assignments: 1 

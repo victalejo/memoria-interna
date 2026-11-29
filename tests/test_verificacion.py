@@ -66,3 +66,11 @@ def test_el_resultado_es_serializable_a_json(entorno):
     modelo, ej, items = entorno
     r = verificacion.verificar_p1_p4(modelo, Toy(), ej, "d1", PL, items, n_p2=12, borradas=3, items_p2_p4=3)
     assert json.loads(json.dumps(r))["pasa"] == r["pasa"]
+
+
+def test_p1_usa_la_tolerancia_endurecida_de_0_001(entorno):
+    modelo, ej, items = entorno
+    r = verificacion.verificar_p1_p4(modelo, Toy(), ej, "d1", PL, items, n_p2=12, borradas=3, items_p2_p4=3)
+    assert verificacion.TOLERANCIA_P1 == 0.001 and r["tolerancia_p1"] == 0.001
+    assert r["P1"]["dif_honesta_max"] <= 0.001
+    assert "con margen > tol" in r["P1"]["misma_opcion"]
