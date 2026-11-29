@@ -1,0 +1,96 @@
+{
+ "persona": "d1",
+ "plantilla": "asistente-a",
+ "n_items": 20,
+ "d_prompt_vs_cache": 3.1736538337767684e-05,
+ "tolerancia": 0.05,
+ "tolerancia_p1": 0.001,
+ "P1": {
+  "pasa": true,
+  "dif_honesta_max": 4.965222765740407e-05,
+  "misma_opcion": "20/20 con margen > tol",
+  "controles": {
+   "hueco_corrido_en_1": {
+    "items_sobre_tolerancia": 20,
+    "n": 20,
+    "mediana_dif": 0.05988749959522366,
+    "razon_mediana_sobre_honesta": 1206.1392292092523,
+    "detectado": true
+   },
+   "nota_con_un_token_menos": {
+    "items_sobre_tolerancia": 20,
+    "n": 20,
+    "mediana_dif": 0.45200294175427097,
+    "razon_mediana_sobre_honesta": 9103.376889211313,
+    "detectado": true
+   },
+   "nota_de_otro_item": {
+    "items_sobre_tolerancia": 20,
+    "n": 20,
+    "mediana_dif": 6.514629742294057,
+    "razon_mediana_sobre_honesta": 131205.18554060493,
+    "detectado": true
+   }
+  }
+ },
+ "P3": {
+  "pasa": true,
+  "iguales_bit_a_bit": "20/20",
+  "control": {
+   "items_sobre_tolerancia": 20,
+   "n": 20,
+   "mediana_dif": 3.920121080150361,
+   "razon_mediana_sobre_honesta": 3920121080150.361,
+   "detectado": true,
+   "logits_distintos": "20/20"
+  }
+ },
+ "P2": {
+  "pasa": true,
+  "tensores_iguales": true,
+  "logits_iguales_bit_a_bit": "5/5",
+  "repetible": true,
+  "control": {
+   "descripcion": "la memoria completa (sin borrar) difiere de la que se borr\u00f3",
+   "logits_distintos": "5/5",
+   "detectado": true
+  }
+ },
+ "P4": {
+  "pasa": true,
+  "iguales_bit_a_bit": "10/10",
+  "repetible": true,
+  "tokens_en_memoria": 4391,
+  "control": {
+   "descripcion": "k = 1 (nativo) difiere de E0",
+   "logits_distintos": "5/5",
+   "detectado": true
+  }
+ },
+ "pasa": true,
+ "controles_detectados": true,
+ "segundos": 43.243794202804565,
+ "marcas": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7,
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "precision_matmul": "highest",
+  "deterministico": true,
+  "cublas_workspace": ":4096:8",
+  "hilos_torch": 6
+ },
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "hora_utc": "2026-11-29T17:56:20Z"
+}

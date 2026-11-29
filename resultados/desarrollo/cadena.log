@@ -1,12 +1,48 @@
-Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:59,  2.40it/s]Loading weights:  40%|███▉      | 115/288 [00:00<00:00, 286.00it/s]Loading weights:  61%|██████▏   | 177/288 [00:00<00:00, 312.82it/s]Loading weights:  79%|███████▉  | 227/288 [00:00<00:00, 297.15it/s]Loading weights:  93%|█████████▎| 268/288 [00:01<00:00, 298.44it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 273.65it/s]
+Traceback (most recent call last):
+  File "/content/memoria-interna/scripts/correr.py", line 247, in main
+    return p1_p4_reales(RAIZ)
+  File "/content/memoria-interna/src/memoria_interna/verificacion.py", line 198, in p1_p4_reales
+    items = items_de(Trabajo("A", "d1", "T1", plantilla), raiz)[:10] + items_de(Trabajo("A", "d1", "T2", plantilla), raiz)[:10]
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/memoria-interna/src/memoria_interna/ejecucion.py", line 31, in items_de
+    us = unidades_de(t.persona, raiz)
+  File "/content/memoria-interna/src/memoria_interna/ejecucion.py", line 27, in unidades_de
+    return personas.cargar_persona(persona, raiz)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/content/memoria-interna/src/memoria_interna/personas.py", line 212, in cargar_persona
+    crudo = json.loads(ruta.read_text(encoding="utf-8"))
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/content/memoria-interna/datos/desarrollo/d1.json'
 
-$ tanda plantilla
-bloque plantilla completo
-## Regresión CPU ↔ GPU: bloque `plantilla` — **PASA**
+$ verificar p1-p4
+DETENIDA: verificar p1-p4 terminó con código 2
+FIN FALLO verificar p1-p4 terminó con código 2
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:01,  2.37it/s]Loading weights:  47%|████▋     | 135/288 [00:00<00:00, 331.57it/s]Loading weights:  72%|███████▏  | 207/288 [00:00<00:00, 349.75it/s]Loading weights:  91%|█████████▏| 263/288 [00:00<00:00, 355.28it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 306.12it/s]
+{"tolerancia": 0.05, "pasa": true, "controles_detectados": true}
+P1 PASA
+P2 PASA
+P3 PASA
+P4 PASA
+
+$ verificar p1-p4
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:37,  2.93it/s]Loading weights:  39%|███▉      | 113/288 [00:00<00:00, 324.18it/s]Loading weights:  60%|██████    | 174/288 [00:00<00:00, 338.74it/s]Loading weights:  78%|███████▊  | 224/288 [00:00<00:00, 347.08it/s]Loading weights:  93%|█████████▎| 269/288 [00:00<00:00, 353.55it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 316.55it/s]
+
+$ tanda e0
+bloque e0 completo
+## Regresión CPU ↔ GPU: bloque `e0` — **PASA**
 
 Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
 
-- Ítems comparados: 3200. Diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones): exactamente 0 en 1 (0.03 %); mediana 9.54e-06; p95 3.14e-05; máxima 0.000155.
+- Ítems comparados: 1200. Diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones): exactamente 0 en 11 (0.92 %); mediana 2.2e-05; p95 6.22e-05; máxima 0.000149.
 - Comprobaciones de origen: sospecha de comparar el piloto consigo mismo: no; registros de GPU sin modelo de GPU u hora: 0; ítems con la misma configuración en CPU y GPU: 0.
 - Desacuerdos con margen de CPU > 0.05 (fallos): 0.
 - Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
@@ -14,160 +50,44 @@ Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades
 
 | Brazo | Ítems | Exactamente 0 | Mediana | Dif. máx. logp | Fallos | Cambios bajo margen |
 |---|---|---|---|---|---|---|
-| A | 1600 | 1 | 1.09e-05 | 9.93e-05 | 0 | 0 |
-| B | 1600 | 0 | 8.58e-06 | 0.000155 | 0 | 0 |
+| E0 | 1200 | 11 | 2.2e-05 | 0.000149 | 0 | 0 |
 
 
-$ regresion plantilla
-plantilla elegida: asistente-a
+$ regresion e0
+# P1–P4 reales y E0 en desarrollo
 
-$ seleccionar plantilla
-Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:45,  2.71it/s]Loading weights:  40%|███▉      | 114/288 [00:00<00:00, 314.80it/s]Loading weights:  62%|██████▏   | 179/288 [00:00<00:00, 344.18it/s]Loading weights:  81%|████████  | 232/288 [00:00<00:00, 364.93it/s]Loading weights:  98%|█████████▊| 281/288 [00:00<00:00, 355.79it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 314.94it/s]
+Máquina: **Colab (NVIDIA L4, float32)**. Plantilla: `asistente-a`. C de referencia: `base-n10-sinpref`. IC 95 % por bootstrap (10.000 remuestreos dentro de cada persona, semilla 0).
 
-$ tanda ab_t2
-bloque ab_t2 completo
-## Regresión CPU ↔ GPU: bloque `ab_t2` — **PASA**
+## P1–P4 reales (d1, 20 ítems; tolerancia de P2–P4 0.05, de P1 0.001, d prompt-entero/caché = 3.2e-05)
 
-Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
+Resultado: **PASAN**; controles negativos detectados todos.
 
-- Ítems comparados: 1600. Diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones): exactamente 0 en 123 (7.69 %); mediana 5.69e-06; p95 2.18e-05; máxima 5.59e-05.
-- Comprobaciones de origen: sospecha de comparar el piloto consigo mismo: no; registros de GPU sin modelo de GPU u hora: 0; ítems con la misma configuración en CPU y GPU: 0.
-- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
-- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
-- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
+- **P1** pasa: diferencia honesta máxima 4.97e-05; misma opción 20/20 con margen > tol.
+  - control hueco_corrido_en_1: supera la tolerancia en 20/20 ítems (mediana 0.0599, 1.21e+03× la honesta): detectado.
+  - control nota_con_un_token_menos: supera la tolerancia en 20/20 ítems (mediana 0.452, 9.1e+03× la honesta): detectado.
+  - control nota_de_otro_item: supera la tolerancia en 20/20 ítems (mediana 6.51, 1.31e+05× la honesta): detectado.
+- **P2** pasa: tensores iguales, logits iguales bit a bit 5/5, repetible True.
+  - control (la memoria completa (sin borrar) difiere de la que se borró): logits distintos 5/5: detectado.
+- **P3** pasa: memoria vacía igual a la original bit a bit 20/20.
+  - control (con una nota en memoria): logits distintos 20/20, supera la tolerancia en 20/20: detectado.
+- **P4** pasa: filtro neutro igual a E0 bit a bit 10/10 (memoria de 4391 tokens), E0 repetible True.
+  - control (k = 1 (nativo) difiere de E0): logits distintos 5/5: detectado.
 
-| Brazo | Ítems | Exactamente 0 | Mediana | Dif. máx. logp | Fallos | Cambios bajo margen |
-|---|---|---|---|---|---|---|
-| A | 800 | 64 | 5.65e-06 | 2.82e-05 | 0 | 0 |
-| B | 800 | 59 | 5.72e-06 | 5.59e-05 | 0 | 0 |
+## E0 en desarrollo
 
+| Examen | n | Acierto | IC 95 % | Por persona |
+|---|---|---|---|---|
+| T1 | 400 | 26.5 % | [22.2 %, 31.0 %] | d1 27.0 % (n=200) · d2 26.0 % (n=200) |
+| T2 | 800 | 50.1 % | [46.6 %, 53.5 %] | d1 50.2 % (n=400) · d2 50.0 % (n=400) |
 
-$ regresion ab_t2
-Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:33,  3.06it/s]Loading weights:  36%|███▌      | 104/288 [00:00<00:00, 313.92it/s]Loading weights:  57%|█████▋    | 164/288 [00:00<00:00, 334.47it/s]Loading weights:  74%|███████▍  | 213/288 [00:00<00:00, 331.49it/s]Loading weights:  89%|████████▉ | 256/288 [00:00<00:00, 335.62it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 308.32it/s]
+## Diferencias pareadas (puntos porcentuales)
 
-$ tanda d
-bloque d completo
-## Regresión CPU ↔ GPU: bloque `d` — **PASA**
-
-Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
-
-- Ítems comparados: 1200. Diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones): exactamente 0 en 16 (1.33 %); mediana 1.33e-05; p95 3.59e-05; máxima 7.38e-05.
-- Comprobaciones de origen: sospecha de comparar el piloto consigo mismo: no; registros de GPU sin modelo de GPU u hora: 0; ítems con la misma configuración en CPU y GPU: 0.
-- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
-- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
-- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
-
-| Brazo | Ítems | Exactamente 0 | Mediana | Dif. máx. logp | Fallos | Cambios bajo margen |
-|---|---|---|---|---|---|---|
-| D | 1200 | 16 | 1.33e-05 | 7.38e-05 | 0 | 0 |
-
-
-$ regresion d
-Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:47,  2.67it/s]Loading weights:  39%|███▉      | 113/288 [00:00<00:00, 295.58it/s]Loading weights:  59%|█████▊    | 169/288 [00:00<00:00, 315.03it/s]Loading weights:  75%|███████▍  | 215/288 [00:00<00:00, 324.45it/s]Loading weights:  89%|████████▉ | 257/288 [00:00<00:00, 327.44it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 294.55it/s]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6395.42it/s]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6431.64it/s]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6007.43it/s]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6332.68it/s]
-
-$ tanda c_t1
-bloque c_t1 completo
-## Regresión CPU ↔ GPU: bloque `c_t1` — **PASA**
-
-Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
-
-- Ítems comparados: 4800. Diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones): exactamente 0 en 1 (0.02 %); mediana 9.53e-06; p95 2.93e-05; máxima 0.000107.
-- Comprobaciones de origen: sospecha de comparar el piloto consigo mismo: no; registros de GPU sin modelo de GPU u hora: 0; ítems con la misma configuración en CPU y GPU: 0.
-- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
-- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
-- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
-
-| Brazo | Ítems | Exactamente 0 | Mediana | Dif. máx. logp | Fallos | Cambios bajo margen |
-|---|---|---|---|---|---|---|
-| C__base-n10-pref | 400 | 0 | 1.03e-05 | 5.45e-05 | 0 | 0 |
-| C__base-n10-sinpref | 400 | 0 | 9.53e-06 | 7.79e-05 | 0 | 0 |
-| C__base-n3-pref | 400 | 0 | 9.54e-06 | 5.5e-05 | 0 | 0 |
-| C__base-n3-sinpref | 400 | 0 | 9.54e-06 | 5.5e-05 | 0 | 0 |
-| C__base-n5-pref | 400 | 0 | 9.63e-06 | 7.53e-05 | 0 | 0 |
-| C__base-n5-sinpref | 400 | 1 | 1.05e-05 | 7.16e-05 | 0 | 0 |
-| C__small-n10-pref | 400 | 0 | 1.02e-05 | 7.94e-05 | 0 | 0 |
-| C__small-n10-sinpref | 400 | 0 | 8.95e-06 | 9.51e-05 | 0 | 0 |
-| C__small-n3-pref | 400 | 0 | 9.45e-06 | 0.000107 | 0 | 0 |
-| C__small-n3-sinpref | 400 | 0 | 9.5e-06 | 6.92e-05 | 0 | 0 |
-| C__small-n5-pref | 400 | 0 | 9.7e-06 | 5.89e-05 | 0 | 0 |
-| C__small-n5-sinpref | 400 | 0 | 9.54e-06 | 9.81e-05 | 0 | 0 |
-
-
-$ regresion c_t1
-configuración de C elegida: base-n10-sinpref
-
-$ seleccionar c
-Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:59,  2.39it/s]Loading weights:  43%|████▎     | 124/288 [00:00<00:00, 305.72it/s]Loading weights:  66%|██████▌   | 189/288 [00:00<00:00, 331.16it/s]Loading weights:  84%|████████▍ | 242/288 [00:00<00:00, 329.27it/s]Loading weights: 100%|█████████▉| 287/288 [00:00<00:00, 338.72it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 290.61it/s]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5541.54it/s]
-
-$ tanda c_t2
-bloque c_t2 completo
-## Regresión CPU ↔ GPU: bloque `c_t2` — **PASA**
-
-Regla: si el margen de CPU supera 0.05 (entre las dos mayores log-probabilidades), la opción elegida en GPU debe ser la misma; un solo desacuerdo es fallo.
-
-- Ítems comparados: 800. Diferencia de log-probabilidad CPU↔GPU por ítem (máximo entre sus opciones): exactamente 0 en 68 (8.50 %); mediana 5.72e-06; p95 1.72e-05; máxima 3.03e-05.
-- Comprobaciones de origen: sospecha de comparar el piloto consigo mismo: no; registros de GPU sin modelo de GPU u hora: 0; ítems con la misma configuración en CPU y GPU: 0.
-- Desacuerdos con margen de CPU > 0.05 (fallos): 0.
-- Cambios de opción con margen ≤ 0.05 (solo se reportan): 0.
-- Ítems solo en CPU: 0; solo en GPU: 0; archivos sin referencia de CPU: 0.
-
-| Brazo | Ítems | Exactamente 0 | Mediana | Dif. máx. logp | Fallos | Cambios bajo margen |
-|---|---|---|---|---|---|---|
-| C__base-n10-sinpref | 800 | 68 | 5.72e-06 | 3.03e-05 | 0 | 0 |
-
-
-$ regresion c_t2
-configuración de C elegida: base-n10-sinpref
-
-$ seleccionar c
-{
- "plantilla": {
-  "gpu": "asistente-a",
-  "cpu": "asistente-a"
- },
- "c": {
-  "gpu": "base-n10-sinpref",
-  "cpu": "base-n10-sinpref"
- },
- "cambio": false
-}
-
-$ regresion seleccion
-# Tabla de desarrollo A–D
-
-Máquina: **Colab (NVIDIA L4, float32)**. Plantilla: `asistente-a`. Configuración de C elegida: `base-n10-sinpref`. Personas de desarrollo d1 y d2. IC 95 % por bootstrap (10.000 remuestreos dentro de cada persona, semilla 0).
-
-## Elección de plantilla (A y B en T1 de desarrollo, las 4 candidatas; la elegida marcada con ★)
-
-| Plantilla | n | A | IC 95 % A | B | IC 95 % B | B por persona |
-|---|---|---|---|---|---|---|
-| sin-encabezado-a | 400 | 40.5 % | [35.8 %, 45.2 %] | 86.0 % | [82.5 %, 89.2 %] | d1 85.0 % · d2 87.0 % |
-| sin-encabezado-b | 400 | 27.0 % | [22.8 %, 31.2 %] | 79.8 % | [75.8 %, 83.5 %] | d1 80.5 % · d2 79.0 % |
-| ★ asistente-a | 400 | 39.5 % | [34.8 %, 44.2 %] | 88.2 % | [85.0 %, 91.2 %] | d1 87.0 % · d2 89.5 % |
-| asistente-b | 400 | 30.5 % | [26.0 %, 35.0 %] | 85.5 % | [82.0 %, 88.8 %] | d1 86.0 % · d2 85.0 % |
-
-## Acierto por brazo y examen
-
-| Brazo | Examen | n | Acierto | IC 95 % | Por persona |
-|---|---|---|---|---|---|
-| A | T1 | 400 | 39.5 % | [34.8 %, 44.2 %] | d1 41.0 % (n=200) · d2 38.0 % (n=200) |
-| A | T2 | 800 | 50.0 % | [46.5 %, 53.4 %] | d1 49.8 % (n=400) · d2 50.2 % (n=400) |
-| B | T1 | 400 | 88.2 % | [85.0 %, 91.2 %] | d1 87.0 % (n=200) · d2 89.5 % (n=200) |
-| B | T2 | 800 | 84.9 % | [82.4 %, 87.2 %] | d1 84.8 % (n=400) · d2 85.0 % (n=400) |
-| C | T1 | 400 | 73.0 % | [68.5 %, 77.2 %] | d1 69.5 % (n=200) · d2 76.5 % (n=200) |
-| C | T2 | 800 | 53.5 % | [50.1 %, 56.9 %] | d1 53.2 % (n=400) · d2 53.8 % (n=400) |
-| D | T1 | 400 | 51.7 % | [46.8 %, 56.8 %] | d1 53.0 % (n=200) · d2 50.5 % (n=200) |
-| D | T2 | 800 | 50.0 % | [46.5 %, 53.4 %] | d1 50.0 % (n=400) · d2 50.0 % (n=400) |
-
-## A frente al azar
-
-- T1: A = 39.5 % (n=400), IC [34.8 %, 44.2 %]; azar = 25.0 %; el IC no incluye el azar.
-- T2: A = 50.0 % (n=800), IC [46.5 %, 53.4 %]; azar = 50.0 %; el IC incluye el azar.
+| Diferencia | Examen | n | Puntos | IC 95 % |
+|---|---|---|---|---|
+| E0-C | T1 | 400 | -46.5 | [-52.8, -40.0] |
+| E0-C | T2 | 800 | -3.4 | [-4.8, -2.1] |
+| E0-D | T1 | 400 | -25.2 | [-32.0, -18.5] |
+| E0-D | T2 | 800 | +0.1 | [+0.0, +0.4] |
 
 ## Tasa de «sí» en T2
 
@@ -177,32 +97,7 @@ Máquina: **Colab (NVIDIA L4, float32)**. Plantilla: `asistente-a`. Configuraci�
 | B | 65.1 % | 100.0 % | 30.2 % |
 | C | 96.5 % | 100.0 % | 93.0 % |
 | D | 100.0 % | 100.0 % | 100.0 % |
-
-## Diferencias pareadas (puntos porcentuales)
-
-| Diferencia | Examen | n | Puntos | IC 95 % |
-|---|---|---|---|---|
-| B-A | T1 | 400 | +48.8 | [+43.8, +53.5] |
-| B-A | T2 | 800 | +34.9 | [+31.6, +38.2] |
-| B-C | T1 | 400 | +15.2 | [+11.0, +19.8] |
-| B-C | T2 | 800 | +31.4 | [+28.1, +34.8] |
-
-## Las 12 configuraciones de C (la elegida marcada con ★)
-
-| Configuración | n T1 | T1 | IC T1 | Por persona T1 | T2 |
-|---|---|---|---|---|---|
-| small-n3-pref | 400 | 68.0 % | [63.5 %, 72.5 %] | d1 68.0 % (n=200) · d2 68.0 % (n=200) | no corrida |
-| small-n3-sinpref | 400 | 70.0 % | [65.5 %, 74.2 %] | d1 68.5 % (n=200) · d2 71.5 % (n=200) | no corrida |
-| small-n5-pref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 69.0 % (n=200) · d2 72.5 % (n=200) | no corrida |
-| small-n5-sinpref | 400 | 71.2 % | [66.8 %, 75.8 %] | d1 71.5 % (n=200) · d2 71.0 % (n=200) | no corrida |
-| small-n10-pref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 70.5 % (n=200) · d2 71.0 % (n=200) | no corrida |
-| small-n10-sinpref | 400 | 72.8 % | [68.2 %, 77.0 %] | d1 72.5 % (n=200) · d2 73.0 % (n=200) | no corrida |
-| base-n3-pref | 400 | 71.2 % | [66.8 %, 75.8 %] | d1 70.5 % (n=200) · d2 72.0 % (n=200) | no corrida |
-| base-n3-sinpref | 400 | 71.0 % | [66.5 %, 75.2 %] | d1 69.5 % (n=200) · d2 72.5 % (n=200) | no corrida |
-| base-n5-pref | 400 | 70.2 % | [65.8 %, 74.8 %] | d1 71.5 % (n=200) · d2 69.0 % (n=200) | no corrida |
-| base-n5-sinpref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 69.5 % (n=200) · d2 72.0 % (n=200) | no corrida |
-| base-n10-pref | 400 | 70.8 % | [66.2 %, 75.2 %] | d1 70.0 % (n=200) · d2 71.5 % (n=200) | no corrida |
-| ★ base-n10-sinpref | 400 | 73.0 % | [68.5 %, 77.2 %] | d1 69.5 % (n=200) · d2 76.5 % (n=200) | 53.5 % (n=800) |
+| E0 | 99.9 % | 100.0 % | 99.8 % |
 
 ## Tokens de prompt y latencia (medidos en Colab (NVIDIA L4, float32))
 
@@ -212,47 +107,51 @@ Máquina: **Colab (NVIDIA L4, float32)**. Plantilla: `asistente-a`. Configuraci�
 | B | 1200 | 90 | 90 | 0.09 / 0.08 |
 | C | 1200 | 289 | 289 | 0.23 / 0.23 |
 | D | 1200 | 4501 | 57 | 0.12 / 0.11 |
+| E0 | 1200 | 68 | 68 | 0.12 / 0.11 |
 
-## D según la nota esté dentro o fuera de la ventana deslizante
+## Análisis secundarios (A–D y E0; no deciden el veredicto)
 
-| Examen | Nota | n | Acierto | IC 95 % | Por persona |
+### (a) T2 sin sesgo: AUC del margen logp(sí) − logp(no), guardados contra nunca guardados
+
+| Brazo | AUC | IC 95 % | «sí» si la nota existe | «sí» si nunca se guardó | n guardadas / nunca |
 |---|---|---|---|---|---|
-| T1 | dentro | 362 | 53.0 % | [47.8 %, 58.3 %] | d1 54.1 % (n=181) · d2 51.9 % (n=181) |
-| T1 | fuera | 38 | 39.5 % | [23.7 %, 55.3 %] | d1 42.1 % (n=19) · d2 36.8 % (n=19) |
-| T2 | dentro | 367 | 100.0 % | [100.0 %, 100.0 %] | d1 100.0 % (n=184) · d2 100.0 % (n=183) |
-| T2 | fuera | 33 | 100.0 % | [100.0 %, 100.0 %] | d1 100.0 % (n=16) · d2 100.0 % (n=17) |
+| A | 0.500 | [0.462, 0.540] | 99.8 % | 99.8 % | 400 / 400 |
+| B | 1.000 | [1.000, 1.000] | 100.0 % | 30.2 % | 400 / 400 |
+| C | 0.892 | [0.869, 0.914] | 100.0 % | 93.0 % | 400 / 400 |
+| D | 0.492 | [0.453, 0.531] | 100.0 % | 100.0 % | 400 / 400 |
+| E0 | 0.505 | [0.472, 0.538] | 100.0 % | 99.8 % | 400 / 400 |
 
-> Al borrar 50 notas el prefijo de D pierde ~1.100 tokens y vuelve a caber en la ventana de 4.096: el antes/después de D en T3 mezcla dos efectos (hay menos notas y las notas más viejas pasan a verse en las capas deslizantes).
+> C2 tiene dos condiciones (enmienda del 29 nov: exactitud de E en T2 ≥ C − 5 puntos y AUC de E ≥ AUC de C − 0,05). Un brazo que dice «sí» casi siempre queda cerca del 50 % de exactitud en T2 aunque su AUC sea alto; por eso la exactitud sola es fácil de cumplir cuando C está casi en el azar y la segunda condición mira el AUC.
 
-## Reglas de selección (fijadas antes de ver resultados; commit = donde quedó escrita)
+### (b) Premisa de la apuesta: ¿la nota correcta está entre las recuperadas por C? (T1)
 
-### Plantilla
+- La nota correcta estaba entre las recuperadas en el **76.5 %** de 400 preguntas (IC [72.2 %, 80.5 %]).
 
-> Gana la plantilla con mayor exactitud de B en T1 de desarrollo (d1 + d2, 400 ítems). Empate: la primera de las cuatro candidatas.
+| C | n | Acierto | IC 95 % |
+|---|---|---|---|
+| la trajo | 306 | 76.8 % | [71.9 %, 81.4 %] |
+| no la trajo | 94 | 60.6 % | [51.1 %, 70.2 %] |
 
-- plan: commit `20dfb97` (2026-11-27T14:31:29-05:00)
-- código (seleccion.py): commit `4e304bd` (2026-11-27T23:37:38+00:00)
-- bitácora: commit `949cf15` (2026-11-27T23:57:21+00:00)
+### (c) Fuga de T1: acierto según A acierte o falle
 
-### C
+| Brazo | A acierta: n | acierto | IC 95 % | A falla: n | acierto | IC 95 % |
+|---|---|---|---|---|---|---|
+| B | 158 | 99.4 % | [98.1 %, 100.0 %] | 242 | 81.0 % | [76.0 %, 86.0 %] |
+| C | 158 | 88.0 % | [82.9 %, 93.0 %] | 242 | 63.2 % | [57.0 %, 69.4 %] |
+| D | 158 | 82.9 % | [76.6 %, 88.6 %] | 242 | 31.4 % | [25.6 %, 37.2 %] |
+| E0 | 158 | 19.6 % | [13.9 %, 25.9 %] | 242 | 31.0 % | [25.2 %, 36.8 %] |
 
-> Gana la configuración de C (de las 12) con mayor exactitud en T1 de desarrollo (d1 + d2, 400 ítems). Empate exacto: se corre T2 de las empatadas y gana la mayor. Empate otra vez: menor n, luego bge-small antes que bge-base, luego sin prefijo de consulta.
+### (d) Sesgo de letra en T1 (la posición de la correcta sí se barajó, balanceada: n/4 por letra y persona)
 
-- plan: commit `20dfb97` (2026-11-27T14:31:29-05:00)
-- código (seleccion.py): commit `4e304bd` (2026-11-27T23:37:38+00:00)
-- bitácora: commit `949cf15` (2026-11-27T23:57:21+00:00)
-
-### E
-
-> Búsqueda por etapas, como máximo 13 configuraciones más E0, todas sobre la misma memoria guardada:
-> 1. `k` en {4, 8, 16, 32} con puntaje nativo, sin umbral, todas las capas.
-> 2. Con el mejor `k`: nativo con umbral en {μ, μ + σ} (media y desviación del puntaje de memoria medidas en 20 preguntas de `d1`); coseno con umbral en {ninguno, 0,25, 0,5}.
-> 3. Con lo mejor: capas en {0–12, 13–25, 9–17}.
-> Las etapas se deciden con T1 de desarrollo. T2 se corre para las 3 mejores y para E0.
-> Regla de selección, fija desde ahora: entre las que tienen T2 de desarrollo no más de 5 puntos por debajo de C, la de mayor T1. Si ninguna lo cumple, la de mayor T1. Empate dentro de 0,5 puntos: menor `k`, luego menos capas. E0 compite como candidata.
-
-- plan: commit `20dfb97` (2026-11-27T14:31:29-05:00)
+| | A | B | C | D |
+|---|---|---|---|---|
+| letra correcta (n) | 100 | 100 | 100 | 100 |
+| elegida por A | 13.8 % | 28.5 % | 32.8 % | 25.0 % |
+| elegida por B | 22.8 % | 24.5 % | 26.5 % | 26.2 % |
+| elegida por C | 23.8 % | 18.0 % | 27.8 % | 30.5 % |
+| elegida por D | 19.8 % | 19.2 % | 43.8 % | 17.2 % |
+| elegida por E0 | 91.0 % | 0.0 % | 1.5 % | 7.5 % |
 
 
-$ tabla A-D
+$ tabla E0
 FIN exito punto de revisión
