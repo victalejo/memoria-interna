@@ -1,0 +1,16 @@
+{
+ "preguntas": 20,
+ "valores": 1707923360,
+ "mu": -4.014703585855112,
+ "sigma": 2.9858807862546364,
+ "hora_utc": "2026-11-29T19:44:49Z",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "commit": "a3e32d627249d166355483e19c523eb6737f3ee6"
+}

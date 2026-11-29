@@ -16,3 +16,12 @@ Current balance: 234.17 compute units Usage rate: 2.33/hr Active assignments: 1
 2026-11-29T18:03:00Z | evento
 Current balance: 233.78 compute units Usage rate: 2.33/hr Active assignments: 1 
 2026-11-29T18:06:01Z | fin diagnóstico E0 GPU (punto de revisión 2, sesión abierta) | Current balance: 233.58 compute units Usage rate: 2.33/hr Active assignments: 1 
+2026-11-29T18:48:11Z | sesión nueva (la anterior se recicló por inactividad); ajuste de E | Current balance: 232.81 compute units Usage rate: 2.33/hr Active assignments: 1 
+2026-11-29T19:44:18Z | pesos verificados; inicio cadena gpu-ajuste-E | Current balance: 230.82 compute units Usage rate: 2.33/hr Active assignments: 1 
+2026-11-29T19:52:19Z | evento
+Current balance: 230.43 compute units Usage rate: 2.33/hr Active assignments: 1 
+2026-11-29T19:57:56Z | evento
+Current balance: 230.24 compute units Usage rate: 2.33/hr Active assignments: 1 
+2026-11-29T20:00:49Z | evento
+Current balance: 230.05 compute units Usage rate: 2.33/hr Active assignments: 1 
+2026-11-29T20:04:04Z | fin ajuste de E (punto de revisión 3, sesión abierta) | Current balance: 230.05 compute units Usage rate: 2.33/hr Active assignments: 1 

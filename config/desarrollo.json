@@ -1,10 +1,81 @@
 {
+  "c": "base-n10-sinpref",
+  "c_empate": null,
+  "c_exactitud_t1": {
+    "base-n10-pref": 0.7075,
+    "base-n10-sinpref": 0.73,
+    "base-n3-pref": 0.7125,
+    "base-n3-sinpref": 0.71,
+    "base-n5-pref": 0.7025,
+    "base-n5-sinpref": 0.7075,
+    "small-n10-pref": 0.7075,
+    "small-n10-sinpref": 0.7275,
+    "small-n3-pref": 0.68,
+    "small-n3-sinpref": 0.7,
+    "small-n5-pref": 0.7075,
+    "small-n5-sinpref": 0.7125
+  },
+  "e": {
+    "capas": "0-12",
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null
+  },
+  "e_k": 4,
+  "e_mejor_s1": {
+    "capas": null,
+    "k": 4,
+    "puntaje": "nativo",
+    "umbral": null
+  },
+  "e_mejor_s2": {
+    "capas": null,
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null
+  },
+  "e_mejor_s3": {
+    "capas": "0-12",
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null
+  },
+  "e_mu": -4.014703585855112,
+  "e_sigma": 2.9858807862546364,
+  "e_top3": [
+    {
+      "capas": "0-12",
+      "k": 4,
+      "puntaje": "coseno",
+      "umbral": null
+    },
+    {
+      "capas": null,
+      "k": 4,
+      "puntaje": "coseno",
+      "umbral": null
+    },
+    {
+      "capas": "9-17",
+      "k": 4,
+      "puntaje": "coseno",
+      "umbral": null
+    }
+  ],
+  "e_traza_ganadora": "coseno-k4-sin-c0-12",
   "hashes_personas": {
     "d1": "137332d9719513bab169cb506c754670f7e84854cc88648462c5642644703ff8",
     "d2": "e16fd006d3a2f16e441465f30e7821a7650fc70db1bd968698aa57b8f2064d4b",
     "p1": "73f357229d40f58b839f48616f9c409236805a5977f42f1eae43fcb43e98450b",
     "p2": "ed6f57315e09b8e42107bdbc4a88def3f956eb8846dda5495ef2faea0c7fb48c",
     "p3": "c63cbbb8084878cdaf1b98c9e4d4b8325a8ceb7248c2f68c95195efaacf0219f"
+  },
+  "plantilla": "asistente-a",
+  "plantilla_exactitud_b_t1": {
+    "asistente-a": 0.8825,
+    "asistente-b": 0.855,
+    "sin-encabezado-a": 0.86,
+    "sin-encabezado-b": 0.7975
   },
   "prefeval_commit": "50795054b5ff5f418d2b768a331d71e480f93331",
   "semilla_reparto": 20261127

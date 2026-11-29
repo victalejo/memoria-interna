@@ -1,0 +1,937 @@
+{
+ "maquina": "Colab (NVIDIA L4, float32)",
+ "plantilla": "asistente-a",
+ "config_c": "base-n10-sinpref",
+ "mu": -4.014703585855112,
+ "sigma": 2.9858807862546364,
+ "elegida": "coseno-k4-sin-c0-12",
+ "referencias": {
+  "A": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.395,
+    "ic": [
+     0.3475,
+     0.4425
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.41
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.38
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.5,
+    "ic": [
+     0.465,
+     0.53375
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.4975
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5025
+     }
+    }
+   }
+  },
+  "B": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.8825,
+    "ic": [
+     0.85,
+     0.9125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.87
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.895
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.84875,
+    "ic": [
+     0.82375,
+     0.8725
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.8475
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.85
+     }
+    }
+   }
+  },
+  "C": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.73,
+    "ic": [
+     0.685,
+     0.7725
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.695
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.765
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.535,
+    "ic": [
+     0.50125,
+     0.56875
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5325
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5375
+     }
+    }
+   }
+  },
+  "D": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.5175,
+    "ic": [
+     0.4675,
+     0.5675
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.53
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.505
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.5,
+    "ic": [
+     0.465,
+     0.53375
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5
+     }
+    }
+   }
+  },
+  "E0": {
+   "T1": {
+    "n": 400,
+    "acierto": 0.265,
+    "ic": [
+     0.2225,
+     0.31
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.27
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.26
+     }
+    }
+   },
+   "T2": {
+    "n": 800,
+    "acierto": 0.50125,
+    "ic": [
+     0.46625,
+     0.535
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5025
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5
+     }
+    }
+   }
+  }
+ },
+ "auc_c": {
+  "auc": 0.89234375,
+  "ic": [
+   0.86923734375,
+   0.9137506249999999
+  ]
+ },
+ "configuraciones": [
+  {
+   "nombre": "nativo-k4-sin-todas",
+   "etapa": "1",
+   "k": 4,
+   "puntaje": "nativo",
+   "umbral": null,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.6675,
+    "ic": [
+     0.6225,
+     0.7125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.64
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.695
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.3,
+    "B": 0.2475,
+    "C": 0.2275,
+    "D": 0.225
+   },
+   "latencia_s": 0.14940766085751192,
+   "top3": false
+  },
+  {
+   "nombre": "nativo-k8-sin-todas",
+   "etapa": "1",
+   "k": 8,
+   "puntaje": "nativo",
+   "umbral": null,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.6575,
+    "ic": [
+     0.6125,
+     0.7025
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.62
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.695
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.3175,
+    "B": 0.2025,
+    "C": 0.2325,
+    "D": 0.2475
+   },
+   "latencia_s": 0.15099227952750652,
+   "top3": false
+  },
+  {
+   "nombre": "nativo-k16-sin-todas",
+   "etapa": "1",
+   "k": 16,
+   "puntaje": "nativo",
+   "umbral": null,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.6325,
+    "ic": [
+     0.585,
+     0.68
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.635
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.63
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2775,
+    "B": 0.21,
+    "C": 0.2325,
+    "D": 0.28
+   },
+   "latencia_s": 0.15289342130748537,
+   "top3": false
+  },
+  {
+   "nombre": "nativo-k32-sin-todas",
+   "etapa": "1",
+   "k": 32,
+   "puntaje": "nativo",
+   "umbral": null,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.6175,
+    "ic": [
+     0.57,
+     0.665
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.615
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.62
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2025,
+    "B": 0.2,
+    "C": 0.235,
+    "D": 0.3625
+   },
+   "latencia_s": 0.15406406971251613,
+   "top3": false
+  },
+  {
+   "nombre": "nativo-k4-mu-todas",
+   "etapa": "2",
+   "k": 4,
+   "puntaje": "nativo",
+   "umbral": "mu",
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.6775,
+    "ic": [
+     0.63,
+     0.7225
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.655
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.7
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2925,
+    "B": 0.245,
+    "C": 0.235,
+    "D": 0.2275
+   },
+   "latencia_s": 0.15474393897001165,
+   "top3": false
+  },
+  {
+   "nombre": "nativo-k4-mumassigma-todas",
+   "etapa": "2",
+   "k": 4,
+   "puntaje": "nativo",
+   "umbral": "mu+sigma",
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.665,
+    "ic": [
+     0.6175,
+     0.71
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.625
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.705
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2975,
+    "B": 0.2375,
+    "C": 0.235,
+    "D": 0.23
+   },
+   "latencia_s": 0.15504313497750333,
+   "top3": false
+  },
+  {
+   "nombre": "coseno-k4-sin-todas",
+   "etapa": "2",
+   "k": 4,
+   "puntaje": "coseno",
+   "umbral": null,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.6925,
+    "ic": [
+     0.6475,
+     0.7375
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.675
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.71
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2725,
+    "B": 0.2475,
+    "C": 0.2325,
+    "D": 0.2475
+   },
+   "latencia_s": 0.17698807150000334,
+   "top3": true
+  },
+  {
+   "nombre": "coseno-k4-0.25-todas",
+   "etapa": "2",
+   "k": 4,
+   "puntaje": "coseno",
+   "umbral": 0.25,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.67,
+    "ic": [
+     0.625,
+     0.715062499999999
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.69
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.65
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.25,
+    "B": 0.2175,
+    "C": 0.3025,
+    "D": 0.23
+   },
+   "latencia_s": 0.17702626942499933,
+   "top3": false
+  },
+  {
+   "nombre": "coseno-k4-0.5-todas",
+   "etapa": "2",
+   "k": 4,
+   "puntaje": "coseno",
+   "umbral": 0.5,
+   "capas": null,
+   "n_capas": 26,
+   "T1": {
+    "n": 400,
+    "acierto": 0.41,
+    "ic": [
+     0.3625,
+     0.4575
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.42
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.4
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.16,
+    "B": 0.2675,
+    "C": 0.325,
+    "D": 0.2475
+   },
+   "latencia_s": 0.17702257365000945,
+   "top3": false
+  },
+  {
+   "nombre": "coseno-k4-sin-c0-12",
+   "etapa": "3",
+   "k": 4,
+   "puntaje": "coseno",
+   "umbral": null,
+   "capas": "0-12",
+   "n_capas": 13,
+   "T1": {
+    "n": 400,
+    "acierto": 0.705,
+    "ic": [
+     0.66,
+     0.75
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.68
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.73
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2225,
+    "B": 0.265,
+    "C": 0.25,
+    "D": 0.2625
+   },
+   "latencia_s": 0.13477254543999606,
+   "top3": true
+  },
+  {
+   "nombre": "coseno-k4-sin-c13-25",
+   "etapa": "3",
+   "k": 4,
+   "puntaje": "coseno",
+   "umbral": null,
+   "capas": "13-25",
+   "n_capas": 13,
+   "T1": {
+    "n": 400,
+    "acierto": 0.53,
+    "ic": [
+     0.4825,
+     0.58
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.52
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.54
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.105,
+    "B": 0.19,
+    "C": 0.3975,
+    "D": 0.3075
+   },
+   "latencia_s": 0.1353052298150078,
+   "top3": false
+  },
+  {
+   "nombre": "coseno-k4-sin-c9-17",
+   "etapa": "3",
+   "k": 4,
+   "puntaje": "coseno",
+   "umbral": null,
+   "capas": "9-17",
+   "n_capas": 9,
+   "T1": {
+    "n": 400,
+    "acierto": 0.675,
+    "ic": [
+     0.63,
+     0.72
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 200,
+      "acierto": 0.7
+     },
+     "d2": {
+      "n": 200,
+      "acierto": 0.65
+     }
+    }
+   },
+   "letra_elegida_t1": {
+    "A": 0.2425,
+    "B": 0.225,
+    "C": 0.27,
+    "D": 0.2625
+   },
+   "latencia_s": 0.12208594871250397,
+   "top3": true
+  }
+ ],
+ "e0": {
+  "T1": {
+   "n": 400,
+   "acierto": 0.265,
+   "ic": [
+    0.2225,
+    0.31
+   ],
+   "por_persona": {
+    "d1": {
+     "n": 200,
+     "acierto": 0.27
+    },
+    "d2": {
+     "n": 200,
+     "acierto": 0.26
+    }
+   }
+  },
+  "letra_elegida_t1": {
+   "A": 0.91,
+   "B": 0.0,
+   "C": 0.015,
+   "D": 0.075
+  },
+  "latencia_s": 0.1465455141274981
+ },
+ "t2": [
+  {
+   "nombre": "coseno-k4-sin-c0-12",
+   "T2": {
+    "n": 800,
+    "acierto": 0.92,
+    "ic": [
+     0.9,
+     0.93875
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.9275
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.9125
+     }
+    }
+   },
+   "auc": 0.97535,
+   "auc_ic": [
+    0.96485515625,
+    0.98448125
+   ],
+   "tasa_si": {
+    "total": 0.55,
+    "si_cuando_guardada": 0.97,
+    "si_cuando_no_guardada": 0.13
+   }
+  },
+  {
+   "nombre": "coseno-k4-sin-todas",
+   "T2": {
+    "n": 800,
+    "acierto": 0.89,
+    "ic": [
+     0.8675,
+     0.91125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.8825
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.8975
+     }
+    }
+   },
+   "auc": 0.9793625,
+   "auc_ic": [
+    0.9692875,
+    0.98805015625
+   ],
+   "tasa_si": {
+    "total": 0.6,
+    "si_cuando_guardada": 0.99,
+    "si_cuando_no_guardada": 0.21
+   }
+  },
+  {
+   "nombre": "coseno-k4-sin-c9-17",
+   "T2": {
+    "n": 800,
+    "acierto": 0.5075,
+    "ic": [
+     0.47375,
+     0.54125
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.505
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.51
+     }
+    }
+   },
+   "auc": 0.7662625,
+   "auc_ic": [
+    0.73375625,
+    0.79799625
+   ],
+   "tasa_si": {
+    "total": 0.9925,
+    "si_cuando_guardada": 1.0,
+    "si_cuando_no_guardada": 0.985
+   }
+  },
+  {
+   "nombre": "E0",
+   "T2": {
+    "n": 800,
+    "acierto": 0.50125,
+    "ic": [
+     0.46625,
+     0.535
+    ],
+    "por_persona": {
+     "d1": {
+      "n": 400,
+      "acierto": 0.5025
+     },
+     "d2": {
+      "n": 400,
+      "acierto": 0.5
+     }
+    }
+   },
+   "auc": 0.5053125,
+   "auc_ic": [
+    0.47217437500000004,
+    0.53788171875
+   ],
+   "tasa_si": {
+    "total": 0.99875,
+    "si_cuando_guardada": 1.0,
+    "si_cuando_no_guardada": 0.9975
+   }
+  }
+ ],
+ "seleccion": {
+  "referencia_c": {
+   "t2_pts": 53.5,
+   "auc_t2": 0.89234375,
+   "nombre": "base-n10-sinpref"
+  },
+  "candidatas": [
+   {
+    "nombre": "coseno-k4-sin-c0-12",
+    "k": 4,
+    "n_capas": 13,
+    "t1_pts": 70.5,
+    "t2_pts": 92.0,
+    "auc_t2": 0.97535,
+    "dif_exactitud_t2_pts": 38.5,
+    "dif_auc_t2": 0.08300625,
+    "cumple_i": true,
+    "cumple_ii": true,
+    "cumple_c2": true
+   },
+   {
+    "nombre": "coseno-k4-sin-todas",
+    "k": 4,
+    "n_capas": 26,
+    "t1_pts": 69.25,
+    "t2_pts": 89.0,
+    "auc_t2": 0.9793625,
+    "dif_exactitud_t2_pts": 35.5,
+    "dif_auc_t2": 0.08701875,
+    "cumple_i": true,
+    "cumple_ii": true,
+    "cumple_c2": true
+   },
+   {
+    "nombre": "coseno-k4-sin-c9-17",
+    "k": 4,
+    "n_capas": 9,
+    "t1_pts": 67.5,
+    "t2_pts": 50.75,
+    "auc_t2": 0.7662625,
+    "dif_exactitud_t2_pts": -2.75,
+    "dif_auc_t2": -0.12608125,
+    "cumple_i": true,
+    "cumple_ii": false,
+    "cumple_c2": false
+   },
+   {
+    "nombre": "E0",
+    "k": null,
+    "n_capas": 26,
+    "t1_pts": 26.5,
+    "t2_pts": 50.125,
+    "auc_t2": 0.5053125,
+    "dif_exactitud_t2_pts": -3.375,
+    "dif_auc_t2": -0.38703125,
+    "cumple_i": true,
+    "cumple_ii": false,
+    "cumple_c2": false
+   }
+  ],
+  "cumplen_c2": [
+   "coseno-k4-sin-c0-12",
+   "coseno-k4-sin-todas"
+  ],
+  "regla": "entre las que cumplen C2",
+  "mejor_t1_pts": 70.5,
+  "empatadas_en_t1": [
+   "coseno-k4-sin-c0-12"
+  ],
+  "ganadora": "coseno-k4-sin-c0-12",
+  "motivo": "mayor T1 (70.5 puntos)"
+ },
+ "pareadas": {
+  "coseno-k4-sin-c0-12": {
+   "T1": {
+    "puntos": -2.5,
+    "ic": [
+     -7.249999999999999,
+     2.25
+    ],
+    "n": 400
+   },
+   "T2": {
+    "puntos": 38.5,
+    "ic": [
+     34.875,
+     42.0
+    ],
+    "n": 800
+   }
+  },
+  "coseno-k4-sin-todas": {
+   "T1": {
+    "puntos": -3.75,
+    "ic": [
+     -8.5,
+     1.25
+    ],
+    "n": 400
+   },
+   "T2": {
+    "puntos": 35.5,
+    "ic": [
+     32.125,
+     38.875
+    ],
+    "n": 800
+   }
+  },
+  "coseno-k4-sin-c9-17": {
+   "T1": {
+    "puntos": -5.5,
+    "ic": [
+     -10.0,
+     -1.0
+    ],
+    "n": 400
+   },
+   "T2": {
+    "puntos": -2.75,
+    "ic": [
+     -4.125,
+     -1.5
+    ],
+    "n": 800
+   }
+  },
+  "E0": {
+   "T1": {
+    "puntos": -46.5,
+    "ic": [
+     -52.75,
+     -40.0
+    ],
+    "n": 400
+   },
+   "T2": {
+    "puntos": -3.375,
+    "ic": [
+     -4.75,
+     -2.125
+    ],
+    "n": 800
+   }
+  }
+ },
+ "hora_utc": "2026-11-29T20:03:13Z",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ }
+}

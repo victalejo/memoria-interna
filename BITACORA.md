@@ -537,3 +537,17 @@ Total: 4 + 5 + 3 = 12 configuraciones (≤ 13). **Desempate de cada etapa:** la 
 **Análisis secundario nuevo (declarado ahora, sin efecto en la selección ni en el veredicto): «¿el filtro trae la nota correcta?».** Es el equivalente del análisis (b) para E. Para la configuración elegida, en T1 de desarrollo: qué fracción de los recuerdos que deja pasar el filtro, y de la masa de atención sobre memoria, cae en la nota correcta del ítem, por capa y en total, frente al azar (≈ 0,5 %: una nota de 200); y el acierto de E separado por ítems con esa fracción alta o baja (corte en la mediana). **Se implementa después de terminar la selección y la tabla del punto 3; si pasa de media hora, se corre después del veredicto** y no bloquea el congelado.
 
 **No se congela ni se abre la prueba** hasta que la revisión apruebe el punto 3 (configuración antes de congelar).
+
+## 2026-11-29 — ajuste de E en desarrollo, GPU (punto de revisión 3: configuración antes de congelar)
+
+**Plataforma:** Colab NVIDIA L4 (sesión nueva: la anterior se recicló por inactividad mientras se escribía el código del ajuste; no tuvo efecto en datos, todo lo oficial estaba ya en el Mac; pesos vueltos a subir y verificados por SHA-256; `datos/` regenerados con `preparar_datos.py` con los mismos hashes; plantilla `asistente-a` y C `base-n10-sinpref` regeneradas por la regla, idénticas). Código `a3e32d6`. Cadena `gpu-ajuste-E`. **No hay puerta de regresión CPU↔GPU para E** (el piloto de CPU no corrió E con filtro); la fidelidad descansa en P4 y en que `k` enorme con todas las capas es idéntico a E0 bit a bit (pruebas).
+
+**Calibración de umbrales** (una sola vez, 20 primeras preguntas de T1 de `d1`, E0): μ = −4,0147, σ = 2,9859 sobre 1.707.923.360 valores. Guardados en `config/desarrollo.json`.
+
+**Etapas (T1 de desarrollo, 400 preguntas):** 1) `k` ∈ {4, 8, 16, 32} nativo: 66,8 / 65,8 / 63,2 / 61,8 % → k = 4. 2) con k = 4: nativo μ 67,8 %, nativo μ + σ 66,5 %, coseno sin umbral **69,2 %**, coseno 0,25 67,0 %, coseno 0,5 41,0 % → coseno sin umbral. 3) capas: 0–12 **70,5 %**, 13–25 53,0 %, 9–17 67,5 % → capas 0–12. 12 configuraciones. **Las 3 mejores por T1:** `coseno-k4-sin-c0-12`, `coseno-k4-sin-todas`, `coseno-k4-sin-c9-17`.
+
+**Selección por la regla fija (traza en la tabla):** C de referencia T2 53,5 %, AUC 0,892. `coseno-k4-sin-c0-12`: T2 92,0 % (+38,5 puntos), AUC 0,975 (+0,083) → cumple C2 en sus dos partes; `coseno-k4-sin-todas`: T2 89,0 %, AUC 0,979 → cumple; `coseno-k4-sin-c9-17`: T2 50,7 %, AUC 0,766 (−0,126) → no cumple (ii); E0: AUC 0,505 → no cumple (ii). Gana por mayor T1 entre las que cumplen: **E = coseno, k = 4, sin umbral, capas 0–12** (T1 70,5 %, sin empate dentro de 0,5 puntos). Guardada en `config/desarrollo.json` (`e`).
+
+**Lectura sin interpretar de más:** en desarrollo, E − C en T1 es **−2,5 puntos [−7,2; +2,2]** (el criterio de ventaja exige ≥ +10 con el intervalo excluyendo el cero: **no se alcanza en desarrollo**); en T2, +38,5 [+34,9; +42,0]. E queda lejos de B en T1 (88,2 %). El mejor valor de k en las tres etapas fue el más bajo de la rejilla declarada (k = 4); no se exploran valores menores porque la rejilla está fijada de antemano. Nada de esto cambia criterios, umbrales ni la regla; es la medición de desarrollo.
+
+**Siguiente paso:** esperar la revisión del punto 3. **No se ha congelado ni se ha abierto la prueba.** Falta cablear el informe final para mostrar C2 en sus dos partes (tarea del informe) y el análisis secundario «¿el filtro trae la nota correcta?», declarado para después del veredicto.

@@ -1,0 +1,228 @@
+{
+ "filas": [
+  {
+   "nombre": "nativo-k4-sin-todas",
+   "config": {
+    "k": 4,
+    "puntaje": "nativo",
+    "umbral": null,
+    "capas": null
+   },
+   "etapa": "1",
+   "n_capas": 26,
+   "t1": 0.6675
+  },
+  {
+   "nombre": "nativo-k8-sin-todas",
+   "config": {
+    "k": 8,
+    "puntaje": "nativo",
+    "umbral": null,
+    "capas": null
+   },
+   "etapa": "1",
+   "n_capas": 26,
+   "t1": 0.6575
+  },
+  {
+   "nombre": "nativo-k16-sin-todas",
+   "config": {
+    "k": 16,
+    "puntaje": "nativo",
+    "umbral": null,
+    "capas": null
+   },
+   "etapa": "1",
+   "n_capas": 26,
+   "t1": 0.6325
+  },
+  {
+   "nombre": "nativo-k32-sin-todas",
+   "config": {
+    "k": 32,
+    "puntaje": "nativo",
+    "umbral": null,
+    "capas": null
+   },
+   "etapa": "1",
+   "n_capas": 26,
+   "t1": 0.6175
+  },
+  {
+   "nombre": "nativo-k4-mu-todas",
+   "config": {
+    "k": 4,
+    "puntaje": "nativo",
+    "umbral": "mu",
+    "capas": null
+   },
+   "etapa": "2",
+   "n_capas": 26,
+   "t1": 0.6775
+  },
+  {
+   "nombre": "nativo-k4-mumassigma-todas",
+   "config": {
+    "k": 4,
+    "puntaje": "nativo",
+    "umbral": "mu+sigma",
+    "capas": null
+   },
+   "etapa": "2",
+   "n_capas": 26,
+   "t1": 0.665
+  },
+  {
+   "nombre": "coseno-k4-sin-todas",
+   "config": {
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null,
+    "capas": null
+   },
+   "etapa": "2",
+   "n_capas": 26,
+   "t1": 0.6925
+  },
+  {
+   "nombre": "coseno-k4-0.25-todas",
+   "config": {
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": 0.25,
+    "capas": null
+   },
+   "etapa": "2",
+   "n_capas": 26,
+   "t1": 0.67
+  },
+  {
+   "nombre": "coseno-k4-0.5-todas",
+   "config": {
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": 0.5,
+    "capas": null
+   },
+   "etapa": "2",
+   "n_capas": 26,
+   "t1": 0.41
+  },
+  {
+   "nombre": "coseno-k4-sin-c0-12",
+   "config": {
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null,
+    "capas": "0-12"
+   },
+   "etapa": "3",
+   "n_capas": 13,
+   "t1": 0.705
+  },
+  {
+   "nombre": "coseno-k4-sin-c13-25",
+   "config": {
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null,
+    "capas": "13-25"
+   },
+   "etapa": "3",
+   "n_capas": 13,
+   "t1": 0.53
+  },
+  {
+   "nombre": "coseno-k4-sin-c9-17",
+   "config": {
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null,
+    "capas": "9-17"
+   },
+   "etapa": "3",
+   "n_capas": 9,
+   "t1": 0.675
+  }
+ ],
+ "mejor_e_s1": "nativo-k4-sin-todas",
+ "mejor_e_s2": "coseno-k4-sin-todas",
+ "top3": [
+  "coseno-k4-sin-c0-12",
+  "coseno-k4-sin-todas",
+  "coseno-k4-sin-c9-17"
+ ],
+ "mejor_e_s3": "coseno-k4-sin-c0-12",
+ "seleccion": {
+  "referencia_c": {
+   "t2_pts": 53.5,
+   "auc_t2": 0.89234375,
+   "nombre": "base-n10-sinpref"
+  },
+  "candidatas": [
+   {
+    "nombre": "coseno-k4-sin-c0-12",
+    "k": 4,
+    "n_capas": 13,
+    "t1_pts": 70.5,
+    "t2_pts": 92.0,
+    "auc_t2": 0.97535,
+    "dif_exactitud_t2_pts": 38.5,
+    "dif_auc_t2": 0.08300625,
+    "cumple_i": true,
+    "cumple_ii": true,
+    "cumple_c2": true
+   },
+   {
+    "nombre": "coseno-k4-sin-todas",
+    "k": 4,
+    "n_capas": 26,
+    "t1_pts": 69.25,
+    "t2_pts": 89.0,
+    "auc_t2": 0.9793625,
+    "dif_exactitud_t2_pts": 35.5,
+    "dif_auc_t2": 0.08701875,
+    "cumple_i": true,
+    "cumple_ii": true,
+    "cumple_c2": true
+   },
+   {
+    "nombre": "coseno-k4-sin-c9-17",
+    "k": 4,
+    "n_capas": 9,
+    "t1_pts": 67.5,
+    "t2_pts": 50.75,
+    "auc_t2": 0.7662625,
+    "dif_exactitud_t2_pts": -2.75,
+    "dif_auc_t2": -0.12608125,
+    "cumple_i": true,
+    "cumple_ii": false,
+    "cumple_c2": false
+   },
+   {
+    "nombre": "E0",
+    "k": null,
+    "n_capas": 26,
+    "t1_pts": 26.5,
+    "t2_pts": 50.125,
+    "auc_t2": 0.5053125,
+    "dif_exactitud_t2_pts": -3.375,
+    "dif_auc_t2": -0.38703125,
+    "cumple_i": true,
+    "cumple_ii": false,
+    "cumple_c2": false
+   }
+  ],
+  "cumplen_c2": [
+   "coseno-k4-sin-c0-12",
+   "coseno-k4-sin-todas"
+  ],
+  "regla": "entre las que cumplen C2",
+  "mejor_t1_pts": 70.5,
+  "empatadas_en_t1": [
+   "coseno-k4-sin-c0-12"
+  ],
+  "ganadora": "coseno-k4-sin-c0-12",
+  "motivo": "mayor T1 (70.5 puntos)"
+ }
+}
