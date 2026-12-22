@@ -567,3 +567,13 @@ Total: 4 + 5 + 3 = 12 configuraciones (≤ 13). **Desempate de cada etapa:** la 
 **Informe (tarea 18).** Todos los brazos con valores absolutos; C2 en sus dos partes; V0, V1, ventaja (C1), C3 y veredicto con el código ya probado; E − C por persona en T1 y T2; A frente al azar (25 % en T1, 50 % en T2); T3 completo; análisis secundarios (a)–(e); latencia por pregunta, tokens de prompt por brazo, RAM y disco por nota (calculados de la memoria guardada) y pares candidatos de preferencias contradictorias (coseno ≥ 0,8 con el codificador de C; conteo automático, sin leer el contenido de prueba). `INFORME.md` dirá de forma explícita que con varias notas la memoria es una aproximación (6.2).
 
 **Después del veredicto, no antes:** el análisis «¿el filtro trae la nota correcta?». **El brazo F se decide en el punto 4.**
+
+## 2026-12-21 — restauración desde el respaldo y decisiones de Victor
+
+**Restauración.** El computador anterior se formateó y la sesión de trabajo se perdió. La carpeta se restauró del respaldo cifrado del 2026-11-29 (`4-grandes.tar.zst.gpg`, terminado de escribir a las 15:34 de Bogotá, SHA-256 comprobado). Último commit restaurado: `2e49a59`. No existen la etiqueta `congelado`, `config/congelada.json` ni `resultados/prueba/`. Hay código sin confirmar de las tareas 16 a 18, incompleto; no se da por bueno ni se incluye en este commit.
+
+**La prueba (declaración de Victor, tal cual).** «La prueba: no la corrí después de las 15:34 de ese día.» «La revisión nunca recibió un punto 4 ni vio un número de la prueba.»
+
+**Cambio de la regla «sin push» (decisión de Victor).** La regla «commits locales, sin `push`» del plan se cambia por decisión de Victor, por haber estado a punto de perder la única copia. Se hace `push` a un repositorio privado nuevo, `victalejo/memoria-interna`, no a RSM-Net, después de revisar todo el historial y los logs de `resultados/` en busca de secretos. Fuera del repositorio: pesos (`.cache`), entorno (`.venv`), datos de PrefEval y cualquier archivo de las personas de prueba.
+
+**Puerta de reanudación (decisión de Victor, declarada antes de correrla).** Antes de congelar y de abrir la prueba, en la VM nueva de Colab (L4): se repiten A, B, C y la E elegida en T1 de d1 y se exige la misma opción y diferencias de log-probabilidad ≤ 1e-4 contra los archivos oficiales guardados. Si no pasa, se para. Ese resultado y lo que falte del informe pasan por la revisión antes del congelado.
