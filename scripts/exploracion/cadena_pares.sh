@@ -4,7 +4,8 @@
 #   cadena_pares.sh examen       A y B-ajena (controles) y, si pasan, B, C, C-sin, E y E-sin
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-export MEMORIA_GPU_ESPERADA=A100  # la declarada para este experimento; lanzar_colab.sh usa L4 si no se le dice otra
+# lanzar_colab.sh espera una L4 si no se le dice otra; correr_pares.py comprueba que sea una de las declaradas.
+MEMORIA_GPU_ESPERADA="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"; export MEMORIA_GPU_ESPERADA
 SAL=resultados/exploracion-examen-pares; mkdir -p "$SAL"
 nota() { echo "$*" | tee -a "$SAL/cadena.log"; }
 paso() {  # 0 = completo; 10 = se acabó el reloj de la tanda y queda trabajo

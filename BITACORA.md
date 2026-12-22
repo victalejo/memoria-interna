@@ -762,3 +762,11 @@ Colab no dio ninguna L4: todos los intentos desde las 15:18 UTC terminaron en 50
 - **Límite:** la configuración de C y E se congeló con resultados de L4, y no se ha comprobado que la A100 los reproduzca. Las comparaciones de este examen son todas dentro de la A100.
 
 Preguntas, rechazos, selección, métricas, umbrales y lecturas no cambian.
+
+### 2026-12-22 (UTC) — examen de pares: la primera GPU disponible, declarado antes de correr nada
+
+Tampoco hubo A100: otra serie de 503 desde las 16:15 UTC, sin abrir una VM ni gastar. Sigue sin calcularse ninguna respuesta. Por decisión de Victor de usar una GPU disponible:
+
+- **Corre en la primera que asigne Colab entre L4, A100 y G4 (RTX PRO 6000).** Selección, controles, C y E, todos en esa misma GPU. Es la única corrida y su resultado es el definitivo. La T4 sigue excluida por la regla del proyecto.
+- CUDA, torch y las cinco versiones siguen teniendo que ser las oficiales. Tope: 7 unidades, sin cambio.
+- Si no es una L4, vale el mismo límite: no se ha comprobado que esa GPU reproduzca los resultados con los que se congelaron C y E.

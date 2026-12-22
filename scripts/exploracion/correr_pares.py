@@ -35,7 +35,7 @@ from memoria_interna.bloques import ConfigC, ConfigE  # noqa: E402
 SALIDA = RAIZ / "resultados" / "exploracion-examen-pares"
 CODIGO = ("pares_examen.py", "correr_pares.py", "correr_envoltorio.py", "envoltorio_memoria.py", "envoltorio_traza.py")
 PRUEBAS = "tests/test_exploracion_pares.py"
-GPU = "A100"  # única GPU de este experimento (BITACORA.md): no hubo L4 disponible
+GPUS = ("L4", "A100", "RTX PRO 6000")  # la primera disponible (BITACORA.md); todo el examen, en la misma
 
 
 @dataclass(frozen=True)
@@ -219,10 +219,11 @@ def comprobar_repo() -> None:
 
 
 def diferencias_de_maquina(oficial: tuple[dict, dict], desc: dict, versiones: dict) -> list[str]:
-    """CUDA, torch y las cinco versiones tienen que ser las oficiales; la GPU, la declarada para este experimento."""
+    """CUDA, torch y las cinco versiones tienen que ser las oficiales; la GPU, una de las declaradas para este experimento."""
     plataforma, esperadas = oficial
     gpu = desc.get("gpu") or ""
-    return congelar.diferencias_de_maquina(plataforma | {"gpu": gpu if GPU in gpu else GPU}, esperadas, desc, versiones)
+    admitida = any(g in gpu for g in GPUS)
+    return congelar.diferencias_de_maquina(plataforma | {"gpu": gpu if admitida else " o ".join(GPUS)}, esperadas, desc, versiones)
 
 
 def hash_del_codigo() -> str:

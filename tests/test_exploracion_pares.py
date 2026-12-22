@@ -258,12 +258,14 @@ def test_el_examen_no_corre_sin_controles_ni_sin_revision(tmp_path, monkeypatch)
         cp.huellas_de_entrada()
 
 
-def test_la_maquina_es_la_a100_con_las_versiones_oficiales():
+def test_la_maquina_es_una_de_las_declaradas_con_las_versiones_oficiales():
     v = {p: "1" for p in cp.entorno.PAQUETES}
     oficial = ({"gpu": "NVIDIA L4", "cuda": "13.2", "torch": "2"}, v)
     a100 = {"gpu": "NVIDIA A100-SXM4-40GB", "cuda": "13.2", "torch": "2"}
     assert cp.diferencias_de_maquina(oficial, a100, v) == []
-    assert "gpu" in cp.diferencias_de_maquina(oficial, a100 | {"gpu": "NVIDIA L4"}, v)[0]
+    assert cp.diferencias_de_maquina(oficial, a100 | {"gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}, v) == []
+    assert cp.diferencias_de_maquina(oficial, a100 | {"gpu": "NVIDIA L4"}, v) == []
+    assert "gpu" in cp.diferencias_de_maquina(oficial, a100 | {"gpu": "Tesla T4"}, v)[0]
     assert "gpu" in cp.diferencias_de_maquina(oficial, a100 | {"gpu": None}, v)[0]
     assert len(cp.diferencias_de_maquina(oficial, a100 | {"cuda": "12"}, v | {"numpy": "2"})) == 2
 
