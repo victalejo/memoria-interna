@@ -1,0 +1,48 @@
+{
+ "capa": "c21",
+ "preguntas": 500,
+ "semillas": [
+  0,
+  1,
+  2
+ ],
+ "epocas": {
+  "c21-n500-s0": 14,
+  "c21-n500-s1": 10,
+  "c21-n500-s2": 6,
+  "qwen-n500-s0": 14,
+  "qwen-n500-s1": 7,
+  "qwen-n500-s2": 28
+ },
+ "sha256_pesos": {
+  "c21-n500-s0": "bbb9b39168b86190c3e3f48c566669b876d12a630a8e5cce7d1f7531518fc014",
+  "c21-n500-s1": "a3813ef33b03319b69ddfe99ce87489d53e9bc564b95c1c7e946d11ff0a61278",
+  "c21-n500-s2": "c0c004aed2b1c003399c73d2e67fee5d573baf088751579357e5679ebb56beed",
+  "qwen-n500-s0": "65953737180f23fce615812b0676332ffa8f09259209b0df4cf33a40d035a9cb",
+  "qwen-n500-s1": "6f8be0a36b99f6ae2d9d838944bdd357f85c1493b193581d5a68a3e20b72a614",
+  "qwen-n500-s2": "47b4d37d2233feff1199800f794a2017b087aa747825353e7220bbc64bc4b6fa"
+ },
+ "por_capa": {
+  "c12": {
+   "entre_3": 103,
+   "de": 600,
+   "mrr": 0.17727893444886686
+  },
+  "c15": {
+   "entre_3": 75,
+   "de": 600,
+   "mrr": 0.14068281631824284
+  },
+  "c18": {
+   "entre_3": 113,
+   "de": 600,
+   "mrr": 0.19832817082577073
+  },
+  "c21": {
+   "entre_3": 121,
+   "de": 600,
+   "mrr": 0.201779707944668
+  }
+ },
+ "criterio": "solo la validación nueva: entre las 3 primeras, 1/puesto, capa más baja"
+}
