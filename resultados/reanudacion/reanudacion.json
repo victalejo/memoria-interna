@@ -1,0 +1,77 @@
+{
+ "tolerancia": 0.0001,
+ "por_brazo": {
+  "A": {
+   "n": 200,
+   "misma_opcion": 200,
+   "dif_max": 0.0,
+   "identicos_bit_a_bit": 200,
+   "opcion_distinta": [],
+   "superan_tolerancia": [],
+   "calculado_despues": true,
+   "gpu": [
+    "NVIDIA L4"
+   ],
+   "pasa": true
+  },
+  "B": {
+   "n": 200,
+   "misma_opcion": 200,
+   "dif_max": 0.0,
+   "identicos_bit_a_bit": 200,
+   "opcion_distinta": [],
+   "superan_tolerancia": [],
+   "calculado_despues": true,
+   "gpu": [
+    "NVIDIA L4"
+   ],
+   "pasa": true
+  },
+  "C": {
+   "n": 200,
+   "misma_opcion": 200,
+   "dif_max": 0.0,
+   "identicos_bit_a_bit": 200,
+   "opcion_distinta": [],
+   "superan_tolerancia": [],
+   "calculado_despues": true,
+   "gpu": [
+    "NVIDIA L4"
+   ],
+   "pasa": true
+  },
+  "E": {
+   "n": 200,
+   "misma_opcion": 200,
+   "dif_max": 0.0,
+   "identicos_bit_a_bit": 200,
+   "opcion_distinta": [],
+   "superan_tolerancia": [],
+   "calculado_despues": true,
+   "gpu": [
+    "NVIDIA L4"
+   ],
+   "pasa": true
+  }
+ },
+ "pasa": true,
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "diferencias_de_maquina": [],
+ "hora_utc": "2026-12-22T03:40:18Z",
+ "commit": "d3357c545fcba2cf58c459f19797f444834e3e17",
+ "vm": "1e98ce21-8d5d-4799-8d46-bb694971e228"
+}

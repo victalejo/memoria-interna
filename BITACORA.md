@@ -606,3 +606,33 @@ La revisión leyó `2d7ff93` y no aprobó todavía el congelado. Arreglos, cada 
 ### 2026-12-21 — declaración previa del humo de borrado en d1 (antes de correrlo)
 
 `scripts/humo_borrado.py d1` corre en la misma sesión L4 que la puerta. Es humo: comprueba que la ruta de borrado funciona con Gemma real, no escribe en `resultados/` y sus números no eligen nada. Si destapa un defecto, se corrige el defecto y se anota; no se cambia ninguna definición de T3 ni ningún umbral.
+
+### 2026-12-22 (UTC) — puerta de reanudación en la VM nueva: **PASA**; humo de borrado en d1
+
+**Sesión.** Colab L4, código `d3357c5`, VM `1e98ce21-8d5d-4799-8d46-bb694971e228`. Las cinco huellas de los datos coinciden y los dos blobs de pesos se verificaron por SHA-256. Incidencia: el primer `colab new` dio 503 y el puente SSH creó solo una sesión de CPU; se cerró vacía, sin correr nada en ella.
+
+**Puerta (`resultados/reanudacion/`).** A, B, C y E en T1 de d1: 800 de 800 con la misma opción y **800 de 800 idénticas bit a bit** a las oficiales del 29 nov (diferencia máxima 0). GPU, CUDA, torch y las cinco versiones, iguales.
+
+**`colab-freeze.txt` cambia en cuatro paquetes** que el lock no fija: `cuda-bindings` 13.5.0→13.5.1, `cuda-pathfinder` 1.9.1→1.10.1, `nvidia-nvjitlink` 13.5.37→13.5.79 y `pip` 26.3→26.3.1. La puerta corrió con las versiones nuevas y no cambió ningún bit.
+
+**Humo de borrado (d1, 30 preguntas por celda; no elige nada).** Salida, tal cual:
+
+```
+notas borradas: 50
+E {"antes_borradas": 0.6, "antes_no_borradas": 0.667, "despues_borradas": 0.633, "despues_no_borradas": 0.7}
+C {"antes_borradas": 0.833, "antes_no_borradas": 0.767, "despues_borradas": 0.667, "despues_no_borradas": 0.767}
+D {"antes_borradas": 0.567, "antes_no_borradas": 0.6, "despues_borradas": 0.7, "despues_no_borradas": 0.633}
+```
+
+La ruta corre sin errores y el «antes» coincide con los archivos oficiales. **El acierto no demuestra que borrar quite la ayuda:** en E no baja (0,600 → 0,633) y en D sube. En esas mismas 30 preguntas A, sin memoria, ya acierta 0,567, así que en E casi no había nada que perder; con 30 preguntas el error típico es de unos 9 puntos.
+
+**Comprobación añadida, no declarada antes (la pidió ese resultado).** Estructural, con la memoria real de d1, sin calcular aciertos ni escribir en `resultados/`:
+
+```
+E notas 200 -> 150 | borradas que quedan 0 | tokens 4391 -> 3262 | K/V de las que quedan identicos: True
+E preguntas de borradas cuyas log-prob cambian: 10 / 10
+C indice 200 -> 150 | consultas que aun recuperan una borrada 0 / 50
+D textos 200 -> 150 | borradas que quedan 0 | cambian 10 / 10
+```
+
+Las notas borradas no quedan en ningún brazo: no hay defecto que corregir. No se cambia T3 ni ningún umbral.

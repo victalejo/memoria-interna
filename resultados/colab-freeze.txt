@@ -3,8 +3,8 @@ annotated-types==0.8.0
 anyio==4.16.0
 click==8.5.1
 coverage==7.17.5
-cuda-bindings==13.5.0
-cuda-pathfinder==1.9.1
+cuda-bindings==13.5.1
+cuda-pathfinder==1.10.1
 cuda-toolkit==13.2.2
 filelock==4.3.1
 fsspec==2026.9.0
@@ -35,11 +35,11 @@ nvidia-cusolver==12.2.0.11
 nvidia-cusparse==12.7.10.12
 nvidia-cusparselt-cu13==0.8.1
 nvidia-nccl-cu13==2.30.7
-nvidia-nvjitlink==13.5.37
+nvidia-nvjitlink==13.5.79
 nvidia-nvshmem-cu13==3.7.2
 nvidia-nvtx==13.2.86
 packaging==26.4
-pip==26.3
+pip==26.3.1
 pluggy==1.7.0
 pydantic==2.14.4
 pydantic-core==2.50.5

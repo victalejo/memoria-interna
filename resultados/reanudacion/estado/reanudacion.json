@@ -1,0 +1,33 @@
+{
+ "completo": true,
+ "nuevos": 800,
+ "pendientes": 0,
+ "pico_anon_gb": 1.314,
+ "pico_vram_gb": 11.73,
+ "commit": "d3357c545fcba2cf58c459f19797f444834e3e17",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "marcas": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7,
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "precision_matmul": "highest",
+  "deterministico": true,
+  "cublas_workspace": ":4096:8",
+  "hilos_torch": 6
+ },
+ "hora_inicio": "2026-12-22T03:38:01Z",
+ "hora_utc": "2026-12-22T03:40:12Z",
+ "vm": "1e98ce21-8d5d-4799-8d46-bb694971e228"
+}
