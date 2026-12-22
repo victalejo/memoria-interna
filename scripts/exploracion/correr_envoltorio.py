@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import envoltorio_memoria as em  # noqa: E402
 import envoltorio_traza as et  # noqa: E402
-from memoria_interna import brazos, congelar, entorno, evaluar, limites, modelos, personas, puntuacion, reanudacion  # noqa: E402
+from memoria_interna import brazos, congelar, entorno, evaluar, limites, modelos, personas, reanudacion  # noqa: E402
 from memoria_interna.bloques import ConfigC, ConfigE, Trabajo  # noqa: E402
 
 CONJUNTO = "exploracion-envoltorio"
