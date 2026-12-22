@@ -117,6 +117,21 @@ def negativos_dificiles(puntajes: Mapping[str, Mapping[str, float]], de: Mapping
     return out
 
 
+def descartar(juez: Mapping[str, float], peor_correcta: float, tope: int) -> tuple[list[str], int]:
+    """(descartadas, cuántas llegaban): las candidatas que igualan o superan a la peor correcta, solo las `tope` mejores según el juez."""
+    llegan = sorted((n for n, x in juez.items() if x >= peor_correcta), key=lambda n: (-juez[n], n))
+    return llegan[:tope], len(llegan)
+
+
+def suma_normalizada(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """[preguntas, notas]: cada puntaje con media 0 y desviación 1 dentro de las notas de cada pregunta, y sumados con peso 1 y 1."""
+    def z(x):
+        x = x.double()
+        return (x - x.mean(1, keepdim=True)) / x.std(1, correction=0, keepdim=True).clamp(min=1e-12)
+
+    return z(a) + z(b)
+
+
 def lote(preguntas: Sequence[str], notas_de: Mapping[str, Sequence[str]], dificiles: Mapping[str, Sequence[str]],
          tambien_sirven: Mapping[str, Collection[str]]) -> tuple[list[str], torch.Tensor, torch.Tensor]:
     """(notas del lote, correctas, válidas): las dos notas de cada pregunta y sus negativos difíciles, que sirven de negativo a todas."""
@@ -128,24 +143,31 @@ def lote(preguntas: Sequence[str], notas_de: Mapping[str, Sequence[str]], difici
 
 def entrenar(q: Tokens, n: Tokens, ids_q: Sequence[str], ids_n: Sequence[str], notas_de: Mapping[str, Sequence[str]], dificiles: Mapping[str, Sequence[str]],
              tambien_sirven: Mapping[str, Collection[str]], validar, *, epocas: int, tam: int, tasa: float, decaimiento: float, semilla: int, dispositivo: str = "cpu",
-             paciencia: int | None = None, salida: int = DIM, abandono: float = 0.1) -> tuple[Pieza, list[float]]:
-    """Entrena con AdamW y se queda con la época de mejor `validar(pieza)` (la primera, si empatan). Todo sale de la semilla."""
+             paciencia: int | None = None, salida: int = DIM, abandono: float = 0.1) -> tuple[Pieza, list[float], list[float]]:
+    """Entrena con AdamW y se queda con la época de mejor `validar(pieza)` (la primera, si empatan). Todo sale de la semilla.
+
+    Devuelve la pieza y, por época, lo que dio `validar` y la pérdida media de los lotes.
+    """
     torch.manual_seed(semilla)
     g = torch.Generator().manual_seed(semilla)
     pieza = Pieza(q.h.shape[-1], salida, abandono).to(dispositivo)
     opt = torch.optim.AdamW(pieza.parameters(), lr=tasa, weight_decay=decaimiento)
     sitio, q, n = {i: k for k, i in enumerate(ids_n)}, q.a(dispositivo), n.a(dispositivo)
-    historia, mejor, estado = [], float("-inf"), None
+    historia, perdidas, mejor, estado = [], [], float("-inf"), None
     for epoca in range(epocas):
         pieza.train()
         orden = torch.randperm(len(ids_q), generator=g).tolist()
+        suma = 0.0
         for k in range(0, len(orden), tam):
             idx = orden[k : k + tam]
             notas, correctas, validas = lote([ids_q[i] for i in idx], notas_de, dificiles, tambien_sirven)
             cos = pieza(q[torch.tensor(idx, device=dispositivo)], n[torch.tensor([sitio[i] for i in notas], device=dispositivo)])
             opt.zero_grad()
-            perdida(cos, correctas.to(dispositivo), validas.to(dispositivo)).backward()
+            error = perdida(cos, correctas.to(dispositivo), validas.to(dispositivo))
+            error.backward()
             opt.step()
+            suma += error.item() * len(idx)
+        perdidas.append(suma / len(orden))
         pieza.eval()
         with torch.no_grad():
             historia.append(float(validar(pieza)))
@@ -154,4 +176,4 @@ def entrenar(q: Tokens, n: Tokens, ids_q: Sequence[str], ids_n: Sequence[str], n
         elif paciencia is not None and epoca - cuando >= paciencia:
             break
     pieza.load_state_dict(estado)
-    return pieza.eval(), historia
+    return pieza.eval(), historia, perdidas

@@ -1034,3 +1034,20 @@ No se ha entrenado nada con estos datos. No se entrena hasta que vuelva la revis
 En el Mac no se midió, por decisión de Victor. Al generar en la parte A fue unas 4 veces más lento que la L4; con esa razón serían unos 45 minutos y 5,5 GB para Gemma. Se propone entrenar en la L4.
 
 **Revisión a ciegas.** `ciegas.json`: 60 preguntas al azar (semilla fija) con sus dos notas y sus opciones, sin decir cuál va con cuál. La clave está en otro archivo.
+
+### 2026-12-22 (UTC) — selector, paso 2, parte B: revisión de la declaración (antes de entrenar)
+
+`7dde10b` aprobado: la parte A se recalculó y coincide, y la revisión a ciegas acertó 120 de 120. Se entrena en la L4 de Colab, con un tope de 5 unidades. Cambios, escritos antes de entrenar; el resto de la declaración queda igual:
+
+- **Negativos: tope de descartes.** De las 50 candidatas se descartan las que igualen o superen a la peor de las dos correctas, pero **como máximo 10 por pregunta**, las de mayor puntaje del juez. Motivo: con los puntajes del diagnóstico, la mediana de notas ajenas por encima de la peor correcta es 13 de unas 360, y el percentil 90, unas 100. De las que quedan, las 8 primeras según qwen3-embedding, como estaba. Se informa de cuántas se descartan por pregunta (mediana, percentil 90 y en cuántas actúa el tope).
+- **Medida secundaria, solo descriptiva.** Suma de la pieza y qwen3-embedding sin entrenar, con cada puntaje normalizado (media 0, desviación 1) dentro de las 200 notas de cada pregunta y peso 1 y 1. No se busca el peso. Se calcula en validación y en la pasada única del diagnóstico, para la pieza sobre Gemma y para la referencia.
+- **La validación solo sirve para elegir capa y época.** Sus 100 notas ajenas son recuerdos sueltos, más fáciles de descartar que las del diagnóstico: sus porcentajes no se comparan con los del diagnóstico ni con los listones.
+- **Límite.** Entrenamiento, validación y diagnóstico los escribió Claude. Un buen resultado no demuestra que funcione con notas de personas reales.
+
+Detalles que la declaración no fijaba:
+
+- **Los 27 entrenamientos:** con 500 preguntas, cuatro capas y la referencia (15); con 125 y 250, la capa elegida y la referencia (12). La capa se elige antes de entrenar con 125 y 250.
+- **Puesto en las preguntas de entrenamiento:** cada una de las dos notas correctas se busca entre las 1.000 de entrenamiento sin contar la otra correcta. Con 125 y 250 se miden las preguntas usadas, también entre las 1.000.
+- **Diferencia de la curva:** se remuestrean las 100 preguntas de validación; cada una vale el promedio de sus dos memorias y sus tres semillas.
+- **Control antes de abrir el diagnóstico:** qwen3-embedding sin entrenar tiene que dar los puestos del paso 1, con el mismo margen de 3 preguntas de 320. Si no, no se abre.
+- **Una sola vez:** el script exige el archivo de elección confirmado en git y los pesos con el SHA-256 anotado en él, y deja una marca al abrir el diagnóstico. Con la marca puesta se niega a medir otra vez, aunque la primera pasada se haya cortado.

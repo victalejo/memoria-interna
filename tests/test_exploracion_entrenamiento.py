@@ -189,9 +189,9 @@ def test_aprende_y_es_reproducible_sobre_el_modelo_diminuto(modelo):
     def correr(semilla):
         return ps.entrenar(q, n, ids_q, ids_n, notas_de, {}, {}, acierto, epocas=60, tam=6, tasa=3e-3, decaimiento=0.01, semilla=semilla, salida=16)
 
-    p1, h1 = correr(0)
-    p2, h2 = correr(0)
-    assert h1 == h2 and all(torch.equal(a, b) for a, b in zip(p1.state_dict().values(), p2.state_dict().values()))
+    p1, h1, e1 = correr(0)
+    p2, h2, e2 = correr(0)
+    assert h1 == h2 and e1 == e2 and len(e1) == len(h1) and e1[-1] < e1[0] and all(torch.equal(a, b) for a, b in zip(p1.state_dict().values(), p2.state_dict().values()))
     assert max(h1) >= 0.9 and abs(acierto(p1) - max(h1)) < 1e-9  # se queda con la mejor época
     assert not any(x.requires_grad and x.grad is not None for x in modelo.parameters())  # el modelo grande no se entrena
     assert len(ps.entrenar(q, n, ids_q, ids_n, notas_de, {}, {}, lambda p: 0.0, epocas=50, tam=6, tasa=1e-3, decaimiento=0.0, semilla=0, paciencia=3, salida=8)[1]) == 4
