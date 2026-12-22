@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 import memoria_interna  # noqa: F401  (fija la caché de Hugging Face dentro del proyecto)
-from memoria_interna import bloques, congelar, entorno, evaluar, informe, informe_e, informe_prueba, informe_prueba_md, regresion, seleccion
+from memoria_interna import bloques, congelar, entorno, evaluar, informe, informe_e, informe_prueba, informe_prueba_md, reanudacion, regresion, seleccion
 from memoria_interna import limites
 from memoria_interna.limites import Reloj
 
@@ -72,14 +72,10 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     marcas = entorno.comprobar_marcas()
     desc = entorno.descripcion()
     gpu = desc["gpu"]
-    if conjunto == "prueba":
-        if congelar.prueba_completa(RAIZ):
-            raise RuntimeError("la prueba ya está completa (resultados/prueba/COMPLETA): no se corre otra vez")
-        base_commit = congelar.verificar_congelado(RAIZ)  # el commit congelado: no cambia con commits de datos
-    else:
-        base_commit = commit()
     cfg = leer_config(conjunto)
     ts = bloques.trabajos(bloque, cfg)
+    # en la prueba, el commit congelado: no cambia con commits de datos
+    base_commit = congelar.autorizar(RAIZ, conjunto, {t.persona for t in ts}) or commit()
 
     def hash_de(t):
         return bloques.config_hash(t, conjunto, base_commit, desc if gpu else None)
@@ -148,6 +144,17 @@ def completa() -> int:
     ruta.write_text(json.dumps({"hora_utc": limites.ahora_utc(), "commit_congelado": base_commit, "plataforma": desc}, indent=1))
     print("prueba completa:", ruta)
     return 0
+
+
+def reanudacion_cmd() -> int:
+    """Puerta de reanudación: A, B, C y E en T1 de d1 recién corridos contra los oficiales. Código 3 si no pasa."""
+    r = reanudacion.comparar(bloques.trabajos("reanudacion", leer_config()), RAIZ)
+    r |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion(), "commit": commit()}
+    destino = carpeta("reanudacion")
+    (destino / "reanudacion.json").write_text(json.dumps(r, indent=1))
+    (destino / "reanudacion.md").write_text(reanudacion.a_markdown(r))
+    print(reanudacion.a_markdown(r))
+    return 0 if r["pasa"] else 3
 
 
 def pares() -> int:
@@ -374,7 +381,7 @@ def recuperadas() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion", "calibrar-e", "completa", "pares"])
+    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion", "calibrar-e", "completa", "pares", "reanudacion"])
     ap.add_argument("nombre", nargs="?")
     ap.add_argument("--conjunto", default="desarrollo")
     ap.add_argument("--max-minutos", type=float, default=28.0)
@@ -392,6 +399,8 @@ def main() -> int:
             return p1_p4_reales(RAIZ)
         if a.orden == "completa":
             return completa()
+        if a.orden == "reanudacion":
+            return reanudacion_cmd()
         if a.orden == "pares":
             return pares()
         if a.orden == "calibrar-e":

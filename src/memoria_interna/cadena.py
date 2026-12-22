@@ -60,6 +60,15 @@ ETAPAS = {
         Etapa("tanda", "e_t2"), Etapa("seleccionar", "e"),
         Etapa("tabla", "AJUSTE-E"), Etapa("revision", "configuración de E antes de congelar (punto 3)"),
     ],
+    "gpu-reanudacion": [  # antes de congelar: ¿la VM nueva reproduce los resultados oficiales? (--conjunto reanudacion)
+        Etapa("tanda", "reanudacion"), Etapa("verificar", "reanudacion"),
+        Etapa("revision", "puerta de reanudación, antes de congelar"),
+    ],
+    "gpu-prueba": [  # tarea 17: de una sola pieza y una sola vez (--conjunto prueba)
+        Etapa("tanda", "p_base"), Etapa("tanda", "p_borrado"),
+        Etapa("verificar", "pares"), Etapa("verificar", "completa"), Etapa("tabla", "PRUEBA"),
+        Etapa("revision", "la prueba terminó (punto 4)"),
+    ],
     "gpu-diagnostico-E0": [  # secundario: después de pasar la puerta de regresión; no decide nada
         Etapa("tanda", "diag_e0"), Etapa("tabla", "DIAG"),
         Etapa("revision", "diagnóstico secundario de E0 (GPU)"),
@@ -161,6 +170,8 @@ def main() -> int:
     ap.add_argument("--conjunto", default="desarrollo")
     a = ap.parse_args()
     raiz = Path(__file__).resolve().parents[2]
+    if (a.cadena == "gpu-prueba") != (a.conjunto == "prueba") or (a.cadena == "gpu-reanudacion") != (a.conjunto == "reanudacion"):
+        ap.error(f"la cadena {a.cadena} no va con --conjunto {a.conjunto}")
     entorno = EntornoReal(raiz, a.conjunto)
 
     def log(*m):

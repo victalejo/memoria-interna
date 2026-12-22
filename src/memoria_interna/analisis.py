@@ -4,6 +4,10 @@
 (b) Premisa de la apuesta: en C, ¿la nota correcta está entre las recuperadas?
 (c) Fuga de T1: acierto de cada brazo según A acierte o falle.
 (d) Sesgo de letra: letra correcta y letra elegida por brazo.
+
+Declarados el 2026-11-29, antes de la prueba:
+(b) ampliado: acierto de A, B, C y E según C trajo o no la nota correcta.
+(e) Complementariedad de E y C en T1 sobre las mismas preguntas.
 """
 
 from __future__ import annotations
@@ -101,6 +105,30 @@ def premisa_c(regs_c_t1: list[dict], recuperadas: dict | None, n_boot: int = N_B
     _, lo, hi = ic_bootstrap(marca, n_boot)
     return {"n": n, "pct_trajo": len(trajo) / n, "ic_pct_trajo": (lo, hi),
             "trajo": _resumen(trajo, n_boot), "no_trajo": _resumen(no_trajo, n_boot)}
+
+
+def premisa_por_brazo(t1_por_brazo: dict[str, list[dict]], regs_c_t1: list[dict], n_boot: int = N_BOOTSTRAP) -> dict:
+    """(b) ampliado: acierto en T1 de cada brazo según C trajo o no la nota correcta en esa misma pregunta."""
+    trajo = {r["item_id"]: _id_nota(r["item_id"]) in r["recuperadas"] for r in regs_c_t1}
+    return {b: {"trajo": _resumen([r for r in regs if trajo[r["item_id"]]], n_boot),
+                "no_trajo": _resumen([r for r in regs if not trajo[r["item_id"]]], n_boot)}
+            for b, regs in t1_por_brazo.items()}
+
+
+def complementariedad(regs_a: list[dict], regs_b: list[dict]) -> dict:
+    """(e) Aciertos cruzados de dos brazos (a = E, b = C) en las mismas preguntas: conteos, total y por persona."""
+    if [r["item_id"] for r in regs_a] != [r["item_id"] for r in regs_b]:
+        raise ValueError("los dos brazos no tienen las mismas preguntas")
+
+    def cruce(pares):
+        c = Counter((bool(x["acierto"]), bool(y["acierto"])) for x, y in pares)
+        n = len(pares)
+        return {"n": n, "ambos": c[True, True], "solo_a": c[True, False], "solo_b": c[False, True],
+                "ninguno": c[False, False], "al_menos_uno": (n - c[False, False]) / n}
+
+    pares = list(zip(regs_a, regs_b))
+    personas = sorted({x["persona"] for x, _ in pares})
+    return {"total": cruce(pares), "por_persona": {p: cruce([q for q in pares if q[0]["persona"] == p]) for p in personas}}
 
 
 def fuga_t1(regs_por_brazo: dict[str, list[dict]], n_boot: int = N_BOOTSTRAP) -> dict:

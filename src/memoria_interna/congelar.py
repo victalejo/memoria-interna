@@ -8,6 +8,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from memoria_interna.personas import PRUEBA
+
 ETIQUETA = "congelado"
 ARCHIVO = Path("config") / "congelada.json"
 GUARDADO = ("src", "config")  # lo que no puede cambiar tras el congelado
@@ -87,3 +89,21 @@ def verificar_congelado(raiz: Path) -> str:
 
 def prueba_completa(raiz: Path) -> bool:
     return (raiz / "resultados" / "prueba" / "COMPLETA").exists()
+
+
+def autorizar(raiz: Path, conjunto: str, personas_pedidas) -> str | None:
+    """Puerta del evaluador, antes de abrir ninguna persona. Devuelve el commit congelado si es la prueba, o None.
+
+    Las personas de prueba solo se tocan con `--conjunto prueba`, con la configuración igual a la etiquetada y una sola
+    vez. Sin esto bastaría pedir un bloque de prueba con otro conjunto para saltarse el congelado.
+    """
+    de_prueba = {p for p in personas_pedidas if p in PRUEBA}
+    if conjunto != "prueba":
+        if de_prueba:
+            raise CongeladoInvalido(f"{sorted(de_prueba)} son personas de prueba: solo se corren con --conjunto prueba")
+        return None
+    if set(personas_pedidas) - de_prueba:
+        raise CongeladoInvalido("--conjunto prueba solo admite personas de prueba")
+    if prueba_completa(raiz):
+        raise CongeladoInvalido("la prueba ya está completa (resultados/prueba/COMPLETA): no se corre otra vez")
+    return verificar_congelado(raiz)

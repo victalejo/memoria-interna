@@ -135,6 +135,10 @@ def trabajos(bloque: str, config: dict) -> list[Trabajo]:
     if bloque == "plantilla":
         return [Trabajo(b, p, "T1", pl.nombre) for pl in CANDIDATAS for p in dev for b in ("A", "B")]
     plantilla = config["plantilla"]  # KeyError si todavía no se eligió
+    if bloque == "reanudacion":  # puerta de reanudación en una VM nueva (Victor, 2026-12-21): A, B, C y E en T1 de d1
+        c, e = ConfigC.desde_nombre(config["c"]), _config_e(config)
+        return [Trabajo(b, "d1", "T1", plantilla, c if b == "C" else None, config_e=e if b == "E" else None)
+                for b in ("A", "B", "C", "E")]
     if bloque == "ab_t2":
         return [Trabajo(b, p, "T2", plantilla) for p in dev for b in ("A", "B")]
     if bloque == "d":

@@ -32,7 +32,8 @@ case "${1:-}" in
       -e "$SSH_E" "$RAIZ/" "root@$SES:$REMOTO/";;
   reanudar)
     # Envía también los resultados oficiales ya copiados al Mac, para continuar una cadena en una VM nueva.
-    rsync -a --exclude 'piloto-cpu' --exclude '*.log' -e "$SSH_E" "$RAIZ/resultados/" "root@$SES:$REMOTO/resultados/";;
+    # Los de la puerta de reanudación no: cada VM nueva tiene que calcularlos.
+    rsync -a --exclude 'piloto-cpu' --exclude '/reanudacion' --exclude '*.log' -e "$SSH_E" "$RAIZ/resultados/" "root@$SES:$REMOTO/resultados/";;
   pesos)
     M="$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it"; D="$REMOTO/.cache/hf/hub/models--google--gemma-2-2b-it"
     remoto "mkdir -p $D/blobs"
