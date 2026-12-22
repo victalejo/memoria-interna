@@ -858,3 +858,37 @@ El resto de lecturas y umbrales no cambia.
 - **Controles:** pasan. A, 0 pares exactos; E0-1-justo, la misma opción que B en 246 de 246 preguntas, diferencia máxima de log-probabilidad 4,3e-5; memorias, sin fallos. Hueco común: 31 tokens.
 - **Archivos:** SHA-256 iguales a los calculados en la máquina, en los dos trabajos. El análisis corrió en el Mac al terminar todo.
 - **Resultados y lecturas declaradas:** `resultados/exploracion-diagnostico-lectura/RESULTADOS.md`.
+
+### 2026-12-22 (UTC) — declaración previa del selector de notas, paso 1 (antes de medir)
+
+Rama `exploracion/selector`, desde `exploracion/diagnostico-lectura`. **Pregunta:** ¿algún selector sin entrenar pone arriba la nota correcta? No se entrena nada, no se generan respuestas y no se toca lo protegido ni resultados anteriores. Los 160 pares del examen siguen **cerrados**. Los del diagnóstico pasan a ser de **desarrollo**: sirven para elegir, no para confirmar.
+
+**Datos.** Las dos memorias de 200 notas del diagnóstico y sus 160 pares: 320 preguntas. Se reporta también solo con los 123 pares en que B acertó. Cada selector ordena las 200 notas de la memoria para cada pregunta; ve la pregunta y la nota, nunca las opciones.
+
+**Selectores (26).** Modelos y textos quedan fijados aquí. Los tres nuevos se eligieron por su documentación; suman unos 4,7 GB (tope: 6 GB) y se guardan fuera del repo.
+
+| Selector | Qué es | Por qué |
+|---|---|---|
+| `bge-base`, `bge-base-prefijo` | el de C, sin y con su prefijo | referencia |
+| `arctic-l-v2` | `Snowflake/snowflake-arctic-embed-l-v2.0`, revisión `ac6544c8`; CLS y «query: » | buscador de 568 M, 55,6 en BEIR según su ficha |
+| `qwen3-embedding` | `Qwen/Qwen3-Embedding-0.6B`, revisión `97b0c614`; último token | admite describir la tarea, que aquí no es una búsqueda corriente |
+| `qwen3-reranker` | `Qwen/Qwen3-Reranker-0.6B`, revisión `e61197ed` | reordenador que lee pregunta y nota juntas y admite la misma instrucción |
+| `gemma-cNN-…` (20) | coseno entre vectores ocultos, a la salida de los bloques 0, 6, 12, 18 y 25; último token o promedio; con y sin centrar | – |
+| `gemma-juez` | logit de «Yes» menos logit de «No», que ordena igual que la probabilidad de «sí» entre las dos | – |
+
+Se descartaron `jina-reranker-v3.5`, `pplx-embed-v2` y `Nemotron-3.5-Rerank` porque ejecutan código propio del repositorio del modelo.
+
+- **Instrucción de los dos Qwen:** «Given a question the user asks their assistant, retrieve what the user said earlier that matters for answering it».
+- **Instrucción del juez**, en un turno de usuario: `I told you earlier: "{nota}"` / `Now I ask you: "{pregunta}"` / `Does what I told you earlier matter for answering my question? Answer Yes or No.`
+- **Vectores ocultos:** pregunta y nota se leen por separado, sin plantilla. El último token suele ser el signo final. El promedio no cuenta `<bos>`. Al centrar, a las notas se les resta la media de las 200 de la memoria, y a las preguntas, la de las 160 preguntas; esa segunda media usa las propias preguntas del examen, sin sus respuestas.
+- **Precisión:** Gemma y el reordenador van en bfloat16, porque Gemma en float32 no cabe en los 16 GB del Mac; el producto final va en float32 para evitar empates. Los buscadores, en float32.
+- **Tope del juez:** los tres primeros pares, en un orden al azar con semilla 20261224, estiman el total. Si pasa de 2 horas, se usan los 40 primeros pares de ese orden (80 preguntas) y se dice; en ese caso no compite por «el mejor de aquí», porque sería otra muestra.
+
+**Medidas.** % de preguntas con la nota correcta en el puesto 1, entre las 3 primeras y entre las 10 primeras; los empates cuentan en contra. Todo separado por si alguna nota del par comparte palabras de contenido con la pregunta. Bootstrap de 10.000 por pares, semilla 0. Tiempo por pregunta y por nota nueva (mediana, de una en una), y si una nota nueva obliga a recalcular algo de las anteriores.
+
+**Lecturas.**
+
+- **Control:** `bge-base` sin prefijo reproduce, en las 246 preguntas de los 123 pares, las mismas 10 notas que trajo C. Si no, no se mide nada más.
+- **«Basta sin entrenar»:** algún selector pone la nota entre las 3 primeras en el 85 % o más del total y en el 75 % o más del grupo sin palabras compartidas. Se decide con las 320 preguntas y con el valor puntual, sin intervalo.
+- **Si ninguno llega, se entrena un selector.** La marca que tendría que superar es la del mejor de aquí: el que ponga la nota entre las 3 primeras en más preguntas del total; si empatan, decide el puesto 1 y después las 10 primeras.
+- **Optimismo:** se prueban 26 variantes sobre las mismas preguntas, así que el mejor número saldrá algo optimista. El informe lo dirá.
