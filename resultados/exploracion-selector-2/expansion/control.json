@@ -1,0 +1,12 @@
+{
+ "bge-base": {
+  "preguntas": 320,
+  "distintas": [],
+  "pasa": true
+ },
+ "qwen3-embedding": {
+  "preguntas": 320,
+  "distintas": [],
+  "pasa": true
+ }
+}

@@ -966,3 +966,17 @@ Por decisión de Victor, la parte A no corre en el Mac sino en **Colab, en una L
 - **Lo que se había hecho en el Mac:** 276 de las 360 notas generadas, sin medir nada ni mirar las preguntas. Se descartan y se generan las 360 en la L4, para no mezclar dos máquinas.
 - **Tiempos:** los de esta parte son de la L4 y no se comparan con los del paso 1, que son del Mac.
 - **Control:** igual, contra los puestos guardados en el paso 1. Ahora incluye el cambio de máquina; el margen sigue siendo de 3 preguntas.
+
+### 2026-12-22 (UTC) — selector, paso 2, parte A: resultado de la expansión al guardar
+
+Código `537075a`, Colab L4, bfloat16. Los pesos de Gemma no se subieron: la VM bajó una copia pública y rearmó con ella los dos archivos originales, cuyo SHA-256 coincide con los del Mac. Resultados en `resultados/exploracion-selector-2/expansion/`.
+
+- **Control: pasa.** Sin expansión, los puestos son los del paso 1 en las 320 preguntas, con los dos buscadores.
+- **«Basta»: no.** Entre las 3 primeras, `qwen3-embedding-expansion` da 44,4 % del total y 19,4 % sin palabras compartidas; `bge-base-expansion`, 34,4 % y 16,7 %.
+- **La expansión empeora.** Contra el mismo buscador sin ella, entre las 3 primeras del total: −11,9 puntos [−17,5; −6,6] con qwen3-embedding y −12,5 [−18,8; −6,2] con bge-base. La pérdida es clara donde había palabras compartidas (−17,9 y −27,1). Sin ellas no se ve mejora: −7,2 [−14,4; 0,0] y −1,1 [−9,4; +6,7].
+- **La marca sigue siendo** qwen3-embedding sin expansión: 56,2 % [49,4; 63,1] y 26,7 % [19,4; 34,4].
+- **Generación:** 4.283 preguntas para 360 notas; 16 notas quedaron con menos de 12 (la que menos, 5).
+- **Tiempos en la L4:** 9,8 s por nota nueva, casi todo generar; 43 ms por pregunta con qwen3-embedding y 26 ms con bge-base (este, en CPU).
+- **Aviso:** ya son 28 variantes sobre las mismas preguntas.
+
+Sigue la parte B.

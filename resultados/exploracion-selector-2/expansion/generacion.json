@@ -1,0 +1,8 @@
+{
+ "maquina": "NVIDIA L4",
+ "notas": 360,
+ "preguntas": 4283,
+ "notas_con_menos_de_12": 16,
+ "minimo": 5,
+ "seg_por_nota_de_una_en_una": 9.738863653500061
+}
