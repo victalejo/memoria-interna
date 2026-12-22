@@ -1,0 +1,12 @@
+2026-12-22T05:49:49Z | lanzamiento controles | Current balance: 234.22 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T05:57:14Z | evento | Current balance: 233.99 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T05:57:39Z | lanzamiento estimar 2.73 1.67 | Current balance: 233.77 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:01:12Z | evento | Current balance: 233.77 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:01:30Z | lanzamiento resto | Current balance: 233.77 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:13:54Z | evento | Current balance: 233.09 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:18:42Z | evento | Current balance: 232.86 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:25:39Z | evento | Current balance: 232.63 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:30:13Z | evento | Current balance: 232.41 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:33:53Z | evento | Current balance: 232.18 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:34:54Z | antes de parar | Current balance: 232.18 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T06:34:56Z | parada | Current balance: 232.18 compute units Usage rate: 0.00/hr Active assignments: 0 
