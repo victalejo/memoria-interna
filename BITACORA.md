@@ -1051,3 +1051,33 @@ Detalles que la declaración no fijaba:
 - **Diferencia de la curva:** se remuestrean las 100 preguntas de validación; cada una vale el promedio de sus dos memorias y sus tres semillas.
 - **Control antes de abrir el diagnóstico:** qwen3-embedding sin entrenar tiene que dar los puestos del paso 1, con el mismo margen de 3 preguntas de 320. Si no, no se abre.
 - **Una sola vez:** el script exige el archivo de elección confirmado en git y los pesos con el SHA-256 anotado en él, y deja una marca al abrir el diagnóstico. Con la marca puesta se niega a medir otra vez, aunque la primera pasada se haya cortado.
+
+### 2026-12-22 (UTC) — selector, paso 2, parte B: resultado de la pieza entrenada
+
+Código `3ba8e35`, elección `80a0f87` (subida antes de abrir el diagnóstico), Colab L4. Resultados en `resultados/exploracion-selector-2/entrenamiento/`. El diagnóstico se midió una sola vez y no se ajustó nada después.
+
+**Lecturas declaradas, solo para la pieza sobre Gemma:**
+
+- **«Mejora»: no.** Entre las 3 primeras da 23,3 % [19,0; 28,0] del total y 17,4 % [12,2; 23,0] sin palabras compartidas. Contra la marca, −32,9 puntos [−40,4; −25,3] y −9,3 [−18,7; −0,0].
+- **«Basta»: no.**
+- **Curva: «faltan datos».** De 250 a 500 preguntas, +5,5 puntos [+1,0; +10,0] en validación (11,7 %, 14,7 % y 20,2 % con 125, 250 y 500). Hay que leerlo junto a esto: en entrenamiento la pieza llega al 99,9 %, así que memoriza, y con 500 preguntas sigue lejos.
+
+**Elección.** Capa 21: 121 de 600 entre las 3 primeras en validación, frente a 113 (capa 18), 103 (12) y 75 (15). Épocas, contando desde 0: 14, 10 y 6; la referencia, 14, 7 y 28.
+
+**Referencia sobre qwen3-embedding:** 16,4 % del total y 9,4 % sin palabras compartidas. Es peor que el mismo qwen3-embedding sin entrenar.
+
+**Suma con qwen3-embedding (descriptiva, no cuenta para las lecturas).** Pieza sobre Gemma: 59,8 % del total y 32,6 % sin palabras compartidas; contra la marca, +3,5 [+0,2; +7,2] y +5,9 [+0,2; +11,9]. Los dos intervalos rozan el 0, son pares de desarrollo y se miraron varias sumas y grupos: es una pista, no un resultado. Con la referencia no se ve mejora: −2,3 [−5,5; +0,8].
+
+**Descartes del juez.** Con 500 preguntas: mediana 10 y percentil 90 también 10 por pregunta; el tope actúa en 378 de 500 (79 de 125 y 182 de 250 en los tamaños menores). Sin tope, la mediana habría sido 22 de 50 y el percentil 90, 44.
+
+**Comprobaciones.** Control: qwen3-embedding sin entrenar da los puestos del paso 1 en las 320 preguntas. Antes de abrir el diagnóstico, y viendo la validación tan baja, se buscó un error usando solo entrenamiento y validación: los puestos de un entrenamiento, recalculados sin las funciones del script, coinciden en las 200 preguntas. En esa revisión se vio que qwen3-embedding sin entrenar da 25,5 % entre las 3 primeras en validación, más que la pieza. No cambió nada de lo declarado.
+
+**Hipótesis sin probar.** Las dos torres empiezan con proyecciones al azar y distintas. Eso borra el parecido entre pregunta y nota que el modelo congelado ya trae, y obliga a aprenderlo de cero con 500 preguntas. Encajaría con que la referencia salga peor que su propio modelo sin entrenar.
+
+**Pesos.** Los 27 están en el Mac, fuera del repo, en `~/Desarrollo/RSM-Net2.0/memoria-interna-pesos/selector-2/`; sus SHA-256, en `pesos.sha256`.
+
+**Gasto.** Unos 28 minutos de L4, cerca de 1,3 unidades de las 5 permitidas. Sesión cerrada. El saldo no sirve para medirlo con exactitud, porque a la vez había otras sesiones de la cuenta.
+
+**Bucket `memoria-interna-pares`:** borrado, con permiso de Victor. Antes se comprobaron por hash sus 33 archivos: todos estaban en el repo o eran listas de hashes y la revisión de Gemma. No se tocó ningún otro.
+
+Los 160 pares del examen siguen **cerrados**.
