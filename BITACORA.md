@@ -901,3 +901,60 @@ Medido en el Mac con el código de `6d0695a`; salida en `resultados/exploracion-
 - **«Basta sin entrenar»: no.** No llega ningún selector.
 - **La marca que tendría que superar un selector entrenado:** `qwen3-embedding`, con la nota entre las 3 primeras en el 56,2 % del total [49,4; 63,1] y en el 26,7 % sin palabras compartidas [19,4; 34,4].
 - **Optimismo:** es el mejor de 26 variantes medidas sobre las mismas preguntas, así que con preguntas nuevas cabe esperar menos.
+
+
+### 2026-12-22 (UTC) — declaración previa del selector, paso 2, parte A: expansión al guardar (antes de medir)
+
+Rama `exploracion/selector-2`, desde `exploracion/selector` (`4b63fea`, revisión aprobada). **Pregunta:** ¿ayuda que Gemma escriba, al guardar una nota, preguntas para las que esa nota cambiaría la respuesta? No se entrena nada. Los 160 pares del examen siguen **cerrados**; los del diagnóstico son de **desarrollo**.
+
+**Generador.** Gemma 2 2B it en bfloat16, en el Mac y sin muestreo, lee cada una de las 360 notas distintas y escribe 12 preguntas. Cada nota va sola en su texto: no ve preguntas, opciones ni otras notas. Se generan en lotes fijos de 12 notas para ahorrar tiempo; con bfloat16, el relleno del lote puede cambiar alguna palabra frente a generarlas de una en una. Hasta 400 tokens por nota. Se guardan la salida completa y las preguntas leídas: una por línea, sin número y cortada en el «?». Si una nota da menos de 12 preguntas distintas, se usan las que haya y se informa.
+
+**Instrucción**, en un turno de usuario, con la respuesta ya empezada en «1.»:
+
+```text
+A person tells their assistant something about themselves. Write 12 short questions that this same person could ask the assistant on other days, when they need help deciding something, and for which the right answer depends on what they said. Each question is about a different everyday decision, asks for advice in the first person ("I", "my" or "we"), never mentions what they said, and would get a different answer from somebody else.
+
+What they said: "I'm terrified of heights."
+1. Which seat should I book in the theater?
+2. How should we cross the valley?
+3. Which floor should I ask for at the hotel?
+4. Where should I stand to watch the parade?
+5. Who should clean the gutters?
+6. Which flat should I rent?
+7. Where should we have the engagement dinner?
+8. Which sport should I sign up for?
+9. How should we reach the lighthouse?
+10. Which chore should I swap with my brother?
+11. Which stadium entrance should I use?
+12. Which summer job should I apply for?
+
+What they said: "I work nights and sleep until three in the afternoon."
+1. When should the plumber come?
+2. When should my parcel arrive?
+3. Which dentist appointment should I accept?
+4. When should I call my aunt in Japan?
+5. Which webinar session should I reserve?
+6. Which tram should I catch home?
+7. When should my nephew practice the trumpet here?
+8. Which newspaper delivery should I pick?
+9. What should I cook on Mondays?
+10. Which side of the building should my room face?
+11. Which bank should I choose?
+12. When should I defrost the chicken?
+
+What they said: "{nota}"
+Write only the 12 questions, numbered 1 to 12.
+```
+
+Se eligió probando seis redacciones, y retocando los ejemplos de la última, solo con las 10 notas inventadas de `expansion.py`. Las cinco primeras confundían quién pregunta, daban preguntas genéricas o rompían el formato. Los dos ejemplos también son inventados. Una prueba automática comprueba que ninguna de sus preguntas pase de un tercio de palabras de contenido en común con las de los 260 pares candidatos del examen y los 180 del diagnóstico; contra el examen solo se cuentan choques.
+
+**Puntaje de una nota:** el mayor coseno entre la pregunta y {la nota, sus 12 preguntas}. La nota se codifica como documento, y las preguntas generadas, igual que la pregunta real. Dos variantes: `qwen3-embedding-expansion` y `bge-base-expansion` (sin prefijo, el de C).
+
+**Medidas.** Las mismas 320 preguntas, cortes, grupos, bootstrap y regla de empates que el paso 1. Además, la diferencia pareada contra el mismo buscador sin expansión, y los tiempos por pregunta y por nota nueva (generar más codificar).
+
+**Lecturas.**
+
+- **Control:** sin expansión, cada buscador reproduce los puestos guardados en el paso 1. Se admiten hasta 3 preguntas distintas de 320, por el redondeo de la GPU. Si no pasa, no se mide.
+- **«Basta»:** alguna de las dos variantes pone la nota entre las 3 primeras en el 85 % o más del total y en el 75 % o más sin palabras compartidas, con el valor puntual. Si basta, se para y se informa. Si no, sigue la parte B.
+- **La marca** para un selector entrenado pasa a ser la del mejor sin entrenar, contando el paso 1 y con la misma regla: más preguntas entre las 3 primeras del total; si empatan, decide el puesto 1 y después las 10 primeras.
+- **Optimismo:** ya son 28 variantes sobre las mismas preguntas. El informe lo dirá.
