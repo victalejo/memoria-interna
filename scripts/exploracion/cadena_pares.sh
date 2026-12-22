@@ -4,6 +4,7 @@
 #   cadena_pares.sh examen       A y B-ajena (controles) y, si pasan, B, C, C-sin, E y E-sin
 set -uo pipefail
 cd "$(dirname "$0")/../.."
+export MEMORIA_GPU_ESPERADA=A100  # la declarada para este experimento; lanzar_colab.sh usa L4 si no se le dice otra
 SAL=resultados/exploracion-examen-pares; mkdir -p "$SAL"
 nota() { echo "$*" | tee -a "$SAL/cadena.log"; }
 paso() {  # 0 = completo; 10 = se acabó el reloj de la tanda y queda trabajo

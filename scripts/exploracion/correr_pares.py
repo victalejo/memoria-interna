@@ -35,6 +35,7 @@ from memoria_interna.bloques import ConfigC, ConfigE  # noqa: E402
 SALIDA = RAIZ / "resultados" / "exploracion-examen-pares"
 CODIGO = ("pares_examen.py", "correr_pares.py", "correr_envoltorio.py", "envoltorio_memoria.py", "envoltorio_traza.py")
 PRUEBAS = "tests/test_exploracion_pares.py"
+GPU = "A100"  # única GPU de este experimento (BITACORA.md): no hubo L4 disponible
 
 
 @dataclass(frozen=True)
@@ -217,6 +218,13 @@ def comprobar_repo() -> None:
         raise RuntimeError(f"hay cambios sin confirmar en el examen o su código: {sucio}")
 
 
+def diferencias_de_maquina(oficial: tuple[dict, dict], desc: dict, versiones: dict) -> list[str]:
+    """CUDA, torch y las cinco versiones tienen que ser las oficiales; la GPU, la declarada para este experimento."""
+    plataforma, esperadas = oficial
+    gpu = desc.get("gpu") or ""
+    return congelar.diferencias_de_maquina(plataforma | {"gpu": gpu if GPU in gpu else GPU}, esperadas, desc, versiones)
+
+
 def hash_del_codigo() -> str:
     return hashlib.sha256(b"".join((Path(__file__).resolve().parent / f).read_bytes() for f in CODIGO)).hexdigest()
 
@@ -243,8 +251,8 @@ def en_gpu(orden: str, max_minutos: float) -> int:
     entorno.fijar_hilos()
     entorno.comprobar_marcas()
     desc = entorno.descripcion()
-    if difs := congelar.diferencias_de_maquina(*reanudacion.oficial(RAIZ), desc, entorno.versiones()):
-        raise RuntimeError(f"la máquina no es la oficial: {difs}")
+    if difs := diferencias_de_maquina(reanudacion.oficial(RAIZ), desc, entorno.versiones()):
+        raise RuntimeError(f"la máquina no es la declarada: {difs}")
     reloj = limites.Reloj(max_minutos)
     if orden == "seleccionar":
         from memoria_interna.ejecucion import plantilla_de

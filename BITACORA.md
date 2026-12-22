@@ -752,3 +752,13 @@ Revisión de `c900557`: 520 de 520 respuestas a ciegas coinciden con la clave; v
 - **Tope:** 2 unidades desde que se abre la VM. Si se alcanza, se trae lo hecho, se para la VM y se avisa.
 - **Límite del examen:** la mayoría de las notas comparte alguna palabra con su pregunta (unas 445 de 520, conteo aproximado de la revisión). El examen mide usar la nota cuando la pregunta nombra el tema.
 - **Dato descriptivo, sin umbral:** % de preguntas en que C recupera la nota exacta, y su acierto cuando la recupera y cuando no. Sale del campo `recuperadas`.
+
+### 2026-12-22 (UTC) — examen de pares: cambio de GPU, declarado antes de correr nada
+
+Colab no dio ninguna L4: todos los intentos desde las 15:18 UTC terminaron en 503, sin abrir una VM ni gastar. No se ha calculado ninguna respuesta de este examen. Por decisión de Victor:
+
+- **La corrida se hace en una A100 y es la única: su resultado es el definitivo y no se repite en L4.** Sustituye a «misma GPU». CUDA, torch y las cinco versiones siguen teniendo que ser las oficiales. Todo el examen (selección, controles, C y E) corre en la misma GPU.
+- **Tope: 7 unidades** desde que se abre la VM, en vez de 2. Si se alcanza, se trae lo hecho, se para la VM y se avisa.
+- **Límite:** la configuración de C y E se congeló con resultados de L4, y no se ha comprobado que la A100 los reproduzca. Las comparaciones de este examen son todas dentro de la A100.
+
+Preguntas, rechazos, selección, métricas, umbrales y lecturas no cambian.
