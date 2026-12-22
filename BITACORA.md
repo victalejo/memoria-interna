@@ -709,3 +709,36 @@ Código `835018c`, sin cambios, aprobado por la revisión (`""` cuenta como pref
 **Controles.** 1: A, B, C-a, E-M0-a y E0-M0-a, 400 de 400 cada uno con la misma opción y diferencia 0; máquina y versiones, las oficiales. 2: pasa (36 pruebas en la VM y memorias reales sin fallos). 3: 120 de 120 logits idénticos bit a bit; en las 400 preguntas de cada memoria, mismas log-probabilidades con traza y sin ella. 4 (solo se reporta): K/V del prefijo idénticas entre notas en la capa 0; en las demás, diferencia máxima ≈ 8e-6 absoluta y ≈ 1e-6 relativa. Nota ajena más larga que el hueco: `shop_motors:2` (d1 para d2).
 
 **Registros.** 16.000; los 75 archivos coinciden por SHA-256 con los de la VM. El análisis corrió en el Mac al terminar todo; no se leyeron aciertos parciales. Tablas, lecturas y traza, tal como salieron, en `resultados/exploracion-envoltorio/RESULTADOS.md`; su interpretación corresponde a la revisión. «No demostrado» no significa «no hay efecto».
+
+### 2026-12-22 (UTC) — declaración previa del examen de pares opuestos (antes de correrlo)
+
+Rama `exploracion/examen-pares`, desde `exploracion/envoltorio`. **Motivo:** T1 premia tener cualquier nota (B-ajena − A = +14,0; e − A = +26,5 en E). Es un experimento nuevo y exploratorio: **no cambia el veredicto «A medias»** y con él no se ajusta nada. No toca lo protegido por `congelado` ni resultados anteriores, no abre a ninguna persona de PrefEval ni copia sus textos. C y E son las congeladas (`base-n10-sinpref`, `coseno-k4-sin-c0-12`, plantilla `asistente-a`).
+
+**Preguntas** (`scripts/exploracion/pares/candidatas.json`). 260 pares candidatos en inglés, 10 en cada uno de 26 temas, escritos por Claude: una pregunta, 4 opciones y dos notas, X e Y, cada una con una opción correcta distinta. Aparte, 40 notas de relleno neutras. La comprobación automática (`correr_pares.py comprobar`) exige:
+
+- 4 opciones distintas; notas de una frase, en primera persona y de 10 a 30 palabras; sin notas ni preguntas repetidas; al menos 20 temas y como máximo 13 pares por tema;
+- ninguna palabra de contenido común entre la nota y su opción correcta (misma raíz aproximada, o una raíz de 4 letras o más que empieza a la otra);
+- entre la opción más larga y la más corta, como máximo 3 palabras de diferencia y el doble de caracteres;
+- que la más larga no sea una de las dos correctas más a menudo que por azar (binomial de una cola por par, 2 de 4, p < 0,05 es fallo).
+
+Pasan los 260. La más larga es una de las correctas en 114 pares y una de las otras en 117 (29 empates). Que una nota no decida la pregunta de otro par **no lo garantiza ninguna comprobación automática**: se revisó leyendo y con una lista de cruces por TF-IDF (no con `bge`, que es el buscador de C). Lo mide la lectura «examen limpio».
+
+**Selección (automática; solo mira B, nunca C ni E).** Se descartan los pares que rechace la revisión (`pares/rechazados.json`; sin ese archivo no corre nada). Con Gemma en la L4, B tiene que acertar las dos mitades con un primer orden de opciones, el mismo para las dos. De los que queden, 160 al azar con semilla fija (20261222); si quedan menos, se para. La lista y su SHA-256 se guardan antes de correr C o E, y el código se niega a correr el examen si no están o no coinciden.
+
+**Segundo orden y personas.** La corrida usa otro orden, el mismo para las dos mitades. Los pares se sortean en 40 cuartetos para que cada letra sea la correcta 40 veces en cada persona y 40 en cada mitad; además, **ninguna correcta conserva la letra que tuvo en la selección**. Dos personas espejo de 200 notas: 160 del examen y las mismas 40 de relleno, en el mismo orden. Por sorteo (por cuartetos), en cada par una recibe X y la otra Y, con 80 X y 80 Y cada una. A las dos se les hacen las 160 preguntas.
+
+**Corridas.** A, B, B-ajena, C, C sin la nota exacta, E y E sin la nota exacta. En B-ajena la nota es X o Y, al azar, de otro par del examen **y de otro tema**; depende solo del par, así que es la misma para las dos mitades. Hueco fijo en E: el mayor de las dos personas, el mismo para ambas, también sin la nota exacta.
+
+**Máquina.** La GPU, CUDA, torch y las cinco versiones tienen que ser las oficiales; si no, no corre. No se repite la comparación con registros oficiales, porque exigiría enviar a d1 y d2.
+
+**Métrica.** Principal: % de pares con las dos mitades correctas (azar: 6,25 %). Secundarias: acierto por pregunta y % de pares en que la respuesta cambia entre personas. Bootstrap de 10.000, semilla 0, **remuestreando pares**, no preguntas.
+
+**Lecturas.**
+
+- **Control del código:** A y B-ajena dan la misma respuesta en las dos mitades, así que sacan 0 pares exactos. Si no, hay un error y se para: C y E no corren hasta que pase. En el mismo paso se comprueba, sobre las memorias reales, que las dos personas solo difieren en las notas del examen y que quitar la nota exacta no cambia nada más.
+- **Examen limpio:** E y C sin la nota exacta, 15 % de los pares o menos cada uno. Si no, las otras notas delatan la respuesta y el examen no vale.
+- **Examen útil:** B ≥ 70 % de los pares con el segundo orden.
+- **E usa la nota:** E − E sin la nota ≥ 10 puntos e intervalo sin el cero. Lo mismo para C.
+- **E frente a C:** gana si E − C ≥ +10 e intervalo sin el cero; pierde si ≤ −10 e intervalo sin el cero; en otro caso, «sin diferencia demostrada».
+
+Los umbrales de limpio y útil se aplican al valor puntual, sin intervalo.

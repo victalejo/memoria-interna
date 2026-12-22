@@ -9,7 +9,7 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 cd "$(dirname "$0")/../.."
 SES="${COLAB_SESION:-memoria}"; KEY="$HOME/.ssh/colab_memoria"; REMOTO=/content/memoria-interna
-SAL=resultados/exploracion-envoltorio
+SAL="${EXP_SALIDA:-resultados/exploracion-envoltorio}"; CADENA="${EXP_CADENA:-cadena_envoltorio.sh}"  # sesion_pares.sh cambia las dos
 SSH_E="ssh -i $KEY -o IdentitiesOnly=yes -o ProxyCommand='colab ssh --proxy-mode -s $SES -i $KEY.pub' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR"
 remoto() { colab ssh -s "$SES" -- bash -lc "$*"; }
 unidades() { mkdir -p "$SAL"; printf '%s | %s | %s\n' "$(date -u +%FT%TZ)" "$1" "$(colab usage 2>&1 | tr '\n' ' ')" | tee -a "$SAL/unidades.log"; }
@@ -30,7 +30,7 @@ case "${1:-}" in
   lanzar)
     shift; unidades "lanzamiento $*"
     # La redirección cubre todo el grupo: si el subshell heredara la salida del SSH, el canal quedaría abierto.
-    remoto "( cd $REMOTO && exec setsid nohup scripts/exploracion/cadena_envoltorio.sh $* ) > /content/envoltorio-$1.log 2>&1 < /dev/null & echo lanzado";;
+    remoto "( cd $REMOTO && exec setsid nohup scripts/exploracion/$CADENA $* ) > /content/envoltorio-$1.log 2>&1 < /dev/null & echo lanzado";;
   vigilar)
     visto=$( [ -f "$SAL/cadena.log" ] && wc -l < "$SAL/cadena.log" || echo 0 )
     while true; do
