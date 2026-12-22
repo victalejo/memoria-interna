@@ -21,7 +21,7 @@ import correr_pares as cp  # noqa: E402
 import lectura_analisis as la  # noqa: E402
 import lectura_preguntas as lp  # noqa: E402
 import pares_examen as pe  # noqa: E402
-from memoria_interna import brazos, plantillas  # noqa: E402
+from memoria_interna import plantillas  # noqa: E402
 from memoria_interna.atencion import Filtro  # noqa: E402
 from memoria_interna.modelos import modelo_diminuto  # noqa: E402
 from tests.toy import Toy, embeddings_falsos  # noqa: E402
@@ -138,10 +138,11 @@ def test_cada_corrida_usa_sus_notas_y_el_mismo_hueco(ex):
             for c in cl.CONTROLES + cl.EXAMEN:
                 if c.persona == p and c.tipo.startswith("E"):
                     brazo, rec, extra = ex.recursos(c, item)
-                    assert brazo == c.tipo.split("-")[0] and rec.almacen.hueco == ex.hueco and rec.filtro is ex.recs[p].filtro
+                    hueco = rec.almacen.total_tokens() if c.tipo == cl.JUSTO else ex.hueco
+                    assert brazo == c.tipo.split("-")[0] and rec.almacen.hueco == hueco == extra["hueco"] and rec.filtro is ex.recs[p].filtro
                     vistas[p, c.tipo] = {n.id for n in rec.almacen.notas}
                     assert extra["n_notas"] == len(vistas[p, c.tipo])
-            assert vistas[p, "E-1"] == vistas[p, "E0-1"] == {item.id_nota} and len(vistas[p, "E-200"]) == 200
+            assert vistas[p, "E-1"] == vistas[p, "E0-1"] == vistas[p, cl.JUSTO] == {item.id_nota} and len(vistas[p, "E-200"]) == 200
             assert vistas[p, "E-1"] < vistas[p, "E-10-azar"] < vistas[p, "E-50-azar"] < vistas[p, "E-200"]
             assert vistas[p, "E-10-C"] == vistas[p, "E0-10-C"] == set(ex.responder(C("C", p), item)["recuperadas"])
         assert all(vistas[P1, t] == vistas[P2, t] for t in ("E-10-azar", "E-50-azar"))
@@ -152,13 +153,25 @@ def test_solo_se_pregunta_por_los_pares_elegidos(ex):
         assert {i.id_nota for i in ex.items(C("A", p))} == ex.preguntas and len(ex.recs[p].textos) == 200
 
 
-def test_e0_con_una_nota_y_su_propio_hueco_es_b(ex):
-    """Con el hueco del tamaño de la nota, E0-1 es B. Con el hueco común, solo se corre la posición de la pregunta."""
-    for item in ex.items(C("E0-1", P1))[:6]:
-        _, rec, _ = ex.recursos(C("E0-1", P1), item)
-        b = brazos.responder("B", item, ex.recs[P1])
-        propio = replace(rec, almacen=replace(rec.almacen, hueco=rec.almacen.total_tokens()))
-        assert np.allclose(brazos.responder("E0", item, propio).logprobs, b.logprobs, atol=1e-4)
+def test_e0_1_justo_es_b_y_con_el_hueco_comun_no(ex):
+    items = ex.items(C(cl.JUSTO, P1))[:6]
+    b, justo, comun = (np.array([ex.responder(C(t, P1), i)["logprobs"] for i in items]) for t in ("B", cl.JUSTO, "E0-1"))
+    assert np.allclose(justo, b, atol=1e-4) and not np.allclose(comun, b, atol=1e-4)
+
+
+def test_control_memorias_detecta_un_hueco_cambiado(ex, monkeypatch):
+    original = cl.Lectura.recursos
+
+    def con_otro_hueco(tipo, hueco):
+        def recursos(self, c, item):
+            brazo, rec, extra = original(self, c, item)
+            return brazo, replace(rec, almacen=replace(rec.almacen, hueco=hueco)) if c.tipo == tipo else rec, extra
+        return recursos
+
+    for tipo, hueco in (("E-10-azar", 7), ("E0-1", 7), (cl.JUSTO, ex.hueco + 1)):
+        monkeypatch.setattr(cl.Lectura, "recursos", con_otro_hueco(tipo, hueco))
+        fallos = cl.control_memorias(ex)["fallos"]
+        assert fallos and all(f" {tipo} " in f for f in fallos)
 
 
 def test_corren_todas_y_se_analizan(ex, datos, tmp_path):
@@ -182,11 +195,11 @@ def test_corren_todas_y_se_analizan(ex, datos, tmp_path):
 # --- controles y lecturas ---
 
 
-def test_control_e0_1_exige_el_99_por_ciento():
+def test_control_justo_exige_el_99_por_ciento():
     regs = lambda cambian: [{"item_id": str(i), "elegido": int(i < cambian), "logprobs": [0.0]} for i in range(300)]  # noqa: E731
-    assert cl.control_e0_1(regs(3), regs(0))["pasa"] and not cl.control_e0_1(regs(4), regs(0))["pasa"]
+    assert cl.control_justo(regs(3), regs(0))["pasa"] and not cl.control_justo(regs(4), regs(0))["pasa"]
     with pytest.raises(ValueError, match="mismas preguntas"):
-        cl.control_e0_1(regs(0)[1:], regs(0))
+        cl.control_justo(regs(0)[1:], regs(0))
 
 
 def test_control_a_falla_con_un_par_exacto():
@@ -199,28 +212,53 @@ def _x(n=120, **exactos):
     out = {}
     for t in la.TIPOS:
         k = exactos.get(t.replace("-", "_"), 0)
-        out[t] = {"acierto": np.array([[True, i < k] for i in range(n)]), "elegido": np.array([[0, int(i < k)] for i in range(n)])}
+        out[t] = {"acierto": np.array([[True, i < k] for i in range(n)]), "elegido": np.array([[0, int(i < k)] for i in range(n)]),
+                  "logprobs": np.zeros((n, 2, 4))}
     out["C"]["trae_la_nota"] = np.array([[i < 60, i < 60] for i in range(n)])
     return out
 
 
 def test_lecturas_declaradas():
-    x = _x(B=100, E0_1=100, E_1=88, E_200=20, E_10_C=31, C=60, E0_10_C=50, E_10_azar=60, E_50_azar=40)
+    x = _x(B=100, E0_1_justo=100, E0_1=100, E_1=88, E_200=20, E_10_C=31, C=60, E0_10_C=50, E_10_azar=60, E_50_azar=40)
     comparte = np.arange(120) >= 60
     r = la.analizar(x, comparte)
     lect = r["todos"]["lecturas"]
     assert [round(d["puntos"], 1) for d in lect.values()] == [10.0, 56.7, 9.2, 24.2]
     assert [d["si"] for d in lect.values()] == [True, True, False, True]
-    assert r["control"]["E0-1"]["pasa"] and r["control"]["A"]["pasa"] and r["todos"]["c_trae_la_nota"] == 50
+    assert r["control"][cl.JUSTO]["pasa"] and r["control"]["A"]["pasa"] and r["todos"]["c_trae_la_nota"] == 50
     sin, con = (r["grupos"][g] for g in la.GRUPOS)
     assert (sin["pares_n"], con["pares_n"]) == (60, 60) and sin["pares"]["C"][0] == 1 and con["pares"]["C"][0] == 0
     md = la.a_markdown(r)
     assert "FALLA" not in md and md.count("no demostrado") == 1
 
 
+def test_el_hueco_comun_ya_no_para_y_su_coste_se_reporta():
+    x = _x(B=100, E0_1_justo=100, E0_1=70)
+    x[cl.JUSTO]["logprobs"][3, 1, 2] = 0.25
+    r = la.analizar(x, np.zeros(120, dtype=bool))
+    assert r["control"][cl.JUSTO] == {"misma_opcion": 100.0, "dif_max": 0.25, "pasa": True}
+    assert r["todos"]["desplazamiento"]["puntos"] == 25 and "B − E0-1: +25.0" in la.a_markdown(r)
+
+
+def test_solo_los_pares_en_que_c_trae_la_nota_en_las_dos_mitades():
+    x = _x(C=30, E_10_C=15, E0_10_C=60)
+    x["C"]["trae_la_nota"] = np.array([[i < 90, i < 60] for i in range(120)])
+    r = la.analizar(x, np.zeros(120, dtype=bool))
+    assert r["con_la_nota"]["pares_n"] == 60 and {t: v[0] for t, v in r["con_la_nota"]["pares"].items()} == {"C": 0.5, "E-10-C": 0.25, "E0-10-C": 1}
+    assert "en las dos mitades: 60" in la.a_markdown(r)
+    x["C"]["trae_la_nota"][:] = False
+    assert la.con_la_nota(x) == {"pares_n": 0, "pares": {}} and "en las dos mitades: 0" in la.a_markdown(la.analizar(x, np.zeros(120, dtype=bool)))
+
+
+def test_los_rechazos_de_la_revision(datos):
+    fuera = pe.leer(lp.RECHAZADOS)["rechazados"]
+    aprobados = cl.aprobados_de(datos)
+    assert len(set(fuera)) == 13 and len(aprobados) == 167 and not set(fuera) & set(aprobados) and not set(fuera) & set(lp.sortear(aprobados))
+
+
 def test_un_control_que_falla_anula_las_lecturas():
-    md = la.a_markdown(la.analizar(_x(A=1, B=100, E0_1=90), np.zeros(120, dtype=bool)))
-    assert "FALLA EL CONTROL en A, E0-1" in md and "Ninguno." in md
+    md = la.a_markdown(la.analizar(_x(A=1, B=100, E0_1_justo=90), np.zeros(120, dtype=bool)))
+    assert "FALLA EL CONTROL en A, E0-1-justo" in md and "Ninguno." in md
 
 
 # --- lanzadores ---

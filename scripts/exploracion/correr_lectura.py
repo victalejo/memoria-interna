@@ -3,7 +3,7 @@
   correr_lectura.py comprobar     comprobación automática de lectura/candidatas.json (1 si algo falla)
   correr_lectura.py ciegas        escribe la copia para la revisión y, aparte, su clave
   correr_lectura.py seleccionar   sortea los 160 de las memorias; B con el primer orden decide por cuáles se pregunta
-  correr_lectura.py controles     A, B y E0-1, y comprobación de las memorias; 3 si algo falla
+  correr_lectura.py controles     A, B, E0-1-justo y E0-1, y comprobación de las memorias; 3 si algo falla
   correr_lectura.py examen        C, E-200, E-1, E-10-azar, E-50-azar, E-10-C y E0-10-C
   correr_lectura.py analizar      métricas y lecturas, desde los registros (no carga el modelo)
 
@@ -35,13 +35,14 @@ from memoria_interna.bloques import ConfigC, ConfigE  # noqa: E402
 SALIDA = RAIZ / "resultados" / "exploracion-diagnostico-lectura"
 CODIGO = ("lectura_preguntas.py", "correr_lectura.py", *cp.CODIGO)
 PRUEBAS = "tests/test_exploracion_lectura.py"
-IGUAL_MIN = 0.99  # E0-1 elige lo mismo que B
-CONTROLES = cp._cada("A", "B", "E0-1")
+IGUAL_MIN = 0.99  # E0-1-justo elige lo mismo que B
+JUSTO = "E0-1-justo"  # la única corrida con otro hueco: el largo de su propia nota
+CONTROLES = cp._cada("A", "B", JUSTO, "E0-1")
 EXAMEN = cp._cada("C", "E-200", "E-1", "E-10-azar", "E-50-azar", "E-10-C", "E0-10-C")
 
 
 class Lectura(cp.Examen):
-    """Las dos personas espejo del examen de pares, con memorias reducidas por pregunta y siempre el mismo hueco."""
+    """Las dos personas espejo del examen de pares, con memorias reducidas por pregunta y el mismo hueco, salvo en E0-1-justo."""
 
     def __init__(self, *args) -> None:
         super().__init__(*args)
@@ -55,7 +56,7 @@ class Lectura(cp.Examen):
         cual = tipo.split("-", 1)[1]
         if cual == "10-C":  # lo que trae el buscador congelado, esté o no la exacta
             return list(brazos._recuperadas(item, rec))
-        return lp.al_azar(item.id_nota, rec.textos, {"200": len(rec.textos), "1": 1, "10-azar": 10, "50-azar": 50}[cual])
+        return lp.al_azar(item.id_nota, rec.textos, {"200": len(rec.textos), "1": 1, "1-justo": 1, "10-azar": 10, "50-azar": 50}[cual])
 
     def recursos(self, c: Corrida, item) -> tuple[str, brazos.Recursos, dict]:
         if c.tipo in ("A", "B", "C", "E-sin"):  # E-sin solo lo usa el control de las personas
@@ -63,6 +64,8 @@ class Lectura(cp.Examen):
         rec = self.recs[c.persona]
         notas = self.notas(c.tipo, item, rec)
         al = em.sin_notas_con_hueco(rec.almacen, set(rec.textos) - set(notas), self.hueco)
+        if c.tipo == JUSTO:
+            al = replace(al, hueco=al.total_tokens())
         extra = {"n_notas": len(al.notas), "tokens_memoria": al.total_tokens(), "hueco": al.hueco, "trae_la_nota": item.id_nota in notas}
         if len(notas) <= 50:
             extra["notas"] = notas
@@ -98,11 +101,11 @@ def control_a(regs: dict[str, list[dict]]) -> dict:
     return {"pares": len(a), "pares_exactos": exactos, "respuestas_distintas": distintas, "pasa": bool(a) and set(a) == set(b) and not exactos}
 
 
-def control_e0_1(e0: list[dict], b: list[dict]) -> dict:
-    """La nota exacta sola, en memoria y sin filtro, tiene que dar la misma opción que como texto."""
+def control_justo(e0: list[dict], b: list[dict]) -> dict:
+    """La nota exacta sola, en memoria, sin filtro y con el hueco de su largo, tiene que dar la misma opción que como texto."""
     x, y = ({r["item_id"]: r for r in regs} for regs in (e0, b))
     if set(x) != set(y) or not x:
-        raise ValueError("E0-1 y B no tienen las mismas preguntas")
+        raise ValueError("E0-1-justo y B no tienen las mismas preguntas")
     distintas = sorted(i for i in x if x[i]["elegido"] != y[i]["elegido"])
     igual = 1 - len(distintas) / len(x)
     return {"preguntas": len(x), "misma_opcion": igual, "distintas": distintas,
@@ -110,7 +113,7 @@ def control_e0_1(e0: list[dict], b: list[dict]) -> dict:
 
 
 def control_memorias(ex: Lectura) -> dict:
-    """Sobre las memorias reales: cada corrida conserva las notas previstas, sin cambiarlas, y siempre el mismo hueco."""
+    """Sobre las memorias reales: cada corrida conserva las notas previstas, sin cambiarlas, y el mismo hueco salvo E0-1-justo."""
     fallos = list(cp.control_personas(ex)["fallos"])
     pares = list(zip(*(ex.items(Corrida("E-1", p)) for p in pe.PERSONAS)))
     for items in (pares[0], pares[len(pares) // 2], pares[-1]):
@@ -123,7 +126,8 @@ def control_memorias(ex: Lectura) -> dict:
                 m = rec.almacen
                 columnas = [j for n in m.notas for j in range(sitio[n.id].inicio, sitio[n.id].fin)]
                 esperadas = {"200": 200, "1": 1, "50": 50, "10": 10}[t.split("-")[1]]
-                if len(m.notas) != esperadas or m.hueco != ex.hueco or not ce._iguales(m, al, slice(None), columnas):
+                hueco = m.total_tokens() if t == JUSTO else ex.hueco
+                if len(m.notas) != esperadas or m.hueco != hueco or not ce._iguales(m, al, slice(None), columnas):
                     fallos.append(f"{p} {t} {item.id_nota}: notas, hueco o K/V")
                 if not t.endswith("C") and not extra["trae_la_nota"]:
                     fallos.append(f"{p} {t} {item.id_nota}: falta la nota exacta")
@@ -204,8 +208,8 @@ def en_gpu(orden: str, max_minutos: float) -> int:
     print(f"{orden}: faltan {faltan}; pico de VRAM {limites.vram_pico_gb():.1f} GB")
     if faltan or orden == "examen":
         return 10 if faltan else 0
-    regs = {t: [r for p in pe.PERSONAS for r in leer(Corrida(t, p), SALIDA)] for t in ("B", "E0-1")}
-    r = {"A": control_a({p: leer(Corrida("A", p), SALIDA) for p in pe.PERSONAS}), "E0-1": control_e0_1(regs["E0-1"], regs["B"]),
+    regs = {t: [r for p in pe.PERSONAS for r in leer(Corrida(t, p), SALIDA)] for t in ("B", JUSTO)}
+    r = {"A": control_a({p: leer(Corrida("A", p), SALIDA) for p in pe.PERSONAS}), JUSTO: control_justo(regs[JUSTO], regs["B"]),
          "memorias": control_memorias(ex)}
     pasa = all(x["pasa"] for x in r.values())
     (SALIDA / "controles.json").write_text(json.dumps(

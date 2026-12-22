@@ -33,7 +33,7 @@ case "${1:-}" in
     B="$(bucket)"; "$HF" buckets create "$B" --private --exist-ok
     for f in repo.tgz gemma.sha256 gemma.revision; do "$HF" buckets cp "$2/$f" "hf://buckets/$B/$f"; done;;
   lanzar)
-    "$HF" jobs run --detach --quiet --name "${BUCKET#memoria-interna-}-$2" -e EXP_SALIDA="$SAL" -e EXP_PROGRAMA="$PROGRAMA" --flavor a100-large --timeout "${3}m" -v "hf://$GEMMA:/gemma:ro" -v "hf://buckets/$(bucket):/bucket:rw" \
+    "$HF" jobs run --detach --quiet --name "${BUCKET#memoria-interna-}-$2" -e EXP_SALIDA="$SAL" -e EXP_PROGRAMA="$PROGRAMA" -e EXP_LIMITE_MIN="$3" --flavor a100-large --timeout "${3}m" -v "hf://$GEMMA:/gemma:ro" -v "hf://buckets/$(bucket):/bucket:rw" \
       ghcr.io/astral-sh/uv:python3.13-bookworm bash -c "mkdir /trabajo && tar xzf /bucket/repo.tgz -C /trabajo && exec /trabajo/repo/scripts/exploracion/hf_trabajo.sh $2";;
   traer)
     D="$(mktemp -d)"; "$HF" buckets sync "hf://buckets/$(bucket)/salida-$2" "$D" > /dev/null

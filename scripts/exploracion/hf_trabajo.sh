@@ -20,4 +20,5 @@ uv pip install -q --python .venv/bin/python -e . --no-deps
 .venv/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'
 HF_HUB_OFFLINE=0 .venv/bin/python scripts/colab/descargar_publicos.py
 wait $PESOS
-scripts/exploracion/cadena_pares.sh "$FASE"
+# Con límite, la cadena se corta un minuto antes que el trabajo para que dé tiempo a guardar lo hecho.
+${EXP_LIMITE_MIN:+timeout -k 10 $((EXP_LIMITE_MIN * 60 - 60 - SECONDS))} scripts/exploracion/cadena_pares.sh "$FASE"

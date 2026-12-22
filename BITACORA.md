@@ -835,3 +835,18 @@ Las memorias reducidas se obtienen quitando notas ya codificadas; nada se vuelve
 **Límite conocido del control.** E0-1 solo equivale a B si el hueco mide lo mismo que la nota (probado con el modelo diminuto). Con el hueco común, la pregunta empieza unas posiciones más tarde que en B. Un fallo del 99 % podría venir de ese desplazamiento y no de un error; aun así, se para.
 
 **Máquina.** A100 de Hugging Face Jobs, con las reglas del examen: versiones oficiales, dos trabajos y solo código y preguntas en el paquete. No se lanza nada sin visto bueno.
+
+### 2026-12-22 (UTC) — diagnóstico de lectura: revisión cerrada y cambios a la declaración (antes de lanzar nada)
+
+Revisión de `d2e30f3`: 360 de 360 respuestas a ciegas coinciden con la clave; visto bueno. **Se rechazan 13 pares** (`lectura/rechazados.json`): `lec099`, dudoso, y `lec006`, `lec008`, `lec010`, `lec036`, `lec053`, `lec055`, `lec065`, `lec086`, `lec090`, `lec098`, `lec169` y `lec179`, que se cruzan con otras preguntas. No se reescribe ni se sustituye ninguna. Quedan 167 candidatos.
+
+Todavía no se ha calculado ninguna respuesta. Cambios:
+
+- **Control nuevo, E0-1-justo:** como E0-1, pero con el hueco igual al largo de su propia nota. Es el que decide: tiene que elegir lo mismo que B en el 99 % o más de las preguntas; si no, se para. Se reporta también la diferencia máxima de log-probabilidades. Es la única corrida con otro hueco, y `control_memorias` lo comprueba.
+- **E0-1 con el hueco común deja de parar la corrida.** B − E0-1 se reporta como dato: mide lo que cuesta el desplazamiento. A sigue igual: 0 pares exactos o se para.
+- **Dato descriptivo nuevo, sin umbral:** C, E-10-C y E0-10-C solo en los pares en que C trae la nota exacta en las dos mitades, con el número de pares.
+- **E0-1 − E-1 mide sobre todo el límite de capas:** con una sola nota, la selección no descarta nada.
+- **E-10-azar y E-10-C no se comparan entre sí:** la primera siempre lleva la nota exacta; la segunda, solo si C la trae.
+- **Tope: 30 min de máquina entre los dos trabajos,** 10 la selección y 20 lo demás. La cadena se corta un minuto antes del límite de cada trabajo para guardar lo hecho. Si se llega al tope, se para.
+
+El resto de lecturas y umbrales no cambia.
