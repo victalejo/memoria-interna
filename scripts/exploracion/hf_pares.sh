@@ -12,15 +12,18 @@ case "${1:-}" in
   empaquetar)
     D="$2"; [ ! -e "$D/repo" ] || { echo "$D/repo ya existe"; exit 1; }; mkdir -p "$D"
     [ -z "$(git status --porcelain)" ] || { echo "hay cambios sin confirmar"; exit 1; }
-    # Clon parcial de dos commits (HEAD y la etiqueta congelado): los identificadores son los reales, pero solo viaja el
-    # contenido de las rutas de abajo. Pedir cualquier otro archivo falla, porque el origen deja de existir.
-    export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=uploadpack.allowFilter GIT_CONFIG_VALUE_0=true GIT_CONFIG_KEY_1=uploadpack.allowAnySHA1InWant GIT_CONFIG_VALUE_1=true
-    git clone -q --no-checkout --depth 1 --filter=blob:none "file://$RAIZ" "$D/repo"
-    cd "$D/repo"; git fetch -q --depth 1 --filter=blob:none origin refs/tags/congelado:refs/tags/congelado
-    git sparse-checkout set --no-cone /src/ /config/ /scripts/ /tests/test_exploracion_pares.py /pyproject.toml /uv.lock /README.md \
-      /resultados/colab-freeze.txt /resultados/desarrollo/estado/ "/$SAL/"
-    git checkout -q; git show congelado:config/congelada.json > /dev/null
-    git remote set-url origin file:///no-disponible; rm -f .git/logs/HEAD; rm -rf .git/logs .git/hooks
+    # Repo con dos commits (HEAD y la etiqueta congelado) y sus identificadores reales, pero solo con el contenido de RUTAS:
+    # el resto de archivos, incluidos los resultados sobre personas de PrefEval, no está ni en el historial.
+    RUTAS=(src config scripts tests/test_exploracion_pares.py pyproject.toml uv.lock README.md resultados/colab-freeze.txt resultados/desarrollo/estado "$SAL")
+    C="$(git rev-parse HEAD)"; K="$(git rev-parse 'congelado^{commit}')"
+    for c in "$C" "$K"; do
+      echo "$c"; git rev-parse "$c^{tree}"; git ls-tree -r -t "$c" | awk '$2 == "tree" {print $3}'; git ls-tree -r "$c" -- "${RUTAS[@]}" | awk '{print $3}'
+    done | sort -u > "$D/objetos"
+    git init -q "$D/repo"; git pack-objects -q "$D/repo/.git/objects/pack/pack" < "$D/objetos" > /dev/null
+    cd "$D/repo"; printf '%s\n%s\n' "$C" "$K" | sort -u > .git/shallow; rm -rf .git/hooks
+    git update-ref refs/tags/congelado "$K"; git update-ref --no-deref HEAD "$C"
+    git sparse-checkout set --no-cone "${RUTAS[@]/#//}"; git checkout -q; rm -rf .git/logs
+    git cat-file --batch-all-objects --batch-check='%(objectname)' | sort | cmp - "$D/objetos" || { echo "el paquete no lleva exactamente los objetos previstos"; exit 1; }
     (cd "$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it/snapshots/$(cat "$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it/refs/main")" && shasum -a 256 -- *) > "$D/gemma.sha256"
     cp "$RAIZ/.cache/hf/hub/models--google--gemma-2-2b-it/refs/main" "$D/gemma.revision"
     COPYFILE_DISABLE=1 tar czf "$D/repo.tgz" -C "$D" repo; du -h "$D/repo.tgz";;
