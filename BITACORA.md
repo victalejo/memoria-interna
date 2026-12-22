@@ -850,3 +850,11 @@ Todavía no se ha calculado ninguna respuesta. Cambios:
 - **Tope: 30 min de máquina entre los dos trabajos,** 10 la selección y 20 lo demás. La cadena se corta un minuto antes del límite de cada trabajo para guardar lo hecho. Si se llega al tope, se para.
 
 El resto de lecturas y umbrales no cambia.
+
+### 2026-12-22 (UTC) — diagnóstico de lectura: registro de la corrida
+
+- **Máquina:** Hugging Face Jobs, `NVIDIA A100-SXM4-80GB`, CUDA 13.2, torch 2.15.0+cu132 y las cinco versiones oficiales. Trabajos `6b2ac834b24e6835cb5fff11` (selección, 72 s) y `6b2ac8b71ba84414f28b0be9` (controles y corridas, 273 s). Unos 0,24 $ a 2,50 $/h; no se llegó al tope.
+- **Selección:** 167 aprobados, 160 en las memorias; B acierta las dos mitades en 123, que son los preguntados. SHA-256 de `seleccion.json`: `f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556`. En el remoto (`9256742`) antes de lanzar lo demás.
+- **Controles:** pasan. A, 0 pares exactos; E0-1-justo, la misma opción que B en 246 de 246 preguntas, diferencia máxima de log-probabilidad 4,3e-5; memorias, sin fallos. Hueco común: 31 tokens.
+- **Archivos:** SHA-256 iguales a los calculados en la máquina, en los dos trabajos. El análisis corrió en el Mac al terminar todo.
+- **Resultados y lecturas declaradas:** `resultados/exploracion-diagnostico-lectura/RESULTADOS.md`.
