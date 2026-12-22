@@ -53,7 +53,7 @@ def a_markdown(r: dict, tiempos: dict, gen: dict, controles: dict, variantes: in
         L += ["", f"## {titulo}", "", *sa._tabla(vista, base), "", "Según si alguna nota del par comparte palabras de contenido con la pregunta:", "", *sa._tabla_grupos(vista, base),
               "", "Con expansión menos sin ella, en puntos:", "", "| Variante | Grupo | Puesto 1 | Entre 3 | Entre 10 |", "|---|---|---|---|---|"]
         L += [f"| {s} | {g} | " + " | ".join(_d(x[base][g][str(k)]) for k in sa.CORTES) + " |" for s, x in r["diferencias"].items() for g in sa.GRUPOS]
-    L += ["", "## Tiempos en el Mac", "", "Mediana de una en una, con otras aplicaciones abiertas: orden de magnitud. Una nota nueva no obliga a recalcular las anteriores.", "",
+    L += ["", f"## Tiempos en {gen['maquina']}", "", "Mediana de una en una. No son comparables con los del paso 1, que se midieron en el Mac; bge-base va en CPU. Una nota nueva no obliga a recalcular las anteriores.", "",
           "| Variante | Por pregunta, con 200 notas | Por nota nueva | De eso, generar | De eso, codificar |", "|---|---|---|---|---|"]
     L += [f"| {s} | " + " | ".join(sa._seg(tiempos[s][k]) for k in ("seg_por_pregunta", "seg_por_nota_nueva", "seg_generar", "seg_codificar")) + " |" for s in VARIANTES.values()]
     return "\n".join(L) + "\n"

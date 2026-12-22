@@ -958,3 +958,11 @@ Se eligió probando seis redacciones, y retocando los ejemplos de la última, so
 - **«Basta»:** alguna de las dos variantes pone la nota entre las 3 primeras en el 85 % o más del total y en el 75 % o más sin palabras compartidas, con el valor puntual. Si basta, se para y se informa. Si no, sigue la parte B.
 - **La marca** para un selector entrenado pasa a ser la del mejor sin entrenar, contando el paso 1 y con la misma regla: más preguntas entre las 3 primeras del total; si empatan, decide el puesto 1 y después las 10 primeras.
 - **Optimismo:** ya son 28 variantes sobre las mismas preguntas. El informe lo dirá.
+
+### 2026-12-22 (UTC) — selector, paso 2, parte A: cambio de máquina (antes de medir)
+
+Por decisión de Victor, la parte A no corre en el Mac sino en **Colab, en una L4**, y se pueden gastar las unidades que hagan falta. Sustituye a «en el Mac» y a «sin GPU de pago». No cambia nada más: instrucción, bfloat16, sin muestreo, lotes de 12, puntaje, medidas, control y lecturas.
+
+- **Lo que se había hecho en el Mac:** 276 de las 360 notas generadas, sin medir nada ni mirar las preguntas. Se descartan y se generan las 360 en la L4, para no mezclar dos máquinas.
+- **Tiempos:** los de esta parte son de la L4 y no se comparan con los del paso 1, que son del Mac.
+- **Control:** igual, contra los puestos guardados en el paso 1. Ahora incluye el cambio de máquina; el margen sigue siendo de 3 preguntas.

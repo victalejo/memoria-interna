@@ -133,6 +133,6 @@ def test_lecturas_y_diferencia_pareada(banco):
     d = r["diferencias"]["qwen3-embedding-expansion"]["todos"]["sin palabras compartidas"]["3"]
     assert abs(d["puntos"] - 30) < 1.5 and d["ic"][0] > 0 and r["diferencias"]["bge-base-expansion"]["todos"]["total"]["3"]["puntos"] == 0
     t = {s: dict.fromkeys(("seg_por_pregunta", "seg_por_nota_nueva", "seg_generar", "seg_codificar"), 1.0) for s in x}
-    md = ea.a_markdown(r, t, {"preguntas": 1, "notas": 1, "notas_con_menos_de_12": 0, "minimo": 12}, {"bge-base": {"distintas": [], "preguntas": 320}}, 28)
-    assert "28 variantes" in md and "**sí**, llega qwen3" in md
+    md = ea.a_markdown(r, t, {"maquina": "L4", "preguntas": 1, "notas": 1, "notas_con_menos_de_12": 0, "minimo": 12}, {"bge-base": {"distintas": [], "preguntas": 320}}, 28)
+    assert "Tiempos en L4" in md and "28 variantes" in md and "**sí**, llega qwen3" in md
     assert np.isfinite(d["puntos"])

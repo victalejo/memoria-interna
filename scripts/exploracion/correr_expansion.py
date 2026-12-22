@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import sys
 import time
 from pathlib import Path
@@ -91,6 +92,14 @@ def medir(banco, nombre: str, cod, generadas: dict[int, dict], seg_generar: floa
     return control
 
 
+def dispositivo() -> str:
+    return "cuda" if se.torch.cuda.is_available() else "mps" if se.torch.backends.mps.is_available() else "cpu"
+
+
+def maquina() -> str:
+    return se.torch.cuda.get_device_name(0) if se.torch.cuda.is_available() else f"{platform.machine()} ({dispositivo()})"
+
+
 def comprobar_repo() -> None:
     cs.comprobar_repo()
     if sucio := congelar._git(RAIZ, "status", "--porcelain", "--", PRUEBAS).strip():
@@ -107,13 +116,13 @@ def main() -> int:
         return expansion_analisis.escribir(cs.cargar_banco(), SALIDA, PASO_1)
     comprobar_repo()
     banco, ruta = cs.cargar_banco(), SALIDA / "preguntas_generadas.jsonl"
-    disp = "mps" if se.torch.backends.mps.is_available() else "cpu"
+    disp = dispositivo()
     if orden == "generar":
         modelo, tok = se.cargar_gemma(disp)
         hechas = generar(banco.textos, lambda notas: ex.generar(modelo, tok, notas), ruta)
         muestra = banco.textos[:: len(banco.textos) // N_TIEMPO][:N_TIEMPO]
         ns = [len(r["preguntas"]) for r in hechas.values()]
-        resumen = {"notas": len(ns), "preguntas": sum(ns), "notas_con_menos_de_12": sum(n < ex.N_PREGUNTAS for n in ns), "minimo": min(ns),
+        resumen = {"maquina": maquina(), "notas": len(ns), "preguntas": sum(ns), "notas_con_menos_de_12": sum(n < ex.N_PREGUNTAS for n in ns), "minimo": min(ns),
                    "seg_por_nota_de_una_en_una": cs.mediana(lambda t: ex.generar(modelo, tok, [t]), muestra)}
         (SALIDA / "generacion.json").write_text(json.dumps(resumen, indent=1))
         print(json.dumps(resumen))
