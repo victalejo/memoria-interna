@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Examen de pares en Hugging Face Jobs (L4). Se ejecuta en el Mac, con `hf auth login` ya hecho; ningún token pasa por el repo.
+# Examen de pares en Hugging Face Jobs (A100). Se ejecuta en el Mac, con `hf auth login` ya hecho; ningún token pasa por el repo.
 #   hf_pares.sh empaquetar DIR     paquete mínimo con el commit actual (sin datos ni resultados de PrefEval)
 #   hf_pares.sh enviar DIR         crea el bucket privado si falta y sube el paquete
 #   hf_pares.sh lanzar FASE MIN    seleccion | examen, con su límite de minutos; imprime el id del trabajo
@@ -31,7 +31,7 @@ case "${1:-}" in
     B="$(bucket)"; "$HF" buckets create "$B" --private --exist-ok
     for f in repo.tgz gemma.sha256 gemma.revision; do "$HF" buckets cp "$2/$f" "hf://buckets/$B/$f"; done;;
   lanzar)
-    "$HF" jobs run --detach --quiet --name "pares-$2" --flavor l4x1 --timeout "${3}m" -v "hf://$GEMMA:/gemma:ro" -v "hf://buckets/$(bucket):/bucket:rw" \
+    "$HF" jobs run --detach --quiet --name "pares-$2" --flavor a100-large --timeout "${3}m" -v "hf://$GEMMA:/gemma:ro" -v "hf://buckets/$(bucket):/bucket:rw" \
       ghcr.io/astral-sh/uv:python3.13-bookworm bash -c "mkdir /trabajo && tar xzf /bucket/repo.tgz -C /trabajo && exec /trabajo/repo/scripts/exploracion/hf_trabajo.sh $2";;
   traer)
     D="$(mktemp -d)"; "$HF" buckets sync "hf://buckets/$(bucket)/salida-$2" "$D" > /dev/null

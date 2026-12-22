@@ -35,7 +35,7 @@ from memoria_interna.bloques import ConfigC, ConfigE  # noqa: E402
 SALIDA = RAIZ / "resultados" / "exploracion-examen-pares"
 CODIGO = ("pares_examen.py", "correr_pares.py", "correr_envoltorio.py", "envoltorio_memoria.py", "envoltorio_traza.py")
 PRUEBAS = "tests/test_exploracion_pares.py"
-GPUS = ("L4",)  # las declaradas en BITACORA.md
+GPUS = ("A100",)  # las declaradas en BITACORA.md
 
 
 @dataclass(frozen=True)

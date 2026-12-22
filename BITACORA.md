@@ -779,3 +779,10 @@ Colab no dio L4, A100 ni G4 (todo 503). Sigue sin calcularse ninguna respuesta. 
 - **Tope: 1 hora de máquina en total** (20 min la selección y 40 min el examen), en lugar del tope en unidades de Colab.
 - **Qué viaja:** un paquete con el código, las preguntas y los estados de desarrollo de los que se leen la plataforma y las versiones, a un bucket privado de la cuenta. Ni personas ni respuestas de PrefEval. Gemma se lee de su repositorio y se compara archivo a archivo con el SHA-256 de la copia del Mac.
 - Los registros dirán `plataforma: colab-gpu`: es la marca del modo GPU en el código congelado, que no se toca.
+
+### 2026-12-22 (UTC) — examen de pares: A100 en Hugging Face Jobs, declarado antes de correr nada
+
+El trabajo en la L4 pasó más de 16 min en cola sin arrancar y se canceló; no calculó ninguna respuesta. Una prueba con `nvidia-smi` encontró A100 al momento. **El examen corre en una A100 de Hugging Face** (`a100-large`, 80 GB), GPU que Victor ya había aprobado como única corrida: su resultado es el definitivo y no se repite en otra. El código rechaza cualquier otra GPU.
+
+- Sigue lo declarado en la entrada anterior: versiones oficiales, dos trabajos, tope de 1 hora de máquina, contenido del paquete y comprobación de Gemma.
+- **Límite:** C y E se congelaron con resultados de L4, y no se ha comprobado que la A100 los reproduzca. Las comparaciones del examen son todas dentro de la A100.

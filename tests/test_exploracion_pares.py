@@ -258,13 +258,14 @@ def test_el_examen_no_corre_sin_controles_ni_sin_revision(tmp_path, monkeypatch)
         cp.huellas_de_entrada()
 
 
-def test_la_maquina_es_la_l4_con_las_versiones_oficiales():
+def test_la_maquina_es_la_a100_con_las_versiones_oficiales():
     v = {p: "1" for p in cp.entorno.PAQUETES}
     l4 = {"gpu": "NVIDIA L4", "cuda": "13.2", "torch": "2"}
-    assert cp.diferencias_de_maquina((l4, v), l4, v) == []
-    for otra in ("NVIDIA A100-SXM4-40GB", "Tesla T4", None):
-        assert "gpu" in cp.diferencias_de_maquina((l4, v), l4 | {"gpu": otra}, v)[0]
-    assert len(cp.diferencias_de_maquina((l4, v), l4 | {"cuda": "12"}, v | {"numpy": "2"})) == 2
+    a100 = l4 | {"gpu": "NVIDIA A100-SXM4-80GB"}
+    assert cp.diferencias_de_maquina((l4, v), a100, v) == []
+    for otra in ("NVIDIA L4", "Tesla T4", None):
+        assert "gpu" in cp.diferencias_de_maquina((l4, v), a100 | {"gpu": otra}, v)[0]
+    assert len(cp.diferencias_de_maquina((l4, v), a100 | {"cuda": "12"}, v | {"numpy": "2"})) == 2
 
 
 # --- lecturas ---
