@@ -14,7 +14,7 @@ case "${1:-}" in
     [ -z "$(git status --porcelain)" ] || { echo "hay cambios sin confirmar"; exit 1; }
     # Repo con dos commits (HEAD y la etiqueta congelado) y sus identificadores reales, pero solo con el contenido de RUTAS:
     # el resto de archivos, incluidos los resultados sobre personas de PrefEval, no está ni en el historial.
-    RUTAS=(src config scripts tests/test_exploracion_pares.py pyproject.toml uv.lock README.md resultados/colab-freeze.txt resultados/desarrollo/estado "$SAL")
+    RUTAS=(src config scripts tests/test_exploracion_pares.py pyproject.toml uv.lock README.md .gitignore resultados/colab-freeze.txt resultados/desarrollo/estado "$SAL")
     C="$(git rev-parse HEAD)"; K="$(git rev-parse 'congelado^{commit}')"
     for c in "$C" "$K"; do
       echo "$c"; git rev-parse "$c^{tree}"; git ls-tree -r -t "$c" | awk '$2 == "tree" {print $3}'; git ls-tree -r "$c" -- "${RUTAS[@]}" | awk '{print $3}'
