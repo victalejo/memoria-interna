@@ -12,6 +12,9 @@ from memoria_interna.plantillas import CANDIDATAS
 
 HILOS = 6
 PERSONAS_DESARROLLO = personas.DESARROLLO
+PERSONAS_PRUEBA = personas.PRUEBA
+BRAZOS_PRUEBA = ("A", "B", "C", "D", "E0", "E")
+BRAZOS_BORRADO = ("C", "D", "E")
 
 
 @dataclass(frozen=True)
@@ -104,7 +107,30 @@ class Trabajo:
         return raiz / "resultados" / conjunto / carpeta / f"{self.persona}__{self.examen}__{self.plantilla}{sufijo}.jsonl"
 
 
+def _config_e(config: dict) -> ConfigE | None:
+    e = config["e"]
+    return None if e == "E0" else ConfigE.desde_json(e)
+
+
+def trabajos_prueba(bloque: str, config: dict) -> list[Trabajo]:
+    """Los trabajos de la prueba (config = congelada.json). `p_base`: 6 brazos × T1, T2; `p_borrado`: C, D, E tras borrar."""
+    plantilla, c, e = config["plantilla"], ConfigC.desde_nombre(config["c"]), _config_e(config)
+    fase = "base" if bloque == "p_base" else "borrado"
+    brazos = BRAZOS_PRUEBA if fase == "base" else BRAZOS_BORRADO
+    out = []
+    for p in PERSONAS_PRUEBA:
+        for brazo in brazos:
+            if brazo == "E" and e is None:  # si la elegida fuera E0, E coincide con E0 y no se repite
+                continue
+            for examen in ("T1", "T2"):
+                out.append(Trabajo(brazo, p, examen, plantilla, c if brazo == "C" else None, fase,
+                                   config_e=e if brazo == "E" else None))
+    return out
+
+
 def trabajos(bloque: str, config: dict) -> list[Trabajo]:
+    if bloque in ("p_base", "p_borrado"):
+        return trabajos_prueba(bloque, config)
     dev = PERSONAS_DESARROLLO
     if bloque == "plantilla":
         return [Trabajo(b, p, "T1", pl.nombre) for pl in CANDIDATAS for p in dev for b in ("A", "B")]
@@ -148,6 +174,8 @@ def config_hash(trabajo: Trabajo, conjunto: str, commit: str, plataforma: dict |
         "bge": modelos.BGE[trabajo.config_c.modelo] if trabajo.config_c else None,
         "commit": commit if conjunto == "prueba" else None,
     }
+    if trabajo.fase != "base":
+        datos["fase"] = trabajo.fase
     if plataforma:  # GPU: el modelo, CUDA y torch cuentan; así CPU y GPU no se mezclan en un archivo
         datos["plataforma"] = plataforma
     return hashlib.sha256(json.dumps(datos, sort_keys=True).encode()).hexdigest()[:16]

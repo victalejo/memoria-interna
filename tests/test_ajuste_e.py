@@ -267,3 +267,71 @@ def test_la_cadena_de_ajuste_de_e_esta_definida_en_orden():
     assert [n for t, n in et if t == "tanda"] == ["e_s1", "e_s2", "e_s3", "e_t2"]
     assert ("seleccionar", "e") in et and et[-2] == ("tabla", "AJUSTE-E") and et[-1][0] == "revision"
     assert et.index(("seleccionar", "e_s1")) < et.index(("tanda", "e_s2")) < et.index(("seleccionar", "e_s2")) < et.index(("tanda", "e_s3"))
+
+
+# --- la prueba y el borrado de T3 ---------------------------------------------------------------------------
+
+CONGELADA = {"plantilla": "asistente-a", "c": "base-n10-sinpref", "e": ConfigE(4, "coseno", None, "0-12").a_json()}
+
+
+def test_la_prueba_tiene_los_trabajos_declarados():
+    base = trabajos("p_base", CONGELADA)
+    assert len(base) == 36 and {t.persona for t in base} == {"p1", "p2", "p3"}
+    assert {t.brazo for t in base} == {"A", "B", "C", "D", "E0", "E"} and {t.examen for t in base} == {"T1", "T2"}
+    assert all(t.fase == "base" for t in base)
+    assert {t.config_c.nombre for t in base if t.brazo == "C"} == {"base-n10-sinpref"}
+    assert {t.config_e.nombre for t in base if t.brazo == "E"} == {"coseno-k4-sin-c0-12"}
+    assert all(t.config_e is None for t in base if t.brazo != "E") and all(t.config_c is None for t in base if t.brazo != "C")
+    bor = trabajos("p_borrado", CONGELADA)
+    assert len(bor) == 18 and {t.brazo for t in bor} == {"C", "D", "E"} and all(t.fase == "borrado" for t in bor)
+    assert len({t.ruta(__import__("pathlib").Path("."), "prueba") for t in base + bor}) == 54
+
+
+def test_si_la_elegida_fuera_e0_no_se_repite_e():
+    assert not any(t.brazo == "E" for t in trabajos("p_base", CONGELADA | {"e": "E0"}))
+
+
+def test_el_hash_de_la_prueba_incluye_el_commit_y_la_fase():
+    a = Trabajo("C", "p1", "T1", "asistente-a", ConfigC.desde_nombre("base-n10-sinpref"))
+    b = Trabajo("C", "p1", "T1", "asistente-a", ConfigC.desde_nombre("base-n10-sinpref"), "borrado")
+    assert config_hash(a, "prueba", "c1") != config_hash(a, "prueba", "c2")
+    assert config_hash(a, "prueba", "c1") != config_hash(b, "prueba", "c1")
+    assert config_hash(a, "desarrollo", "c1") == config_hash(a, "desarrollo", "c2")  # desarrollo no cuenta el commit
+
+
+def test_el_hash_de_desarrollo_no_cambia_con_el_cambio_de_fase():
+    """Los archivos oficiales de desarrollo ya existen: añadir `fase` al hash no puede invalidarlos."""
+    a = Trabajo("A", "d1", "T1", "asistente-a")
+    import hashlib
+    import json
+
+    from memoria_interna import modelos, personas
+
+    datos = {"brazo": "A", "c": None, "n_notas": None, "e": None, "plantilla": "asistente-a", "conjunto": "desarrollo",
+             "modelo": modelos.GEMMA, "revision": modelos.GEMMA_REV, "dtype": "float32", "hilos": 6, "semilla": personas.SEMILLA,
+             "torch": torch.__version__, "bge": None, "commit": None}
+    assert config_hash(a, "desarrollo", "x") == hashlib.sha256(json.dumps(datos, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def test_el_ejecutor_borra_las_50_notas_en_c_d_y_e_sin_tocar_la_base(tmp_path, monkeypatch):
+    from memoria_interna import ejecucion, examen, personas
+    from tests.test_personas import sinteticas
+
+    personas.guardar_reparto(personas.repartir(sinteticas(), personas.SEMILLA), tmp_path)
+    monkeypatch.setattr(ejecucion, "unidades_de", lambda persona, r: US)
+    modelo = modelo_diminuto(torch.float32, 0, ventana=2048)
+    monkeypatch.setattr(examen, "BORRADAS", 5)
+    monkeypatch.setattr(examen.bloque_borrado, "__defaults__", (5,))
+    ej = ejecucion.Ejecutor(modelo, TOK, tmp_path, {})
+    borradas = ej.borradas("p1")
+    assert len(borradas) == 5 and borradas == ej.borradas("p1") and borradas <= {u.id for u in US}
+    from memoria_interna.bloques import ConfigE
+
+    e = ConfigE(4, "coseno", None, "0-12")
+    base = ej.recursos(Trabajo("E", "p1", "T1", PL.nombre, config_e=e))
+    tras = ej.recursos(Trabajo("E", "p1", "T1", PL.nombre, config_e=e, fase="borrado"))
+    assert len(base.almacen.notas) == 30 and len(tras.almacen.notas) == 25
+    assert not ({x.id for x in tras.almacen.notas} & borradas) and tras.filtro == base.filtro
+    assert len(ej.recursos(Trabajo("E", "p1", "T1", PL.nombre, config_e=e)).almacen.notas) == 30  # la base sigue entera
+    d_tras = ej.recursos(Trabajo("D", "p1", "T1", PL.nombre, fase="borrado"))
+    assert not (set(d_tras.textos) & borradas) and len(d_tras.textos) == 25

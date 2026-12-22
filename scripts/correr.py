@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 import memoria_interna  # noqa: F401  (fija la caché de Hugging Face dentro del proyecto)
-from memoria_interna import bloques, entorno, evaluar, informe, informe_e, regresion, seleccion
+from memoria_interna import bloques, congelar, entorno, evaluar, informe, informe_e, informe_prueba, informe_prueba_md, regresion, seleccion
 from memoria_interna import limites
 from memoria_interna.limites import Reloj
 
@@ -26,8 +26,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 CONFIG = RAIZ / "config" / "desarrollo.json"
 
 
-def leer_config() -> dict:
-    return json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
+CONGELADA = RAIZ / "config" / "congelada.json"
+
+
+def leer_config(conjunto: str = "desarrollo") -> dict:
+    ruta = CONGELADA if conjunto == "prueba" else CONFIG
+    return json.loads(ruta.read_text()) if ruta.exists() else {}
 
 
 def escribir_config(**cambios) -> None:
@@ -68,23 +72,32 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     marcas = entorno.comprobar_marcas()
     desc = entorno.descripcion()
     gpu = desc["gpu"]
-    ts = bloques.trabajos(bloque, leer_config())
+    if conjunto == "prueba":
+        if congelar.prueba_completa(RAIZ):
+            raise RuntimeError("la prueba ya está completa (resultados/prueba/COMPLETA): no se corre otra vez")
+        base_commit = congelar.verificar_congelado(RAIZ)  # el commit congelado: no cambia con commits de datos
+    else:
+        base_commit = commit()
+    cfg = leer_config(conjunto)
+    ts = bloques.trabajos(bloque, cfg)
 
     def hash_de(t):
-        return bloques.config_hash(t, conjunto, commit(), desc if gpu else None)
+        return bloques.config_hash(t, conjunto, base_commit, desc if gpu else None)
 
     faltan = pendientes(ts, conjunto, hash_de)
     if not faltan:
-        escribir_estado(conjunto, bloque, {"completo": True, "nuevos": 0, "pendientes": 0, "commit": commit(),
+        escribir_estado(conjunto, bloque, {"completo": True, "nuevos": 0, "pendientes": 0, "commit": base_commit,
                                            "plataforma": desc, "marcas": marcas})
         return 0
     modelo, tok = modelos.cargar_real()
-    ej = Ejecutor(modelo, tok, RAIZ, leer_config())
+    ej = Ejecutor(modelo, tok, RAIZ, cfg)
     reloj = Reloj(max_minutos)
     nuevos, pico = 0, 0.0
     for t in faltan:
         if reloj.agotado():
             break
+        if conjunto == "prueba":
+            registrar_extra_prueba(ej, t)
         r = evaluar.correr_tanda(
             t.brazo, items_de(t, RAIZ), ej.recursos(t), t.ruta(RAIZ, conjunto), max_minutos,
             hash_de(t), t.fase, reloj, gpu=gpu,
@@ -94,8 +107,81 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     quedan = pendientes(ts, conjunto, hash_de)
     escribir_estado(conjunto, bloque, {"completo": not quedan, "nuevos": nuevos, "pendientes": len(quedan),
                                        "pico_anon_gb": pico, "pico_vram_gb": round(limites.vram_pico_gb(), 2),
-                                       "commit": commit(), "plataforma": desc, "marcas": marcas,
+                                       "commit": base_commit, "plataforma": desc, "marcas": marcas,
                                        "hora_inicio": hora_inicio})
+    return 0
+
+
+def registrar_extra_prueba(ej, t) -> None:
+    """Datos que el informe necesita: las notas borradas por persona y lo que ocupa la memoria de E0 (solo ids y cifras)."""
+    destino = carpeta("prueba")
+    destino.mkdir(parents=True, exist_ok=True)
+    if t.fase == "borrado":
+        ruta = destino / f"borradas_{t.persona}.json"
+        if not ruta.exists():
+            ruta.write_text(json.dumps(sorted(ej.borradas(t.persona))))
+    elif t.brazo == "E0":
+        ruta = destino / f"memoria_{t.persona}.json"
+        if not ruta.exists():
+            alm = ej.recursos(t).almacen
+            kv = RAIZ / "memoria" / f"{t.persona}__{t.plantilla}" / "kv.safetensors"
+            ruta.write_text(json.dumps({"n_notas": len(alm.notas), "tokens": alm.total_tokens(),
+                                        "bytes": sum(x.numel() * x.element_size() for x in (*alm.llaves, *alm.valores)),
+                                        "disco_bytes": kv.stat().st_size if kv.exists() else 0}))
+
+
+def completa() -> int:
+    """Escribe resultados/prueba/COMPLETA si los 54 trabajos están completos. Desde entonces la prueba no se vuelve a correr."""
+    from memoria_interna.ejecucion import items_de
+
+    base_commit = congelar.verificar_congelado(RAIZ)
+    cfg, desc = leer_config("prueba"), entorno.descripcion()
+    faltan = []
+    for bloque in ("p_base", "p_borrado"):
+        for t in bloques.trabajos(bloque, cfg):
+            h = bloques.config_hash(t, "prueba", base_commit, desc if desc["gpu"] else None)
+            if evaluar.avance(t.ruta(RAIZ, "prueba"), h) < len(items_de(t, RAIZ)):
+                faltan.append(t.ruta(RAIZ, "prueba").name)
+    if faltan:
+        raise RuntimeError(f"faltan {len(faltan)} trabajos de la prueba: {faltan[:3]}…")
+    ruta = carpeta("prueba") / "COMPLETA"
+    ruta.write_text(json.dumps({"hora_utc": limites.ahora_utc(), "commit_congelado": base_commit, "plataforma": desc}, indent=1))
+    print("prueba completa:", ruta)
+    return 0
+
+
+def pares() -> int:
+    """Pares de notas por persona de prueba con coseno ≥ 0,8 según el codificador de C (solo conteos; no se imprime contenido)."""
+    from memoria_interna.bloques import ConfigC
+    from memoria_interna.ejecucion import Ejecutor, unidades_de
+
+    congelar.verificar_congelado(RAIZ)
+    cfg = leer_config("prueba")
+    cod = Ejecutor(None, None, RAIZ).codificador(ConfigC.desde_nombre(cfg["c"]))
+    out = {}
+    for p in bloques.PERSONAS_PRUEBA:
+        emb = cod.documentos([u.preferencia for u in unidades_de(p, RAIZ)])
+        emb = emb / emb.norm(dim=1, keepdim=True)
+        sim = emb @ emb.T
+        n = sim.shape[0]
+        arriba = sim.triu(diagonal=1)
+        out[p] = {"n_notas": n, "pares": int((arriba >= 0.8).sum())}
+    (carpeta("prueba") / "pares_candidatos.json").write_text(json.dumps(out, indent=1))
+    print("pares candidatos:", {p: x["pares"] for p, x in out.items()})
+    return 0
+
+
+def tabla_prueba() -> int:
+    t = informe_prueba.tabla_prueba(RAIZ)
+    destino = carpeta("prueba")
+    t |= {"hora_utc": limites.ahora_utc(), "plataforma_de_la_tabla": entorno.descripcion()}
+    (destino / "tabla_prueba.json").write_text(json.dumps(t, indent=1, default=list))
+    (destino / "tabla_prueba.md").write_text(informe_prueba_md.a_markdown_prueba(t))
+    (destino / "veredicto.json").write_text(json.dumps({"veredicto": t["veredicto"], "criterios": t["criterios"],
+                                                         "auc_t2": t["auc_t2"], "hora_utc": t["hora_utc"]}, indent=1, default=list))
+    (destino / "INFORME.md").write_text(informe_prueba_md.a_informe(t))
+    (destino / "PUNTO_DE_REVISION_4.txt").write_text("La prueba terminó. Revisar resultados/prueba/INFORME.md y tabla_prueba.md.\n")
+    print("veredicto:", t["veredicto"])
     return 0
 
 
@@ -229,6 +315,8 @@ def tabla_ajuste() -> int:
 
 
 def tabla(que: str) -> int:
+    if que == "PRUEBA":
+        return tabla_prueba()
     if que == "AJUSTE-E":
         return tabla_ajuste()
     if que == "DIAG":
@@ -286,7 +374,7 @@ def recuperadas() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion", "calibrar-e"])
+    ap.add_argument("orden", choices=["tanda", "seleccionar", "tabla", "humo-validar", "p1-p4", "recuperadas", "regresion", "calibrar-e", "completa", "pares"])
     ap.add_argument("nombre", nargs="?")
     ap.add_argument("--conjunto", default="desarrollo")
     ap.add_argument("--max-minutos", type=float, default=28.0)
@@ -302,6 +390,10 @@ def main() -> int:
             from memoria_interna.verificacion import p1_p4_reales
 
             return p1_p4_reales(RAIZ)
+        if a.orden == "completa":
+            return completa()
+        if a.orden == "pares":
+            return pares()
         if a.orden == "calibrar-e":
             return calibrar_e()
         if a.orden == "recuperadas":

@@ -80,6 +80,7 @@ class Ejecutor:
         self._cache: dict = {}
         self._almacenes: dict = {}  # memoria completa por (persona, plantilla), compartida por E0, E y E0N
         self._codificadores: dict = {}
+        self._borrados: dict = {}  # recursos tras el borrado de T3, por (brazo, persona, configuración)
 
     def codificador(self, c: ConfigC):
         from memoria_interna import modelos
@@ -96,6 +97,8 @@ class Ejecutor:
             del self._cache[clave]
         for clave in [k for k in self._almacenes if k[1] != persona]:
             del self._almacenes[clave]
+        for clave in [k for k in self._borrados if k[1] != persona]:
+            del self._borrados[clave]
         devolver_memoria()
 
     def almacen(self, persona: str, plantilla: str) -> Almacen:
@@ -140,7 +143,23 @@ class Ejecutor:
         self._cache[clave] = rec
         return rec
 
+    def borradas(self, persona: str) -> frozenset[str]:
+        """Las 50 notas que se borran en T3 (fijas con la semilla del reparto)."""
+        return examen.bloque_borrado(unidades_de(persona, self.raiz), personas.SEMILLA)
+
     def recursos(self, t: Trabajo):
+        if t.fase == "borrado":
+            nombre = t.config_c.nombre if t.config_c else (t.config_e.nombre if t.config_e else None)
+            clave = (t.brazo, t.persona, t.plantilla, nombre)
+            if clave not in self._borrados:
+                from dataclasses import replace
+
+                if t.brazo in ("D", "E0", "E"):
+                    self._liberar_pesados(t.persona)
+                base = self.recursos(replace(t, fase="base"))
+                self._borrados[clave] = base.sin_notas(self.borradas(t.persona))
+                devolver_memoria()
+            return self._borrados[clave]
         if t.config_e is not None:
             f = filtro_de(t.config_e, self.config.get("e_mu"), self.config.get("e_sigma"))
             return self.para(t.brazo, t.persona, t.plantilla, filtro=f, filtro_nombre=t.config_e.nombre)
