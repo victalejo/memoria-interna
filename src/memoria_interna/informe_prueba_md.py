@@ -8,6 +8,14 @@ from __future__ import annotations
 from memoria_interna import analisis
 
 EXAMENES = ("T1", "T2")
+# Cifras de desarrollo (d1 + d2, GPU), fijas: % de acierto en T1 y T2. Una prueba las compara con los archivos oficiales.
+DESARROLLO = {"A": (39.5, 50.0), "B": (88.2, 84.9), "C": (73.0, 53.5), "D": (51.7, 50.0), "E0": (26.5, 50.1), "E": (70.5, 92.0)}
+DOSIS_E0 = {1: 88.2, 10: 80.0, 50: 68.5, 200: 26.5}  # T1 de E0 en desarrollo según las notas en memoria
+NOTA_D = "En D el antes/después mezcla dos efectos: hay menos notas y el prefijo vuelve a caber en la ventana de 4.096 tokens."
+
+
+def _coma(x: float) -> str:
+    return f"{x:.1f}".replace(".", ",")
 
 
 def _pct(x) -> str:
@@ -120,7 +128,7 @@ def a_markdown_prueba(t: dict) -> str:
           "## T3 completo: borrar 50 notas por persona", "",
           "### Borradas (se reportan, no deciden)", "", *_t3(t), "",
           "### No borradas (C3 mira las de E; en T2 incluyen los enunciados nunca guardados)", "", *_t3_no_borradas(t), "",
-          "> En D el antes/después mezcla dos efectos: hay menos notas y el prefijo vuelve a caber en la ventana de 4.096 tokens.", "",
+          f"> {NOTA_D}", "",
           "## Costos", "", *_tabla_costos(t), "", _memoria(t), "", _pares(t), "",
           analisis.a_markdown(a),
           "### (b) ampliado: acierto en T1 según C trajo o no la nota correcta", "",
@@ -139,11 +147,46 @@ def _no_funciono(t: dict) -> list[str]:
     e0, a = t["por_brazo"]["E0"]["T1"]["acierto"], t["por_brazo"]["A"]["T1"]["acierto"]
     L = [f"- Criterios que no se cumplieron: {', '.join(fallan)}." if fallan else "- Todos los criterios se cumplieron."]
     L.append(f"- La memoria sin filtro (E0) da {_pct(e0)} en T1, frente a {_pct(a)} sin memoria (A). En desarrollo se degradaba al crecer "
-             "la memoria: 88 % con 1 nota, 80 % con 10, 69 % con 50 y 27 % con 200.")
+             "la memoria: " + ", ".join(f"{_coma(v)} % con {n}" for n, v in DOSIS_E0.items()) + " notas.")
     L.append(f"- En T2, C da {_pct(t['por_brazo']['C']['T2']['acierto'])} de exactitud con AUC {t['auc_t2']['C']:.3f}. Cuanto más cerca esté "
              "del azar (50 %), más fácil es la parte (i) de C2; por eso existe la parte (ii), sobre el AUC.")
     L.append(f"- El examen deja ver parte de la respuesta: sin memoria, A acierta {_pct(a)} en T1. Azar: 25 %.")
     return L
+
+
+def _tabla_resumen(t: dict) -> list[str]:
+    """Resultados y costos en una sola tabla: INFORME.md no puede pasar de dos páginas."""
+    L = ["| Brazo | T1 (azar 25 %) | T2 (azar 50 %) | AUC de T2 | Latencia por pregunta (T1 / T2) | Tokens de prompt (T1 / T2) |", "|---|---|---|---|---|---|"]
+    for b, r in t["por_brazo"].items():
+        c1, c2 = t["costos"][b]["T1"], t["costos"][b]["T2"]
+        L.append(f"| {b} | {_acierto(r['T1'])} | {_acierto(r['T2'])} | {t['analisis']['t2'][b]['auc']:.3f} | "
+                 f"{c1['latencia_s_media']:.3f} / {c2['latencia_s_media']:.3f} s | {c1['tokens_prompt_media']:.0f} / {c2['tokens_prompt_media']:.0f} |")
+    return L
+
+
+def _puerta(t: dict) -> str:
+    r = t["reanudacion"]
+    if not r:
+        return "sin datos de la puerta de reanudación"
+    peor = max(x["dif_max"] for x in r["por_brazo"].values())
+    iguales, n = (sum(x[k] for x in r["por_brazo"].values()) for k in ("misma_opcion", "n"))
+    return (f"la puerta de reanudación en la VM nueva {'pasó' if r['pasa'] else 'NO pasó'} ({r['hora_utc'][:10]}: misma opción en {iguales} de {n} "
+            f"preguntas de d1, diferencia máxima de log-probabilidad {peor:.1e}, tolerancia {r['tolerancia']:.0e})")
+
+
+def _desviaciones(t: dict) -> list[str]:
+    """Hechos y fechas de BITACORA.md."""
+    return [
+        "- **Plataforma:** del Mac a iap-dev-01 con CPU (27 nov 2026) y de ahí a Colab con L4 (28 nov). Lo de CPU quedó como piloto y no se mezcla.",
+        "- **P1:** la tolerancia bajó de 0,05 a 0,001 el 29 nov, antes de la corrida en GPU: en el piloto, un control con el hueco corrido en 1 "
+        "no se detectaba (mediana 0,06) y la diferencia honesta era de 1,6e-5.",
+        "- **C3 y veredictos sin nombre:** corregidos por Victor el 27 nov, antes de correr nada.",
+        "- **C2 (ii), la condición del AUC, es una enmienda.** Se propuso el 28 nov, tras ver los resultados de A–D y antes de existir un número de E0, pero se registró el 29 nov, "
+        "ya conocido E0 del piloto (T2 50,1 %, AUC 0,505) y antes de cualquier número de E con filtro. Solo puede endurecer el veredicto.",
+        "- **Pausa del 29 nov al 21 dic:** el equipo se formateó y el repositorio se restauró de un respaldo. La prueba no se había corrido "
+        "(declaración de Victor; el respaldo no traía etiqueta, `congelada.json` ni `resultados/prueba/`); " + _puerta(t) + ".",
+        "- **Brazo F (Doc-to-LoRA, opcional):** no se corrió.",
+    ]
 
 
 def a_informe(t: dict) -> str:
@@ -154,11 +197,13 @@ def a_informe(t: dict) -> str:
          f"C = `{t['config_c']}`, elegidas en desarrollo y congeladas antes de abrir la prueba. Brazos: A sin memoria; B nota exacta; "
          "C buscador; D todas las notas; E0 memoria sin filtro; E memoria con filtro.", "",
          *_tabla_criterios(t), "",
-         "## Resultados", "", *_tabla_brazos(t), "",
+         "## Resultados y costos", "", *_tabla_resumen(t), "",
+         "En desarrollo (d1 y d2), T1 / T2: " + "; ".join(f"{b} {_coma(x)} / {_coma(y)}" for b, (x, y) in DESARROLLO.items()) + " %.", "",
+         f"{_memoria(t)} {_pares(t)}", "",
          "E − C por persona, en puntos:", "", *_tabla_e_menos_c(t), "",
          f"A frente al azar. {_azar(t)}", "",
-         "Borrado de 50 notas por persona (notas borradas; se reporta, no decide):", "", *_t3(t), "",
-         "## Costos", "", *_tabla_costos(t), "", f"{_memoria(t)} {_pares(t)}", "",
+         "Borrado de 50 notas por persona (notas borradas; se reporta, no decide). " + NOTA_D, "", *_t3(t), "",
+         "## Desviaciones del plan y enmiendas", "", *_desviaciones(t), "",
          "## Lo que no funcionó", "", *_no_funciono(t), "",
          "## Límites", "",
          "- Con una sola nota, leer la memoria equivale a tenerla en el prompt (P1). Con varias notas es una aproximación (6.2): cada nota se "

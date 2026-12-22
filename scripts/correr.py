@@ -49,7 +49,7 @@ def carpeta(conjunto: str) -> Path:
 def escribir_estado(conjunto: str, bloque: str, estado: dict) -> None:
     ruta = carpeta(conjunto) / "estado" / f"{bloque}.json"
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(json.dumps(estado | {"hora_utc": limites.ahora_utc()}, indent=1))
+    ruta.write_text(json.dumps(estado | {"hora_utc": limites.ahora_utc(), "vm": entorno.id_vm()}, indent=1))
 
 
 def lineas(ruta: Path) -> int:
@@ -76,6 +76,8 @@ def tanda(conjunto: str, bloque: str, max_minutos: float) -> int:
     ts = bloques.trabajos(bloque, cfg)
     # en la prueba, el commit congelado: no cambia con commits de datos
     base_commit = congelar.autorizar(RAIZ, conjunto, {t.persona for t in ts}) or commit()
+    if conjunto == "prueba":
+        congelar.verificar_vm_y_datos(RAIZ, desc, entorno.versiones())
 
     def hash_de(t):
         return bloques.config_hash(t, conjunto, base_commit, desc if gpu else None)
@@ -132,6 +134,7 @@ def completa() -> int:
 
     base_commit = congelar.verificar_congelado(RAIZ)
     cfg, desc = leer_config("prueba"), entorno.descripcion()
+    congelar.verificar_vm_y_datos(RAIZ, desc, entorno.versiones())
     faltan = []
     for bloque in ("p_base", "p_borrado"):
         for t in bloques.trabajos(bloque, cfg):
@@ -141,7 +144,7 @@ def completa() -> int:
     if faltan:
         raise RuntimeError(f"faltan {len(faltan)} trabajos de la prueba: {faltan[:3]}…")
     ruta = carpeta("prueba") / "COMPLETA"
-    ruta.write_text(json.dumps({"hora_utc": limites.ahora_utc(), "commit_congelado": base_commit, "plataforma": desc}, indent=1))
+    ruta.write_text(json.dumps({"hora_utc": limites.ahora_utc(), "commit_congelado": base_commit, "plataforma": desc, "vm": entorno.id_vm()}, indent=1))
     print("prueba completa:", ruta)
     return 0
 
@@ -149,7 +152,8 @@ def completa() -> int:
 def reanudacion_cmd() -> int:
     """Puerta de reanudación: A, B, C y E en T1 de d1 recién corridos contra los oficiales. Código 3 si no pasa."""
     r = reanudacion.comparar(bloques.trabajos("reanudacion", leer_config()), RAIZ)
-    r |= {"hora_utc": limites.ahora_utc(), "plataforma": entorno.descripcion(), "commit": commit()}
+    r = reanudacion.con_maquina(r, reanudacion.oficial(RAIZ), entorno.descripcion(), entorno.versiones())
+    r |= {"hora_utc": limites.ahora_utc(), "commit": commit(), "vm": entorno.id_vm()}
     destino = carpeta("reanudacion")
     (destino / "reanudacion.json").write_text(json.dumps(r, indent=1))
     (destino / "reanudacion.md").write_text(reanudacion.a_markdown(r))
@@ -163,6 +167,7 @@ def pares() -> int:
     from memoria_interna.ejecucion import Ejecutor, unidades_de
 
     congelar.verificar_congelado(RAIZ)
+    congelar.verificar_vm_y_datos(RAIZ, entorno.descripcion(), entorno.versiones())
     cfg = leer_config("prueba")
     cod = Ejecutor(None, None, RAIZ).codificador(ConfigC.desde_nombre(cfg["c"]))
     out = {}

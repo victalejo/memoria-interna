@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import os
+from importlib import metadata
 from pathlib import Path
 
 from memoria_interna.limites import PresupuestoExcedido
 
 HILOS = 6
+PAQUETES = ("torch", "transformers", "safetensors", "numpy", "huggingface-hub")
 OOM_ADJ_MINIMO = 800
 NICE_MINIMO = 10
 MEMORY_MAX_BYTES = 14_000_000_000
@@ -59,6 +61,17 @@ def descripcion() -> dict:
     import torch
 
     return {"plataforma": plataforma(), "gpu": None, "torch": torch.__version__}
+
+
+def versiones() -> dict:
+    """Versiones instaladas de lo que puede cambiar un número, como las da `pip freeze` (torch sin el sufijo de CUDA)."""
+    return {p: metadata.version(p) for p in PAQUETES}
+
+
+def id_vm() -> str | None:
+    """Identificador del arranque de la máquina (`boot_id`): cambia si la VM es otra. None fuera de Linux."""
+    ruta = Path("/proc/sys/kernel/random/boot_id")
+    return ruta.read_text().strip() if ruta.exists() else None
 
 
 def _comprobar_colab() -> dict:

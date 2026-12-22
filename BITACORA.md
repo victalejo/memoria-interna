@@ -588,3 +588,21 @@ Esa entrada dice que el bloque `p_borrado` son «9 trabajos, 5.400 pasadas». So
 - **Candado de la prueba, hueco cerrado.** El código recuperado solo verificaba el congelado con `--conjunto prueba`; un bloque de prueba pedido con otro conjunto abría p1–p3 con que existiera `config/congelada.json`, aun sin etiqueta. `congelar.autorizar` se niega ahora antes de leer ninguna persona, y cada cadena exige su conjunto.
 - **Informe:** `informe_prueba.py` y `informe_prueba_md.py`, contra las pruebas que dejó la sesión anterior, sin cambiarlas. Las cuentas nuevas reproducen las cifras oficiales de desarrollo (E − C en T1 y T2 con sus intervalos, y los AUC de E y C).
 - **Puerta de reanudación:** cadena `gpu-reanudacion` con `--conjunto reanudacion`; escribe en `resultados/reanudacion/` y no toca los archivos oficiales. Además de la regla de Victor (misma opción y ≤ 1e-4), exige que lo comparado se haya calculado después que lo oficial, para no comparar un archivo consigo mismo. Sin correr todavía.
+
+### 2026-12-21 — revisión previa al congelado: arreglos A, B y C (sin congelar, sin abrir la prueba)
+
+La revisión leyó `2d7ff93` y no aprobó todavía el congelado. Arreglos, cada negativa con su prueba:
+
+- **A. Lo que protege la etiqueta.** Solo cubría `src/` y `config/`: un cambio al evaluador o al entorno tras congelar no cerraba la prueba. Ahora también `scripts/correr.py`, `scripts/veredicto.py`, `scripts/colab/lanzar_colab.sh`, `scripts/colab/requisitos.txt`, `pyproject.toml` y `uv.lock`. Los scripts de transporte del Mac quedan libres.
+- **B1. Puerta de reanudación.** Falla también si la GPU, CUDA, torch o alguna de las cinco versiones (torch, transformers, safetensors, numpy, huggingface-hub) difieren de las oficiales de desarrollo, leídas del commit y no del disco. Guarda las versiones y el `boot_id` de la VM.
+- **B2. Congelado.** `plataforma` y `versiones` salen de la VM donde pasó la puerta. `scripts/congelar.py` se niega sin una puerta con `pasa = true`, y también si algo de lo guardado cambió después de ella.
+- **B3. Prueba.** `tanda`, `completa` y `pares` se niegan, antes de leer a ninguna persona, si la máquina o las versiones no son las de `congelada.json` o si el SHA-256 de p1–p3 no coincide. El estado de cada tanda guarda el `boot_id`.
+- **C. INFORME.md** cuenta las desviaciones y enmiendas, trae las cifras de desarrollo de los seis brazos y la nota de D junto a la tabla de borrado. Para no pasar del límite de 80 líneas de la prueba de especificación, resultados y costos van en una sola tabla; los tokens procesados y el «sí» por brazo siguen en `tabla_prueba.md`.
+
+**Procedimiento.** La puerta que vale es la de la VM donde corre la prueba; si la VM cambia, se repite. La etiqueta `congelado` se empuja al remoto antes de lanzar `gpu-prueba`.
+
+**Nota sobre T3 (no se cambia).** `bloque_borrado` usa la misma semilla para todas las personas, así que borra las mismas 50 posiciones en p1, p2 y p3 (son notas distintas, en las mismas posiciones).
+
+### 2026-12-21 — declaración previa del humo de borrado en d1 (antes de correrlo)
+
+`scripts/humo_borrado.py d1` corre en la misma sesión L4 que la puerta. Es humo: comprueba que la ruta de borrado funciona con Gemma real, no escribe en `resultados/` y sus números no eligen nada. Si destapa un defecto, se corrige el defecto y se anota; no se cambia ninguna definición de T3 ni ningún umbral.

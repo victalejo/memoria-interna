@@ -8,11 +8,19 @@ import re
 import subprocess
 from pathlib import Path
 
+from memoria_interna.entorno import PAQUETES
 from memoria_interna.personas import PRUEBA
 
 ETIQUETA = "congelado"
 ARCHIVO = Path("config") / "congelada.json"
-GUARDADO = ("src", "config")  # lo que no puede cambiar tras el congelado
+# Lo que no puede cambiar tras el congelado: el código, la configuración, el evaluador y el entorno de la VM. Los
+# scripts de transporte del Mac (colab.sh, subir_pesos.sh, vigilar.sh) no calculan nada y quedan libres.
+GUARDADO = (
+    "src", "config", "scripts/correr.py", "scripts/veredicto.py", "scripts/colab/lanzar_colab.sh",
+    "scripts/colab/requisitos.txt", "pyproject.toml", "uv.lock",
+)
+PUERTA = Path("resultados") / "reanudacion" / "reanudacion.json"
+CLAVES_PLATAFORMA = ("gpu", "cuda", "torch")
 
 
 class CongeladoInvalido(RuntimeError):
@@ -46,21 +54,46 @@ def construir(cfg: dict, freeze: str, plataforma: dict, hora_utc: str, modelo: s
         "plantilla": cfg["plantilla"], "c": cfg["c"], "e": cfg["e"],
         "semilla_reparto": cfg["semilla_reparto"], "prefeval_commit": cfg["prefeval_commit"],
         "hashes_personas": cfg["hashes_personas"],
-        "versiones": {p: version_de(freeze, p) for p in ("torch", "transformers", "safetensors", "numpy", "huggingface-hub")},
+        "versiones": {p: version_de(freeze, p) for p in PAQUETES},
         "plataforma": plataforma, "congelada_utc": hora_utc,
     }
 
 
 def congelar(raiz: Path, contenido: dict) -> Path:
-    """Escribe `config/congelada.json`. Se niega si hay cambios sin confirmar en src/ o config/."""
+    """Escribe `config/congelada.json`. Se niega si hay cambios sin confirmar en lo guardado."""
     sucios = cambios_sin_confirmar(raiz)
     if sucios:
-        raise CongeladoInvalido("hay cambios sin confirmar en src/ o config/: " + "; ".join(sucios))
+        raise CongeladoInvalido("hay cambios sin confirmar en el código, la configuración o el entorno: " + "; ".join(sucios))
     ruta = raiz / ARCHIVO
     if ruta.exists():
         raise CongeladoInvalido("ya existe config/congelada.json: no se vuelve a congelar")
     ruta.write_text(json.dumps(contenido, indent=2, sort_keys=True) + "\n")
     return ruta
+
+
+def diferencias_de_maquina(esperada: dict, versiones_esperadas: dict, plataforma: dict, versiones: dict) -> list[str]:
+    """En qué difiere la máquina de lo esperado (GPU, CUDA, torch y las cinco versiones). Un dato ausente cuenta como diferencia."""
+    pares = [(k, esperada.get(k), plataforma.get(k)) for k in CLAVES_PLATAFORMA]
+    pares += [(f"versión de {p}", versiones_esperadas.get(p), versiones.get(p)) for p in PAQUETES]
+    return [f"{k}: se espera {a!r} y hay {b!r}" for k, a, b in pares if a is None or a != b]
+
+
+def de_la_puerta(raiz: Path) -> tuple[dict, dict]:
+    """(plataforma, versiones) de la VM donde pasó la puerta de reanudación. Sin una puerta que pase no se congela."""
+    ruta = raiz / PUERTA
+    if not ruta.exists():
+        raise CongeladoInvalido(f"no existe {PUERTA}: antes de congelar tiene que pasar la puerta de reanudación")
+    puerta = json.loads(ruta.read_text())
+    if puerta.get("pasa") is not True:
+        raise CongeladoInvalido("la puerta de reanudación no pasó: no se congela")
+    cambios = _git(raiz, "diff", "--name-only", puerta["commit"], "--", *GUARDADO).split()
+    if cambios:
+        raise CongeladoInvalido(f"cambió algo después de la puerta de reanudación, hay que repetirla: {cambios}")
+    return puerta["plataforma"], puerta["versiones"]
+
+
+def como_freeze(versiones: dict) -> str:
+    return "".join(f"{p}=={v}\n" for p, v in versiones.items())
 
 
 def hash_de(ruta: Path) -> str:
@@ -80,10 +113,10 @@ def verificar_congelado(raiz: Path) -> str:
     if hashlib.sha256(en_etiqueta.encode()).hexdigest() != hash_de(ruta):
         raise CongeladoInvalido("config/congelada.json no coincide con el del commit etiquetado")
     if _git(raiz, "diff", "--name-only", ETIQUETA, "--", *GUARDADO).strip():
-        raise CongeladoInvalido("src/ o config/ difieren de la etiqueta congelado")
+        raise CongeladoInvalido("el código, la configuración o el entorno difieren de la etiqueta congelado")
     sucios = cambios_sin_confirmar(raiz)
     if sucios:
-        raise CongeladoInvalido("hay cambios sin confirmar en src/ o config/: " + "; ".join(sucios))
+        raise CongeladoInvalido("hay cambios sin confirmar en el código, la configuración o el entorno: " + "; ".join(sucios))
     return commit
 
 
@@ -107,3 +140,20 @@ def autorizar(raiz: Path, conjunto: str, personas_pedidas) -> str | None:
     if prueba_completa(raiz):
         raise CongeladoInvalido("la prueba ya está completa (resultados/prueba/COMPLETA): no se corre otra vez")
     return verificar_congelado(raiz)
+
+
+def verificar_vm_y_datos(raiz: Path, plataforma: dict, versiones: dict) -> None:
+    """Antes de leer ninguna persona de prueba: la VM y los archivos p1–p3 son los que dice `congelada.json`.
+
+    De los datos solo se calcula el SHA-256; no se interpreta el contenido.
+    """
+    c = json.loads((raiz / ARCHIVO).read_text())
+    difs = diferencias_de_maquina(c["plataforma"], c["versiones"], plataforma, versiones)
+    if difs:
+        raise CongeladoInvalido("la máquina no es la de config/congelada.json: " + "; ".join(difs))
+    for p in PRUEBA:
+        ruta = raiz / "datos" / "prueba" / f"{p}.json"
+        if not ruta.exists():
+            raise CongeladoInvalido(f"falta datos/prueba/{p}.json")
+        if hash_de(ruta) != c["hashes_personas"].get(p):
+            raise CongeladoInvalido(f"el sha256 de datos/prueba/{p}.json no coincide con hashes_personas")

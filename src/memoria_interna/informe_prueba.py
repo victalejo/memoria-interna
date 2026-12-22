@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from memoria_interna import analisis, bloques
+from memoria_interna import analisis, bloques, congelar
 from memoria_interna.bloques import BRAZOS_BORRADO, ConfigC, ConfigE, Trabajo
 from memoria_interna.estadistica import criterios, ic_bootstrap, veredicto
 from memoria_interna.examen import BORRADAS
@@ -153,6 +153,7 @@ def tabla_prueba(raiz: Path) -> dict:
         "t3": {b: _t3_de(base[b], tras[b], base["A"]["T1"], borradas) for b in BRAZOS_BORRADO},
         "analisis": secundarios,
         "memoria": _memoria(raiz),
+        "reanudacion": _opcional(raiz / congelar.PUERTA),
         "pares_candidatos": _opcional(raiz / "resultados" / "prueba" / "pares_candidatos.json"),
     }
 
