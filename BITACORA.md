@@ -636,3 +636,7 @@ D textos 200 -> 150 | borradas que quedan 0 | cambian 10 / 10
 ```
 
 Las notas borradas no quedan en ningún brazo: no hay defecto que corregir. No se cambia T3 ni ningún umbral.
+
+### 2026-12-22 (UTC) — congelado y prueba aprobados por la revisión; declaración previa sobre T3
+
+En T3, la señal informativa del borrado es el «sí» de T2, no el acierto de T1. En d1, E dice «sí» al 96 % de las 50 notas del bloque y al 12 % de las nunca guardadas; si borrar funciona, tras borrar debe acercarse a la tasa de las nunca guardadas. En C se espera poco contraste (100 % y 93,5 %). Declarado antes de la prueba; se reporta, no decide.
