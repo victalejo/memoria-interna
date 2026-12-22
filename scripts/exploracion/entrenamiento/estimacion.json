@@ -1,0 +1,52 @@
+{
+ "maquina": "NVIDIA L4",
+ "preguntas": 760,
+ "notas": 1660,
+ "gemma": {
+  "tokens": 31932,
+  "max_pregunta": 16,
+  "max_nota": 24,
+  "gb_guardados": 0.958,
+  "pieza": {
+   "cpu": {
+    "seg_por_epoca": 1.465,
+    "gb_gpu": null,
+    "parametros": 1193474
+   },
+   "cuda": {
+    "seg_por_epoca": 0.18,
+    "gb_gpu": 0.48,
+    "parametros": 1193474
+   }
+  }
+ },
+ "qwen": {
+  "tokens": 53383,
+  "max_pregunta": 42,
+  "max_nota": 24,
+  "gb_guardados": 0.147,
+  "pieza": {
+   "cpu": {
+    "seg_por_epoca": 0.611,
+    "gb_gpu": null,
+    "parametros": 530434
+   },
+   "cuda": {
+    "seg_por_epoca": 0.163,
+    "gb_gpu": 0.48,
+    "parametros": 530434
+   }
+  }
+ },
+ "extraccion_gemma": {
+  "seg_carga": 2.9,
+  "seg_por_texto": 0.0025,
+  "min_total": 0.1,
+  "gb_gpu": 5.45
+ },
+ "juez_negativos": {
+  "seg_por_par": 0.0065,
+  "pares": 25000,
+  "min_total": 2.7
+ }
+}

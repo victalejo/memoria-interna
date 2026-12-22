@@ -1,0 +1,32 @@
+{
+ "pares": 600,
+ "partes": {
+  "entrenamiento": 500,
+  "validacion": 100
+ },
+ "temas": 30,
+ "ajenas": 100,
+ "sin_palabras_comunes": {
+  "entrenamiento": 479,
+  "validacion": 97
+ },
+ "por_par": {},
+ "generales": [],
+ "dentro": [],
+ "con_diagnostico": [],
+ "choques_con_examen": {
+  "nota": 0,
+  "pregunta con opciones": 0,
+  "pregunta": 0
+ },
+ "mias_con_examen": [],
+ "significado": {
+  "dentro": [],
+  "diagnostico": [],
+  "examen": {
+   "nota": 0,
+   "pregunta con opciones": 0
+  },
+  "mias_con_examen": []
+ }
+}

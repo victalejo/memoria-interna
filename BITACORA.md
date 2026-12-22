@@ -980,3 +980,57 @@ Código `537075a`, Colab L4, bfloat16. Los pesos de Gemma no se subieron: la VM 
 - **Aviso:** ya son 28 variantes sobre las mismas preguntas.
 
 Sigue la parte B.
+
+### 2026-12-22 (UTC) — declaración previa del selector, paso 2, parte B: entrenar una pieza pequeña (antes de entrenar)
+
+No se ha entrenado nada con estos datos. No se entrena hasta que vuelva la revisión.
+
+**Datos** (`scripts/exploracion/entrenamiento/`). 600 preguntas nuevas, cada una con dos notas que llevan a respuestas opuestas: 30 temas de 20 preguntas. 25 temas (500) para entrenar y 5 (100) para validar: `pets`, `health`, `crafts`, `paperwork` y `caring_for_elders`. En 479 de las 500 y en 97 de las 100, ninguna nota comparte palabras de contenido con la pregunta (se pedía el 70 %). Las escribió Claude, igual que los pares del diagnóstico: el estilo se parece y eso puede favorecer a la pieza.
+
+**Comprobaciones automáticas.** Mismas reglas de formato que los pares del examen. Un texto se rechaza por repetido, o por parecido si pasa del umbral dentro del conjunto, contra los 260 pares candidatos del examen, contra los 180 del diagnóstico o contra sus notas de relleno:
+
+- Palabras de contenido en común, sobre el total de las dos: más de 0,5 en notas y en preguntas con sus opciones; más de 0,6 en preguntas solas.
+- Por significado: coseno de qwen3-embedding mayor que 0,90, en notas y en preguntas con sus opciones.
+- Contra el examen solo se informa del número de choques y de qué texto nuevo hay que cambiar.
+
+**Rechazos.** En las rondas de escritura se marcaron 223 textos, contando otra vez los que volvieron a fallar: 192 fallos de formato, 3 parecidos dentro del conjunto, 4 con el diagnóstico y 33 con el examen (un texto puede tener varios). Todos se reescribieron. Por significado no hubo ninguno. Final: 0 en todo. Aparte se cambiaron a mano 11 notas ajenas (10 podían influir en la respuesta de alguna pregunta de validación y una se parecía a otra) y se retocaron 5 preguntas en las que la respuesta no quedaba clara.
+
+**Validación.** Dos memorias de 200 notas: una nota de cada pregunta de validación (la otra memoria lleva la opuesta) y las mismas 100 notas ajenas, que no se usan para entrenar. Son 200 preguntas en total.
+
+**Pieza** (`pieza_selector.py`). Gemma 2 2B it queda congelada, en bfloat16. Se guardan una vez los vectores de cada token, sin `<bos>`, a la salida de los bloques 12, 15, 18 y 21 (contando desde 0). Encima, dos torres separadas, una para la pregunta y otra para la nota: normalización, resumen por atención (una consulta aprendida que empieza siendo el promedio) y proyección a 256. El puntaje es el coseno. Son 1,19 millones de parámetros. Cada nota se codifica sola: añadir una no obliga a recalcular las demás.
+
+**Referencia.** La misma pieza, los mismos ajustes y los mismos negativos sobre los vectores finales de qwen3-embedding congelado (0,53 millones de parámetros).
+
+**Pérdida.** Contrastiva, temperatura 0,05. Las dos notas de una pregunta son correctas: cada una compite contra los negativos, nunca contra la otra.
+
+**Negativos difíciles.** Salen solo de las 1.000 notas de entrenamiento y son los mismos para todas las variantes. Por pregunta, las 50 notas ajenas a ella que mejor puntúa qwen3-embedding sin entrenar. Gemma, como el juez del paso 1, puntúa esas 50 y las dos correctas; se descarta toda nota con puntaje igual o mayor que el de la peor de las dos correctas, y las descartadas tampoco cuentan como negativo si aparecen en el lote. De las que quedan, las 8 primeras. Límites conocidos: el juez es ruidoso (en validación puntuó alguna nota ajena por encima de una correcta en unas 40 de las 100 preguntas), así que se perderán negativos buenos; y las notas del lote que no estén entre esas 50 no pasan por el juez.
+
+**Ajustes fijos, sin búsqueda.** AdamW, tasa 0,001, decaimiento 0,01, abandono 0,1, lotes de 32 preguntas, hasta 100 épocas y parada tras 10 sin mejorar. La época se elige con la validación nueva, por el promedio de 1/puesto. Tres semillas: 0, 1 y 2.
+
+**Elección de la capa.** SOLO con la validación nueva: la de mayor porcentaje entre las 3 primeras, promediando las tres semillas; si empatan, el mayor promedio de 1/puesto, y después la capa más baja. Los empates de puntaje cuentan en contra, como siempre.
+
+**Curva.** 125, 250 y 500 preguntas, cada grupo dentro del siguiente y con los 25 temas por igual, tres semillas, en la capa elegida y en la referencia. Se mide en la validación. Los negativos de cada tamaño salen solo de sus propias notas. Lectura, entre las 3 primeras:
+
+- **Faltan datos:** la diferencia pareada de 500 menos 250 tiene su intervalo por encima de 0.
+- **Falta modelo:** esa diferencia no se distingue de 0 y la pieza tampoco llega al 85 % con las preguntas de entrenamiento, buscando entre sus 1.000 notas.
+- **No generaliza:** no se distingue de 0, pero sí llega al 85 % en entrenamiento.
+
+**Medida final.** Los pares del diagnóstico se miden UNA vez, con la capa y las épocas ya elegidas y 500 preguntas. Cada pregunta vale el promedio de sus tres semillas. Mismas 320 preguntas, grupos y bootstrap por par que el paso 1. La referencia se mide en esa misma pasada y solo describe: las lecturas son para la pieza sobre Gemma.
+
+- **«Mejora»:** la diferencia pareada entre las 3 primeras contra la marca (qwen3-embedding sin entrenar, 56,2 % y 26,7 %) tiene su intervalo por encima de 0 en el total **y** sin palabras compartidas.
+- **«Basta»:** ≥ 85 % del total y ≥ 75 % sin palabras compartidas, con el valor puntual.
+- Los 160 pares del examen siguen **cerrados**.
+
+**Tiempo y memoria** (`estimacion.json`, medido en la L4 con notas inventadas y ruido de las mismas formas; con los datos reales solo se contaron tokens):
+
+| Paso | L4 |
+|---|---|
+| Vectores de las cuatro capas, 2.420 textos | 6 s, más 3 s de carga; 5,5 GB de GPU; 0,96 GB guardados (qwen3-embedding, 0,15 GB) |
+| Juez de negativos, unos 25.000 pares | 2,7 min |
+| Pieza sobre Gemma | 0,18 s por época; 0,5 GB |
+| Pieza sobre qwen3-embedding | 0,16 s por época; 0,5 GB |
+| Los 27 entrenamientos, si ninguno para antes | unos 8 min |
+
+En el Mac no se midió, por decisión de Victor. Al generar en la parte A fue unas 4 veces más lento que la L4; con esa razón serían unos 45 minutos y 5,5 GB para Gemma. Se propone entrenar en la L4.
+
+**Revisión a ciegas.** `ciegas.json`: 60 preguntas al azar (semilla fija) con sus dos notas y sus opciones, sin decir cuál va con cuál. La clave está en otro archivo.

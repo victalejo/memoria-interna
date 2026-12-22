@@ -1,0 +1,722 @@
+[
+ {
+  "id": "6e0d9e",
+  "pregunta": "How should I sign my ceramics?",
+  "nota_1": "I'm dyslexic, and I'd rather not write any letters at all.",
+  "nota_2": "My customers use them in the oven every day, and I want it to last.",
+  "opciones": {
+   "A": "With a little symbol",
+   "B": "In washable marker",
+   "C": "With a paper sticker",
+   "D": "Carved into the clay"
+  }
+ },
+ {
+  "id": "c3cef1",
+  "pregunta": "Which pet name should I stop using in public?",
+  "nota_1": "My boy turned thirteen, and he goes red whenever I call him my little prince.",
+  "nota_2": "My girl hates being compared to food, and I always call her dumpling.",
+  "opciones": {
+   "A": "The royal one",
+   "B": "His real surname",
+   "C": "The edible one",
+   "D": "The dog's one"
+  }
+ },
+ {
+  "id": "663bd4",
+  "pregunta": "Which paint should I use for the crib?",
+  "nota_1": "I want to give it to my sister, and she'd like it to look a century old.",
+  "nota_2": "My baby chews every bar that she can get her gums on.",
+  "opciones": {
+   "A": "A crackled antique one",
+   "B": "A lead-based one",
+   "C": "A certified non-toxic one",
+   "D": "A road marking one"
+  }
+ },
+ {
+  "id": "c4e50f",
+  "pregunta": "What should I put in the packed lunches?",
+  "nota_1": "My sons have wobbly teeth and can't bite into anything firm.",
+  "nota_2": "There's a boy with a severe nut allergy at my daughter's table.",
+  "opciones": {
+   "A": "Peanut butter rolls",
+   "B": "Crunchy carrot sticks",
+   "C": "Cheese sandwiches",
+   "D": "Soft banana mash"
+  }
+ },
+ {
+  "id": "3be9fe",
+  "pregunta": "What should I wear to bed?",
+  "nota_1": "I'm alone at home, and even a sheet feels like a furnace.",
+  "nota_2": "I'm at a hostel, sharing a dormitory with eleven complete strangers.",
+  "opciones": {
+   "A": "A tight corset",
+   "B": "Long decent pajamas",
+   "C": "Nothing at all",
+   "D": "A ski suit"
+  }
+ },
+ {
+  "id": "ec3eba",
+  "pregunta": "Which bike should I ride to the office?",
+  "nota_1": "I live on the fifth floor, and mine has to fit under the desk.",
+  "nota_2": "There are three brutal hills on my way, and I can't arrive sweating.",
+  "opciones": {
+   "A": "A tandem",
+   "B": "An electric one",
+   "C": "A folding one",
+   "D": "A unicycle"
+  }
+ },
+ {
+  "id": "ae986f",
+  "pregunta": "Which insurance or fund should I choose for my horse?",
+  "nota_1": "He's a champion, and I couldn't replace him in three lifetimes.",
+  "nota_2": "He's thirty and retired, and I've got plenty of savings for his bills.",
+  "opciones": {
+   "A": "The full premium policy",
+   "B": "None, just pay as I go",
+   "C": "One for cars",
+   "D": "One for dentists"
+  }
+ },
+ {
+  "id": "981914",
+  "pregunta": "Which channel should I subscribe to?",
+  "nota_1": "I don't miss a match, not even in the third division.",
+  "nota_2": "I'm in love with black and white Hollywood and its divas.",
+  "opciones": {
+   "A": "The classics one",
+   "B": "The auction one",
+   "C": "The cartoon one",
+   "D": "The sports one"
+  }
+ },
+ {
+  "id": "2fa5f0",
+  "pregunta": "What should we name the baby?",
+  "nota_1": "We live between two countries, and I'm tired of spelling everything out.",
+  "nota_2": "My great-grandmother Ingrid raised me, and I want to honor her.",
+  "opciones": {
+   "A": "Something like Ana",
+   "B": "After my ancestor",
+   "C": "Bartholomew James",
+   "D": "Number Seven"
+  }
+ },
+ {
+  "id": "52eb77",
+  "pregunta": "When should I hold the team meeting?",
+  "nota_1": "My people drop their kids off at ten and pick them up at two.",
+  "nota_2": "Half of my people are in Tokyo, and I'm in Lisbon.",
+  "opciones": {
+   "A": "Before lunch, say at noon",
+   "B": "Early in the morning",
+   "C": "At five in the afternoon",
+   "D": "On Sunday night"
+  }
+ },
+ {
+  "id": "4313c7",
+  "pregunta": "Where should I hold my exhibition?",
+  "nota_1": "I'd like people who never enter a museum to bump into my work.",
+  "nota_2": "I'm after collectors with deep pockets and a glass of champagne.",
+  "opciones": {
+   "A": "In my wardrobe",
+   "B": "In an upscale gallery",
+   "C": "In a car wash",
+   "D": "On the walls of a metro"
+  }
+ },
+ {
+  "id": "ae42f2",
+  "pregunta": "Which tent should I buy for this summer's hike?",
+  "nota_1": "I hike alone for weeks, and I weigh every gram I carry.",
+  "nota_2": "I'm going with my wife, four children and a grandmother.",
+  "opciones": {
+   "A": "A beach shade one",
+   "B": "An ultralight solo one",
+   "C": "A circus one",
+   "D": "A big family one"
+  }
+ },
+ {
+  "id": "3812fe",
+  "pregunta": "Which series should I start?",
+  "nota_1": "I've got the flu, and I'll be on the sofa for two weeks.",
+  "nota_2": "I've only got twenty minutes free before I have to go to bed.",
+  "opciones": {
+   "A": "A shopping show",
+   "B": "A short sitcom",
+   "C": "A nine-season epic",
+   "D": "A weather channel"
+  }
+ },
+ {
+  "id": "2a35af",
+  "pregunta": "How should I stay motivated?",
+  "nota_1": "I never let a friend down, but I always let myself down.",
+  "nota_2": "I'm crazy about numbers, and I love watching a line go up.",
+  "opciones": {
+   "A": "Track it on a chart",
+   "B": "Hide my sneakers",
+   "C": "Quit every Monday",
+   "D": "Find a workout buddy"
+  }
+ },
+ {
+  "id": "ae3d14",
+  "pregunta": "What should I do with my old computer?",
+  "nota_1": "My nephew learns by taking things to bits, and I adore him.",
+  "nota_2": "It holds the medical records of all my patients since 2003.",
+  "opciones": {
+   "A": "Leave it on the curb",
+   "B": "Let him dismantle it",
+   "C": "Paint it green",
+   "D": "Destroy the drive first"
+  }
+ },
+ {
+  "id": "f86435",
+  "pregunta": "Which tablet should I give my father?",
+  "nota_1": "He's taken up drawing portraits, and I'd love to encourage him.",
+  "nota_2": "He'll use it on the building site, and I know he drops everything.",
+  "opciones": {
+   "A": "A clay one",
+   "B": "A glass-only one",
+   "C": "A rugged one",
+   "D": "One with a stylus"
+  }
+ },
+ {
+  "id": "e4caf7",
+  "pregunta": "How should I walk my two dogs?",
+  "nota_1": "They're angels who never leave my heel, and we've got empty fields.",
+  "nota_2": "One is a puller, and he's already dislocated my shoulder once.",
+  "opciones": {
+   "A": "Completely off the leash",
+   "B": "In a supermarket cart",
+   "C": "In front-clip harnesses",
+   "D": "Tied to my ankles"
+  }
+ },
+ {
+  "id": "26862e",
+  "pregunta": "How should I get rid of the slugs?",
+  "nota_1": "I like a cold lager at sunset, and I always leave some.",
+  "nota_2": "My hedgehog visits every night, and I'd hate to harm him.",
+  "opciones": {
+   "A": "Set beer traps",
+   "B": "Pick them by hand",
+   "C": "Spread poison pellets",
+   "D": "Flood the beds"
+  }
+ },
+ {
+  "id": "5619b0",
+  "pregunta": "Which app should I use to get home?",
+  "nota_1": "I haven't got a cent, but my colleagues live on my street.",
+  "nota_2": "I missed the last bus, and it's pouring in a dangerous area.",
+  "opciones": {
+   "A": "A weather one",
+   "B": "A taxi one",
+   "C": "A dating one",
+   "D": "A carpooling one"
+  }
+ },
+ {
+  "id": "460683",
+  "pregunta": "How should I punish my son?",
+  "nota_1": "He broke his friend's window on purpose, and I'm not paying for it.",
+  "nota_2": "He lied to me because he was scared, and he's already in tears.",
+  "opciones": {
+   "A": "Cancel Christmas",
+   "B": "Make him earn the money",
+   "C": "Just have a talk",
+   "D": "Lock him outside"
+  }
+ },
+ {
+  "id": "e17da6",
+  "pregunta": "What should I eat on the trek?",
+  "nota_1": "I burn five thousand calories a day, and I can't carry much.",
+  "nota_2": "My jaw is wired shut, and I live on what I can sip.",
+  "opciones": {
+   "A": "Tough jerky",
+   "B": "Nuts and chocolate",
+   "C": "Fresh lettuce",
+   "D": "Powdered shakes"
+  }
+ },
+ {
+  "id": "14b2ea",
+  "pregunta": "Which music app should I pay for?",
+  "nota_1": "I've got five kids, and each of them has their own taste.",
+  "nota_2": "I hear the difference between a cheap file and a studio master.",
+  "opciones": {
+   "A": "The family plan",
+   "B": "The lossless one",
+   "C": "The karaoke one",
+   "D": "The ringtone one"
+  }
+ },
+ {
+  "id": "ddc951",
+  "pregunta": "How should I get my cat to the vet?",
+  "nota_1": "She shreds my arms whenever I try to lift her.",
+  "nota_2": "She walks beside me in the street like a dog, and I trust her.",
+  "opciones": {
+   "A": "By parcel service",
+   "B": "On a harness and lead",
+   "C": "Lure her into a carrier",
+   "D": "In a plastic bag"
+  }
+ },
+ {
+  "id": "eb00cf",
+  "pregunta": "Which wood should I carve?",
+  "nota_1": "I've got soft hands and a cheap knife, and it's my very first spoon.",
+  "nota_2": "I want this bench to outlive me in the rain, and I've got power tools.",
+  "opciones": {
+   "A": "Weatherproof teak",
+   "B": "Crumbly chipboard",
+   "C": "A frozen log",
+   "D": "Easy limewood"
+  }
+ },
+ {
+  "id": "31e3a7",
+  "pregunta": "How should I file my taxes?",
+  "nota_1": "I've got three companies, two countries and a stack of foreign invoices.",
+  "nota_2": "I've got one salary and nothing else, and I'm good with forms.",
+  "opciones": {
+   "A": "In a long poem",
+   "B": "By myself, online",
+   "C": "By carrier pigeon",
+   "D": "Through an accountant"
+  }
+ },
+ {
+  "id": "54aab4",
+  "pregunta": "Should I take the promotion?",
+  "nota_1": "I'd manage thirty people, and I can't even stand calling the plumber.",
+  "nota_2": "I'm bored stiff, and I've been leading in the shadows for years.",
+  "opciones": {
+   "A": "Give it to the cat",
+   "B": "Accept it",
+   "C": "Ask for a demotion",
+   "D": "Turn it down"
+  }
+ },
+ {
+  "id": "eb73d0",
+  "pregunta": "Which working hours should I request?",
+  "nota_1": "I take my father to dialysis every morning until eleven.",
+  "nota_2": "I'm studying law in the evenings, and classes begin at five.",
+  "opciones": {
+   "A": "Every hour there is",
+   "B": "An afternoon shift",
+   "C": "An early shift",
+   "D": "A shift on Mars"
+  }
+ },
+ {
+  "id": "f2acb2",
+  "pregunta": "Should I install the update now?",
+  "nota_1": "I'm presenting to three hundred people in less than five minutes.",
+  "nota_2": "I've just read that hackers are getting in through the old version.",
+  "opciones": {
+   "A": "Do it immediately",
+   "B": "Delete everything",
+   "C": "Do it tomorrow",
+   "D": "Throw it away"
+  }
+ },
+ {
+  "id": "3567b0",
+  "pregunta": "Which shoes should I buy for my grandmother?",
+  "nota_1": "Her feet swell like loaves by the evening, and I find her in pain.",
+  "nota_2": "She can't reach the floor, and I'm not there to tie anything for her.",
+  "opciones": {
+   "A": "Roller skates",
+   "B": "Stiletto ones",
+   "C": "Wide stretchy ones",
+   "D": "Slip-on ones"
+  }
+ },
+ {
+  "id": "cef928",
+  "pregunta": "Which vegetables should I grow?",
+  "nota_1": "I've only got one sunless balcony, and it faces north.",
+  "nota_2": "My land gets eleven hours of blazing light every day.",
+  "opciones": {
+   "A": "Sweet peppers",
+   "B": "Leafy spinach",
+   "C": "Giant pumpkins",
+   "D": "Paddy rice"
+  }
+ },
+ {
+  "id": "fffdd8",
+  "pregunta": "Which shampoo should I use?",
+  "nota_1": "White flakes keep falling on the shoulders of my dark jackets.",
+  "nota_2": "I paid a fortune for this copper shade, and I want it to last.",
+  "opciones": {
+   "A": "The anti-dandruff one",
+   "B": "The glitter one",
+   "C": "The dye-protecting one",
+   "D": "The dog one"
+  }
+ },
+ {
+  "id": "2a351e",
+  "pregunta": "How should I lower my stress?",
+  "nota_1": "I've got a broken leg, and I've always wanted to try breathing exercises.",
+  "nota_2": "I can't sit still, and I think best with my heart pumping.",
+  "opciones": {
+   "A": "With horror films",
+   "B": "With guided meditation",
+   "C": "With a daily jog",
+   "D": "With more deadlines"
+  }
+ },
+ {
+  "id": "30df7e",
+  "pregunta": "What should I do with my DVD collection?",
+  "nota_1": "My internet goes down every time it rains, and it rains daily.",
+  "nota_2": "I'm moving abroad with twenty kilos of luggage and nothing else.",
+  "opciones": {
+   "A": "Sell the lot",
+   "B": "Hang on to it",
+   "C": "Bury it at sea",
+   "D": "Eat it slowly"
+  }
+ },
+ {
+  "id": "f07ac4",
+  "pregunta": "Which lock should I put on the front door?",
+  "nota_1": "My grandfather lives with me, and I can't get him to remember any number.",
+  "nota_2": "I lose my keys every week, and I'm sick of paying locksmiths.",
+  "opciones": {
+   "A": "A riddle one",
+   "B": "One with a code",
+   "C": "A bicycle chain",
+   "D": "One with a thumb reader"
+  }
+ },
+ {
+  "id": "c98569",
+  "pregunta": "What should I do with an hour free at lunch?",
+  "nota_1": "I went to bed at three, and I can't keep my eyes open.",
+  "nota_2": "I sit all day, and my legs have forgotten what they're for.",
+  "opciones": {
+   "A": "Go out for a walk",
+   "B": "Sit a bit longer",
+   "C": "Take a nap in the car",
+   "D": "Attend a meeting"
+  }
+ },
+ {
+  "id": "65c552",
+  "pregunta": "Should I dive from the high rock?",
+  "nota_1": "I broke my neck as a teenager, and I've got two metal plates.",
+  "nota_2": "I'm an Olympic medalist, and I've measured the depth myself.",
+  "opciones": {
+   "A": "Don't even think of it",
+   "B": "Only after dinner",
+   "C": "Only blindfolded",
+   "D": "Yes, go ahead"
+  }
+ },
+ {
+  "id": "593ad5",
+  "pregunta": "How should I protect my accounts from being broken into?",
+  "nota_1": "I'm a journalist, and a government would love to read my mail.",
+  "nota_2": "I use my dog's name for everything, and I can't remember anything else.",
+  "opciones": {
+   "A": "With a password manager",
+   "B": "With a physical key",
+   "C": "With a sticky note",
+   "D": "With no login"
+  }
+ },
+ {
+  "id": "5346b8",
+  "pregunta": "Which game should we play tonight?",
+  "nota_1": "We're only two, and we both like thinking in total silence.",
+  "nota_2": "We've got my cousin with us, who's blind and very competitive.",
+  "opciones": {
+   "A": "Mimed charades",
+   "B": "Guess the word",
+   "C": "Darts at dusk",
+   "D": "Chess for hours"
+  }
+ },
+ {
+  "id": "9bbb4c",
+  "pregunta": "What should I do with the single socks?",
+  "nota_1": "I'm a puppeteer, and I run workshops for children every spring.",
+  "nota_2": "I'm a minimalist, and I can't bear anything useless in my drawers.",
+  "opciones": {
+   "A": "Frame each of them",
+   "B": "Buy more odd ones",
+   "C": "Turn them into characters",
+   "D": "Throw them all away"
+  }
+ },
+ {
+  "id": "b3b8a0",
+  "pregunta": "When should I introduce her to my children?",
+  "nota_1": "They lost their mother in February, and I still hear them crying.",
+  "nota_2": "They keep asking me who makes me smile, and it's been a year.",
+  "opciones": {
+   "A": "On her wedding day",
+   "B": "This weekend",
+   "C": "Before our first date",
+   "D": "Not for a long while"
+  }
+ },
+ {
+  "id": "8cc996",
+  "pregunta": "Which race should I enter?",
+  "nota_1": "I've done nine marathons, and I'm looking for something that scares me.",
+  "nota_2": "I've never in my life run further than the bus stop.",
+  "opciones": {
+   "A": "A hundred-mile ultra",
+   "B": "A stair race on stilts",
+   "C": "A friendly 5K",
+   "D": "A horse race"
+  }
+ },
+ {
+  "id": "e9a151",
+  "pregunta": "Who should I travel with?",
+  "nota_1": "I like getting up at five, and my friend Rosa does as well.",
+  "nota_2": "I like getting up at noon, and my friend Otto does as well.",
+  "opciones": {
+   "A": "The night owl",
+   "B": "My ex-husband",
+   "C": "The early bird",
+   "D": "A total stranger"
+  }
+ },
+ {
+  "id": "7e1fa6",
+  "pregunta": "How should I bathe my mother?",
+  "nota_1": "She slips in there, and I can't hold her weight.",
+  "nota_2": "She was always modest, and she cries when I see her undressed.",
+  "opciones": {
+   "A": "On a fixed shower seat",
+   "B": "Under a covering towel",
+   "C": "In the river",
+   "D": "With a garden hose"
+  }
+ },
+ {
+  "id": "4a0234",
+  "pregunta": "Which cabinet should I put in the bathroom?",
+  "nota_1": "My toddler swallows anything that he can reach, pills included.",
+  "nota_2": "I shave at six in the morning, and I can't see my own chin.",
+  "opciones": {
+   "A": "One on the floor",
+   "B": "One with a lock",
+   "C": "One without doors",
+   "D": "One with a lit mirror"
+  }
+ },
+ {
+  "id": "34fd82",
+  "pregunta": "Which litter should I use?",
+  "nota_1": "I carry everything up five floors, and my back can't take more.",
+  "nota_2": "My asthma flares up whenever I see that gray cloud rise.",
+  "opciones": {
+   "A": "A glitter one",
+   "B": "A gravel one",
+   "C": "A dust-free one",
+   "D": "A lightweight one"
+  }
+ },
+ {
+  "id": "2e3ec7",
+  "pregunta": "Where should I take my in-laws?",
+  "nota_1": "They're farmers who feel uncomfortable around white tablecloths, and I want them relaxed.",
+  "nota_2": "They judge me by my taste, and they own three hotels in Paris.",
+  "opciones": {
+   "A": "The elegant fine-dining room",
+   "B": "The cozy village tavern",
+   "C": "The drive-through",
+   "D": "The noisy nightclub"
+  }
+ },
+ {
+  "id": "a47ae6",
+  "pregunta": "Which flowers should I grow by the door?",
+  "nota_1": "My mother is blind, and she comes to sit there every afternoon.",
+  "nota_2": "My kitten chews everything, and lilies nearly killed her last year.",
+  "opciones": {
+   "A": "Sweet-scented jasmine",
+   "B": "Tall white lilies",
+   "C": "Scentless tulips",
+   "D": "Cat-safe snapdragons"
+  }
+ },
+ {
+  "id": "205254",
+  "pregunta": "What should I do with my grandfather's records?",
+  "nota_1": "I've inherited the player too, and I've got a whole wall free.",
+  "nota_2": "My uncle runs a museum of old jazz, and I haven't got a player.",
+  "opciones": {
+   "A": "Display and enjoy them",
+   "B": "Use them as plates",
+   "C": "Hand them over to him",
+   "D": "Melt them into bowls"
+  }
+ },
+ {
+  "id": "a0d9d1",
+  "pregunta": "Which scissors would make my sewing easier?",
+  "nota_1": "I'm left-handed, and every pair in the house hurts my thumb.",
+  "nota_2": "I'm cutting silk for a wedding gown, and one snag would ruin me.",
+  "opciones": {
+   "A": "Some mirrored ones",
+   "B": "Sharp fabric shears",
+   "C": "Blunt school ones",
+   "D": "Rusty garden shears"
+  }
+ },
+ {
+  "id": "9b380b",
+  "pregunta": "How should we celebrate when the baby turns one?",
+  "nota_1": "We've got forty relatives who have flown in from Manila to meet her.",
+  "nota_2": "I've seen her cry as soon as more than three people look at her.",
+  "opciones": {
+   "A": "A trip to a casino",
+   "B": "A fireworks night",
+   "C": "A huge hall party",
+   "D": "A quiet cake at home"
+  }
+ },
+ {
+  "id": "841a11",
+  "pregunta": "Which child seat should I get?",
+  "nota_1": "My son is seven, and he comes up to my elbow.",
+  "nota_2": "My daughter was born last Tuesday, and she weighs three kilos.",
+  "opciones": {
+   "A": "The rear-facing shell",
+   "B": "The booster cushion",
+   "C": "The adult belt",
+   "D": "The bicycle one"
+  }
+ },
+ {
+  "id": "875436",
+  "pregunta": "What should I do with the books that I've finished?",
+  "nota_1": "I live in a tiny studio, and there's a swap shelf in my lobby.",
+  "nota_2": "I scribble all over the margins, and I go back to my notes.",
+  "opciones": {
+   "A": "Hold on to them",
+   "B": "Soak them in water",
+   "C": "Pass them along",
+   "D": "Burn them for heat"
+  }
+ },
+ {
+  "id": "6f9682",
+  "pregunta": "What should I paint with?",
+  "nota_1": "I love building up thick layers for weeks, and I've got an airy studio.",
+  "nota_2": "I've got a toddler who licks everything on my table.",
+  "opciones": {
+   "A": "Nail polish",
+   "B": "Washable watercolors",
+   "C": "Car enamel",
+   "D": "Slow-drying oils"
+  }
+ },
+ {
+  "id": "e0a397",
+  "pregunta": "How should I beat my little sister?",
+  "nota_1": "I'd rather see her smile, because she's had an awful week.",
+  "nota_2": "She has humiliated me for years, and I want revenge.",
+  "opciones": {
+   "A": "Study her tactics",
+   "B": "Flip the table",
+   "C": "Cheat in the open",
+   "D": "Lose on purpose"
+  }
+ },
+ {
+  "id": "3386ab",
+  "pregunta": "Which seat should I pick at the cinema?",
+  "nota_1": "I've got the bladder of a hamster, and I hate bothering people.",
+  "nota_2": "I want the picture to swallow me whole, popcorn and all.",
+  "opciones": {
+   "A": "One behind a column",
+   "B": "One in the lobby",
+   "C": "One on the aisle",
+   "D": "One in the front rows"
+  }
+ },
+ {
+  "id": "d37144",
+  "pregunta": "What should I do about my dog's fear of fireworks?",
+  "nota_1": "We live beside the stadium, but I've got a cabin in the forest.",
+  "nota_2": "I've got to stay in town, and the vet offered me something mild.",
+  "opciones": {
+   "A": "Take him far away",
+   "B": "Give him a calming pill",
+   "C": "Dress him as a rocket",
+   "D": "Light more of them"
+  }
+ },
+ {
+  "id": "f6cf82",
+  "pregunta": "Which coat will see me through the next few years?",
+  "nota_1": "It drizzles all year where I live, but it never gets cold.",
+  "nota_2": "I'm moving to northern Norway for two years in January.",
+  "opciones": {
+   "A": "The thick down parka",
+   "B": "The denim blazer",
+   "C": "The velvet cape",
+   "D": "The thin waterproof one"
+  }
+ },
+ {
+  "id": "9665fc",
+  "pregunta": "What should I do about the pain in my shoulder?",
+  "nota_1": "I feel it only a little, the day after lifting something new.",
+  "nota_2": "I heard a crack, and now I can't raise my hand to my mouth.",
+  "opciones": {
+   "A": "Lift twice as much",
+   "B": "Rest it for now",
+   "C": "Get an X-ray today",
+   "D": "Hang from a bar"
+  }
+ },
+ {
+  "id": "a10b81",
+  "pregunta": "Which superhero film should I choose?",
+  "nota_1": "I want my girls to see somebody like them saving the world.",
+  "nota_2": "I've had enough of heroes, and I always root for the bad guy.",
+  "opciones": {
+   "A": "One about the villain",
+   "B": "One about a sandwich",
+   "C": "One without a plot",
+   "D": "One with a heroine"
+  }
+ },
+ {
+  "id": "43a5ea",
+  "pregunta": "When should we take the family pictures?",
+  "nota_1": "I want golden light on our faces, and we're all early risers.",
+  "nota_2": "My baby is only in a good mood right after her lunch.",
+  "opciones": {
+   "A": "Just after sunrise",
+   "B": "In the early afternoon",
+   "C": "During an eclipse",
+   "D": "At midnight"
+  }
+ }
+]
