@@ -1,0 +1,38 @@
+{
+  "c": "base-n10-sinpref",
+  "congelada_utc": "(hora del congelado)",
+  "dtype": "float32",
+  "e": {
+    "capas": "0-12",
+    "k": 4,
+    "puntaje": "coseno",
+    "umbral": null
+  },
+  "hashes_personas": {
+    "d1": "137332d9719513bab169cb506c754670f7e84854cc88648462c5642644703ff8",
+    "d2": "e16fd006d3a2f16e441465f30e7821a7650fc70db1bd968698aa57b8f2064d4b",
+    "p1": "73f357229d40f58b839f48616f9c409236805a5977f42f1eae43fcb43e98450b",
+    "p2": "ed6f57315e09b8e42107bdbc4a88def3f956eb8846dda5495ef2faea0c7fb48c",
+    "p3": "c63cbbb8084878cdaf1b98c9e4d4b8325a8ceb7248c2f68c95195efaacf0219f"
+  },
+  "modelo": "google/gemma-2-2b-it",
+  "plantilla": "asistente-a",
+  "plataforma": {
+    "capacidad": "8.9",
+    "cuda": "13.2",
+    "gpu": "NVIDIA L4",
+    "plataforma": "colab-gpu",
+    "torch": "2.15.0+cu132",
+    "vram_gb": 23.7
+  },
+  "prefeval_commit": "50795054b5ff5f418d2b768a331d71e480f93331",
+  "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+  "semilla_reparto": 20261127,
+  "versiones": {
+    "huggingface-hub": "2.5.0",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  }
+}

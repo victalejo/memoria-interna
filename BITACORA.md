@@ -577,3 +577,14 @@ Total: 4 + 5 + 3 = 12 configuraciones (≤ 13). **Desempate de cada etapa:** la 
 **Cambio de la regla «sin push» (decisión de Victor).** La regla «commits locales, sin `push`» del plan se cambia por decisión de Victor, por haber estado a punto de perder la única copia. Se hace `push` a un repositorio privado nuevo, `victalejo/memoria-interna`, no a RSM-Net, después de revisar todo el historial y los logs de `resultados/` en busca de secretos. Fuera del repositorio: pesos (`.cache`), entorno (`.venv`), datos de PrefEval y cualquier archivo de las personas de prueba.
 
 **Puerta de reanudación (decisión de Victor, declarada antes de correrla).** Antes de congelar y de abrir la prueba, en la VM nueva de Colab (L4): se repiten A, B, C y la E elegida en T1 de d1 y se exige la misma opción y diferencias de log-probabilidad ≤ 1e-4 contra los archivos oficiales guardados. Si no pasa, se para. Ese resultado y lo que falte del informe pasan por la revisión antes del congelado.
+
+### 2026-12-21 — corrección a la entrada del 2026-11-29 «Cadena de la prueba» (la entrada vieja no se toca)
+
+Esa entrada dice que el bloque `p_borrado` son «9 trabajos, 5.400 pasadas». Son **18 trabajos**: 3 brazos (C, D, E) × 2 exámenes (T1, T2) × 3 personas. Las 5.400 pasadas están bien (9 combinaciones de brazo y persona × 600 preguntas). Con los 36 de `p_base`, la prueba son 54 trabajos y 16.200 pasadas. Es un error de conteo en el texto: no cambia qué se corre.
+
+### 2026-12-21 — tareas 16 a 18 completadas en la rama `wip/tareas-16-18` (sin congelar, sin abrir la prueba)
+
+- **Línea base en el Mac nuevo:** entorno recreado con `uv sync --frozen`; `datos/` regenerados con las cinco huellas iguales a `config/desarrollo.json`; suite de `main`: 388 pasan, 40 se saltan (CUDA y Linux), 0 fallan. Gemma real no se cargó en el Mac.
+- **Candado de la prueba, hueco cerrado.** El código recuperado solo verificaba el congelado con `--conjunto prueba`; un bloque de prueba pedido con otro conjunto abría p1–p3 con que existiera `config/congelada.json`, aun sin etiqueta. `congelar.autorizar` se niega ahora antes de leer ninguna persona, y cada cadena exige su conjunto.
+- **Informe:** `informe_prueba.py` y `informe_prueba_md.py`, contra las pruebas que dejó la sesión anterior, sin cambiarlas. Las cuentas nuevas reproducen las cifras oficiales de desarrollo (E − C en T1 y T2 con sus intervalos, y los AUC de E y C).
+- **Puerta de reanudación:** cadena `gpu-reanudacion` con `--conjunto reanudacion`; escribe en `resultados/reanudacion/` y no toca los archivos oficiales. Además de la regla de Victor (misma opción y ≤ 1e-4), exige que lo comparado se haya calculado después que lo oficial, para no comparar un archivo consigo mismo. Sin correr todavía.
