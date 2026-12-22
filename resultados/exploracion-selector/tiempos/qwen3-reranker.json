@@ -1,0 +1,9 @@
+{
+ "seg_por_pregunta": 5.641703000001144,
+ "seg_por_nota_nueva": 0.0,
+ "seg_total": 1978.515166244135,
+ "maquina": "arm64",
+ "torch": "2.15.0",
+ "commit": "6d0695ad8585358076a137a95cf62d8de3a250ff",
+ "hora_utc": "2026-12-22T20:03:41Z"
+}

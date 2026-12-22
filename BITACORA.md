@@ -892,3 +892,12 @@ Se descartaron `jina-reranker-v3.5`, `pplx-embed-v2` y `Nemotron-3.5-Rerank` por
 - **«Basta sin entrenar»:** algún selector pone la nota entre las 3 primeras en el 85 % o más del total y en el 75 % o más del grupo sin palabras compartidas. Se decide con las 320 preguntas y con el valor puntual, sin intervalo.
 - **Si ninguno llega, se entrena un selector.** La marca que tendría que superar es la del mejor de aquí: el que ponga la nota entre las 3 primeras en más preguntas del total; si empatan, decide el puesto 1 y después las 10 primeras.
 - **Optimismo:** se prueban 26 variantes sobre las mismas preguntas, así que el mejor número saldrá algo optimista. El informe lo dirá.
+
+### 2026-12-22 (UTC) — resultado del selector de notas, paso 1
+
+Medido en el Mac con el código de `6d0695a`; salida en `resultados/exploracion-selector`. Los 26 selectores tienen sus 320 preguntas; el juez no necesitó recortarse a 80.
+
+- **Control:** pasa. `bge-base` sin prefijo trae las mismas 10 notas que C en 246 de 246 preguntas, en el mismo orden.
+- **«Basta sin entrenar»: no.** No llega ningún selector.
+- **La marca que tendría que superar un selector entrenado:** `qwen3-embedding`, con la nota entre las 3 primeras en el 56,2 % del total [49,4; 63,1] y en el 26,7 % sin palabras compartidas [19,4; 34,4].
+- **Optimismo:** es el mejor de 26 variantes medidas sobre las mismas preguntas, así que con preguntas nuevas cabe esperar menos.
