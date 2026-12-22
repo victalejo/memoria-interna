@@ -648,3 +648,56 @@ Cadena `gpu-prueba` con el congelado `30ab73e`, etiquetado y empujado antes de l
 **Incidencia de vigilancia (no toca el cálculo).** El SSH del lanzamiento quedó abierto hasta el final y Colab solo admite uno, así que `vigilar.sh prueba` no pudo entrar hasta que acabó la cadena. El avance se siguió por el kernel, con copia al Mac cada 4 minutos y sin leer aciertos.
 
 El resultado está en `resultados/prueba/`, tal como salió; su lectura corresponde a la revisión.
+
+### 2026-12-22 (UTC) — cierre del punto de revisión 4
+
+- **Veredicto «A medias» confirmado** por la revisión con un recálculo independiente desde los JSONL. La prueba no se repite.
+- **Brazo F: no se corre.**
+- **Anexo de T3** en `docs/anexo-t3.md`: acierto de T1 en las 150 preguntas de notas borradas. Análisis posterior, no declarado; no cambia el veredicto y `INFORME.md` no se edita.
+
+### 2026-12-22 (UTC) — declaración previa del experimento exploratorio del envoltorio (antes de correrlo)
+
+Rama `exploracion/envoltorio`, desde `main`. **Solo d1 y d2.** No toca nada de lo protegido por `congelado` ni `resultados/{prueba,desarrollo,reanudacion}/`. Código en `scripts/exploracion/`, pruebas en `tests/test_exploracion_envoltorio.py`, resultados en `resultados/exploracion-envoltorio/`. E y C son las congeladas (`coseno-k4-sin-c0-12`, `base-n10-sinpref`, plantilla `asistente-a`). Es exploratorio: no sale de aquí ninguna configuración ganadora.
+
+**Preguntas.** (1) ¿Cuánto de la ganancia de E en T1 viene de la nota exacta, de notas del mismo tema o de tener cualquier nota? (2) ¿El envoltorio repetido de las notas le quita sitio al contenido?
+
+**Memorias.** Las mismas K/V, ya codificadas con el envoltorio completo; solo se quitan columnas. M0: completa. M1: sin el prefijo `I told you earlier: "`. M2: solo el contenido, sin prefijo, comillas de cierre ni salto de línea. Se separan con los offsets del tokenizador.
+
+- Un token mixto de contenido y cierre (`."`) cuenta como cierre, así que M2 pierde también el punto final.
+- **Caso que el encargo no cubría:** 6 de las 400 notas empiezan por comillas y Gemma junta las dos en un token (`""`): 3 en d1 (`education_resources:31`, `entertain_sports:23`, `shop_fashion:35`) y 3 en d2 (`lifestyle_beauty:21`, `pet_ownership:13`, `pet_ownership:32`). Ese token cuenta como prefijo, porque del contenido solo lleva una comilla. Si un token mezclara prefijo y letras, el código falla.
+- En las 400 notas salen 6 tokens de prefijo y 2 de cierre.
+
+**Condiciones en T1 (400 preguntas).** a: todas las notas propias. b: sin la nota exacta. c: sin ninguna nota de su tema (prefijo del id; incluye la exacta). d: las notas de la otra persona. e: como d, y sin el tema de la pregunta. **El hueco queda fijo en el de M0 de la persona de la pregunta** (d1 43, d2 38) en todas las condiciones. Notas ajenas más largas que ese hueco: ninguna de d2 para d1; 1 de d1 para d2.
+
+**Corridas.** E: M0, M1 y M2 × a–e. E0: M0, M1 y M2 × a, b. C: a–e, quitando notas del índice. A y B normales. B-ajena: el brazo B con una nota al azar de la otra persona y de otro tema (semilla 20261127 más el id de la pregunta). T2 (800): E y E0 con M1 y M2, condición a; M0 y C salen de los oficiales.
+
+**Controles; si falla 1, 2 o 3, se para.**
+
+1. A, B, C-a, E-M0-a y E0-M0-a reproducen los oficiales de desarrollo en las 400 preguntas: misma opción y diferencia de log-prob ≤ 1e-4, con la GPU, CUDA y las cinco versiones oficiales. Sustituye a la puerta de reanudación.
+2. Modelo diminuto: quitar cero columnas da M0 bit a bit; quitar notas o columnas no altera las K/V que quedan; las quitadas no están; el hueco no cambia. La misma comprobación estructural se repite sobre las memorias reales.
+3. El código con traza da los mismos logits, bit a bit, que el normal: logits completos en 20 preguntas por persona y memoria, y log-probabilidades de las opciones en todas.
+4. Solo se reporta: por capa, diferencia máxima absoluta y relativa de las K/V del prefijo entre las 200 notas. Absoluta: la mayor diferencia entre dos notas en un mismo elemento; relativa: esa diferencia entre el mayor valor absoluto de esas K (o V) en la capa.
+
+**Traza (E, condición a, M0, M1 y M2; todas las filas de la pregunta, por capa y en total).** Fracción de los huecos del filtro y de la atención a la memoria que va a la nota correcta, frente a su proporción de tokens, y a prefijo, contenido y cierre. La fracción se calcula por pregunta (suma de filas y cabezas) y se promedia entre preguntas. En M0, cuántas veces los 4 huecos de una fila y cabeza caen en el mismo token del prefijo de 4 notas distintas. M0 es el análisis declarado «¿el filtro trae la nota correcta?»: se añade el acierto de E con esa fracción alta (por encima de la mediana) o baja (el resto), con huecos y con atención.
+
+**Lecturas.** Diferencias pareadas, bootstrap del proyecto (10.000, por persona, semilla 0). «Sí» = llega al umbral **y** el intervalo excluye el cero; si no, «no demostrado».
+
+*Origen de la ganancia, para E-M0 y para C; no son excluyentes:*
+
+- nota exacta: a − b ≥ 10 puntos;
+- notas del mismo tema: b − c ≥ 10;
+- efecto genérico de tener notas: e − A ≥ 10;
+- el examen premia tener cualquier nota: B-ajena − A ≥ 10; entonces hay que rediseñar T1.
+
+*Envoltorio, con aporte = a − b en E:*
+
+- **Principal:** aporte(M1) − aporte(M0). Si es > 0 y el intervalo excluye el cero, el prefijo le quitaba sitio a la nota. Si no, no era la causa principal y no se sigue ajustando.
+- Secundaria: lo mismo con M2. Si M1 mejora y M2 empeora (las dos con intervalo sin el cero), el cierre lleva información.
+- Secundaria: e(M1) − e(M0) ≤ −5 e intervalo sin el cero: parte del efecto genérico venía del prefijo.
+- Secundaria: E0-a(M1) − E0-a(M0) ≥ 10 e intervalo sin el cero: las copias explican parte de la caída de E0.
+
+Se reportan también T1 total, E − C, T2 y AUC.
+
+**Procedimiento, con el visto bueno de la revisión.** Una sesión L4 en float32. A la VM se envían solo `d1.json` y `d2.json` (`preparar_datos.py` generaría también p1–p3). Primero los controles; luego 20 preguntas de cada tipo de corrida para estimar; **si el total proyectado pasa de 8 unidades, se para**. Las 20 preguntas son de d1, quedan como parte de la corrida y no se mira su acierto. Registros reanudables y copia al Mac al cerrar cada bloque. El lanzamiento no deja abierto el SSH.
+
+**Suite en el Mac antes de confirmar:** 520 pasan, 42 omitidas, 2 no seleccionadas (`real`), con los hilos por defecto de la máquina en `test_brazos.py`. **Hallazgo previo a esta rama, sin corregir:** `test_d_con_prefijo_en_cache_da_lo_mismo_que_el_prompt_completo_mas_largo_que_la_ventana` falla en este Mac con `OMP_NUM_THREADS` = 3, 6 u 8 y pasa con 1, 2, 4 y 5. Con 3, 6 y 8 hilos, los cos/sin de las posiciones, que se calculan en float32, difieren en 1,2e-7 según se calculen de una vez o por trozos; los logits difieren hasta 5,8e-7 y la prueba exige 1e-9. Solo afecta a D con prefijo en caché, que este experimento no usa.
