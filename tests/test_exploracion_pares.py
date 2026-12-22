@@ -268,6 +268,7 @@ def _x(**pares_exactos):
         n = pares_exactos.get(t.replace("-", "_"), 0)
         ac = np.array([[True, i < n] for i in range(160)])
         out[t] = {"acierto": ac, "elegido": np.array([[0, 1 if i < n else 0] for i in range(160)])}
+    out["C"]["trae_la_nota"] = np.array([[i < 120, i < 40] for i in range(160)])  # 160 de 320
     return out
 
 
@@ -278,7 +279,7 @@ def test_lecturas_declaradas():
     assert r["e_frente_a_c"]["puntos"] == 10 and r["e_frente_a_c"]["resultado"] == "E gana"
     assert all(c["pasa"] for c in r["control_del_codigo"].values())
     assert r["metricas"]["preguntas"]["A"][0] == 0.5 and r["metricas"]["cambia"]["E"][0] == 0.6
-    assert "| E − C | +10.0" in pa.a_markdown(r) and "no vale" not in pa.a_markdown(r)
+    assert r["vale"] and "| E − C | +10.0" in pa.a_markdown(r) and "no vale" not in pa.a_markdown(r)
 
 
 def test_lecturas_en_contra():
@@ -286,6 +287,40 @@ def test_lecturas_en_contra():
     assert not r["util"]["si"] and not r["limpio"]["si"] and r["e_frente_a_c"]["resultado"] == "E pierde"
     assert not r["control_del_codigo"]["A"]["pasa"] and "HAY UN ERROR" in pa.a_markdown(r) and "no vale" in pa.a_markdown(r)
     assert pa.analizar(_x(C=80, E=95))["e_frente_a_c"]["resultado"] == "sin diferencia demostrada"  # +9,4
+
+
+@pytest.mark.parametrize(("exactos", "aviso"), [({"B": 111}, "NO es útil"), ({"B": 112, "C_sin": 25}, "NO es limpio")])
+def test_poco_util_o_no_limpio_anulan_con_el_mismo_aviso(exactos, aviso):
+    r = pa.analizar(_x(**exactos))
+    md = pa.a_markdown(r)
+    assert not r["vale"] and aviso in md and md.count(pa.ANULADO) == 1
+    assert "| E − C |" in md  # las lecturas quedan, como información
+
+
+def test_recuperacion_de_c():
+    r = pa.analizar(_x(B=112, C=80))
+    # la primera persona acierta siempre; la segunda, en los pares 0–79. Con la nota: 120 + 40 aciertos de 160; sin ella: 40 + 40 de 160
+    assert r["recuperacion_de_c"] == {"preguntas": 320, "trae": 50.0, "acierto": {"la trae": {"n": 160, "pct": 100.0}, "no la trae": {"n": 160, "pct": 50.0}}}
+    assert "recupera la nota exacta en 50.0 % de las 320 preguntas" in pa.a_markdown(r)
+    x = _x(C=80)
+    x["C"]["trae_la_nota"][:] = True
+    assert pa.recuperacion_de_c(x["C"])["acierto"]["no la trae"] == {"n": 0, "pct": None} and "–" in pa.a_markdown(pa.analizar(x))
+
+
+def test_cargar_alinea_por_par_y_lee_las_recuperadas(tmp_path):
+    for t in pa.TIPOS:
+        for k, p in enumerate(pe.PERSONAS):
+            c = cp.Corrida(t, p)
+            c.ruta(tmp_path).parent.mkdir(parents=True, exist_ok=True)
+            regs = [{"par": f"par{i:03d}", "acierto": i < 5, "elegido": 0, "recuperadas": [f"par{i:03d}"] if i < 7 + k else ["par999"]} for i in range(160)]
+            c.ruta(tmp_path).write_text("".join(json.dumps(r) + "\n" for r in (regs[::-1] if k else regs)))
+    x = pa.cargar(tmp_path)
+    assert x["C"]["trae_la_nota"].sum(axis=0).tolist() == [7, 8] and x["E"]["acierto"].all(axis=1).sum() == 5
+
+
+def test_los_rechazos_de_la_revision(datos):
+    fuera = pe.leer(pe.RECHAZADOS)["rechazados"]
+    assert len(set(fuera)) == 9 and len(cp.aprobados_de(datos)) == 251 and not set(fuera) & set(cp.aprobados_de(datos))
 
 
 def test_el_bootstrap_remuestrea_pares():

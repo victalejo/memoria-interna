@@ -16,6 +16,7 @@ from memoria_interna.estadistica import Medida, _pts, ic_bootstrap
 
 TIPOS = ("A", "B-ajena", "B", "C", "C-sin", "E", "E-sin")
 AZAR = 100 / 16
+ANULADO = "El examen se anula y no vale; las lecturas de abajo son solo informativas."
 LIMPIO_MAX, UTIL_MIN, UMBRAL = 15.0, 70.0, 10.0
 
 
@@ -30,7 +31,17 @@ def cargar(salida: Path) -> dict[str, dict[str, np.ndarray]]:
         if len(ids) != pe.ELEGIDOS or any(sorted(r) != ids for r in regs):
             raise ValueError(f"{t}: no están los mismos {pe.ELEGIDOS} pares en las dos personas")
         out[t] = {k: np.array([[r[i][k] for r in regs] for i in ids]) for k in ("acierto", "elegido")}
+        if t == "C":  # ¿la nota exacta está entre las que trajo?
+            out[t]["trae_la_nota"] = np.array([[i in r[i]["recuperadas"] for r in regs] for i in ids])
     return out
+
+
+def recuperacion_de_c(c: dict[str, np.ndarray]) -> dict:
+    """Descriptivo, sin umbral: preguntas en que C trae la nota exacta, y su acierto por pregunta cuando la trae y cuando no."""
+    trae, acierto = c["trae_la_nota"], c["acierto"]
+    grupos = {"la trae": acierto[trae], "no la trae": acierto[~trae]}
+    return {"preguntas": trae.size, "trae": _pts(float(trae.mean())),
+            "acierto": {k: {"n": v.size, "pct": _pts(float(v.mean())) if v.size else None} for k, v in grupos.items()}}
 
 
 def analizar(x: dict[str, dict[str, np.ndarray]]) -> dict:
@@ -45,13 +56,16 @@ def analizar(x: dict[str, dict[str, np.ndarray]]) -> dict:
 
     e_c = dif("E", "C")
     limpio = {t: pct[t] <= LIMPIO_MAX for t in ("E-sin", "C-sin")}
+    util = pct["B"] >= UTIL_MIN
     return {
+        "vale": util and all(limpio.values()),
         "metricas": {m: {t: ic_bootstrap(Medida(v, un_estrato)) for t, v in d.items()} for m, d in medidas.items()},
         "control_del_codigo": {t: {"pares": pct[t], "cambia": _pts(float(medidas["cambia"][t].mean())),
                                    "pasa": pct[t] == 0 and not medidas["cambia"][t].any()} for t in ("A", "B-ajena")},
         "limpio": {"pares": {t: pct[t] for t in limpio}, "si": all(limpio.values())},
-        "util": {"pares": pct["B"], "si": pct["B"] >= UTIL_MIN},
+        "util": {"pares": pct["B"], "si": util},
         "usa_la_nota": {t: d | {"si": sube(d, UMBRAL)} for t in ("E", "C") for d in [dif(t, f"{t}-sin")]},
+        "recuperacion_de_c": recuperacion_de_c(x["C"]),
         "e_frente_a_c": e_c | {"resultado": "E gana" if sube(e_c, UMBRAL) else "E pierde" if baja(e_c, UMBRAL) else "sin diferencia demostrada"},
     }
 
@@ -64,9 +78,9 @@ def a_markdown(r: dict) -> str:
     if malos:
         L += [f"**HAY UN ERROR: falla el control del código en {', '.join(malos)}. Nada de lo que sigue vale.**", ""]
     if not r["limpio"]["si"]:
-        L += ["**El examen NO es limpio: las otras notas delatan la respuesta. El examen no vale; las lecturas de abajo son solo informativas.**", ""]
+        L += [f"**El examen NO es limpio: las otras notas delatan la respuesta. {ANULADO}**", ""]
     if not r["util"]["si"]:
-        L += ["**El examen NO llega al mínimo de utilidad: B queda por debajo del 70 % de los pares.**", ""]
+        L += [f"**El examen NO es útil: B queda por debajo del 70 % de los pares. {ANULADO}**", ""]
     L += ["| Corrida | Pares con las dos mitades correctas | Acierto por pregunta | Pares en que cambia la respuesta |", "|---|---|---|---|"]
     L += [f"| {t} | {_ic(m['pares'][t])} | {_ic(m['preguntas'][t])} | {_ic(m['cambia'][t])} |" for t in TIPOS]
     L += ["", "## Lecturas declaradas", "", "| Lectura | Valor | Resultado |", "|---|---|---|"]
@@ -77,6 +91,9 @@ def a_markdown(r: dict) -> str:
     L.append(f"| Examen útil: B ≥ {UTIL_MIN:.0f} % | {r['util']['pares']:.1f} % | {si(r['util']['si'])} |")
     L += [f"| {t} usa la nota: {t} − {t}-sin ≥ 10 | {_d(d)} | {'sí' if d['si'] else 'no demostrado'} |" for t, d in r["usa_la_nota"].items()]
     L.append(f"| E − C | {_d(r['e_frente_a_c'])} | {r['e_frente_a_c']['resultado']} |")
+    c = r["recuperacion_de_c"]
+    L += ["", "## Dato descriptivo, sin umbral", "", f"C recupera la nota exacta en {c['trae']:.1f} % de las {c['preguntas']} preguntas. Acierto de C por pregunta: "
+          + "; ".join(f"cuando {k}, " + (f"{g['pct']:.1f} %" if g["n"] else "–") + f" (n = {g['n']})" for k, g in c["acierto"].items()) + "."]
     return "\n".join(L) + "\n"
 
 

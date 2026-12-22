@@ -742,3 +742,13 @@ Pasan los 260. La más larga es una de las correctas en 114 pares y una de las o
 - **E frente a C:** gana si E − C ≥ +10 e intervalo sin el cero; pierde si ≤ −10 e intervalo sin el cero; en otro caso, «sin diferencia demostrada».
 
 Los umbrales de limpio y útil se aplican al valor puntual, sin intervalo.
+
+### 2026-12-22 (UTC) — examen de pares: revisión cerrada y añadidos a la declaración (antes de abrir Colab)
+
+Revisión de `c900557`: 520 de 520 respuestas a ciegas coinciden con la clave; visto bueno. **Se rechazan 9 pares** (`pares/rechazados.json`): `par073`, ambiguo (a mano y tintorería valen para la cachemira), y `par023`, `par075`, `par116`, `par118`, `par120`, `par126`, `par219` y `par235`, que se cruzan con otras preguntas. No se reescribe ni se sustituye ninguna pregunta. Quedan 251 candidatos.
+
+- **B < 70 % de los pares anula el examen**, igual que si no es limpio: las demás lecturas quedan solo como información y no se repite con otros pares ni otro orden.
+- **Máquina:** bastan la misma GPU y las mismas versiones; no se envían d1 ni d2.
+- **Tope:** 2 unidades desde que se abre la VM. Si se alcanza, se trae lo hecho, se para la VM y se avisa.
+- **Límite del examen:** la mayoría de las notas comparte alguna palabra con su pregunta (unas 445 de 520, conteo aproximado de la revisión). El examen mide usar la nota cuando la pregunta nombra el tema.
+- **Dato descriptivo, sin umbral:** % de preguntas en que C recupera la nota exacta, y su acierto cuando la recupera y cuando no. Sale del campo `recuperadas`.
