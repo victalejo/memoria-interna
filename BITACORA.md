@@ -770,3 +770,12 @@ Tampoco hubo A100: otra serie de 503 desde las 16:15 UTC, sin abrir una VM ni ga
 - **Corre en la primera que asigne Colab entre L4, A100 y G4 (RTX PRO 6000).** Selección, controles, C y E, todos en esa misma GPU. Es la única corrida y su resultado es el definitivo. La T4 sigue excluida por la regla del proyecto.
 - CUDA, torch y las cinco versiones siguen teniendo que ser las oficiales. Tope: 7 unidades, sin cambio.
 - Si no es una L4, vale el mismo límite: no se ha comprobado que esa GPU reproduzca los resultados con los que se congelaron C y E.
+
+### 2026-12-22 (UTC) — examen de pares: L4 en Hugging Face Jobs, declarado antes de correr nada
+
+Colab no dio L4, A100 ni G4 (todo 503). Sigue sin calcularse ninguna respuesta. Por decisión de Victor, **el examen corre en Hugging Face Jobs, en una L4** (`l4x1`), y es la única corrida: los intentos en Colab quedan cancelados. Sustituye a las dos entradas anteriores sobre la GPU; vuelve a valer la GPU oficial y el código rechaza cualquier otra.
+
+- CUDA, torch y las cinco versiones tienen que ser las oficiales. Son dos trabajos, selección y examen, cada uno en su máquina; la selección se confirma en el remoto entre los dos.
+- **Tope: 1 hora de máquina en total** (20 min la selección y 40 min el examen), en lugar del tope en unidades de Colab.
+- **Qué viaja:** un paquete con el código, las preguntas y los estados de desarrollo de los que se leen la plataforma y las versiones, a un bucket privado de la cuenta. Ni personas ni respuestas de PrefEval. Gemma se lee de su repositorio y se compara archivo a archivo con el SHA-256 de la copia del Mac.
+- Los registros dirán `plataforma: colab-gpu`: es la marca del modo GPU en el código congelado, que no se toca.
