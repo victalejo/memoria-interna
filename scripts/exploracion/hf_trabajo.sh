@@ -2,7 +2,7 @@
 # Se ejecuta EN el trabajo de Hugging Face, lanzado por hf_pares.sh. Prepara el entorno con las versiones fijadas, comprueba
 # Gemma archivo a archivo contra la copia del Mac y corre cadena_pares.sh. Deja los resultados en el bucket, también si falla.
 set -euo pipefail
-cd "$(dirname "$0")/../.."; FASE="$1"; SAL=resultados/exploracion-examen-pares; FUERA="/bucket/salida-$FASE"
+cd "$(dirname "$0")/../.."; FASE="$1"; SAL="${EXP_SALIDA:-resultados/exploracion-examen-pares}"; FUERA="/bucket/salida-$FASE"
 guardar() {
   mkdir -p "$SAL" "$FUERA"; [ -d .venv ] && uv pip freeze --python .venv/bin/python > "$SAL/freeze-$FASE.txt" 2> /dev/null || true
   (cd "$SAL" && find . -type f ! -name SHA256SUMS -exec sha256sum {} + | sort -k2) > /tmp/SHA256SUMS

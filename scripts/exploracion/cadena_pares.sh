@@ -6,12 +6,12 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 # lanzar_colab.sh espera una L4 si no se le dice otra; correr_pares.py comprueba que sea una de las declaradas.
 MEMORIA_GPU_ESPERADA="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"; export MEMORIA_GPU_ESPERADA
-SAL=resultados/exploracion-examen-pares; mkdir -p "$SAL"
+SAL="${EXP_SALIDA:-resultados/exploracion-examen-pares}"; PROGRAMA="${EXP_PROGRAMA:-correr_pares.py}"; mkdir -p "$SAL"
 nota() { echo "$*" | tee -a "$SAL/cadena.log"; }
 paso() {  # 0 = completo; 10 = se acabó el reloj de la tanda y queda trabajo
   local c
   for _ in 1 2 3 4 5 6; do
-    scripts/colab/lanzar_colab.sh .venv/bin/python scripts/exploracion/correr_pares.py "$1"; c=$?
+    scripts/colab/lanzar_colab.sh .venv/bin/python "scripts/exploracion/$PROGRAMA" "$1"; c=$?
     [ $c = 0 ] && { nota "bloque $1 completo"; return; }
     [ $c = 10 ] || break
   done

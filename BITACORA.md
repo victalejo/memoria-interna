@@ -794,3 +794,44 @@ El trabajo en la L4 pasó más de 16 min en cola sin arrancar y se canceló; no 
 - **Controles:** pasan. A y B-ajena, 0 pares exactos y 0 respuestas distintas; las dos memorias, sin fallos.
 - **Archivos:** SHA-256 iguales a los calculados en la máquina, en los dos trabajos.
 - **Resultados y lecturas declaradas:** `resultados/exploracion-examen-pares/RESULTADOS.md`.
+
+### 2026-12-22 (UTC) — declaración previa del diagnóstico de lectura (antes de correrlo)
+
+Rama `exploracion/diagnostico-lectura`, desde `exploracion/examen-pares`. **Pregunta:** en el examen de pares E acierta el 15,0 % y B el 90,6 %. ¿E no encuentra la nota o no sabe leerla? Es exploratorio: **no cambia el veredicto «A medias»**. C y E son las congeladas; no se entrena ni se ajusta nada, y no se toca lo protegido por `congelado` ni resultados anteriores. **Los 160 pares del examen quedan cerrados:** ni ellos ni sus notas se usan aquí. Servirán para medir el después, sabiendo que ya se usaron una vez.
+
+**Preguntas** (`scripts/exploracion/lectura/candidatas.json`). 180 pares nuevos en inglés, 9 en cada uno de 20 temas que no estaban entre los 26 anteriores, escritos por Claude. Pasan las mismas comprobaciones automáticas del examen (`correr_lectura.py comprobar`) y estas:
+
+- ninguna pregunta ni nota igual a una de los 260 pares anteriores, y ninguna muy parecida: palabras de contenido comunes entre totales ≤ 0,5, para las notas y para cada pregunta con sus opciones. El mayor parecido hallado es 0,33 en notas y 0,21 en preguntas;
+- en al menos la mitad de los pares, **ninguna de las dos notas** comparte palabras de contenido con la pregunta, con la misma regla de raíces. Son 104 de 180; en los otros 76 comparten las dos notas.
+
+Las 40 notas de relleno son las del examen, sin cambios. Que una nota no decida la pregunta de otro par no lo garantiza ninguna comprobación automática: se buscó con una lista de cruces por TF-IDF y queda para la revisión.
+
+**Sorteo y selección.** Tras la revisión (`lectura/rechazados.json`; sin ese archivo no corre nada), 160 de los aprobados, al azar con semilla 20261223 y antes de mirar a B, forman las memorias. Con menos de 160 aprobados, se para. Las dos personas espejo se construyen con la función del examen: 200 notas en el mismo orden, 80 X y 80 Y por persona, y ninguna correcta conserva la letra del primer orden. B responde los 160 con el primer orden y **solo se pregunta por los pares en que acierta las dos mitades**; si son menos de 100, se para. Los demás siguen en las memorias. Las letras quedan balanceadas en los 160, no necesariamente en los preguntados. La lista y su SHA-256 se confirman antes de correr lo demás.
+
+**Corridas**, todas con el segundo orden y, en las de memoria, con el mismo hueco (el mayor de las dos personas):
+
+| Corrida | Qué hay en la memoria | Filtro |
+|---|---|---|
+| A, B, C | nada; la nota exacta como texto; las 10 del buscador como texto | – |
+| E-200 | las 200 notas | el de E |
+| E-1 | la nota exacta | el de E |
+| E-10-azar, E-50-azar | la exacta y 9 o 49 al azar; anidadas y con los mismos ids en las dos personas | el de E |
+| E-10-C | las 10 que trae C en esa pregunta, esté o no la exacta | el de E |
+| E0-1, E0-10-C | como E-1 y E-10-C | ninguno |
+
+Las memorias reducidas se obtienen quitando notas ya codificadas; nada se vuelve a codificar. **«Sin filtro» quita dos cosas a la vez:** la selección de 4 notas por coseno y el límite a las capas 0–12, así que E0 lee en todas las capas. En E-1 solo hay una nota y la selección no descarta nada: E0-1 − E-1 mide sobre todo el límite de capas.
+
+**Métrica.** % de pares con las dos mitades correctas (azar: 6,25 %), con bootstrap de 10.000 por pares y semilla 0. **«Sí»** = 10 puntos o más e intervalo sin el cero; en otro caso, «no demostrado», que no significa que no haya efecto.
+
+**Lecturas.**
+
+- **Control:** A da 0 pares exactos y E0-1 elige lo mismo que B en el 99 % o más de las preguntas. A, B y E0-1 corren primero, junto con la comprobación de las memorias reales; si algo falla, se para y no corre nada más.
+- **El filtro estropea la lectura:** E0-1 − E-1.
+- **La multitud estorba:** E-1 − E-200. Se reporta la curva 1, 10, 50 y 200.
+- **Buscar fuera ayuda sin entrenar:** E-10-C − E-200.
+- **El mismo contenido se lee peor desde la memoria que como texto:** C − E-10-C.
+- **Descriptivo, sin umbral:** % de preguntas en que C trae la nota exacta, y todo separado por si alguna nota del par comparte palabras con la pregunta.
+
+**Límite conocido del control.** E0-1 solo equivale a B si el hueco mide lo mismo que la nota (probado con el modelo diminuto). Con el hueco común, la pregunta empieza unas posiciones más tarde que en B. Un fallo del 99 % podría venir de ese desplazamiento y no de un error; aun así, se para.
+
+**Máquina.** A100 de Hugging Face Jobs, con las reglas del examen: versiones oficiales, dos trabajos y solo código y preguntas en el paquete. No se lanza nada sin visto bueno.

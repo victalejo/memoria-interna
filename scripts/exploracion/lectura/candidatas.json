@@ -1,0 +1,2866 @@
+{
+ "pares": [
+  {
+   "id": "lec001",
+   "tema": "money",
+   "pregunta": "Where should I keep my emergency fund?",
+   "opciones": [
+    "A local branch account",
+    "A twelve-month term deposit",
+    "A cryptocurrency exchange wallet",
+    "A gold bar in the attic"
+   ],
+   "nota_x": "I want to be able to walk in and get cash the same day from a person at a counter.",
+   "nota_y": "I'd rather it were awkward to touch for a whole year, as long as it pays me more for waiting.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec002",
+   "tema": "money",
+   "pregunta": "How should I split the bills with my flatmates?",
+   "opciones": [
+    "In proportion to our incomes",
+    "In four equal parts",
+    "By who used what",
+    "By taking turns every month"
+   ],
+   "nota_x": "My flatmates earn a third of what I do, and I think that ought to count.",
+   "nota_y": "My flatmates and I hate arithmetic, so everyone should hand over the identical amount.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec003",
+   "tema": "money",
+   "pregunta": "Which credit card should I apply for?",
+   "opciones": [
+    "An airline miles card",
+    "A zero-percent transfer card",
+    "A supermarket points card",
+    "A student starter card"
+   ],
+   "nota_x": "What I'd like from my credit is free upgrades at airport terminals.",
+   "nota_y": "I've been carrying credit debt for months, and the interest is eating me alive.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec004",
+   "tema": "money",
+   "pregunta": "How should I track my spending?",
+   "opciones": [
+    "In a paper notebook",
+    "With an app linked to my bank",
+    "In a weekly spreadsheet",
+    "With labeled cash envelopes"
+   ],
+   "nota_x": "I only remember things that I write down by hand with a pen.",
+   "nota_y": "I want it to happen by itself, without me typing or writing a thing.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec005",
+   "tema": "money",
+   "pregunta": "What should I do with my tax refund?",
+   "opciones": [
+    "Replace the heating system",
+    "Pay back a family loan",
+    "Buy tech shares",
+    "Buy a bigger TV"
+   ],
+   "nota_x": "My refund arrived just as the boiler died, and I dread a winter without hot water.",
+   "nota_y": "My refund arrived just when I remembered what I still owe my brother.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec006",
+   "tema": "money",
+   "pregunta": "Which insurance should I add first?",
+   "opciones": [
+    "A life policy",
+    "A pet policy",
+    "A phone policy",
+    "A travel policy"
+   ],
+   "nota_x": "Everyone at home depends on my salary, and I worry about them if I die.",
+   "nota_y": "I look after three rescue animals whose vet visits cost me a fortune.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec007",
+   "tema": "money",
+   "pregunta": "How should I teach my son about money?",
+   "opciones": [
+    "With a ceramic piggy bank",
+    "With a paid chores chart",
+    "With a trading board game",
+    "With a finance book"
+   ],
+   "nota_x": "I'd like my son to feel the weight of each coin as it drops in.",
+   "nota_y": "I'd like my son to earn it by working around the house.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec008",
+   "tema": "money",
+   "pregunta": "What should I sell first to raise some cash?",
+   "opciones": [
+    "The racing bicycle",
+    "The upright piano",
+    "The silver cutlery set",
+    "The spare refrigerator"
+   ],
+   "nota_x": "I haven't turned a pedal since my knee operation two years ago.",
+   "nota_y": "I haven't touched a key since my lessons ended, and it takes up half the room.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec009",
+   "tema": "money",
+   "pregunta": "How should I donate to charity this year?",
+   "opciones": [
+    "By a monthly standing order",
+    "By dropping off clothes",
+    "By sponsoring a runner",
+    "By buying raffle tickets"
+   ],
+   "nota_x": "I'd like to give a little automatically, without having to think about it again.",
+   "nota_y": "I have wardrobes full of things I never wear that somebody could use.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec010",
+   "tema": "studies",
+   "pregunta": "Which evening course should I take?",
+   "opciones": [
+    "Dressmaking for beginners",
+    "First aid and resuscitation",
+    "Modern philosophy",
+    "Bookkeeping basics"
+   ],
+   "nota_x": "I keep ruining my own shirts, and I'd love to be able to alter them myself.",
+   "nota_y": "I'd love to know what to do when somebody collapses in front of me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec011",
+   "tema": "studies",
+   "pregunta": "How should I prepare for the history exam?",
+   "opciones": [
+    "Listen to recorded lectures",
+    "Get quizzed by a classmate",
+    "Rewrite the summaries",
+    "Draw a giant timeline"
+   ],
+   "nota_x": "Before an exam, facts only stick with me when I hear them while walking.",
+   "nota_y": "Before an exam, facts only stick with me when somebody fires questions at me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec012",
+   "tema": "studies",
+   "pregunta": "Which thesis topic should I choose?",
+   "opciones": [
+    "Magma chambers beneath Etna",
+    "Early speech acquisition",
+    "Medieval Baltic trade routes",
+    "Solar panel efficiency"
+   ],
+   "nota_x": "My thesis should be about mountains that spit fire and ash.",
+   "nota_y": "My thesis should be about how toddlers pick up their first words.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec013",
+   "tema": "studies",
+   "pregunta": "How should I take notes in class?",
+   "opciones": [
+    "As mind maps",
+    "On a laptop",
+    "As numbered outlines",
+    "On index cards"
+   ],
+   "nota_x": "In class I think in pictures, with branches and bubbles rather than sentences.",
+   "nota_y": "In class my handwriting is hopeless, but I type faster than anyone speaks.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec014",
+   "tema": "studies",
+   "pregunta": "Which scholarship should I apply for?",
+   "opciones": [
+    "The athletics award",
+    "The first-generation grant",
+    "The young composers prize",
+    "The maths olympiad fund"
+   ],
+   "nota_x": "My marks are average, but I throw the javelin for the national junior team.",
+   "nota_y": "Nobody in my family has ever studied past the age of sixteen.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec015",
+   "tema": "studies",
+   "pregunta": "Which science project should I do for the fair?",
+   "opciones": [
+    "A foaming chemical reaction",
+    "A self-steering robot",
+    "A weather station",
+    "A jar of growing crystals"
+   ],
+   "nota_x": "I'd love something that fizzes, overflows and makes the judges jump.",
+   "nota_y": "I'd love something with wheels that finds its own way out of a maze.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec016",
+   "tema": "studies",
+   "pregunta": "Which study abroad destination should I pick?",
+   "opciones": [
+    "Norway",
+    "Australia",
+    "Switzerland",
+    "Morocco"
+   ],
+   "nota_x": "I want to live somewhere with fjords and midnight sun.",
+   "nota_y": "I want to live somewhere with kangaroos and endless surf.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec017",
+   "tema": "studies",
+   "pregunta": "Who should I choose as a lab partner?",
+   "opciones": [
+    "Meticulous Ingrid",
+    "Hilarious Marcus",
+    "Ambitious Priya",
+    "Quiet Stefan"
+   ],
+   "nota_x": "I'm chaotic in the lab, so I need somebody who labels every test tube.",
+   "nota_y": "I get bored in the lab, so I need somebody who cracks jokes all day.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec018",
+   "tema": "studies",
+   "pregunta": "What should I do in the gap before university?",
+   "opciones": [
+    "Work full time",
+    "Backpack across Asia",
+    "Retake two subjects",
+    "Rest at home"
+   ],
+   "nota_x": "I'd like to arrive with savings in the bank instead of debts.",
+   "nota_y": "I'd like to arrive with a passport covered in colorful stamps.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec019",
+   "tema": "languages",
+   "pregunta": "Which language should I learn next?",
+   "opciones": [
+    "Portuguese",
+    "Sign language",
+    "Mandarin Chinese",
+    "Ancient Greek"
+   ],
+   "nota_x": "My in-laws live in São Paulo, and I can't follow a word at dinner.",
+   "nota_y": "I want to talk with my deaf neighbor using my hands.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec020",
+   "tema": "languages",
+   "pregunta": "How should I practice my French?",
+   "opciones": [
+    "With a chatbot tutor",
+    "With Édith Piaf lyrics",
+    "With grammar drills",
+    "With a pen pal"
+   ],
+   "nota_x": "I'm shy about my French, so I'd sooner talk to a machine than a human.",
+   "nota_y": "My French improves most when I'm singing at the top of my lungs.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec021",
+   "tema": "languages",
+   "pregunta": "Which dictionary should I buy?",
+   "opciones": [
+    "A pocket-sized one",
+    "An etymological one",
+    "A visual one",
+    "A rhyming one"
+   ],
+   "nota_x": "I need my dictionary on the train, and my backpack is already full.",
+   "nota_y": "I want a dictionary that says where each term came from, back to the Vikings.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec022",
+   "tema": "languages",
+   "pregunta": "Where should I do my Spanish immersion?",
+   "opciones": [
+    "Buenos Aires",
+    "Cusco, Peru",
+    "Seville, Spain",
+    "Havana, Cuba"
+   ],
+   "nota_x": "I'd like to spend every free evening there dancing tango.",
+   "nota_y": "I'd like to spend every free weekend there climbing Inca ruins.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec023",
+   "tema": "languages",
+   "pregunta": "How should I get rid of my accent?",
+   "opciones": [
+    "See a speech coach",
+    "Shadow film dialogues",
+    "Read aloud to children",
+    "Record weekly voice diaries"
+   ],
+   "nota_x": "I'd like a professional to correct my accent and mouth position face to face.",
+   "nota_y": "I'd like to fix my accent by copying actors line by line in my room.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec024",
+   "tema": "languages",
+   "pregunta": "Which certificate should I aim for?",
+   "opciones": [
+    "A medical German one",
+    "A beginner's one",
+    "A legal English one",
+    "A teaching one"
+   ],
+   "nota_x": "The hospital in Berlin won't hire me until I can prove my level.",
+   "nota_y": "I only want something easy to cheer me up after six weeks of lessons.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec025",
+   "tema": "languages",
+   "pregunta": "What should I read first in Italian?",
+   "opciones": [
+    "A comic strip",
+    "A recipe booklet",
+    "A crime thriller",
+    "A political weekly"
+   ],
+   "nota_x": "I'd like short texts with speech bubbles to help me guess.",
+   "nota_y": "I'd like to be able to cook straight from the page.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec026",
+   "tema": "languages",
+   "pregunta": "How should I learn the Cyrillic alphabet?",
+   "opciones": [
+    "Calligraphy worksheets",
+    "Funny mnemonic images",
+    "An audio course",
+    "Street sign quizzes"
+   ],
+   "nota_x": "An alphabet only stays with me once my fingers have traced it again and again.",
+   "nota_y": "An alphabet only stays with me once it makes me laugh or picture something silly.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec027",
+   "tema": "languages",
+   "pregunta": "Which subtitles should I turn on for the Korean series?",
+   "opciones": [
+    "English ones",
+    "Korean ones",
+    "Japanese ones",
+    "Hungarian ones"
+   ],
+   "nota_x": "I just want to follow the plot in the tongue I'm writing in now.",
+   "nota_y": "I want to see every sound spelled out exactly as the actors say it.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec028",
+   "tema": "parties",
+   "pregunta": "What theme should the New Year's party have?",
+   "opciones": [
+    "Seventies disco",
+    "Caribbean pirates",
+    "Ancient Roman banquet",
+    "Outer space"
+   ],
+   "nota_x": "I'd love everybody to turn up in sequins and platform shoes under a mirror ball.",
+   "nota_y": "I'd love everybody to turn up with eye patches and plastic swords.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec029",
+   "tema": "parties",
+   "pregunta": "Where should I hold my fortieth?",
+   "opciones": [
+    "On a quiet beach",
+    "At a bowling alley",
+    "In a castle ballroom",
+    "On a rooftop terrace"
+   ],
+   "nota_x": "For my fortieth I'd love us to be barefoot, with waves as the only music.",
+   "nota_y": "For my fortieth I'd love us to knock down pins and wear silly rented shoes.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec030",
+   "tema": "parties",
+   "pregunta": "Which entertainment should I hire for the kids?",
+   "opciones": [
+    "A stage magician",
+    "An inflatable castle",
+    "A face painter",
+    "A puppet show"
+   ],
+   "nota_x": "The kids go wild at our house whenever somebody makes a rabbit vanish.",
+   "nota_y": "The kids go wild at our house whenever they can bounce until they drop.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec031",
+   "tema": "parties",
+   "pregunta": "Which invitations should I send?",
+   "opciones": [
+    "Parchment scrolls",
+    "A group message",
+    "Glossy postcards",
+    "Balloon telegrams"
+   ],
+   "nota_x": "I want people to hold something thick and old-fashioned, tied with ribbon.",
+   "nota_y": "I want to know within an hour who's coming, without spending a cent.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec032",
+   "tema": "parties",
+   "pregunta": "How should I light the patio for the party?",
+   "opciones": [
+    "With candles",
+    "With LED strobes",
+    "With paper lanterns",
+    "With a bonfire"
+   ],
+   "nota_x": "On my patio I love tiny flames flickering inside old jam jars.",
+   "nota_y": "On my patio I want colors that pulse along with the beat all night.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec033",
+   "tema": "parties",
+   "pregunta": "What should the guests take home afterwards?",
+   "opciones": [
+    "A tiny cactus",
+    "A scented candle",
+    "A framed group photo",
+    "A bag of sweets"
+   ],
+   "nota_x": "I'd like everyone to have something living that grows on a windowsill.",
+   "nota_y": "I'd like everyone to have something that makes their house smell of lavender.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec034",
+   "tema": "parties",
+   "pregunta": "How should we feed sixty people on Saturday?",
+   "opciones": [
+    "Hire a caterer",
+    "Make it a potluck",
+    "Order frozen pizzas",
+    "Set up a barbecue"
+   ],
+   "nota_x": "I refuse to cook, and I'd like staff in uniform doing all of it.",
+   "nota_y": "I'd like each family to turn up with its own specialty.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec035",
+   "tema": "parties",
+   "pregunta": "What time should the housewarming start?",
+   "opciones": [
+    "Two in the afternoon",
+    "Eleven at night",
+    "Eight in the evening",
+    "Nine in the evening"
+   ],
+   "nota_x": "For the housewarming, my friends will bring babies who must be asleep by seven.",
+   "nota_y": "For the housewarming, my friends come from restaurant kitchens and only get off very late.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec036",
+   "tema": "parties",
+   "pregunta": "What should I do about the neighbors before the party?",
+   "opciones": [
+    "Invite them too",
+    "Hand out earplugs",
+    "Say nothing at all",
+    "Post an apology card"
+   ],
+   "nota_x": "I'd like to win them over, so they dance along with us.",
+   "nota_y": "I'd like to make sure they can sleep through the racket.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec037",
+   "tema": "wedding",
+   "pregunta": "Which ceremony venue should we choose?",
+   "opciones": [
+    "A forest clearing",
+    "A Gothic chapel",
+    "A city hall office",
+    "A riverside inn"
+   ],
+   "nota_x": "For the ceremony we want tall trees around us instead of walls.",
+   "nota_y": "For the ceremony we want an organ, stained glass and a long stone aisle.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec038",
+   "tema": "wedding",
+   "pregunta": "Which flowers should I carry?",
+   "opciones": [
+    "A silk bouquet",
+    "A sunflower bunch",
+    "A white rose posy",
+    "A lavender sprig"
+   ],
+   "nota_x": "I'm allergic to pollen, so nothing real can come near my face.",
+   "nota_y": "I want the tall yellow ones with seeds that birds love.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec039",
+   "tema": "wedding",
+   "pregunta": "Which rings should we order?",
+   "opciones": [
+    "Soft silicone bands",
+    "Recast heirloom gold",
+    "Studded platinum",
+    "Engraved titanium pair"
+   ],
+   "nota_x": "I work with machinery, and metal on my hand could cost me a finger.",
+   "nota_y": "I want mine to come from my great-aunt's melted brooch.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec040",
+   "tema": "wedding",
+   "pregunta": "What should we serve instead of a wedding cake?",
+   "opciones": [
+    "A tower of cheeses",
+    "A wall of doughnuts",
+    "A bowl of fruit salad",
+    "A tray of macarons"
+   ],
+   "nota_x": "We both grew up on a dairy farm and never had a sweet tooth.",
+   "nota_y": "We both adore sticky fingers and anything with a hole in the middle.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec041",
+   "tema": "wedding",
+   "pregunta": "Where should we go on our honeymoon?",
+   "opciones": [
+    "Kenya",
+    "Venice",
+    "Hawaii",
+    "Iceland"
+   ],
+   "nota_x": "On our honeymoon we dream of watching lions from a jeep.",
+   "nota_y": "On our honeymoon we dream of drifting past palaces in a gondola.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec042",
+   "tema": "wedding",
+   "pregunta": "Who should walk me down the aisle?",
+   "opciones": [
+    "My grandmother",
+    "My best friend",
+    "My stepfather",
+    "My older brother"
+   ],
+   "nota_x": "The person I picture beside me in the aisle is my mother's mother.",
+   "nota_y": "The one I picture beside me in the aisle isn't family, but has stood by me since kindergarten.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec043",
+   "tema": "wedding",
+   "pregunta": "What should the dress code be?",
+   "opciones": [
+    "Black tie",
+    "Beach casual",
+    "Smart business",
+    "All denim"
+   ],
+   "nota_x": "I want everyone to look like the opera's opening night.",
+   "nota_y": "I want everyone in sandals and linen, with sand between their toes.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec044",
+   "tema": "wedding",
+   "pregunta": "Which photographer should we book?",
+   "opciones": [
+    "A candid reportage one",
+    "An analog film one",
+    "A formal portrait one",
+    "A drone aerial one"
+   ],
+   "nota_x": "We hate posing and want to be caught off guard all day.",
+   "nota_y": "We want every frame to look like a grainy 1960s movie.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec045",
+   "tema": "wedding",
+   "pregunta": "How should our guests get to the reception?",
+   "opciones": [
+    "By carriage",
+    "By speedboat",
+    "By minibus",
+    "By cable car"
+   ],
+   "nota_x": "I'd like our guests to arrive behind horses, like in a fairy tale.",
+   "nota_y": "I'd like our guests to arrive over the water with spray on their faces.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec046",
+   "tema": "volunteering",
+   "pregunta": "Where should I volunteer on weekends?",
+   "opciones": [
+    "At the dog shelter",
+    "At the nursing home",
+    "At the recycling center",
+    "At the city marathon"
+   ],
+   "nota_x": "My weekends have lacked fur on my trousers since our old collie passed away.",
+   "nota_y": "My weekends have lacked stories about the war since my grandpa passed away.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec047",
+   "tema": "volunteering",
+   "pregunta": "Which task should I take on at the soup kitchen?",
+   "opciones": [
+    "Preparing the vegetables",
+    "Greeting the visitors",
+    "Washing the pots",
+    "Driving the van"
+   ],
+   "nota_x": "In a kitchen I'm no good with people, but I can peel and chop for hours.",
+   "nota_y": "In a kitchen I'm hopeless with knives, but I can chat to anyone in a queue.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec048",
+   "tema": "volunteering",
+   "pregunta": "What should our club do for the planet?",
+   "opciones": [
+    "Pick up litter",
+    "Plant saplings",
+    "Count rare butterflies",
+    "Write petitions"
+   ],
+   "nota_x": "I can't stand seeing bottles and wrappers along the river.",
+   "nota_y": "I can't stand seeing bare hills where there used to be shade.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec049",
+   "tema": "volunteering",
+   "pregunta": "How should I help the new refugee family?",
+   "opciones": [
+    "Give them English lessons",
+    "Look after the baby",
+    "Fix up their garden",
+    "Lend them a TV"
+   ],
+   "nota_x": "I was a teacher for years, and the family can't read the letters they get.",
+   "nota_y": "I'm free in the mornings, and the family has a newborn and endless appointments.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec050",
+   "tema": "volunteering",
+   "pregunta": "Which skill should I offer at the repair café?",
+   "opciones": [
+    "Electrical repairs",
+    "Textile repairs",
+    "Bicycle repairs",
+    "Furniture repairs"
+   ],
+   "nota_x": "I've been bringing toasters and radios back to life since I was ten.",
+   "nota_y": "I've been darning socks and patching elbows since I was ten.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec051",
+   "tema": "volunteering",
+   "pregunta": "Which slot should I take at the blood drive?",
+   "opciones": [
+    "The 5 a.m. one",
+    "The 1 a.m. one",
+    "The noon one",
+    "The 6 p.m. one"
+   ],
+   "nota_x": "I'm only any use to anybody at first light, when the birds start.",
+   "nota_y": "I'm only any use to anybody once the clock strikes midnight.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec052",
+   "tema": "volunteering",
+   "pregunta": "What should I collect for the school appeal?",
+   "opciones": [
+    "Breakfast cereal",
+    "Warm coats",
+    "Used textbooks",
+    "Football kits"
+   ],
+   "nota_x": "Kids in my street come to class hungry, and I can't bear it.",
+   "nota_y": "Kids in my street shiver at the bus stop, and I can't bear it.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec053",
+   "tema": "volunteering",
+   "pregunta": "How should I raise money for the hospice?",
+   "opciones": [
+    "A sponsored skydive",
+    "A public head shave",
+    "A charity car wash",
+    "A book stall"
+   ],
+   "nota_x": "I'm terrified of heights, but I'd face that in front of a crowd.",
+   "nota_y": "I haven't been to a barber in nine years, and I'd lose it all for this.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec054",
+   "tema": "volunteering",
+   "pregunta": "Which animal should I sponsor at the reserve?",
+   "opciones": [
+    "An elephant",
+    "A giant panda",
+    "A snow leopard",
+    "A sea turtle"
+   ],
+   "nota_x": "The animal I've adored since I was small has a trunk and big flapping ears.",
+   "nota_y": "The animal I've adored since I was small munches bamboo in black and white.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec055",
+   "tema": "moving_home",
+   "pregunta": "Which neighborhood should I move to?",
+   "opciones": [
+    "The old harbor",
+    "The nightlife district",
+    "The university campus",
+    "The northern suburbs"
+   ],
+   "nota_x": "I want a neighborhood where I hear the tide from my pillow every morning.",
+   "nota_y": "I want a neighborhood where I can stumble home from jazz clubs on foot.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec056",
+   "tema": "moving_home",
+   "pregunta": "Which floor should I choose in the new building?",
+   "opciones": [
+    "The ground floor",
+    "The top floor",
+    "The second floor",
+    "The fifth floor"
+   ],
+   "nota_x": "My knees can't manage a single step, and lifts scare me.",
+   "nota_y": "I want nobody's footsteps over my head, only clouds and sky.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec057",
+   "tema": "moving_home",
+   "pregunta": "How should I move my belongings?",
+   "opciones": [
+    "In an ordinary taxi",
+    "With a removal crew",
+    "On a cargo ship",
+    "In a horse trailer"
+   ],
+   "nota_x": "Everything I own fits in two suitcases and a small box.",
+   "nota_y": "I own two wardrobes, a harp and a back that has already given out.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec058",
+   "tema": "moving_home",
+   "pregunta": "What should I look for in my next apartment?",
+   "opciones": [
+    "Soundproof walls",
+    "Large south windows",
+    "A parking garage",
+    "A basement gym"
+   ],
+   "nota_x": "I practice the trumpet at all hours, and people keep complaining.",
+   "nota_y": "I wilt without sunshine pouring in from breakfast until late.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec059",
+   "tema": "moving_home",
+   "pregunta": "What should I do first in the empty flat?",
+   "opciones": [
+    "Disinfect everything",
+    "Change the locks",
+    "Assemble the bed",
+    "Measure all the rooms"
+   ],
+   "nota_x": "I can't relax until every trace of the last tenants is scrubbed away.",
+   "nota_y": "I can't relax while some stranger may still have a key to my door.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec060",
+   "tema": "moving_home",
+   "pregunta": "Which boxes should I pack last?",
+   "opciones": [
+    "The coffee gear",
+    "The plush toys",
+    "The winter boots",
+    "The photo albums"
+   ],
+   "nota_x": "The last thing I box up must be what makes my morning espresso.",
+   "nota_y": "My daughter won't let me box up her stuffed giraffe until bedtime.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec061",
+   "tema": "moving_home",
+   "pregunta": "How should I find a flatmate?",
+   "opciones": [
+    "Ask my friends",
+    "Browse a website",
+    "Pin up a flyer",
+    "Call a letting agency"
+   ],
+   "nota_x": "I'd only trust a flatmate that somebody I love has vouched for.",
+   "nota_y": "I'd like to compare hundreds of flatmates from my sofa tonight.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec062",
+   "tema": "moving_home",
+   "pregunta": "How should I say goodbye to my old house?",
+   "opciones": [
+    "With a silent farewell",
+    "With a big party",
+    "With a coat of paint",
+    "With a buried time capsule"
+   ],
+   "nota_x": "I'd like to walk through the house alone and whisper thanks.",
+   "nota_y": "I'd like the whole street in the house once more, glasses raised.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec063",
+   "tema": "moving_home",
+   "pregunta": "Which kind of home should I buy?",
+   "opciones": [
+    "A canal barge",
+    "A camper van",
+    "A brick townhouse",
+    "A mountain chalet"
+   ],
+   "nota_x": "I dream of waking up with ducks drifting past the porthole.",
+   "nota_y": "I dream of a front door that opens in a different town each month.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec064",
+   "tema": "career",
+   "pregunta": "Which job offer should I accept?",
+   "opciones": [
+    "The fully remote one",
+    "The risky startup one",
+    "The army one",
+    "The night shift one"
+   ],
+   "nota_x": "I'm done with commuting and want to spend my days in slippers.",
+   "nota_y": "I'd trade comfort for shares that might be worth millions someday.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec065",
+   "tema": "career",
+   "pregunta": "What should I retrain as?",
+   "opciones": [
+    "A mechanic",
+    "A schoolteacher",
+    "A paramedic",
+    "A florist"
+   ],
+   "nota_x": "I faint at blood, but I love taking engines apart.",
+   "nota_y": "I love explaining fractions to children until their eyes light up.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec066",
+   "tema": "career",
+   "pregunta": "How should I answer the recruiter?",
+   "opciones": [
+    "Decline politely",
+    "Ask about salary",
+    "Accept at once",
+    "Ignore it"
+   ],
+   "nota_x": "The recruiter flattered me, but nothing could pull me away from my current team.",
+   "nota_y": "The recruiter made me curious, but I won't lift a finger before I hear the figures.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec067",
+   "tema": "career",
+   "pregunta": "What should I highlight on my résumé?",
+   "opciones": [
+    "Management experience",
+    "Foreign languages",
+    "Academic publications",
+    "Computer skills"
+   ],
+   "nota_x": "I've led crews of fifty people through three factory openings.",
+   "nota_y": "I've spent twelve years abroad and can bargain in five tongues.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec068",
+   "tema": "career",
+   "pregunta": "Which internship should I go for?",
+   "opciones": [
+    "The newspaper one",
+    "The psychology clinic one",
+    "The law firm one",
+    "The bank branch one"
+   ],
+   "nota_x": "During my internship I want to see how the morning headlines are chosen at midnight.",
+   "nota_y": "During my internship I want to see how a patient is talked out of a panic.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec069",
+   "tema": "career",
+   "pregunta": "How should I spend my last day at the office?",
+   "opciones": [
+    "Bring in pastries",
+    "Vanish before lunch",
+    "Record a video message",
+    "Tidy the archive"
+   ],
+   "nota_x": "I'd like the whole office to remember me with a full stomach.",
+   "nota_y": "I'd like to slip out of the office without anybody noticing or making a speech.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec070",
+   "tema": "career",
+   "pregunta": "Which business should I start?",
+   "opciones": [
+    "A natural cosmetics stall",
+    "A haunted walking tour",
+    "A phone repair booth",
+    "A mobile car wash"
+   ],
+   "nota_x": "I boil my own soap, and my friends fight over every bar.",
+   "nota_y": "I know every ghost story about this town and love an audience.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec071",
+   "tema": "career",
+   "pregunta": "Who should I ask for a reference?",
+   "opciones": [
+    "My restaurant boss",
+    "My old professor",
+    "My yoga teacher",
+    "My landlord"
+   ],
+   "nota_x": "The best reference I have would come from the head chef who saw me under pressure.",
+   "nota_y": "The best reference I have would come from the supervisor who read my thesis up close.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec072",
+   "tema": "career",
+   "pregunta": "Which perk should I negotiate?",
+   "opciones": [
+    "Shorter hours",
+    "Tuition coverage",
+    "A company car",
+    "A private corner office"
+   ],
+   "nota_x": "I'd swap any bonus to be home when school lets out.",
+   "nota_y": "I'd swap any bonus to keep studying at somebody else's expense.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec073",
+   "tema": "writing",
+   "pregunta": "What should my blog be about?",
+   "opciones": [
+    "Amateur astronomy",
+    "Vintage railways",
+    "Vegan nutrition",
+    "Street fashion"
+   ],
+   "nota_x": "My blog should cover what I see through the telescope on my roof.",
+   "nota_y": "My blog should cover the rusty locomotives I restore with two old friends.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec074",
+   "tema": "writing",
+   "pregunta": "Which ending should I give my short story?",
+   "opciones": [
+    "A tragic death",
+    "A shocking twist",
+    "A happy reunion",
+    "A wedding toast"
+   ],
+   "nota_x": "I want readers to sob into their sleeves when they finish.",
+   "nota_y": "I want readers to gasp because nothing was what it seemed.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec075",
+   "tema": "writing",
+   "pregunta": "Which tool should I write my novel with?",
+   "opciones": [
+    "A manual typewriter",
+    "Dictation software",
+    "A goose quill",
+    "A tablet and stylus"
+   ],
+   "nota_x": "I want my novel to come with a clack and a little bell at each line.",
+   "nota_y": "I have to say my novel out loud, because my wrists are ruined.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec076",
+   "tema": "writing",
+   "pregunta": "What should I put in the letter to my future self?",
+   "opciones": [
+    "My current fears",
+    "My resolutions",
+    "My favorite recipes",
+    "A lock of hair"
+   ],
+   "nota_x": "I always forget how small my worries look a year later.",
+   "nota_y": "I always forget what I swore I'd do each January.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec077",
+   "tema": "writing",
+   "pregunta": "Which narrator should I use in the story?",
+   "opciones": [
+    "A first-person one",
+    "An omniscient one",
+    "A second-person one",
+    "A talking animal one"
+   ],
+   "nota_x": "I want readers locked inside one head, hearing every confession.",
+   "nota_y": "I want readers to float above everyone and know all their secrets.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec078",
+   "tema": "writing",
+   "pregunta": "How should I break my writer's block?",
+   "opciones": [
+    "Go for a long walk",
+    "Set a ticking timer",
+    "Reread my old drafts",
+    "Tidy the whole desk"
+   ],
+   "nota_x": "My best lines come to me when my legs are moving.",
+   "nota_y": "My best lines come to me when a deadline is strangling me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec079",
+   "tema": "writing",
+   "pregunta": "What pen name should I use?",
+   "opciones": [
+    "A. J. Marlow",
+    "Count Orlovsky",
+    "Betty Sunshine",
+    "Captain Thunderbolt"
+   ],
+   "nota_x": "I want nobody to be able to tell whether I'm a man or a woman.",
+   "nota_y": "I want mine to sound like that of a Russian aristocrat.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec080",
+   "tema": "writing",
+   "pregunta": "What should I put in my grandfather's eulogy?",
+   "opciones": [
+    "Funny anecdotes",
+    "A classic verse",
+    "His family tree",
+    "His army record"
+   ],
+   "nota_x": "I'd like the eulogy to make people smile at the mischief he got up to.",
+   "nota_y": "I'd like the eulogy to borrow from a great poet, because my own words are clumsy.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec081",
+   "tema": "writing",
+   "pregunta": "Where should I publish my essay?",
+   "opciones": [
+    "A peer-reviewed journal",
+    "The local newspaper",
+    "A personal website",
+    "An airline magazine"
+   ],
+   "nota_x": "I'd like academics to pick my essay apart before it comes out.",
+   "nota_y": "I'd like my neighbors to find my essay beside the crossword.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec082",
+   "tema": "apps",
+   "pregunta": "Which app should I install first on my new phone?",
+   "opciones": [
+    "A map navigator",
+    "A weather forecast",
+    "A calorie counter",
+    "A barcode scanner"
+   ],
+   "nota_x": "I get hopelessly lost even two streets away from home.",
+   "nota_y": "I never know whether to take a raincoat when I leave.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec083",
+   "tema": "apps",
+   "pregunta": "Which notification should I keep switched on?",
+   "opciones": [
+    "Incoming phone calls",
+    "Market price alerts",
+    "Daily game rewards",
+    "Photo tag mentions"
+   ],
+   "nota_x": "My mother is ill, and I'd never forgive myself for missing her.",
+   "nota_y": "I trade stocks, and a minute's delay costs me dearly.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec084",
+   "tema": "apps",
+   "pregunta": "Which font should I use for my website?",
+   "opciones": [
+    "A handwritten script",
+    "A monospaced typeface",
+    "A slab serif",
+    "A gothic blackletter"
+   ],
+   "nota_x": "I want a font that looks as if somebody scribbled it with a brush.",
+   "nota_y": "I want a font that looks like old computer code on a green screen.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec085",
+   "tema": "apps",
+   "pregunta": "How should I meet new people online?",
+   "opciones": [
+    "Through a hobby forum",
+    "Through a dating site",
+    "Through a job network",
+    "Through a language exchange"
+   ],
+   "nota_x": "I'd like to find others who also grow giant pumpkins.",
+   "nota_y": "I'd like to find somebody to marry before I'm forty.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec086",
+   "tema": "apps",
+   "pregunta": "Which wallpaper should I put on my computer?",
+   "opciones": [
+    "An ocean view",
+    "A solid gray",
+    "A city skyline",
+    "A comic collage"
+   ],
+   "nota_x": "No wallpaper calms me like one with waves and a far horizon.",
+   "nota_y": "No wallpaper calms me like plain emptiness with no shapes whatsoever.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec087",
+   "tema": "apps",
+   "pregunta": "What should I do with my old social media account?",
+   "opciones": [
+    "Delete it for good",
+    "Set it to private",
+    "Sell it to a brand",
+    "Rename it for business"
+   ],
+   "nota_x": "I want no trace of my teenage years left anywhere.",
+   "nota_y": "I want to keep the memories but hide them from strangers.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec088",
+   "tema": "apps",
+   "pregunta": "Which voice should my navigation assistant have?",
+   "opciones": [
+    "An elderly Highlander",
+    "A flat robot",
+    "A giggling child",
+    "A movie villain"
+   ],
+   "nota_x": "The voice I obey best is one that sounds like my Scottish granny's.",
+   "nota_y": "The voice I obey best is something cold, mechanical and without feeling.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec089",
+   "tema": "apps",
+   "pregunta": "How should I limit my screen time?",
+   "opciones": [
+    "With an automatic blocker",
+    "With a strict buddy",
+    "With a grayscale display",
+    "With a weekly usage report"
+   ],
+   "nota_x": "My screen beats my willpower, so something else has to lock me out.",
+   "nota_y": "My screen only goes dark when a person I respect is watching me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec090",
+   "tema": "apps",
+   "pregunta": "Which podcast should I subscribe to?",
+   "opciones": [
+    "A true crime show",
+    "A football show",
+    "A finance show",
+    "A gardening show"
+   ],
+   "nota_x": "Oddly enough, I fall asleep best listening to unsolved murders.",
+   "nota_y": "I want to know what to argue about after every match.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec091",
+   "tema": "stationery",
+   "pregunta": "Which pen should I buy?",
+   "opciones": [
+    "A quick-dry gel pen",
+    "A refillable fountain pen",
+    "A ballpoint pen",
+    "A chisel-tip marker pen"
+   ],
+   "nota_x": "I'm left-handed, and the side of my palm always ends up blue.",
+   "nota_y": "I want a nib that flexes and ink I can pour from a bottle.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec092",
+   "tema": "stationery",
+   "pregunta": "Which planner should I get for next year?",
+   "opciones": [
+    "An hourly layout",
+    "A single wall poster",
+    "A weekly meal layout",
+    "An undated habit log"
+   ],
+   "nota_x": "My planner has to split my whole life into slots of thirty minutes.",
+   "nota_y": "My planner only has to show me birthdays and holidays at a glance.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec093",
+   "tema": "stationery",
+   "pregunta": "Which notebook paper should I choose?",
+   "opciones": [
+    "Graph grid",
+    "Music staves",
+    "Blank cream",
+    "Wide ruled"
+   ],
+   "nota_x": "I sketch floor plans and need my lines perfectly square.",
+   "nota_y": "I compose melodies and need somewhere to put the crotchets.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec094",
+   "tema": "stationery",
+   "pregunta": "What should I use to seal the envelopes?",
+   "opciones": [
+    "Peel-off stickers",
+    "Melted wax",
+    "Office staples",
+    "Brown twine"
+   ],
+   "nota_x": "I can't lick envelopes, because I hate the taste of glue.",
+   "nota_y": "I'd like my envelopes to carry our family crest pressed into something red and hot.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec095",
+   "tema": "stationery",
+   "pregunta": "Which desk organizer should I get?",
+   "opciones": [
+    "An upright cup",
+    "A stacked letter tray",
+    "A cable clip box",
+    "A key hook board"
+   ],
+   "nota_x": "My desk has forty pencils rolling around and nothing else there.",
+   "nota_y": "My desk has piles of loose documents sliding onto the floor.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec096",
+   "tema": "stationery",
+   "pregunta": "Which greeting card should I send Aunt Rose?",
+   "opciones": [
+    "A cheeky cartoon",
+    "A homemade collage",
+    "A glittery kitten portrait",
+    "A plain thank-you"
+   ],
+   "nota_x": "She roars at rude jokes, the ruder the better, just like me.",
+   "nota_y": "She keeps everything that I cut, glue and color with my own hands.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec097",
+   "tema": "stationery",
+   "pregunta": "Which scissors should I buy?",
+   "opciones": [
+    "Barber shears",
+    "Blunt plastic ones",
+    "Poultry shears",
+    "Pinking shears"
+   ],
+   "nota_x": "I give everyone in my family a trim on the balcony.",
+   "nota_y": "I let my three-year-old snip everything, and I fear for his fingers.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec098",
+   "tema": "stationery",
+   "pregunta": "Which stamp design should I pick at the post office?",
+   "opciones": [
+    "The seaside beacon",
+    "The moon landing",
+    "The royal crest",
+    "The spring tulip"
+   ],
+   "nota_x": "I've painted lighthouses ever since I was a small child.",
+   "nota_y": "I've followed every rocket launch ever since I was a child.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec099",
+   "tema": "stationery",
+   "pregunta": "What should I use to mark my place in a book?",
+   "opciones": [
+    "A sewn-in ribbon",
+    "A sticky arrow",
+    "A pressed maple leaf",
+    "An old ticket"
+   ],
+   "nota_x": "Whatever I leave in a book gets lost unless it is attached.",
+   "nota_y": "In a book I'd like something that clings to the very line I reached.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec100",
+   "tema": "holidays",
+   "pregunta": "Which tree should we have for Christmas?",
+   "opciones": [
+    "An artificial one",
+    "A potted live one",
+    "A huge cut fir",
+    "A snowy spruce"
+   ],
+   "nota_x": "I'm tired of sweeping up needles from December until February.",
+   "nota_y": "I want to put it in the soil again when January comes.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec101",
+   "tema": "holidays",
+   "pregunta": "What should I carve into the Halloween pumpkin?",
+   "opciones": [
+    "A goofy grin",
+    "A fanged skull",
+    "My house number",
+    "A maple leaf"
+   ],
+   "nota_x": "I want my pumpkin to make the little ones giggle, not cry.",
+   "nota_y": "I want my pumpkin to make the big ones on the street scream.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec102",
+   "tema": "holidays",
+   "pregunta": "What should I hide for the egg hunt?",
+   "opciones": [
+    "Miniature toy cars",
+    "Chocolate bunnies",
+    "Painted wooden eggs",
+    "Small puzzle pieces"
+   ],
+   "nota_x": "My kids can't have sugar, but they love tiny vehicles.",
+   "nota_y": "My kids would trade anything they own for cocoa in foil.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec103",
+   "tema": "holidays",
+   "pregunta": "How should we spend Valentine's evening?",
+   "opciones": [
+    "In a hot tub",
+    "At a comedy club",
+    "At a wine tasting",
+    "In a rowing boat"
+   ],
+   "nota_x": "On Valentine's we'd love to be wrapped in steam up to our necks.",
+   "nota_y": "On Valentine's we'd love to laugh at strangers telling jokes on a stage.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec104",
+   "tema": "holidays",
+   "pregunta": "Which dish should I bring to Thanksgiving?",
+   "opciones": [
+    "Pumpkin pie",
+    "Roast turkey",
+    "Green beans",
+    "Corn bread"
+   ],
+   "nota_x": "I'm in charge of whatever sits on a crust under whipped cream.",
+   "nota_y": "I'm in charge of the big bird itself this time.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec105",
+   "tema": "holidays",
+   "pregunta": "What should I do on the longest day of the year?",
+   "opciones": [
+    "Visit Stonehenge",
+    "Join a bonfire",
+    "Sleep until noon",
+    "Repaint the kitchen"
+   ],
+   "nota_x": "I want to greet the dawn among druids and ancient rocks.",
+   "nota_y": "I want to leap over flames with the whole village.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec106",
+   "tema": "holidays",
+   "pregunta": "Which fireworks should I buy?",
+   "opciones": [
+    "Silent sparklers",
+    "Booming mortars",
+    "Smoke snakes",
+    "Spinning wheels"
+   ],
+   "nota_x": "My poor dog trembles for hours at the bang of fireworks.",
+   "nota_y": "I want fireworks that the whole valley can feel in their ribs.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec107",
+   "tema": "holidays",
+   "pregunta": "What should I put in the advent calendar?",
+   "opciones": [
+    "Love notes",
+    "Herbal tea bags",
+    "Lottery tickets",
+    "Nail polish"
+   ],
+   "nota_x": "I want my wife to read something tender from me each morning.",
+   "nota_y": "I want my wife to try a new infusion each morning.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec108",
+   "tema": "holidays",
+   "pregunta": "Which song should we open the carol concert with?",
+   "opciones": [
+    "Silent Night",
+    "Jingle Bells",
+    "Deck the Halls",
+    "We Three Kings"
+   ],
+   "nota_x": "Our concert should begin in hushed, lullaby-like stillness this time around.",
+   "nota_y": "Our concert should begin with a gallop and ringing sleigh sounds.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec109",
+   "tema": "live_arts",
+   "pregunta": "Which play should I see in the West End?",
+   "opciones": [
+    "A murder mystery",
+    "A Broadway musical",
+    "A Greek tragedy",
+    "A courtroom drama"
+   ],
+   "nota_x": "I love a play where I work out who poisoned whom.",
+   "nota_y": "I love a play where I tap my feet to forty dancers.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec110",
+   "tema": "live_arts",
+   "pregunta": "Which exhibition should I visit?",
+   "opciones": [
+    "French Impressionists",
+    "Medieval armor",
+    "Modern ceramics",
+    "Space photography"
+   ],
+   "nota_x": "I could happily stare for hours at blurry ponds and lilies.",
+   "nota_y": "I could happily stare for hours at helmets and swords.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec111",
+   "tema": "live_arts",
+   "pregunta": "Which dance should I learn for the show?",
+   "opciones": [
+    "Flamenco",
+    "Breakdancing",
+    "Slow waltz",
+    "Highland jig"
+   ],
+   "nota_x": "I want to stamp my heels and clap like they do in Andalusia.",
+   "nota_y": "I want to spin on my head on a piece of cardboard.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec112",
+   "tema": "live_arts",
+   "pregunta": "Which act should I perform at the circus gala?",
+   "opciones": [
+    "The clown",
+    "The high wire",
+    "The strongman",
+    "The knife thrower"
+   ],
+   "nota_x": "I want children to laugh when I trip over my enormous shoes.",
+   "nota_y": "I want to walk along a rope with nothing beneath me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec113",
+   "tema": "live_arts",
+   "pregunta": "Which role should I audition for?",
+   "opciones": [
+    "The cruel villain",
+    "The silent butler",
+    "The romantic lead",
+    "The chatty barmaid"
+   ],
+   "nota_x": "I'm at my best when the whole audience hates me.",
+   "nota_y": "I'm at my best when I have no lines to remember.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec114",
+   "tema": "live_arts",
+   "pregunta": "Which poem should I recite at the open mic?",
+   "opciones": [
+    "A Japanese haiku",
+    "A bawdy limerick",
+    "A forty-verse epic ballad",
+    "A love sonnet"
+   ],
+   "nota_x": "I can only ever memorize a handful of syllables by heart.",
+   "nota_y": "I want the crowd shouting the rude last line with me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec115",
+   "tema": "live_arts",
+   "pregunta": "How should I thank the performers?",
+   "opciones": [
+    "Send up sandwiches",
+    "Throw some roses",
+    "Write a review",
+    "Buy their poster"
+   ],
+   "nota_x": "The performers have been on their feet for hours, and I know they're starving.",
+   "nota_y": "The performers deserve a stage covered in petals, if you ask me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec116",
+   "tema": "live_arts",
+   "pregunta": "Which puppet should I make for the show?",
+   "opciones": [
+    "A string marionette",
+    "A glove character",
+    "A shadow silhouette",
+    "A giant parade figure"
+   ],
+   "nota_x": "I'd like to work the puppet from above with eight threads.",
+   "nota_y": "I'd like to work the puppet with my own fist inside.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec117",
+   "tema": "live_arts",
+   "pregunta": "Which street performer should I book for the square?",
+   "opciones": [
+    "A living statue",
+    "A fire juggler",
+    "A one-man band",
+    "A pavement chalk artist"
+   ],
+   "nota_x": "I'd like people to wonder whether he's made of bronze.",
+   "nota_y": "I'd like people to duck as the burning torches fly.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec118",
+   "tema": "spectator_sport",
+   "pregunta": "Which sporting event should I get tickets for?",
+   "opciones": [
+    "A Formula One race",
+    "A tennis final",
+    "A sumo tournament",
+    "A darts league"
+   ],
+   "nota_x": "I love hearing engines scream past at three hundred an hour.",
+   "nota_y": "I love the hush before somebody serves for the set.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec119",
+   "tema": "spectator_sport",
+   "pregunta": "Where should I watch the big match?",
+   "opciones": [
+    "In the stadium stands",
+    "In my living room",
+    "In a hotel lobby",
+    "In a cinema"
+   ],
+   "nota_x": "During a match I want to roar among fifty thousand others until I lose my voice.",
+   "nota_y": "During a match I want my own sofa, my own fridge and no queue for the toilet.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec120",
+   "tema": "spectator_sport",
+   "pregunta": "What should I paint on my face for the game?",
+   "opciones": [
+    "Black and white bars",
+    "An orange tiger",
+    "A blue lightning bolt",
+    "A green shamrock"
+   ],
+   "nota_x": "My face should match our team, which plays in stripes like a zebra's.",
+   "nota_y": "My face needs whiskers, because our team is nicknamed the Big Cats.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec121",
+   "tema": "spectator_sport",
+   "pregunta": "Which jersey should I buy?",
+   "opciones": [
+    "The goalkeeper's",
+    "The striker's",
+    "The referee's",
+    "The substitute's"
+   ],
+   "nota_x": "I have always worshipped the player who dives to stop penalties.",
+   "nota_y": "I have always worshipped the player who scores nearly every week.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec122",
+   "tema": "spectator_sport",
+   "pregunta": "What should I bring to sit on at the cricket ground?",
+   "opciones": [
+    "A folding chair",
+    "An inflatable cushion",
+    "A woolen picnic blanket",
+    "A camping stool"
+   ],
+   "nota_x": "I watch cricket for eight hours, and my spine needs something to lean on.",
+   "nota_y": "I want something for the cricket that weighs nothing until I blow into it.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec123",
+   "tema": "spectator_sport",
+   "pregunta": "Which stage of the cycling tour should I go and see?",
+   "opciones": [
+    "The mountain climb",
+    "The solo time trial",
+    "The coastal sprint",
+    "The Paris parade"
+   ],
+   "nota_x": "I want to watch them suffer up endless hairpins in thin air.",
+   "nota_y": "I want to watch them one by one against the clock.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec124",
+   "tema": "spectator_sport",
+   "pregunta": "Which mascot should our team have?",
+   "opciones": [
+    "A tortoise",
+    "A hornet",
+    "A rooster",
+    "A dolphin"
+   ],
+   "nota_x": "We're slow, but nobody has ever broken through our defense.",
+   "nota_y": "We're tiny, we swarm, and it hurts when we get you.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec125",
+   "tema": "spectator_sport",
+   "pregunta": "What should I ask the players for after the game?",
+   "opciones": [
+    "An autograph",
+    "A joint selfie",
+    "A sweaty sock",
+    "A bootlace"
+   ],
+   "nota_x": "I own a leather ball with room for one more signature.",
+   "nota_y": "I own a wall of framed pictures of me with famous people.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec126",
+   "tema": "spectator_sport",
+   "pregunta": "Which souvenir should I buy at the stadium shop?",
+   "opciones": [
+    "A club scarf",
+    "A team flag",
+    "A key ring",
+    "A signed ball"
+   ],
+   "nota_x": "I want something woolly around my neck on freezing nights.",
+   "nota_y": "I want something I can wave above my head on a stick.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec127",
+   "tema": "pantry",
+   "pregunta": "Which cheese should I get for the board?",
+   "opciones": [
+    "A ripe Munster",
+    "A mild mozzarella",
+    "A smoked Gouda",
+    "A peppered goat log"
+   ],
+   "nota_x": "I want a cheese so strong that my husband leaves the room.",
+   "nota_y": "I want a cheese my toddler will eat, with no taste to speak of.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec128",
+   "tema": "pantry",
+   "pregunta": "Which spice should I stock up on?",
+   "opciones": [
+    "Turmeric",
+    "Cinnamon",
+    "Paprika",
+    "Cardamom"
+   ],
+   "nota_x": "I put the yellow one in everything for my sore joints.",
+   "nota_y": "I put the brown one on my porridge every single morning.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec129",
+   "tema": "pantry",
+   "pregunta": "Which oil should I buy for cooking?",
+   "opciones": [
+    "Refined peanut oil",
+    "Extra virgin olive oil",
+    "Solid coconut oil",
+    "Cod liver oil"
+   ],
+   "nota_x": "I stir-fry everything over a flame as high as it goes.",
+   "nota_y": "I only ever drizzle it raw over tomatoes and bread.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec130",
+   "tema": "pantry",
+   "pregunta": "Which jam should I make this weekend?",
+   "opciones": [
+    "Blackberry",
+    "Apricot",
+    "Strawberry",
+    "Rhubarb"
+   ],
+   "nota_x": "I want jam from the brambles that turned my hands purple.",
+   "nota_y": "I want jam from the fuzzy orange ones with a stone inside.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec131",
+   "tema": "pantry",
+   "pregunta": "Which beans should I soak tonight?",
+   "opciones": [
+    "Chickpeas",
+    "Red kidneys",
+    "Mung beans",
+    "Butter beans"
+   ],
+   "nota_x": "I'm planning a smooth dip with tahini, garlic and lemon.",
+   "nota_y": "I'm planning a fiery Texan stew with beef and cumin.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec132",
+   "tema": "pantry",
+   "pregunta": "What should I pickle first?",
+   "opciones": [
+    "Baby cucumbers",
+    "Pearl onions",
+    "Sliced beetroot",
+    "Red radishes"
+   ],
+   "nota_x": "I'd pickle something green and crunchy to go beside my burgers.",
+   "nota_y": "I'd pickle something that brings tears to my eyes while I'm peeling it.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec133",
+   "tema": "pantry",
+   "pregunta": "Which chocolate should I buy for snacking?",
+   "opciones": [
+    "Ninety-percent dark",
+    "Creamy white",
+    "Hazelnut milk",
+    "Caramel milk"
+   ],
+   "nota_x": "The more bitter it tastes, the happier it makes me.",
+   "nota_y": "I'm only after something pale with no cocoa solids at all.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec134",
+   "tema": "pantry",
+   "pregunta": "Which mustard should I bring home?",
+   "opciones": [
+    "A coarse-grained one",
+    "A honey-flavored one",
+    "A fiery English one",
+    "A green tarragon one"
+   ],
+   "nota_x": "I like to feel whole seeds popping between my teeth.",
+   "nota_y": "I like it sugary enough to spoon over my daughter's pretzels.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec135",
+   "tema": "pantry",
+   "pregunta": "What should I keep in the freezer for emergencies?",
+   "opciones": [
+    "Ready-made lasagna",
+    "Gel ice packs",
+    "Raw pizza dough",
+    "Stock cubes"
+   ],
+   "nota_x": "I raid the freezer when I get home too late to do more than press a microwave button.",
+   "nota_y": "I raid the freezer when I sprain something at training and need to bring down the swelling.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec136",
+   "tema": "tableware",
+   "pregunta": "Which plates should I buy?",
+   "opciones": [
+    "Unbreakable bamboo",
+    "Fine porcelain",
+    "Rustic glazed stoneware",
+    "Square slate"
+   ],
+   "nota_x": "My twins hurl everything they're given onto the floor at mealtimes.",
+   "nota_y": "I want to see my guests' faces lit by gold rims.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec137",
+   "tema": "tableware",
+   "pregunta": "Which glasses should I get for the bar cart?",
+   "opciones": [
+    "Short tumblers",
+    "Slender flutes",
+    "Beer steins",
+    "Cocktail coupes"
+   ],
+   "nota_x": "My evenings end with two fingers of Scotch over a big cube.",
+   "nota_y": "My evenings begin with bubbles rising in a thin column.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec138",
+   "tema": "tableware",
+   "pregunta": "Which knife should I buy first?",
+   "opciones": [
+    "A serrated bread knife",
+    "A flexible fillet knife",
+    "A curved cheese knife",
+    "A paring knife"
+   ],
+   "nota_x": "I get through a whole crusty loaf every single day.",
+   "nota_y": "I get my trout straight from the boat and like it boneless.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec139",
+   "tema": "tableware",
+   "pregunta": "Which chopping board should I pick?",
+   "opciones": [
+    "Thin plastic",
+    "Thick walnut",
+    "Cold marble",
+    "Raw sandstone"
+   ],
+   "nota_x": "I want one I can throw in the dishwasher every night.",
+   "nota_y": "I want one that's heavy, kind to my blades and smells of forest.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec140",
+   "tema": "tableware",
+   "pregunta": "Which kettle should I get?",
+   "opciones": [
+    "A whistling stovetop one",
+    "A digital thermostat one",
+    "A folding travel one",
+    "A ceramic one"
+   ],
+   "nota_x": "I want a kettle that screams to the far end of the garden.",
+   "nota_y": "I want a kettle that stops at exactly eighty degrees, never at a boil.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec141",
+   "tema": "tableware",
+   "pregunta": "Which napkins should I lay out?",
+   "opciones": [
+    "Paper ones",
+    "Linen ones",
+    "Velvet ones",
+    "Rubber ones"
+   ],
+   "nota_x": "I refuse to wash or iron even one more thing.",
+   "nota_y": "I want the sort our great-grandmother would have embroidered by lamplight.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec142",
+   "tema": "tableware",
+   "pregunta": "Which mug should I keep at the workshop?",
+   "opciones": [
+    "One with a lid",
+    "A self-heating one",
+    "A tiny espresso one",
+    "A clear glass one"
+   ],
+   "nota_x": "I knock everything over, so mine needs a tight seal on top.",
+   "nota_y": "I forget my drink for hours, and I want it to still be scalding.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec143",
+   "tema": "tableware",
+   "pregunta": "Which centerpiece should go on the dinner table?",
+   "opciones": [
+    "A pile of grapes",
+    "A goldfish bowl",
+    "A vase of lilies",
+    "A candelabra"
+   ],
+   "nota_x": "I'd like a centerpiece my guests can nibble at between courses.",
+   "nota_y": "I'd like a centerpiece my guests can watch swimming between courses.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec144",
+   "tema": "tableware",
+   "pregunta": "Where should I store my wine?",
+   "opciones": [
+    "In a cooled cabinet",
+    "On underground racks",
+    "On the kitchen counter",
+    "Under the guest bed"
+   ],
+   "nota_x": "My wine suffers in a flat that hits thirty-five degrees in August.",
+   "nota_y": "My wine can lie down in the damp stone cellar I own.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec145",
+   "tema": "wellness",
+   "pregunta": "Which habit should I build this month?",
+   "opciones": [
+    "Daily meditation",
+    "Nightly flossing",
+    "Cold showers",
+    "Journaling"
+   ],
+   "nota_x": "My head races so much that I can't even sit still for a minute.",
+   "nota_y": "My dentist scolded me about the gaps between my teeth.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec146",
+   "tema": "wellness",
+   "pregunta": "What should I do about my stiff neck?",
+   "opciones": [
+    "Try acupuncture",
+    "Use a heating pad",
+    "Swallow a painkiller",
+    "Do some stretches"
+   ],
+   "nota_x": "My neck and I aren't afraid of needles at all, quite the opposite.",
+   "nota_y": "My neck just wants to lie down on something warm for a while.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec147",
+   "tema": "wellness",
+   "pregunta": "How should I cut down on sugar?",
+   "opciones": [
+    "Quit cold turkey",
+    "Reduce it gradually",
+    "Use sweeteners",
+    "Eat only fresh fruit"
+   ],
+   "nota_x": "I do best when I stop sugar overnight, with no half measures.",
+   "nota_y": "I do best when my sugar shrinks by one spoonful each week.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec148",
+   "tema": "wellness",
+   "pregunta": "How should I recharge on my lunch break?",
+   "opciones": [
+    "Take a nap",
+    "Sit in the park",
+    "Play table tennis",
+    "Call a friend"
+   ],
+   "nota_x": "I need to shut my eyes for twenty minutes, or I'm useless.",
+   "nota_y": "I need to see leaves and hear birds, or I'm useless.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec149",
+   "tema": "wellness",
+   "pregunta": "Which mattress should I buy?",
+   "opciones": [
+    "An extra-firm one",
+    "A plush feather one",
+    "A water-filled one",
+    "A foldable guest one"
+   ],
+   "nota_x": "My back hates every mattress and only stops hurting on the floor.",
+   "nota_y": "I want a mattress I can sink into as if into a cloud.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec150",
+   "tema": "wellness",
+   "pregunta": "Which checkup should I schedule first?",
+   "opciones": [
+    "The eye test",
+    "The hearing test",
+    "The allergy test",
+    "The bone scan"
+   ],
+   "nota_x": "Letters have been swimming on the page, and I squint at signs.",
+   "nota_y": "People keep telling me I've got the TV far too loud.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec151",
+   "tema": "wellness",
+   "pregunta": "How should I stay hydrated at work?",
+   "opciones": [
+    "With phone reminders",
+    "With lemon slices",
+    "With a big bottle",
+    "With a paper straw"
+   ],
+   "nota_x": "I always forget unless something beeps at me every hour.",
+   "nota_y": "I always find the plain stuff boring unless it tastes of something.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec152",
+   "tema": "wellness",
+   "pregunta": "Which retreat should I book?",
+   "opciones": [
+    "A silent monastery stay",
+    "A luxury spa stay",
+    "A survival stay",
+    "A surfing hostel stay"
+   ],
+   "nota_x": "I want ten days without hearing or saying one word.",
+   "nota_y": "I want ten days of mud wraps, robes and pampering.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec153",
+   "tema": "wellness",
+   "pregunta": "How should I wake up in the mornings?",
+   "opciones": [
+    "With a sunrise lamp",
+    "With a vibrating alarm",
+    "With a crowing rooster",
+    "With gentle harp music"
+   ],
+   "nota_x": "Mornings with noise make my heart pound, so I'd like a slow glow instead.",
+   "nota_y": "My mornings start late, because I sleep through anything short of an earthquake under my pillow.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec154",
+   "tema": "small_farm",
+   "pregunta": "Which animals should I keep on the new smallholding?",
+   "opciones": [
+    "Sheep",
+    "Goats",
+    "Pigs",
+    "Geese"
+   ],
+   "nota_x": "I want to spin and knit all my own winter jumpers.",
+   "nota_y": "I want my own cheese but have only a steep, thorny slope.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec155",
+   "tema": "small_farm",
+   "pregunta": "Where should I put the beehives?",
+   "opciones": [
+    "By the lavender field",
+    "On the barn roof",
+    "Beside the front gate",
+    "Under the washing line"
+   ],
+   "nota_x": "I'd like the beehives to be close to purple blooms all summer.",
+   "nota_y": "I'd like the beehives far above people's heads, away from the paths.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec156",
+   "tema": "small_farm",
+   "pregunta": "How should I keep the deer off my crops?",
+   "opciones": [
+    "Spray a smelly repellent",
+    "Build a tall fence",
+    "Hang up shiny old discs",
+    "Leave a radio playing"
+   ],
+   "nota_x": "I've read that deer can't bear the stink of rotten eggs.",
+   "nota_y": "I want something the deer simply can't jump, whatever it costs me.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec157",
+   "tema": "small_farm",
+   "pregunta": "Which machine should I rent for the tractor?",
+   "opciones": [
+    "A deep tiller",
+    "A snow blower",
+    "A hay baler",
+    "A log splitter"
+   ],
+   "nota_x": "The ground is like concrete, and I have to sow by May.",
+   "nota_y": "My lane has been buried in white three times since Christmas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec158",
+   "tema": "small_farm",
+   "pregunta": "What should I do with the surplus apples?",
+   "opciones": [
+    "Ferment some cider",
+    "Donate them as feed",
+    "Dry them in rings",
+    "Bake them in pies"
+   ],
+   "nota_x": "I'd like the apples to go through my wooden press for friends who drink.",
+   "nota_y": "I'd like the apples to go to my neighbor's pigs, who eat anything.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec159",
+   "tema": "small_farm",
+   "pregunta": "How should I water the polytunnel?",
+   "opciones": [
+    "On an automatic timer",
+    "With a handheld can",
+    "With a fire hose",
+    "With melted snow"
+   ],
+   "nota_x": "I'm away from the polytunnel all week, so it has to run without me.",
+   "nota_y": "I find it soothing to go through the polytunnel row by row every evening.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec160",
+   "tema": "small_farm",
+   "pregunta": "Which bird should I raise for eggs?",
+   "opciones": [
+    "Ostriches",
+    "Quails",
+    "Turkeys",
+    "Ducks"
+   ],
+   "nota_x": "I want enormous ones, each big enough to feed ten of us.",
+   "nota_y": "I want tiny speckled ones that I can serve as canapés.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec161",
+   "tema": "small_farm",
+   "pregunta": "What should I build next on the land?",
+   "opciones": [
+    "A wood store",
+    "A farm stand",
+    "A windmill",
+    "A duck pond"
+   ],
+   "nota_x": "I need somewhere dry to stack logs before the cold comes.",
+   "nota_y": "I need somewhere by the road to sell what I pick.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec162",
+   "tema": "small_farm",
+   "pregunta": "Which fertilizer should I spread?",
+   "opciones": [
+    "Horse manure",
+    "Dried seaweed",
+    "Wood ash",
+    "Bone meal"
+   ],
+   "nota_x": "The stables next door give me as much as I can shovel.",
+   "nota_y": "The harbor gives me sacks of what the tide throws up.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec163",
+   "tema": "community",
+   "pregunta": "What should we build on the vacant lot?",
+   "opciones": [
+    "A skate ramp",
+    "Stone game tables",
+    "A parking deck",
+    "A bike shelter"
+   ],
+   "nota_x": "On that lot our teenagers could practice flips on their boards.",
+   "nota_y": "On that lot our pensioners could sit and play chess outdoors.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec164",
+   "tema": "community",
+   "pregunta": "What should I bring up at the town council?",
+   "opciones": [
+    "Speed bumps",
+    "Street lighting",
+    "Library hours",
+    "Stray pigeons"
+   ],
+   "nota_x": "Cars tear past my gate at eighty while kids are crossing.",
+   "nota_y": "I trip in the dark every winter on my way home.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec165",
+   "tema": "community",
+   "pregunta": "Which street event should we organize?",
+   "opciones": [
+    "A flea market",
+    "A soapbox derby",
+    "A lantern parade",
+    "A chili cook-off"
+   ],
+   "nota_x": "Our street has attics full of junk we'd love to get rid of.",
+   "nota_y": "Our street loves racing homemade contraptions down the hill together.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec166",
+   "tema": "community",
+   "pregunta": "Who should I vote for as building president?",
+   "opciones": [
+    "Handy Mr. Novak",
+    "Sweet Mrs. Alvarez",
+    "Thrifty Mr. Chen",
+    "Absent Ms. Dubois"
+   ],
+   "nota_x": "Our building needs somebody who'll finally mend the elevator, however grumpy they are.",
+   "nota_y": "Our building needs somebody who remembers every birthday, even if nothing gets mended.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec167",
+   "tema": "community",
+   "pregunta": "What should I put in the little free library?",
+   "opciones": [
+    "Alphabet picture books",
+    "Large-print novels",
+    "Graduate physics texts",
+    "Travel guides"
+   ],
+   "nota_x": "The kids on our corner are just learning their letters.",
+   "nota_y": "The retirees on our corner can't make out small type anymore.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec168",
+   "tema": "community",
+   "pregunta": "How should I get to know my new neighbors?",
+   "opciones": [
+    "Leave treats at doors",
+    "Throw a block barbecue",
+    "Join the night patrol",
+    "Start an online chat"
+   ],
+   "nota_x": "I'm nervous in groups, but I bake a mean banana loaf.",
+   "nota_y": "I'm happiest with a crowd, a grill and loud music.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec169",
+   "tema": "community",
+   "pregunta": "Which group should the community center launch?",
+   "opciones": [
+    "A lip-reading circle",
+    "A genealogy circle",
+    "An origami circle",
+    "A debating circle"
+   ],
+   "nota_x": "Half of us are losing our hearing and feel left out.",
+   "nota_y": "Half of us want to trace our ancestors but don't know how.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec170",
+   "tema": "community",
+   "pregunta": "What should we paint on the underpass wall?",
+   "opciones": [
+    "Workers with lamps",
+    "Whales and corals",
+    "Abstract triangles",
+    "Hot-air balloons"
+   ],
+   "nota_x": "I'd like the miners who founded this town to be remembered.",
+   "nota_y": "I'd like kids to feel they're walking under the sea.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec171",
+   "tema": "community",
+   "pregunta": "What should I do about the barking next door?",
+   "opciones": [
+    "Talk to the owner",
+    "File a complaint",
+    "Buy a white-noise fan",
+    "Adopt a louder dog"
+   ],
+   "nota_x": "I'd like to settle the barking kindly over a cup of something.",
+   "nota_y": "I've been nice about the barking for a year, and now I want it official.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec172",
+   "tema": "collecting",
+   "pregunta": "What should I start collecting?",
+   "opciones": [
+    "Postage stamps",
+    "Fossil ammonites",
+    "Vinyl toys",
+    "Beer coasters"
+   ],
+   "nota_x": "I love tiny portraits of queens and kings with perforated edges.",
+   "nota_y": "I love anything with spirals that lived in prehistoric seas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec173",
+   "tema": "collecting",
+   "pregunta": "How should I display my marbles?",
+   "opciones": [
+    "In a glass cylinder",
+    "On a wooden solitaire board",
+    "In a velvet-lined drawer",
+    "In a locked steel safe"
+   ],
+   "nota_x": "I want light to shine through every single one of my marbles.",
+   "nota_y": "I want visitors to pick up my marbles and play with them.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec174",
+   "tema": "collecting",
+   "pregunta": "Which coin should I bid on at the auction?",
+   "opciones": [
+    "The Roman denarius",
+    "The Japanese koban",
+    "The Thai baht",
+    "The Indian rupee"
+   ],
+   "nota_x": "I only really care about emperors, legions and the Colosseum.",
+   "nota_y": "I only really care about samurai, shoguns and cherry blossom.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec175",
+   "tema": "collecting",
+   "pregunta": "Where should I hunt for antiques?",
+   "opciones": [
+    "At car boot sales",
+    "At auction houses",
+    "In museum gift shops",
+    "In online catalogs"
+   ],
+   "nota_x": "I like to haggle for antiques outdoors at dawn with a flashlight.",
+   "nota_y": "I like my antiques with a gavel, a paddle and a racing pulse.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec176",
+   "tema": "collecting",
+   "pregunta": "Which poster should I frame?",
+   "opciones": [
+    "The Psycho one",
+    "The Woodstock one",
+    "The Olympics one",
+    "The circus one"
+   ],
+   "nota_x": "I've worshipped Hitchcock ever since I first saw that shower scene.",
+   "nota_y": "I've worshipped Hendrix ever since I first heard that burning guitar.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec177",
+   "tema": "collecting",
+   "pregunta": "Which teapot should I add to the shelf?",
+   "opciones": [
+    "The ceramic cat",
+    "The silver antique",
+    "The glass globe",
+    "The cottage"
+   ],
+   "nota_x": "I'd like a teapot shaped like something that purrs and scratches.",
+   "nota_y": "I'd like a teapot that a Victorian duchess might have poured from.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec178",
+   "tema": "collecting",
+   "pregunta": "What should I do with my duplicate trading cards?",
+   "opciones": [
+    "Swap them with others",
+    "Give them to a child",
+    "Burn them in winter",
+    "Glue them to a lamp"
+   ],
+   "nota_x": "I still need eleven more to complete the whole set.",
+   "nota_y": "I'd love to see my little nephew's face light up.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec179",
+   "tema": "collecting",
+   "pregunta": "Which mask should I hang in my collection?",
+   "opciones": [
+    "The Venetian one",
+    "The Egyptian one",
+    "The Balinese one",
+    "The Aztec one"
+   ],
+   "nota_x": "I'm obsessed with carnival nights beside misty lagoons and bridges.",
+   "nota_y": "I'm obsessed with pharaohs, tombs and jackal-headed gods of the Nile.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec180",
+   "tema": "collecting",
+   "pregunta": "How should I catalogue my seashells?",
+   "opciones": [
+    "By Latin species",
+    "By beach and date",
+    "By shade of pink",
+    "By order of size"
+   ],
+   "nota_x": "I'd like scientists to be able to use my records of seashells.",
+   "nota_y": "I'd like to remember which holiday each of my seashells came from.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  }
+ ],
+ "relleno": [
+  {
+   "id": "relleno01",
+   "nota": "My middle school stood on a street named after a botanist nobody remembered."
+  },
+  {
+   "id": "relleno02",
+   "nota": "The first library card I ever had ended in the number seventeen."
+  },
+  {
+   "id": "relleno03",
+   "nota": "My grandmother's maiden name had three vowels in a row."
+  },
+  {
+   "id": "relleno04",
+   "nota": "I was born on a Tuesday, a few minutes before midnight."
+  },
+  {
+   "id": "relleno05",
+   "nota": "The town where I learned to read had exactly one traffic light."
+  },
+  {
+   "id": "relleno06",
+   "nota": "My third-grade classroom had a poster of the periodic table with a torn corner."
+  },
+  {
+   "id": "relleno07",
+   "nota": "I once found a postcard from 1931 between two floorboards."
+  },
+  {
+   "id": "relleno08",
+   "nota": "The post office nearest to my first apartment closed at half past four."
+  },
+  {
+   "id": "relleno09",
+   "nota": "My left foot is slightly longer than my right foot."
+  },
+  {
+   "id": "relleno10",
+   "nota": "I share my birthday with a former mayor of my hometown."
+  },
+  {
+   "id": "relleno11",
+   "nota": "The bell of the church near my old school was always two minutes slow."
+  },
+  {
+   "id": "relleno12",
+   "nota": "My first phone number had two zeros in the middle."
+  },
+  {
+   "id": "relleno13",
+   "nota": "I learned to tie my shoelaces from an older girl called Beatrice."
+  },
+  {
+   "id": "relleno14",
+   "nota": "The bus I took to high school was number forty-two."
+  },
+  {
+   "id": "relleno15",
+   "nota": "My surname is often misspelled with an extra letter at the end."
+  },
+  {
+   "id": "relleno16",
+   "nota": "I have been to the same dentist's building under three different owners."
+  },
+  {
+   "id": "relleno17",
+   "nota": "My cousin once won a spelling contest with the word \"rhythm\"."
+  },
+  {
+   "id": "relleno18",
+   "nota": "The house I grew up in had a green mailbox."
+  },
+  {
+   "id": "relleno19",
+   "nota": "I can still recite the opening line of my eighth-grade history textbook."
+  },
+  {
+   "id": "relleno20",
+   "nota": "My first employer's office was above a shop that repaired typewriters."
+  },
+  {
+   "id": "relleno21",
+   "nota": "I once waited two hours at a train station because of a fallen signpost."
+  },
+  {
+   "id": "relleno22",
+   "nota": "The oldest photograph in my family shows four people in front of a bridge."
+  },
+  {
+   "id": "relleno23",
+   "nota": "My hometown's main square was repaved the year I turned twelve."
+  },
+  {
+   "id": "relleno24",
+   "nota": "I was the second tallest student in my sixth-grade class."
+  },
+  {
+   "id": "relleno25",
+   "nota": "The elevator in my old building skipped the thirteenth floor."
+  },
+  {
+   "id": "relleno26",
+   "nota": "My geography teacher had a habit of tapping the globe twice."
+  },
+  {
+   "id": "relleno27",
+   "nota": "I have a small scar on my elbow from a fall in kindergarten."
+  },
+  {
+   "id": "relleno28",
+   "nota": "The street where my parents met no longer appears on any map."
+  },
+  {
+   "id": "relleno29",
+   "nota": "My childhood neighbor worked as a clerk at the county courthouse."
+  },
+  {
+   "id": "relleno30",
+   "nota": "I once received a letter addressed to somebody who had moved away in 1978."
+  },
+  {
+   "id": "relleno31",
+   "nota": "The river near my hometown changes its name when it crosses the border."
+  },
+  {
+   "id": "relleno32",
+   "nota": "My initials spell a short word in a language I don't speak."
+  },
+  {
+   "id": "relleno33",
+   "nota": "I was seven when I first saw my name printed in a newspaper."
+  },
+  {
+   "id": "relleno34",
+   "nota": "The key to my first apartment was unusually heavy and square."
+  },
+  {
+   "id": "relleno35",
+   "nota": "My school's motto was in Latin, and nobody could translate it."
+  },
+  {
+   "id": "relleno36",
+   "nota": "I lived for one year in a building shaped like a triangle."
+  },
+  {
+   "id": "relleno37",
+   "nota": "The first election I voted in was decided by ninety votes."
+  },
+  {
+   "id": "relleno38",
+   "nota": "My great-grandfather signed documents with a drawing of a small bird."
+  },
+  {
+   "id": "relleno39",
+   "nota": "I moved into my current neighborhood on the last day of a February."
+  },
+  {
+   "id": "relleno40",
+   "nota": "The clock in my childhood kitchen ran backward for a whole summer."
+  }
+ ]
+}

@@ -119,13 +119,13 @@ def sesgo_de_largo(pares, extremo=max) -> dict:
     return {"correcta": si, "incorrecta": no, "empates": len(pares) - si - no, "p": p_binomial_superior(si, si + no)}
 
 
-def comprobar(datos: Mapping) -> dict:
+def comprobar(datos: Mapping, candidatos: int = CANDIDATOS) -> dict:
     """Comprobación automática completa. `por_par` solo lista los pares con fallos."""
     pares, relleno = datos["pares"], datos["relleno"]
     por_par = {p["id"]: f for p in pares if (f := fallos_del_par(p))}
     temas = Counter(p["tema"] for p in pares)
     generales = []
-    if len(pares) != CANDIDATOS or len(relleno) != RELLENO:
+    if len(pares) != candidatos or len(relleno) != RELLENO:
         generales.append(f"{len(pares)} pares y {len(relleno)} notas de relleno")
     if len({p["id"] for p in pares} | {r["id"] for r in relleno}) != len(pares) + len(relleno):
         generales.append("ids repetidos")
