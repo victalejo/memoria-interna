@@ -1081,3 +1081,45 @@ Código `3ba8e35`, elección `80a0f87` (subida antes de abrir el diagnóstico), 
 **Bucket `memoria-interna-pares`:** borrado, con permiso de Victor. Antes se comprobaron por hash sus 33 archivos: todos estaban en el repo o eran listas de hashes y la revisión de Gemma. No se tocó ningún otro.
 
 Los 160 pares del examen siguen **cerrados**.
+
+### 2026-12-22 (UTC) — declaración previa del selector, paso 3: partir del modelo original (antes de medir)
+
+Rama `exploracion/selector-3`, desde `exploracion/selector-2` (`41293d4`, aprobado: todo recalculado y coincide). El diseño de la pieza del paso 2 era malo: arrancaba al azar y perdía lo que el modelo ya sabía. Aquí todos los brazos parten del modelo original. L4 de Colab, tope de 6 unidades. Los 160 pares del examen siguen **cerrados**.
+
+**Datos.** Las 600 preguntas de `entrenamiento/preguntas.json`, en validación cruzada de 5 partes por TEMA (30 temas, 6 por parte, semilla 20261226). Cada parte se mide con modelos que no vieron sus temas. Dos memorias de 200 notas por parte: una nota de cada una de sus 120 preguntas (la otra memoria lleva la opuesta) y 80 de las 100 ajenas, elegidas con esa semilla. Son 1.200 medidas. Quedan fijadas en `resultados/exploracion-selector-3/partes.json`:
+
+- Parte 0: `beach_water`, `books`, `cooking`, `furniture`, `health`, `photography`.
+- Parte 1: `caring_for_elders`, `clothing`, `games`, `gym_fitness`, `office`, `restaurants`.
+- Parte 2: `commuting`, `crafts`, `gardening`, `home_repairs`, `kids`, `pets`.
+- Parte 3: `camping`, `cleaning`, `dating`, `driving`, `hair_beauty`, `tech`.
+- Parte 4: `films_tv`, `gifts`, `music`, `paperwork`, `sleep`, `travel`.
+
+**Brazos que se entrenan.** Todos parten del modelo original y en la época 0 son idénticos a él.
+
+- **A.** Corrección sobre qwen3-embedding congelado: v' = normalizar(v + U·D·v), rango 64, U en cero; una para preguntas y otra para notas. Tasa 1e-3.
+- **B.** LoRA sobre qwen3-embedding: rango 16, alfa 32, abandono 0,05, en `q_proj` y `v_proj` de todas las capas. El mismo modelo para pregunta y nota, con la instrucción de siempre en la pregunta. Tasa 2e-4.
+- **C.** LoRA sobre Gemma 2 2B it (bfloat16), bloques 0 a 18, igual configuración. Vector: el promedio de los tokens sin `<bos>` a la salida del bloque 18, menos una media fija, una para preguntas y otra para notas, calculadas una vez con los textos de entrenamiento de esa vuelta y el modelo sin entrenar. Añadir una nota no obliga a recalcular nada.
+
+**Común.** Pérdida contrastiva de la pregunta contra las notas, temperatura 0,05, coseno. Lotes de 128 preguntas (el último de cada época, de 96), cada una con UNA de sus dos notas al azar en cada época. Negativos: solo las notas de las demás preguntas del lote; sin negativos difíciles ni juez. AdamW, decaimiento 0,01, tasa constante, sin recorte de gradiente, pesos entrenables en float32. Se mide en las épocas 0, 1, 2, 4, 6, 10 y 15. Semillas 0, 1 y 2. En total, 45 entrenamientos. El LoRA está escrito en `brazos_selector.py`: no se usa peft ni se añade ninguna dependencia.
+
+**Época.** La de cada parte se elige con las OTRAS cuatro partes, juntando las tres semillas: más notas entre las 3 primeras; si empatan, en el puesto 1, después entre las 10 y después la época más temprana. La época 0 también compite.
+
+**Sin entrenar, sobre las mismas 1.200 medidas.**
+
+- qwen3-embedding, que es **la marca**, y los vectores de C en la época 0.
+- **Cascada:** qwen3-embedding trae 10; el juez del paso 1 puntúa esas 10; puntaje final = z del juez dentro de las 10 menos 0,15 por el puesto en qwen (0 a 9). Si la correcta no está entre las 10, es fallo. El 0,15 no se ajusta.
+- **Descriptivo:** la misma cascada sobre el mejor brazo entrenado.
+
+**Medidas.** Entre 1, 3 y 10; total y sin palabras compartidas; por parte y por semilla; curva por época en medida y en entrenamiento (en entrenamiento, cada nota se busca entre las 960 de entrenamiento, sin contar la otra correcta); diferencia pareada contra la marca. Bootstrap de 10.000 por pregunta, semilla 0: cada pregunta vale el promedio de sus dos memorias y sus tres semillas. Los empates cuentan en contra.
+
+**Lecturas**, entre las 3 primeras del total:
+
+- **«Mejora»:** la diferencia pareada contra la marca tiene su intervalo por encima de 0. Se aplica a A, B, C y a la cascada: son **cuatro comparaciones**, sin corregir por ello.
+- **Mejor brazo:** entre A, B y C, el de más aciertos entre las 3 primeras; si empatan, puesto 1 y después entre 10.
+- **«Vale la pena seguir entrenando»:** el mejor brazo mejora y suma 10 puntos o más. Si no, se deja de entrenar con estos datos.
+
+**Control de daño, solo si algún brazo entrenado mejora.** Se entrena el mejor con las 600 preguntas, tres semillas, época = mediana de las cinco elegidas. Se confirma y sube esa elección, y después se miden los pares del diagnóstico UNA vez. Es desarrollo: no confirma nada. **«No rompe lo literal»:** con palabras compartidas pierde como mucho 5 puntos contra la marca, entre las 3 primeras y con el valor puntual.
+
+**Límites.** Las preguntas y las notas las escribió Claude. Las notas ajenas solo se revisaron contra los cinco temas que en el paso 2 eran de validación: alguna podría servir para una pregunta de otro tema, y perjudicaría por igual a todos los selectores. La época de una parte se elige con modelos que sí entrenaron con los temas de esa parte, aunque nunca con sus medidas.
+
+**Se guarda** por medida: los puestos, las 10 primeras notas (como posición en la memoria) y los puntajes del juez. Los pesos quedan fuera del repo, con su SHA-256.
