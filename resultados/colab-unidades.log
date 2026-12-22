@@ -27,3 +27,6 @@ Current balance: 230.05 compute units Usage rate: 2.33/hr Active assignments: 1
 2026-11-29T20:04:04Z | fin ajuste de E (punto de revisión 3, sesión abierta) | Current balance: 230.05 compute units Usage rate: 2.33/hr Active assignments: 1 
 2026-12-22T03:19:22Z | nueva L4 (puerta de reanudación) | Current balance: 239.12 compute units Usage rate: 2.73/hr Active assignments: 1 
 2026-12-22T03:51:04Z | puerta y humo terminados | Current balance: 237.85 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T04:07:36Z | lanzamiento gpu-prueba | Current balance: 236.93 compute units Usage rate: 2.73/hr Active assignments: 1 
+2026-12-22T04:44:58Z | evento
+Current balance: 235.33 compute units Usage rate: 2.73/hr Active assignments: 1 

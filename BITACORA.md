@@ -640,3 +640,11 @@ Las notas borradas no quedan en ningún brazo: no hay defecto que corregir. No s
 ### 2026-12-22 (UTC) — congelado y prueba aprobados por la revisión; declaración previa sobre T3
 
 En T3, la señal informativa del borrado es el «sí» de T2, no el acierto de T1. En d1, E dice «sí» al 96 % de las 50 notas del bloque y al 12 % de las nunca guardadas; si borrar funciona, tras borrar debe acercarse a la tasa de las nunca guardadas. En C se espera poco contraste (100 % y 93,5 %). Declarado antes de la prueba; se reporta, no decide.
+
+### 2026-12-22 (UTC) — prueba corrida una sola vez, completa (punto de revisión 4)
+
+Cadena `gpu-prueba` con el congelado `30ab73e`, etiquetado y empujado antes de lanzar. Colab L4, VM `1e98ce21-8d5d-4799-8d46-bb694971e228` (la misma de la puerta), 04:07:40 → 04:43:53 UTC, sin alertas ni reanudaciones. 54 trabajos, 16.200 registros, ninguno sin caber. Los 70 archivos traídos coinciden por SHA-256 con los de la VM, y `tabla_prueba.md` e `INFORME.md` recalculados en el Mac desde los registros salen idénticos.
+
+**Incidencia de vigilancia (no toca el cálculo).** El SSH del lanzamiento quedó abierto hasta el final y Colab solo admite uno, así que `vigilar.sh prueba` no pudo entrar hasta que acabó la cadena. El avance se siguió por el kernel, con copia al Mac cada 4 minutos y sin leer aciertos.
+
+El resultado está en `resultados/prueba/`, tal como salió; su lectura corresponde a la revisión.

@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:29,  3.21it/s]Loading weights:  35%|███▌      | 102/288 [00:00<00:00, 319.46it/s]Loading weights:  56%|█████▋    | 162/288 [00:00<00:00, 335.36it/s]Loading weights:  73%|███████▎  | 211/288 [00:00<00:00, 358.21it/s]Loading weights:  89%|████████▉ | 257/288 [00:00<00:00, 350.71it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 319.85it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6445.00it/s]
+
+$ tanda p_base
+bloque p_base completo
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:33,  3.07it/s]Loading weights:  39%|███▉      | 113/288 [00:00<00:00, 333.16it/s]Loading weights:  60%|██████    | 173/288 [00:00<00:00, 354.39it/s]Loading weights:  78%|███████▊  | 224/288 [00:00<00:00, 353.61it/s]Loading weights:  93%|█████████▎| 269/288 [00:00<00:00, 349.82it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 323.62it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6219.99it/s]
+
+$ tanda p_borrado
+bloque p_borrado completo
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7290.05it/s]
+pares candidatos: {'p1': 80, 'p2': 84, 'p3': 80}
+
+$ verificar pares
+prueba completa: /content/memoria-interna/resultados/prueba/COMPLETA
+
+$ verificar completa
+veredicto: A medias
+
+$ tabla PRUEBA
+FIN exito punto de revisión

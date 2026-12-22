@@ -1,0 +1,13 @@
+{
+ "hora_utc": "2026-12-22T04:43:53Z",
+ "commit_congelado": "30ab73e74fe4fc4b6738cf5fa319e74fdc8698f5",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "vm": "1e98ce21-8d5d-4799-8d46-bb694971e228"
+}

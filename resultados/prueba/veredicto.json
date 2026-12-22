@@ -1,0 +1,75 @@
+{
+ "veredicto": "A medias",
+ "criterios": {
+  "V0": {
+   "nombre": "V0 el examen sirve",
+   "cumple": true,
+   "valor": 47.166666667,
+   "ic": [
+    43.0,
+    51.333333333
+   ],
+   "detalle": "B \u2212 A en T1 \u2265 20 puntos"
+  },
+  "V1": {
+   "nombre": "V1 hay espacio",
+   "cumple": true,
+   "valor": 13.833333333,
+   "ic": [
+    10.5,
+    17.166666667
+   ],
+   "detalle": "B \u2212 C en T1 \u2265 10 puntos"
+  },
+  "ventaja": {
+   "nombre": "ventaja demostrada",
+   "cumple": false,
+   "valor": -2.666666667,
+   "ic": [
+    -6.666666667,
+    1.166666667
+   ],
+   "detalle": "E \u2212 C en T1 \u2265 10 puntos y el intervalo excluye el cero"
+  },
+  "C2_exactitud": {
+   "nombre": "C2 (i) exactitud en T2",
+   "cumple": true,
+   "valor": 38.25,
+   "ic": [
+    35.416666667,
+    41.166666667
+   ],
+   "detalle": "exactitud de E \u2265 exactitud de C \u2212 5 puntos en T2"
+  },
+  "C2_auc": {
+   "nombre": "C2 (ii) AUC en T2",
+   "cumple": true,
+   "valor": 0.066094444,
+   "ic": null,
+   "detalle": "AUC de E \u2265 AUC de C \u2212 0,05 en T2"
+  },
+  "C2": {
+   "nombre": "C2 no pierde en lo directo",
+   "cumple": true,
+   "valor": 38.25,
+   "ic": [
+    35.416666667,
+    41.166666667
+   ],
+   "detalle": "(i) exactitud de E \u2265 C \u2212 5 puntos y (ii) AUC de E \u2265 AUC de C \u2212 0,05, ambas en T2"
+  },
+  "C3": {
+   "nombre": "C3 borrar borra",
+   "cumple": true,
+   "valor": 0.0,
+   "ic": null,
+   "detalle": "P2 real pasa; notas no borradas: sin bajas de 2 puntos o m\u00e1s con intervalo que excluya el cero"
+  }
+ },
+ "auc_t2": {
+  "E": 0.9709777777777778,
+  "C": 0.9048833333333334,
+  "diferencia": 0.06609444444444446
+ },
+ "hora_utc": "2026-12-22T04:44:12Z"
+}
