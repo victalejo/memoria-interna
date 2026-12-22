@@ -1,0 +1,42 @@
+{
+ "pasa": true,
+ "codigo": "39841b0b1c42a22a68e6bf694c4bfd38766b2f60f220831716230365af117ca1",
+ "seleccion": "157fed43eb2f0ac4d4c67fb1685313cc965bedca158127faaf4708a2b9cc3cba",
+ "commit": "129ab296cd4c8ba6a3005cbddc6339df60c50cef",
+ "hueco": 32,
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.0",
+  "vram_gb": 85.1
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "vm": "2610948d-042f-4865-93c0-c57ec460d78e",
+ "hora_utc": "2026-12-22T18:06:17Z",
+ "A": {
+  "pares": 160,
+  "respuestas_distintas": 0,
+  "pares_exactos": 0,
+  "dif_max": 0.0,
+  "pasa": true
+ },
+ "B-ajena": {
+  "pares": 160,
+  "respuestas_distintas": 0,
+  "pares_exactos": 0,
+  "dif_max": 0.0,
+  "pasa": true
+ },
+ "personas": {
+  "fallos": [],
+  "pasa": true
+ }
+}

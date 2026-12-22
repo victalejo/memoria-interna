@@ -786,3 +786,11 @@ El trabajo en la L4 pasó más de 16 min en cola sin arrancar y se canceló; no 
 
 - Sigue lo declarado en la entrada anterior: versiones oficiales, dos trabajos, tope de 1 hora de máquina, contenido del paquete y comprobación de Gemma.
 - **Límite:** C y E se congelaron con resultados de L4, y no se ha comprobado que la A100 los reproduzca. Las comparaciones del examen son todas dentro de la A100.
+
+### 2026-12-22 (UTC) — examen de pares: registro de la corrida
+
+- **Máquina:** Hugging Face Jobs, `NVIDIA A100-SXM4-80GB`, CUDA 13.2, torch 2.15.0+cu132 y las cinco versiones oficiales. Trabajos `6b2abb33b24e6835cb5fe98a` (selección, 80 s) y `6b2abbb0b24e6835cb5fea4f` (examen, 270 s). Unos 0,24 $ a 2,50 $/h; ninguna unidad de Colab en la corrida.
+- **Selección:** B acierta las dos mitades en 186 de 251 pares; 160 elegidos. SHA-256 de `seleccion.json`: `157fed43eb2f0ac4d4c67fb1685313cc965bedca158127faaf4708a2b9cc3cba`. En el remoto (`129ab29`) antes de lanzar el examen.
+- **Controles:** pasan. A y B-ajena, 0 pares exactos y 0 respuestas distintas; las dos memorias, sin fallos.
+- **Archivos:** SHA-256 iguales a los calculados en la máquina, en los dos trabajos.
+- **Resultados y lecturas declaradas:** `resultados/exploracion-examen-pares/RESULTADOS.md`.
