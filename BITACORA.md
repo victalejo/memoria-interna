@@ -1408,3 +1408,39 @@ En los mismos 60 pares y con 2B, la nota de un tema supera a la mezclada de 200 
 **Lo que no se puede concluir.** El resto de la nota de un tema, sin la frase original, ya da 78,3 % en 2B y 96,7 % en 9B: aunque no nombra ninguna opción, cuenta la misma situación y basta casi siempre. La mejora puede venir de que la información está repetida por toda la nota, no de que el modelo encuentre mejor una frase. Lo que sigue fallando es encontrar un dato suelto entre frases de otros temas, y eso empeora con el largo también en 9B.
 
 **Límites.** Datos de desarrollo escritos por Claude; en los 123 pares hay selección a favor de 2B, porque son pares que B acertaba con la nota corta. No se midió una nota de un tema de 1.000 tokens.
+
+### 2026-12-23 (UTC) — 660 preguntas nuevas para el selector (parte B, sin entrenar)
+
+**Motivo:** 576 de las 600 preguntas de entrenamiento no comparten palabras con su nota, y C perdió puntería en lo literal. Datos en `scripts/exploracion/entrenamiento_2/`, escritos por Claude; `entrenamiento2_datos.py` los arma y los comprueba. Las 600 originales no cambian. **No se entrenó nada y el examen sigue cerrado:** solo se compara por código y se cuentan choques.
+
+| | Pedido | Hay |
+|---|---|---|
+| Literales | 240 en los 30 temas de siempre y 120 en los 15 nuevos | 360, 8 por tema |
+| De deducir, en los 15 temas nuevos | 300, 20 por tema | 300 |
+| De deducir sin palabras compartidas, por tema | 18 o más de 20 | 19 o 20 |
+| Literales con trampa | la mitad o más | 320 de 360; en 299, la trampa es de otro tema |
+| Notas con el molde «algo, y/pero algo más» | 30 % como mucho | 17,1 % |
+| Palabras por nota | de 6 a 25 | de 6 a 25; mediana, 11 |
+| Total con las anteriores | 1.260 | 1.260 |
+
+- **En las literales,** las dos notas comparten con la pregunta al menos una palabra de contenido: la misma palabra, salvo el plural, no solo la raíz.
+- **Trampa:** una nota de otra pregunta comparte con esta la misma palabra que ya comparten sus dos notas. El código las busca. Leídas a mano con su pregunta, se descartaron 7 que podían servir de respuesta (`trampas_descartadas.txt`) y el código buscó otra para esas preguntas.
+- **Largos:** aunque el rango está cubierto, solo 36 de las 1.320 notas pasan de 20 palabras.
+
+**Rechazos por palabras, por ronda.** Cada ronda corrige la anterior:
+
+| Ronda | Preguntas | Con fallos de formato | Parecidas dentro | Con las 600 | Con el diagnóstico | Con el examen (conteo) |
+|---|---|---|---|---|---|---|
+| 1 | 240 | 55 | 4 | 43 | 1 | 22 |
+| 2 | 540 | 122 | 3 | 10 | 0 | 4 |
+| 3 | 660 | 29 | 9 | 6 | 0 | 1 |
+| 4 | 660 | 0 | 1 | 3 | 0 | 0 |
+| 5 | 660 | 0 | 0 | 0 | 0 | 0 |
+
+**Por significado** (qwen3-embedding, coseno mayor que 0,90; en Colab): la primera pasada encontró 0 dentro del conjunto, 1 con el diagnóstico, 2 con las 600 y 0 con el examen. Corregidas las tres, la segunda da 0 en todo (`comprobacion.json`).
+
+**Revisión a mano:** el código no detectó cuatro preguntas dañadas al corregir otras, ni varias frases flojas; se arreglaron al releer.
+
+**Para revisar a ciegas:** `ciegas.json`, 80 preguntas al azar con semilla fija (40 literales y 40 de deducir), con sus dos notas y sus opciones. La clave va aparte.
+
+**Límites.** Las escribió y las revisó Claude: falta la revisión a ciegas de otra persona. La trampa se define por una palabra compartida, y a veces con otro sentido («park», «Polish»).

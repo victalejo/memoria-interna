@@ -1,0 +1,72 @@
+{
+ "pares": 660,
+ "con_las_anteriores": 1260,
+ "clases": {
+  "literal": 360,
+  "deducir": 300
+ },
+ "temas": 45,
+ "temas_nuevos": [
+  "astronomy",
+  "coffee_tea",
+  "cycling",
+  "dancing",
+  "ecology",
+  "family_history",
+  "fishing",
+  "friendship",
+  "hiking",
+  "home_security",
+  "museums",
+  "public_speaking",
+  "shopping",
+  "storms",
+  "winter_sports"
+ ],
+ "deducir_sin_palabras_comunes": {
+  "astronomy": 20,
+  "coffee_tea": 20,
+  "cycling": 20,
+  "dancing": 19,
+  "ecology": 19,
+  "family_history": 19,
+  "fishing": 19,
+  "friendship": 20,
+  "hiking": 20,
+  "home_security": 20,
+  "museums": 20,
+  "public_speaking": 20,
+  "shopping": 20,
+  "storms": 20,
+  "winter_sports": 20
+ },
+ "molde": 0.1712,
+ "palabras_por_nota": [
+  6,
+  11,
+  25
+ ],
+ "trampas": 320,
+ "trampas_de_otro_tema": 299,
+ "por_par": {},
+ "generales": [],
+ "dentro": [],
+ "con_las_600": [],
+ "con_diagnostico": [],
+ "choques_con_examen": {
+  "nota": 0,
+  "pregunta con opciones": 0,
+  "pregunta": 0
+ },
+ "mias_con_examen": [],
+ "significado": {
+  "dentro": [],
+  "diagnostico": [],
+  "examen": {
+   "nota": 0,
+   "pregunta con opciones": 0
+  },
+  "mias_con_examen": [],
+  "con_las_600": []
+ }
+}
