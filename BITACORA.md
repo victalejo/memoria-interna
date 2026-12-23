@@ -1175,3 +1175,46 @@ C entrenado con las 600 preguntas, época 10 (la mediana de las cinco), semillas
 **Gasto.** Unas 5,8 unidades de 6: 5,47 hasta la medida cruzada, incluido un rato con la VM encendida sin trabajar, y unos 7 u 8 minutos de L4 del control de daño. La sesión de Colab quedó cerrada.
 
 **Pesos.** Los tres finales, en `memoria-interna-pesos/selector-3/`, con su SHA-256 en `eleccion.json`. Los 160 pares del examen siguen cerrados.
+
+### 2026-12-23 (UTC) — declaración previa del duelo: memoria interna contra prompt con las mismas notas (antes de medir)
+
+Rama `exploracion/duelo`, desde `exploracion/selector-3` (`669387d`, aprobado: todo recalculado y coincide). **Pregunta:** con las mismas notas ya elegidas, ¿la memoria interna acierta igual que ponerlas como texto? L4 de Colab, tope de 4 unidades. No se entrena nada. Los 160 pares del examen siguen **cerrados**.
+
+**Datos.** Los 123 pares del diagnóstico de lectura (246 preguntas), con sus dos memorias de 200 notas y el mismo segundo orden de opciones. Son de desarrollo: sirven para elegir configuración, no para confirmar. Además, son los pares en que B acertó las dos mitades con el primer orden de opciones, así que favorecen a quien lea bien la nota.
+
+**Notas.** Las k primeras de C-final-s0, ya guardadas en `resultados/exploracion-selector-3/diagnostico/posiciones/`, con k = 1, 2 y 3. La semilla 0, por regla fija y no por ser la mejor. El selector no se vuelve a correr.
+
+**Corridas**, con Gemma 2 2B it original en float32, sin LoRA:
+
+| Corrida | Qué recibe |
+|---|---|
+| P-k | las k notas como texto, con la plantilla de C, de la más a la menos puntuada |
+| E-k | solo esas k notas en la memoria interna, con el filtro de E |
+| E0-k | lo mismo, sin filtro |
+| A, B, E0-1-justo | referencias: sin nota; la exacta como texto; la exacta en memoria con el hueco de su largo |
+
+El orden de las notas es el mismo en P, E y E0. En P va escrito así, de más a menos; el brazo C congelado las pone al revés. Las notas de E y E0 se codifican por separado, como siempre. **Hueco común:** el de k = 3 más largo, con el significado de siempre en este proyecto: el largo de la nota más larga que aparece entre las tres primeras de alguna de las 246 preguntas. Es el mismo para k = 1, 2 y 3.
+
+**Controles, antes de lo demás; si falla uno, se para:**
+
+- A, B y E0-1-justo eligen, cada una, lo mismo que en el diagnóstico en el 99 % o más de las 246 preguntas. Aquel corrió en una A100 y esto en la L4 oficial.
+- Donde la primera nota de C es la exacta, P-1 elige lo mismo que B en el 99 % o más. Las dos plantillas son la misma con una sola nota.
+- Las memorias de todas las preguntas llevan las notas previstas, en su orden, con las K/V sin cambiar y el hueco previsto.
+
+**Medidas.** % de pares con las dos mitades correctas (azar: 6,25 %) y acierto por pregunta. Bootstrap de 10.000 por pares, semilla 0. Además, separado por si las k notas incluyen la exacta en las dos mitades, separado por palabras compartidas, y % de preguntas en que la memoria y el prompt eligen lo mismo.
+
+**Lecturas**, sobre pares, para cada k y para E y E0: son **seis comparaciones**, sin corregir por ello.
+
+- **«Empata»:** el intervalo de memoria − prompt queda entero entre −10 y +10 puntos, con los bordes incluidos.
+- **«Pierde» o «gana»:** el intervalo queda entero por debajo o por encima de 0. Si también cumple «empata», se dicen las dos cosas.
+- En otro caso, **«no demostrado»**.
+- **Configuración elegida:** la de memoria con más pares correctos; si empatan, acierto por pregunta; después, k menor; y si aún empatan, sin filtro, que es más simple. Aparte, la mejor k del prompt con la misma regla.
+
+**Tiempo y tamaño** (descriptivo, en la misma L4, sin otras cargas). Notas inventadas de unos 15, 200 y 1.000 tokens con su envoltorio, k = 1 y 3, y una pregunta fija: la primera de la lista. Tiempo hasta el primer token de tres formas: prompt normal; memoria E0 con las notas ya guardadas en la GPU; y la misma memoria leída desde la RAM. Mediana de 20 tras 3 de calentamiento, sincronizando la GPU.
+
+- Cada nota está guardada por separado: juntarlas entra en el tiempo de la memoria, y copiarlas a la GPU, en el de la RAM (memoria corriente, sin fijar).
+- La tokenización no se cuenta en ningún lado. Todo va en float32 y sin caché de generación. Los dos lados usan la misma atención, porque Gemma 2 no admite la rápida de PyTorch (sdpa) en esta versión de `transformers`.
+- Aparte: tiempo para guardar una nota, MB por nota y tiempo del selector, que es igual en los dos lados (C-final-s0 en bfloat16, la pregunta contra 200 notas ya codificadas).
+- Se dice en qué casos la memoria ahorra más del 20 % del tiempo.
+
+**Se guarda** por pregunta y corrida: notas usadas, log-probabilidades de las cuatro opciones y elección. Sale en `resultados/exploracion-duelo/`.
