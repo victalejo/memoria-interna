@@ -1385,3 +1385,26 @@ Los pesos de 9B se bajan en la VM de una copia abierta (`unsloth/gemma-2-9b-it`)
 - **«Un modelo mayor lo arregla»:** 9B llega al 80 % de los 123 pares con la nota mezclada.
 - **«Una nota de un solo tema lo arregla»:** 2B llega al 80 % de los 60 pares con ella. Son 60 pares: se da el intervalo y no se presenta como confirmación.
 - Si no se cumple ninguna, se cierran las notas largas con estos modelos.
+
+### 2026-12-23 (UTC) — lectura de notas largas: resultado (parte A)
+
+L4 de Colab, 12,6 minutos en total y 0,53 unidades. 2B, pico de 10,6 GB; 9B cabe, con pico de 18,7 GB, y sus cuatro archivos de pesos tienen el SHA-256 de los de Google. **Control: pasa,** 0 de 123 pares con el relleno de 200 y 0 de 123 con el de 1.000. Resultados en `resultados/exploracion-lectura-larga/`; las cifras principales se recalcularon con un programa aparte y coinciden.
+
+| Nota exacta en el prompt | Pares | 2B, pares correctos | 9B, pares correctos | 9B − 2B, puntos |
+|---|---|---|---|---|
+| Corta | 123 | 91,1 % [85,4; 95,9] | 94,3 % [89,4; 98,4] | +3,3 [−2,4; +8,9] |
+| Mezclada, 200 tokens | 123 | 57,7 % [48,8; 66,7] | 78,0 % [70,7; 85,4] | +20,3 [+10,6; +29,3] |
+| Mezclada, 1.000 tokens | 123 | 30,1 % [22,0; 38,2] | 59,3 % [50,4; 67,5] | +29,3 [+18,7; +39,8] |
+| De un tema, 200 tokens | 60 | 91,7 % [85,0; 98,3] | 100 % (60 de 60) | +8,3 [+1,7; +15,0] |
+| De un tema, sin su frase original | 60 | 78,3 % [66,7; 88,3] | 96,7 % [91,7; 100] | no declarada |
+
+En los mismos 60 pares y con 2B, la nota de un tema supera a la mezclada de 200 por 33,3 puntos [+20,0; +46,7] y queda a la par de la corta: +1,7 [−8,3; +11,7]. Quitarle su frase original cuesta 13,3 puntos [+3,3; +23,3].
+
+**Lecturas declaradas:**
+
+- **«Un modelo mayor lo arregla»: no se cumple.** 9B se queda en 78,0 % (96 de 123; hacían falta 99). Falla por poco y el intervalo incluye el 80 %: ayuda mucho, sin llegar al umbral.
+- **«Una nota de un solo tema lo arregla»: se cumple,** con 91,7 %. Son 60 pares: no es una confirmación.
+
+**Lo que no se puede concluir.** El resto de la nota de un tema, sin la frase original, ya da 78,3 % en 2B y 96,7 % en 9B: aunque no nombra ninguna opción, cuenta la misma situación y basta casi siempre. La mejora puede venir de que la información está repetida por toda la nota, no de que el modelo encuentre mejor una frase. Lo que sigue fallando es encontrar un dato suelto entre frases de otros temas, y eso empeora con el largo también en 9B.
+
+**Límites.** Datos de desarrollo escritos por Claude; en los 123 pares hay selección a favor de 2B, porque son pares que B acertaba con la nota corta. No se midió una nota de un tema de 1.000 tokens.
