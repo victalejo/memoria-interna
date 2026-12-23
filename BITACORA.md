@@ -1305,3 +1305,55 @@ Aparte, con las notas del duelo anterior: P-2 y P-3 en orden inverso, con la mej
 - MB por nota en cada formato, con las escalas, y bytes de su texto.
 
 **Se guarda** por pregunta y corrida: notas, puesto de la exacta, posición de la frase clave, log-probabilidades y elección, en `resultados/exploracion-duelo-largo/`.
+
+### 2026-12-23 (UTC) — duelo con notas largas, orden, compresión y caché: resultado
+
+**Máquina.** NVIDIA L4 de Colab con las versiones oficiales, código `14b840f`. Hubo un primer intento con `66ad927` que se paró antes de medir nada: pedía tandas de 80 minutos y el proyecto permite 30. Lo único que cambió después fue eso: tandas de 28 que se reanudan. Entre los dos, 73 minutos de L4: unas 3,3 unidades por tiempo (el saldo bajó 2,98) de un tope de 6. La sesión quedó cerrada.
+
+**Controles: pasan todos.** B y E0-1-justo eligen lo mismo en las 246 preguntas de cada largo (diferencia máxima de log-probabilidad, 1,8e-4). R da 0 pares en los tres largos. Las 1.476 memorias llevan las notas previstas, y las 30 repetidas salen idénticas.
+
+**Aviso declarado: B baja del 60 % con 200 tokens (57,7 %) y con 1.000 (30,1 %).** En esos dos largos Gemma ya lee mal el texto, aunque reciba solo la nota exacta, y la comparación entre memoria y prompt informa poco.
+
+| Pares correctos | Corta | 200 | 1.000 |
+|---|---|---|---|
+| B, y E0-1-justo | 91,1 % | 57,7 % | 30,1 % |
+| P-2 | 73,2 % | 37,4 % | 18,7 % |
+| E0-2 | 76,4 % | 39,8 % | 23,6 % |
+| P-3 | 71,5 % | 35,8 % | 15,4 % |
+| E0-3 | 67,5 % | 37,4 % | 22,0 % |
+
+| E0 − P, puntos | k = 2 | k = 3 |
+|---|---|---|
+| Corta | +3,3 [−4,1; +10,6], **no demostrado** | −4,1 [−12,2; +4,1], **no demostrado** |
+| 200 | +2,4 [−4,1; +8,9], **empata** | +1,6 [−5,7; +8,9], **empata** |
+| 1.000 | +4,9 [−1,6; +11,4], **no demostrado** | +6,5 [−0,8; +13,8], **no demostrado** |
+
+- **La memoria no pierde ni gana en ninguna de las seis.** Los dos empates están en 200 tokens, donde B ya falla: no prueban que las dos lean bien, sino que fallan parecido.
+- **Compresión: las doce «aguantan».** E0-16 y E0-8 aciertan los mismos pares que E0: diferencia 0,0 en los doce casos. El intervalo [0; 0] solo dice que en esta muestra no cambió ningún par. La compresión sí se aplicó: las log-probabilidades cambian en todas las preguntas (mediana de 0,003 con 16 bits y de 0,013 a 0,019 con 8; máximo, 0,46). De 1.476 elecciones, con 16 bits no cambia ninguna y con 8 cambian 2.
+- **Orden del prompt (descriptivo).** Poner la mejor nota junto a la pregunta cambia poco: 47,2 % contra 48,0 % con k = 2 (−0,8 [−8,1; +6,5]) y 45,5 % contra 43,9 % con k = 3 (+1,6 [−7,3; +10,6]). Las E0 de aquel duelo quedan +2,4 [−4,9; +9,8] sobre el mejor orden con las dos k. Elegirlo después de verlo favorece al prompt.
+- **Puesto de la exacta (descriptivo).** Con notas cortas y k = 2, el prompt acierta 85,2 % si la exacta va junto a la pregunta y 61,3 % si va primera; la memoria, 75,4 % y 77,4 %. Con k = 3, a la memoria también le va peor el primer puesto (56,1 % contra 75,6 % y 70,7 %), así que no es indiferente al orden.
+- **Tercio de la frase clave (descriptivo).** Con 1.000 tokens, B acierta 38,5 %, 26,0 % y 26,5 % según caiga en el primero, el segundo o el tercero. Con 200, 55,3 %, 55,1 % y 66,7 %. No hay un patrón común.
+
+**Tiempo hasta el primer token** (descriptivo; mediana de 20, en ms):
+
+| Forma | 200, k = 1 | 200, k = 2 | 200, k = 3 | 1.000, k = 1 | 1.000, k = 2 | 1.000, k = 3 |
+|---|---|---|---|---|---|---|
+| Prompt entero | 193 | 311 | 436 | 677 | 1.458 | 2.384 |
+| Caché: mismas notas y orden | 66 | 69 | 70 | 74 | 83 | 94 |
+| Caché: solo la primera | 66 | 201 | 303 | 73 | 751 | 1.580 |
+| Caché: ninguna | 194 | 305 | 432 | 669 | 1.439 | 2.219 |
+| E0 en GPU, 32 / 16 / 8 bits | 86 / 87 / 88 | 87 / 87 / 88 | 88 / 89 / 90 | 91 / 92 / 93 | 102 / 102 / 105 | 116 / 117 / 119 |
+| E0 desde RAM, 32 / 16 / 8 bits | 94 / 91 / 91 | 107 / 97 / 95 | 123 / 106 / 104 | 135 / 114 / 106 | 198 / 155 / 139 | 265 / 201 / 173 |
+
+- **Si la caché ya tiene las mismas notas en el mismo orden, gana el prompt:** es de 18 a 22 ms más rápido que la memoria en la GPU.
+- **Si solo coincide la primera, o ninguna, gana la memoria** cuando hay algo que volver a procesar: con k = 3 y notas de 1.000 tokens, 116 ms contra 1.580 y 2.219. La ventaja de la memoria es poder combinar notas guardadas por separado, no ser más rápida que una caché que acierta entera.
+- **Comprimir no cuesta casi nada en la GPU** (3 ms como mucho) y **desde la RAM acelera**, porque hay menos que copiar: de 265 a 173 ms en el caso mayor.
+
+| Nota | Texto | 32 bits | 16 bits | 8 bits, con escalas | Guardarla |
+|---|---|---|---|---|---|
+| 200 tokens | 897 bytes | 42,6 MB | 21,3 MB | 10,8 MB | 199 ms |
+| 1.005 tokens | 4.567 bytes | 214,1 MB | 107,0 MB | 54,4 MB | 798 ms |
+
+En 8 bits, una nota ocupa todavía unas 12.000 veces su texto.
+
+**Límites.** Datos de desarrollo escritos por Claude, en pares que B acertaba con la nota corta: no confirman nada. El relleno no tiene relación con la pregunta y la frase clave es una sola entre muchas: es un caso duro, y una nota larga de verdad, toda sobre lo mismo, puede leerse mejor. Aquí la nota exacta siempre está: no se mide el fallo del selector.

@@ -1,0 +1,79 @@
+{
+ "pasa": true,
+ "codigo": "cc109a626495533c05801fba6c27d378c875d8450765ff3c3d0df900e47e4500",
+ "seleccion": "f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556",
+ "vm": "88572cca-3ede-46f1-86a4-b1e0cb4c9112",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "hora_utc": "2026-12-23T19:42:34Z",
+ "commit": "14b840feb5e33c4d8be57f4d3a8bdb51aa83b7c2",
+ "controles": {
+  "corta: E0-1-justo contra B": {
+   "preguntas": 246,
+   "misma_opcion": 1.0,
+   "distintas": [],
+   "dif_max": 4.3163394153999946e-05,
+   "pasa": true
+  },
+  "corta: R": {
+   "pares": 123,
+   "pares_correctos": 0,
+   "pasa": true
+  },
+  "corta: B": {
+   "pares_correctos": 0.9105691056910569,
+   "pasa": true
+  },
+  "200: E0-1-justo contra B": {
+   "preguntas": 246,
+   "misma_opcion": 1.0,
+   "distintas": [],
+   "dif_max": 0.00011783150531341491,
+   "pasa": true
+  },
+  "200: R": {
+   "pares": 123,
+   "pares_correctos": 0,
+   "pasa": true
+  },
+  "200: B": {
+   "pares_correctos": 0.5772357723577236,
+   "pasa": true
+  },
+  "1000: E0-1-justo contra B": {
+   "preguntas": 246,
+   "misma_opcion": 1.0,
+   "distintas": [],
+   "dif_max": 0.00017525832443165967,
+   "pasa": true
+  },
+  "1000: R": {
+   "pares": 123,
+   "pares_correctos": 0,
+   "pasa": true
+  },
+  "1000: B": {
+   "pares_correctos": 0.3008130081300813,
+   "pasa": true
+  },
+  "memorias": {
+   "memorias": 1476,
+   "con_kv_repetidas": 30,
+   "fallos": [],
+   "pasa": true
+  }
+ }
+}

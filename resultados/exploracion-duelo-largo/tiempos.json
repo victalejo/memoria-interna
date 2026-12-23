@@ -1,0 +1,464 @@
+{
+ "pregunta": "espejo-1:T1:lec001",
+ "primer_token": [
+  {
+   "largo": "200",
+   "k": 1,
+   "tokens_notas": 200,
+   "tokens_pregunta": 71,
+   "ms": {
+    "prompt": {
+     "mediana_ms": 193.25498800003515,
+     "min_ms": 190.20011700013129,
+     "max_ms": 197.24734600004012,
+     "resultado": 235299
+    },
+    "cache_mismas": {
+     "mediana_ms": 65.86927150010524,
+     "min_ms": 65.14646000005087,
+     "max_ms": 66.90533999972104,
+     "resultado": 235299
+    },
+    "cache_primera": {
+     "mediana_ms": 65.98191900002348,
+     "min_ms": 65.12653899972065,
+     "max_ms": 66.76335900010599,
+     "resultado": 235299
+    },
+    "cache_ninguna": {
+     "mediana_ms": 193.78936850011996,
+     "min_ms": 188.41927499988742,
+     "max_ms": 207.69358899997314,
+     "resultado": 235299
+    },
+    "memoria_32_gpu": {
+     "mediana_ms": 86.16434500004289,
+     "min_ms": 82.87380000001576,
+     "max_ms": 89.391195999724,
+     "resultado": 235299
+    },
+    "memoria_32_ram": {
+     "mediana_ms": 93.72367349988053,
+     "min_ms": 92.81014599991977,
+     "max_ms": 94.96966099959536,
+     "resultado": 235299
+    },
+    "memoria_16_gpu": {
+     "mediana_ms": 86.71773650007708,
+     "min_ms": 84.39685900020777,
+     "max_ms": 87.87702900008298,
+     "resultado": 235299
+    },
+    "memoria_16_ram": {
+     "mediana_ms": 91.11509300009857,
+     "min_ms": 88.47036699989985,
+     "max_ms": 94.94764000010036,
+     "resultado": 235299
+    },
+    "memoria_8_gpu": {
+     "mediana_ms": 87.94863850016554,
+     "min_ms": 85.72667599992201,
+     "max_ms": 90.3378990001329,
+     "resultado": 235299
+    },
+    "memoria_8_ram": {
+     "mediana_ms": 90.81326949990398,
+     "min_ms": 88.33127600018997,
+     "max_ms": 93.429690999983,
+     "resultado": 235299
+    }
+   }
+  },
+  {
+   "largo": "200",
+   "k": 2,
+   "tokens_notas": 399,
+   "tokens_pregunta": 71,
+   "ms": {
+    "prompt": {
+     "mediana_ms": 311.3387214996237,
+     "min_ms": 306.36775999983,
+     "max_ms": 324.0022989998579,
+     "resultado": 235280
+    },
+    "cache_mismas": {
+     "mediana_ms": 68.73366849981721,
+     "min_ms": 68.06015399979515,
+     "max_ms": 70.76991200028715,
+     "resultado": 235280
+    },
+    "cache_primera": {
+     "mediana_ms": 200.85233949998837,
+     "min_ms": 195.74867800020002,
+     "max_ms": 204.9427479996666,
+     "resultado": 235280
+    },
+    "cache_ninguna": {
+     "mediana_ms": 305.48298149983566,
+     "min_ms": 300.0469830003567,
+     "max_ms": 311.0253089998878,
+     "resultado": 235280
+    },
+    "memoria_32_gpu": {
+     "mediana_ms": 86.70787150003889,
+     "min_ms": 84.52633999968384,
+     "max_ms": 89.4567069999539,
+     "resultado": 235280
+    },
+    "memoria_32_ram": {
+     "mediana_ms": 107.39607450000221,
+     "min_ms": 106.6519830001198,
+     "max_ms": 111.26597600014065,
+     "resultado": 235280
+    },
+    "memoria_16_gpu": {
+     "mediana_ms": 86.88476699990133,
+     "min_ms": 85.26198900017334,
+     "max_ms": 89.77412600006573,
+     "resultado": 235280
+    },
+    "memoria_16_ram": {
+     "mediana_ms": 97.40257800012841,
+     "min_ms": 96.58158999991429,
+     "max_ms": 98.64623499970548,
+     "resultado": 235280
+    },
+    "memoria_8_gpu": {
+     "mediana_ms": 87.91120099976979,
+     "min_ms": 85.67316000016945,
+     "max_ms": 90.37963199989463,
+     "resultado": 235280
+    },
+    "memoria_8_ram": {
+     "mediana_ms": 95.18656549994375,
+     "min_ms": 93.55544799973359,
+     "max_ms": 96.90804599995317,
+     "resultado": 235280
+    }
+   }
+  },
+  {
+   "largo": "200",
+   "k": 3,
+   "tokens_notas": 603,
+   "tokens_pregunta": 71,
+   "ms": {
+    "prompt": {
+     "mediana_ms": 435.9200060000603,
+     "min_ms": 430.04416700023285,
+     "max_ms": 442.6879600000575,
+     "resultado": 235280
+    },
+    "cache_mismas": {
+     "mediana_ms": 69.51251950022197,
+     "min_ms": 69.12583300027109,
+     "max_ms": 70.26863000010053,
+     "resultado": 235280
+    },
+    "cache_primera": {
+     "mediana_ms": 303.3872619998874,
+     "min_ms": 297.92996699961805,
+     "max_ms": 307.64126199983366,
+     "resultado": 235280
+    },
+    "cache_ninguna": {
+     "mediana_ms": 432.30323450029573,
+     "min_ms": 428.89467799977865,
+     "max_ms": 437.4246989996209,
+     "resultado": 235280
+    },
+    "memoria_32_gpu": {
+     "mediana_ms": 88.27374000020427,
+     "min_ms": 86.37062800016793,
+     "max_ms": 90.15127900011066,
+     "resultado": 235280
+    },
+    "memoria_32_ram": {
+     "mediana_ms": 123.22818150005332,
+     "min_ms": 122.18304800035185,
+     "max_ms": 134.44116000027861,
+     "resultado": 235280
+    },
+    "memoria_16_gpu": {
+     "mediana_ms": 88.73420600002646,
+     "min_ms": 86.16654799971002,
+     "max_ms": 91.25040499975512,
+     "resultado": 235280
+    },
+    "memoria_16_ram": {
+     "mediana_ms": 106.46642000006068,
+     "min_ms": 105.78121100024873,
+     "max_ms": 116.06178700003511,
+     "resultado": 235280
+    },
+    "memoria_8_gpu": {
+     "mediana_ms": 90.18724600014139,
+     "min_ms": 88.55592400004753,
+     "max_ms": 93.16315400019448,
+     "resultado": 235280
+    },
+    "memoria_8_ram": {
+     "mediana_ms": 103.96043300011115,
+     "min_ms": 103.2310000000507,
+     "max_ms": 106.12069699982385,
+     "resultado": 235280
+    }
+   }
+  },
+  {
+   "largo": "1000",
+   "k": 1,
+   "tokens_notas": 1005,
+   "tokens_pregunta": 71,
+   "ms": {
+    "prompt": {
+     "mediana_ms": 676.8518025000958,
+     "min_ms": 671.2163970000802,
+     "max_ms": 682.0584000001872,
+     "resultado": 235299
+    },
+    "cache_mismas": {
+     "mediana_ms": 73.63345299995672,
+     "min_ms": 73.03395899998577,
+     "max_ms": 74.18907700002819,
+     "resultado": 235299
+    },
+    "cache_primera": {
+     "mediana_ms": 73.49567399978696,
+     "min_ms": 73.04580199979682,
+     "max_ms": 75.2687900003366,
+     "resultado": 235299
+    },
+    "cache_ninguna": {
+     "mediana_ms": 668.5132354998586,
+     "min_ms": 664.6826959999999,
+     "max_ms": 673.5361510000075,
+     "resultado": 235299
+    },
+    "memoria_32_gpu": {
+     "mediana_ms": 90.9997270000531,
+     "min_ms": 88.24614599961933,
+     "max_ms": 93.96893699977227,
+     "resultado": 235299
+    },
+    "memoria_32_ram": {
+     "mediana_ms": 135.2944645000207,
+     "min_ms": 134.65669999959573,
+     "max_ms": 137.80524699996022,
+     "resultado": 235299
+    },
+    "memoria_16_gpu": {
+     "mediana_ms": 91.54376650008089,
+     "min_ms": 88.95947800010617,
+     "max_ms": 96.71533899972928,
+     "resultado": 235299
+    },
+    "memoria_16_ram": {
+     "mediana_ms": 113.66355950008256,
+     "min_ms": 112.884767000196,
+     "max_ms": 114.11968799984606,
+     "resultado": 235299
+    },
+    "memoria_8_gpu": {
+     "mediana_ms": 92.6832454997566,
+     "min_ms": 90.74525899995933,
+     "max_ms": 97.93471700004375,
+     "resultado": 235299
+    },
+    "memoria_8_ram": {
+     "mediana_ms": 106.21064299971295,
+     "min_ms": 104.78835300000355,
+     "max_ms": 107.68748700002106,
+     "resultado": 235299
+    }
+   }
+  },
+  {
+   "largo": "1000",
+   "k": 2,
+   "tokens_notas": 2002,
+   "tokens_pregunta": 71,
+   "ms": {
+    "prompt": {
+     "mediana_ms": 1458.2452239999384,
+     "min_ms": 1440.36473999995,
+     "max_ms": 1471.080757999971,
+     "resultado": 235299
+    },
+    "cache_mismas": {
+     "mediana_ms": 83.11569300008159,
+     "min_ms": 81.66185999971276,
+     "max_ms": 84.96939600036058,
+     "resultado": 235299
+    },
+    "cache_primera": {
+     "mediana_ms": 750.6705044997943,
+     "min_ms": 746.0602620003556,
+     "max_ms": 756.5811690001283,
+     "resultado": 235299
+    },
+    "cache_ninguna": {
+     "mediana_ms": 1439.2469005001658,
+     "min_ms": 1433.5425019999093,
+     "max_ms": 1440.4859979999856,
+     "resultado": 235299
+    },
+    "memoria_32_gpu": {
+     "mediana_ms": 101.65547199972025,
+     "min_ms": 99.26392100032899,
+     "max_ms": 104.06292400011807,
+     "resultado": 235299
+    },
+    "memoria_32_ram": {
+     "mediana_ms": 198.23686199993062,
+     "min_ms": 197.34334599979775,
+     "max_ms": 201.0724870001468,
+     "resultado": 235299
+    },
+    "memoria_16_gpu": {
+     "mediana_ms": 102.44678749972991,
+     "min_ms": 100.01133400010076,
+     "max_ms": 109.58035500016194,
+     "resultado": 235299
+    },
+    "memoria_16_ram": {
+     "mediana_ms": 154.87696100012727,
+     "min_ms": 154.14456899998186,
+     "max_ms": 155.7329940001182,
+     "resultado": 235299
+    },
+    "memoria_8_gpu": {
+     "mediana_ms": 104.53095399998347,
+     "min_ms": 101.7719040000884,
+     "max_ms": 109.60714299972096,
+     "resultado": 235299
+    },
+    "memoria_8_ram": {
+     "mediana_ms": 138.55551050005488,
+     "min_ms": 137.21525599976303,
+     "max_ms": 142.0892599999206,
+     "resultado": 235299
+    }
+   }
+  },
+  {
+   "largo": "1000",
+   "k": 3,
+   "tokens_notas": 3006,
+   "tokens_pregunta": 71,
+   "ms": {
+    "prompt": {
+     "mediana_ms": 2383.9805190000334,
+     "min_ms": 2349.635500000204,
+     "max_ms": 2416.664647000289,
+     "resultado": 235299
+    },
+    "cache_mismas": {
+     "mediana_ms": 94.24204099991584,
+     "min_ms": 93.19248000019797,
+     "max_ms": 95.17093500016927,
+     "resultado": 235299
+    },
+    "cache_primera": {
+     "mediana_ms": 1579.6190839998872,
+     "min_ms": 1570.1270690001365,
+     "max_ms": 1585.7118779999837,
+     "resultado": 235299
+    },
+    "cache_ninguna": {
+     "mediana_ms": 2219.3762715000958,
+     "min_ms": 2210.6351450001966,
+     "max_ms": 2230.7469040001706,
+     "resultado": 235299
+    },
+    "memoria_32_gpu": {
+     "mediana_ms": 116.22626450025564,
+     "min_ms": 115.03326599995489,
+     "max_ms": 117.87617600020894,
+     "resultado": 235280
+    },
+    "memoria_32_ram": {
+     "mediana_ms": 264.87368849984705,
+     "min_ms": 262.7449849996992,
+     "max_ms": 267.07325900042633,
+     "resultado": 235280
+    },
+    "memoria_16_gpu": {
+     "mediana_ms": 116.54979100012497,
+     "min_ms": 114.82266999973945,
+     "max_ms": 120.62035200051469,
+     "resultado": 235280
+    },
+    "memoria_16_ram": {
+     "mediana_ms": 200.95943650039771,
+     "min_ms": 199.57465500010585,
+     "max_ms": 202.48772300055862,
+     "resultado": 235280
+    },
+    "memoria_8_gpu": {
+     "mediana_ms": 119.23246299966195,
+     "min_ms": 117.38983200029907,
+     "max_ms": 124.79404700025043,
+     "resultado": 235280
+    },
+    "memoria_8_ram": {
+     "mediana_ms": 173.36259800049447,
+     "min_ms": 172.46566000085295,
+     "max_ms": 173.84450000008655,
+     "resultado": 235280
+    }
+   }
+  }
+ ],
+ "tamanos": [
+  {
+   "largo": "200",
+   "tokens": 200,
+   "bytes_texto": 897,
+   "mb": {
+    "32": 42.5984,
+    "16": 21.2992,
+    "8": 10.816
+   },
+   "guardar": {
+    "mediana_ms": 198.9493855001001,
+    "min_ms": 193.1304800000362,
+    "max_ms": 205.59885900001973,
+    "resultado": null
+   }
+  },
+  {
+   "largo": "1000",
+   "tokens": 1005,
+   "bytes_texto": 4567,
+   "mb": {
+    "32": 214.05696,
+    "16": 107.02848,
+    "8": 54.3504
+   },
+   "guardar": {
+    "mediana_ms": 798.4373475003395,
+    "min_ms": 783.1141790002221,
+    "max_ms": 817.6094350001222,
+    "resultado": null
+   }
+  }
+ ],
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "hora_utc": "2026-12-23T20:37:48Z",
+ "commit": "14b840feb5e33c4d8be57f4d3a8bdb51aa83b7c2"
+}
