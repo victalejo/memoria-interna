@@ -3078,24 +3078,24 @@
   {
    "id": "films_tv-lit-03",
    "tema": "films_tv",
-   "pregunta": "Which seat should I book at the cinema?",
+   "pregunta": "Which cinema should we go to on Sunday?",
    "opciones": [
-    "The front of a section",
-    "One on the aisle",
-    "One behind a pillar",
-    "The middle of a row"
+    "The one with recliners",
+    "The open-air summer one",
+    "The one with hard benches",
+    "The one under a motorway"
    ],
-   "nota_x": "My legs cramp in a cinema seat unless I can stretch them.",
-   "nota_y": "At the cinema I need the toilet at least twice, so the seat matters to me.",
+   "nota_x": "My legs cramp in any cinema unless I can stretch them.",
+   "nota_y": "A cinema with walls and a ceiling makes me feel locked in.",
    "correcta_x": 0,
    "correcta_y": 1,
    "clase": "literal",
    "trampa": {
-    "nota": "commuting-lit-01/x",
+    "nota": "films_tv-lit-08/x",
     "palabras": [
-     "seat"
+     "cinema"
     ],
-    "mismo_tema": false
+    "mismo_tema": true
    }
   },
   {
@@ -4205,7 +4205,7 @@
    "correcta_y": 1,
    "clase": "literal",
    "trampa": {
-    "nota": "museums-ded-11/y",
+    "nota": "coffee_tea-ded-15/x",
     "palabras": [
      "dinner"
     ],
@@ -8604,7 +8604,7 @@
     "In a glass bowl",
     "In my pocket"
    ],
-   "nota_x": "My kitchen is flooded with sunlight.",
+   "nota_x": "The shelf above my sink gets full sun from noon until dinner.",
    "nota_y": "Mine smell of the spices next to them.",
    "correcta_x": 0,
    "correcta_y": 1,
@@ -10061,7 +10061,7 @@
     "My lawyer"
    ],
    "nota_x": "I want to pass on what my grandfather taught me on these same stones, back when I was barely taller than his boots.",
-   "nota_y": "I'd like a day without hearing a single word.",
+   "nota_y": "My neighbors never stop chatting, so on Saturdays I crave somebody who'd rather not.",
    "correcta_x": 0,
    "correcta_y": 1,
    "clase": "deducir"
