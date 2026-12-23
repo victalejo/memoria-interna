@@ -1127,3 +1127,29 @@ Rama `exploracion/selector-3`, desde `exploracion/selector-2` (`41293d4`, aproba
 ### 2026-12-23 (UTC) — selector, paso 3: el brazo B no cabía en la memoria de la L4 (antes de medirlo)
 
 Con los lotes declarados de 128, B pedía más de 22 GB y se detuvo en su primer entrenamiento, sin ningún registro. Se añaden puntos de control de gradiente: cada bloque se recalcula al ir hacia atrás en vez de guardarse. No cambian el lote, la precisión ni los gradientes, y una prueba lo comprueba con el abandono puesto. La marca y las 15 corridas de A ya estaban hechas y no se tocan.
+
+### 2026-12-23 (UTC) — selector, paso 3: resultados de la validación cruzada
+
+1.200 medidas por selector y semilla, en temas que el modelo no vio al entrenar. Entre las 3 primeras, total:
+
+| Selector | Entre 3 | Contra la marca, en puntos |
+|---|---|---|
+| qwen3-embedding, sin entrenar (la marca) | 18,8 % [16,4; 21,1] | – |
+| C sin entrenar | 18,1 % [15,9; 20,2] | −0,7 [−3,2; +1,8] |
+| A, corrección sobre qwen | 24,2 % [21,8; 26,6] | +5,4 [+3,4; +7,6] |
+| B, LoRA sobre qwen | 33,1 % [30,5; 35,9] | +14,4 [+11,8; +17,1] |
+| **C, LoRA sobre Gemma** | **44,1 % [41,2; 46,9]** | **+25,4 [+22,3; +28,5]** |
+| Cascada, qwen y juez | 28,8 % [26,2; 31,4] | +10,1 [+8,1; +12,2] |
+| Cascada sobre C (descriptiva) | 46,8 % [44,0; 49,6] | +28,1 [+25,0; +31,2] |
+
+- **«Mejora»:** sí en las cuatro comparaciones: A, B, C y la cascada.
+- **Mejor brazo:** C. Entre las 10 primeras llega a 70,1 %, contra 41,5 % de la marca.
+- **«Vale la pena seguir entrenando»:** **sí**. C mejora y suma más de 10 puntos.
+- **Épocas elegidas:** A, la 10; B, la 6; C, la 10; las mismas en las cinco partes. Las tres curvas bajan entre 1 y 5 puntos en la 15 mientras el acierto en entrenamiento sigue subiendo: ahí ya memorizan.
+- Las tres semillas de cada brazo se diferencian en menos de 1,5 puntos, y C supera a la marca en las cinco partes.
+
+**Límites.** Las preguntas y las notas las escribió Claude, las de medida igual que las de entrenamiento: parte de la mejora puede ser aprender su estilo. 576 de las 600 preguntas no comparten palabras con su nota, así que esto casi no dice nada del caso literal.
+
+**Comprobaciones.** Épocas, porcentajes, diferencias y cascada, recalculados con código aparte: coinciden. La época 0 de A y de B da los mismos puestos que la marca en las 30 corridas. Los 45 pesos elegidos están fuera del repo, en `memoria-interna-pesos/selector-3/`, y su SHA-256 coincide con el de `corridas/`. Tablas completas en `resultados/exploracion-selector-3/RESULTADOS.md`.
+
+**Control de daño, pendiente.** Los tres modelos con las 600 preguntas se empezaron a entrenar, pero la VM se cerró antes de traerlos y sin escribir la elección en el repo. El diagnóstico **no se ha abierto**. Hay que repetir ese entrenamiento con las mismas semillas y la misma época.
