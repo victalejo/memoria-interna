@@ -67,7 +67,7 @@ def analizar(x: Mapping, ids: list[str], diez: Mapping, comparte: np.ndarray) ->
     todos, grupos = resumen(x), {}
     for k in cd.KS:
         trae = np.array([all(i in diez[p, i][:k] for p in pe.PERSONAS) for i in ids])
-        for nombre, m in (("en las dos mitades", trae), ("no en las dos mitades", ~trae)):
+        for nombre, m in (("en las dos mitades", trae), ("solo en una mitad o en ninguna", ~trae)):
             grupos[f"k = {k}: las notas traen la exacta {nombre}"] = resumen(x, m) | {"k": k}
     grupos |= {"ninguna nota del par comparte palabras con la pregunta": resumen(x, ~comparte), "alguna nota del par comparte palabras con la pregunta": resumen(x, comparte)}
     memorias = [f"{b}-{k}" for k in cd.KS for b in MEMORIAS]
@@ -106,7 +106,7 @@ def a_markdown(r: Mapping) -> str:
     L += [f"| {k} − P-{k.split('-')[1]} | {_d(t['diferencias'][k])} | {' y '.join(v)} |" for k, v in r["lecturas"].items()]
     L += ["", f"- **Configuración de memoria elegida:** {r['memoria_elegida']}.", f"- **Mejor prompt:** P con k = {r['prompt_elegido'].split('-')[1]}.", "", "## Descriptivo, por grupos"]
     for nombre, g in r["grupos"].items():
-        L += ["", f"### {nombre[0].upper()}{nombre[1:]}: {g['pares_n']} pares", ""]
+        L += ["", f"### {nombre if 'k' in g else nombre.capitalize()} ({g['pares_n']} pares)", ""]
         if g["pares_n"]:
             L += _tabla(g, tuple(f"{b}-{g['k']}" for b in ("P", *MEMORIAS)) if "k" in g else TIPOS)
     if r.get("tiempos"):

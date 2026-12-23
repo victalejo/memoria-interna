@@ -1218,3 +1218,39 @@ El orden de las notas es el mismo en P, E y E0. En P va escrito así, de más a 
 - Se dice en qué casos la memoria ahorra más del 20 % del tiempo.
 
 **Se guarda** por pregunta y corrida: notas usadas, log-probabilidades de las cuatro opciones y elección. Sale en `resultados/exploracion-duelo/`.
+
+### 2026-12-23 (UTC) — duelo entre memoria interna y prompt: resultado
+
+**Máquina.** NVIDIA L4 de Colab con las versiones oficiales, código `73cab89`. Unos 12 minutos de L4: cerca de 0,55 unidades de un tope de 4. La sesión quedó cerrada.
+
+**Controles: pasan todos.** A, B y E0-1-justo eligen lo mismo que en el diagnóstico en 246 de 246 preguntas (diferencia máxima de log-probabilidad, 6,0e-5). P-1 elige lo mismo que B en las 113 preguntas en que la primera nota es la exacta. Las 1.722 memorias llevan las notas previstas, en orden y con el hueco previsto (31 tokens).
+
+| k | Prompt | E, con filtro | E0, sin filtro | E − P | E0 − P |
+|---|---|---|---|---|---|
+| 1 | 42,3 % | 42,3 % | 43,1 % | +0,0 [−3,3; +3,3], **empata** | +0,8 [−1,6; +4,1], **empata** |
+| 2 | 48,0 % | 47,2 % | **50,4 %** | −0,8 [−8,1; +6,5], **empata** | +2,4 [−4,9; +9,8], **empata** |
+| 3 | 43,9 % | 43,1 % | 48,0 % | −0,8 [−8,9; +7,3], **empata** | +4,1 [−4,1; +12,2], **no demostrado** |
+
+Pares con las dos mitades correctas, de 123. Con la nota exacta (B), 91,1 %.
+
+- **Seis comparaciones:** cinco empatan y una queda sin demostrar, E0-3, porque su intervalo se pasa de +10. Ninguna pierde ni gana. E0-2 empata por poco: llega a +9,8.
+- **Configuración elegida:** memoria, **E0 con k = 2** (62 pares). Mejor prompt, **k = 2** (59 pares).
+- **Lo que limita es el selector, no la lectura.** Las notas traen la exacta en las dos mitades en 35, 58 y 66 pares para k = 1, 2 y 3. Con k = 1, en esos 35 pares el prompt y las dos memorias aciertan el 100 %. Al añadir notas llega más veces la exacta, pero las otras estorban: en los pares en que llega, el prompt baja a 72,4 % con k = 2 y a 66,7 % con k = 3; E0, a 82,8 % y 74,2 %.
+- **Eligen lo mismo** en el 93–97 % de las preguntas con k = 1 y en el 82–84 % con k = 2 y 3: empatan en aciertos, pero no son equivalentes pregunta a pregunta.
+
+**Tiempo hasta el primer token** (descriptivo; mediana de 20, en ms):
+
+| Tokens por nota | k | Prompt | Memoria en GPU | Memoria desde RAM |
+|---|---|---|---|---|
+| 15 | 1 | 82 | 81 (+2 %) | 83 (−1 %) |
+| 15 | 3 | 90 | 82 (+8 %) | 87 (+4 %) |
+| 200 | 1 | 192 | 85 (+56 %) | 93 (+52 %) |
+| 200 | 3 | 426 | 87 (+80 %) | 125 (+71 %) |
+| 1.000 | 1 | 651 | 90 (+86 %) | 134 (+79 %) |
+| 1.000 | 3 | 2.159 | 115 (+95 %) | 266 (+88 %) |
+
+- **Ahorra más del 20 %** con notas de 200 y de 1.000 tokens, con k = 1 y 3, en la GPU y desde la RAM. Con notas de 15 tokens, no.
+- **Guardar una nota:** 61, 197 y 761 ms y 3,2, 42,6 y 213,0 MB para 15, 200 y 1.000 tokens. Son 0,213 MB por token en float32.
+- **Selector:** 48 ms, igual en los dos lados.
+
+**Límites.** Datos de desarrollo escritos por Claude, en pares que B ya acertaba: no confirman nada. El acierto se midió solo con notas cortas, de 31 tokens como mucho, y el ahorro aparece en notas largas: **no se ha medido si la memoria también empata ahí**. Los tiempos son en float32 y sin comparar con un prompt cuyo prefijo ya esté en caché.

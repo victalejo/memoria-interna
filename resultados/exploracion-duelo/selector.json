@@ -1,0 +1,27 @@
+{
+ "pregunta": "espejo-1:T1:lec001",
+ "notas": 200,
+ "tokens_pregunta": 9,
+ "buscar": {
+  "mediana_ms": 48.22920350000004,
+  "min_ms": 47.36422600001333,
+  "max_ms": 48.719209000068986,
+  "resultado": 89
+ },
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "hora_utc": "2026-12-23T19:11:10Z"
+}

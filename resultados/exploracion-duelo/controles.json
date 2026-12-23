@@ -1,0 +1,58 @@
+{
+ "pasa": true,
+ "codigo": "8817fa84ecd403e95e03280b70ab3f60e1ba6f5b7dee38078faca7f7ef057305",
+ "seleccion": "f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556",
+ "notas": "e0de35b6f74d0e3af138dd3995b1b6f0220e365f0e7d5ec32d5cd114af913c6a",
+ "hueco": 31,
+ "vm": "03c97fbf-325a-41a1-abbb-63da5dedcfd1",
+ "commit": "73cab89f4a3091e27be77cf7148a1cc235282677",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "hora_utc": "2026-12-23T19:03:19Z",
+ "A": {
+  "preguntas": 246,
+  "misma_opcion": 1.0,
+  "distintas": [],
+  "dif_max": 5.659326142293253e-05,
+  "pasa": true
+ },
+ "B": {
+  "preguntas": 246,
+  "misma_opcion": 1.0,
+  "distintas": [],
+  "dif_max": 5.993377332469407e-05,
+  "pasa": true
+ },
+ "E0-1-justo": {
+  "preguntas": 246,
+  "misma_opcion": 1.0,
+  "distintas": [],
+  "dif_max": 5.6340647528685395e-05,
+  "pasa": true
+ },
+ "P-1 contra B": {
+  "preguntas": 113,
+  "misma_opcion": 1.0,
+  "distintas": [],
+  "dif_max": 0.0,
+  "pasa": true
+ },
+ "memorias": {
+  "memorias": 1722,
+  "fallos": [],
+  "pasa": true
+ }
+}
