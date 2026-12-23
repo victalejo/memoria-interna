@@ -1153,3 +1153,25 @@ Con los lotes declarados de 128, B pedía más de 22 GB y se detuvo en su primer
 **Comprobaciones.** Épocas, porcentajes, diferencias y cascada, recalculados con código aparte: coinciden. La época 0 de A y de B da los mismos puestos que la marca en las 30 corridas. Los 45 pesos elegidos están fuera del repo, en `memoria-interna-pesos/selector-3/`, y su SHA-256 coincide con el de `corridas/`. Tablas completas en `resultados/exploracion-selector-3/RESULTADOS.md`.
 
 **Control de daño, pendiente.** Los tres modelos con las 600 preguntas se empezaron a entrenar, pero la VM se cerró antes de traerlos y sin escribir la elección en el repo. El diagnóstico **no se ha abierto**. Hay que repetir ese entrenamiento con las mismas semillas y la misma época.
+
+### 2026-12-23 (UTC) — selector, paso 3: control de daño y cierre
+
+C entrenado con las 600 preguntas, época 10 (la mediana de las cinco), semillas 0, 1 y 2. La elección se confirmó y subió (`7614c4e`) antes de abrir el diagnóstico, que se midió **una sola vez**. Es desarrollo: no confirma nada.
+
+| Grupo | Corte | Marca | C | Diferencia, en puntos |
+|---|---|---|---|---|
+| Total | entre 3 | 56,2 % | 66,9 % | +10,6 [+5,2; +16,2] |
+| Sin palabras compartidas | entre 3 | 26,7 % | 48,5 % | +21,9 [+14,1; +29,6] |
+| Con palabras compartidas | entre 3 | 94,3 % | 90,5 % | −3,8 [−9,3; +1,4] |
+| Total | puesto 1 | 43,4 % | 47,5 % | +4,1 [−1,8; +10,1] |
+| Sin palabras compartidas | puesto 1 | 10,0 % | 28,7 % | +18,7 [+12,4; +25,0] |
+| Con palabras compartidas | puesto 1 | 86,4 % | 71,7 % | **−14,8 [−24,0; −5,5]** |
+
+- **«No rompe lo literal»:** **sí**, con el criterio declarado: pierde 3,8 puntos entre las 3 primeras y el máximo era 5. Pasa por poco: el intervalo llega a −9,3 y una de las tres semillas, por separado, pierde 6,4.
+- **En el puesto 1 sí hay daño literal:** pierde 14,8 puntos, con todo el intervalo por debajo de 0. No era la lectura declarada, pero importa si se va a usar solo la primera nota.
+
+**Incidencias.** La primera VM se cerró con los modelos finales dentro; se repitió ese entrenamiento con las mismas semillas y época. El diagnóstico no se había abierto.
+
+**Gasto.** Unas 5,8 unidades de 6: 5,47 hasta la medida cruzada, incluido un rato con la VM encendida sin trabajar, y unos 7 u 8 minutos de L4 del control de daño. La sesión de Colab quedó cerrada.
+
+**Pesos.** Los tres finales, en `memoria-interna-pesos/selector-3/`, con su SHA-256 en `eleccion.json`. Los 160 pares del examen siguen cerrados.

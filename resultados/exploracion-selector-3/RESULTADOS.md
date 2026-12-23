@@ -7,6 +7,7 @@
 - **«Mejora»** sobre qwen3-embedding sin entrenar, en cuatro comparaciones: A, **sí**; B, **sí**; C, **sí**; cascada, **sí**.
 - **Mejor brazo entrenado:** C.
 - **«Vale la pena seguir entrenando»** (el mejor brazo mejora y suma 10 puntos o más): **sí**.
+- **«No rompe lo literal»** en el diagnóstico: **sí**.
 
 ## Total: 600 preguntas
 
@@ -94,3 +95,21 @@ En entrenamiento se busca entre las 960 notas de entrenamiento, no entre 200: la
 | C | 6 | 22.3 / 42.7 / 69.3 | 18.2 / 35.7 / 58.8 | 2.23 |
 | C | 10 | 24.3 / 44.1 / 70.1 | 33.0 / 56.6 / 77.7 | 1.49 |
 | C | 15 | 23.8 / 42.1 / 67.4 | 56.9 / 81.4 / 92.5 | 0.77 |
+
+## Control de daño: el brazo C con las 600 preguntas, época 10, en los pares del diagnóstico
+
+Desarrollo, medido una sola vez: no confirma nada.
+
+| Selector | Grupo | Puesto 1 | Entre 3 | Entre 10 |
+|---|---|---|---|---|
+| qwen3-embedding | total (160 pares) | 43.4 % [36.6; 50.6] | 56.2 % [49.4; 63.1] | 69.7 % [63.4; 75.9] |
+| qwen3-embedding | sin palabras compartidas (90 pares) | 10.0 % [6.1; 14.4] | 26.7 % [19.4; 34.4] | 47.8 % [39.4; 56.1] |
+| qwen3-embedding | con palabras compartidas (70 pares) | 86.4 % [79.3; 92.9] | 94.3 % [90.0; 97.9] | 97.9 % [94.3; 100.0] |
+| brazo | total (160 pares) | 47.5 % [41.5; 53.4] | 66.9 % [61.0; 72.7] | 82.8 % [78.1; 87.3] |
+| brazo | sin palabras compartidas (90 pares) | 28.7 % [22.0; 35.4] | 48.5 % [40.9; 56.1] | 71.9 % [64.4; 78.7] |
+| brazo | con palabras compartidas (70 pares) | 71.7 % [64.3; 78.8] | 90.5 % [84.5; 95.5] | 96.9 % [93.6; 99.3] |
+| diferencia | total | +4.1 [-1.8; +10.1] | +10.6 [+5.2; +16.2] | +13.1 [+8.2; +18.2] |
+| diferencia | sin palabras compartidas | +18.7 [+12.4; +25.0] | +21.9 [+14.1; +29.6] | +24.1 [+15.9; +32.2] |
+| diferencia | con palabras compartidas | -14.8 [-24.0; -5.5] | -3.8 [-9.3; +1.4] | -1.0 [-3.6; +1.0] |
+
+Entre las 3 primeras, por semilla (total / sin / con): 67.8 / 50.0 / 90.7; 67.5 / 47.8 / 92.9; 65.3 / 47.8 / 87.9.
