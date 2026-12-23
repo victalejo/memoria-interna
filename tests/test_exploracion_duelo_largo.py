@@ -18,7 +18,7 @@ import duelo_largo_analisis as da  # noqa: E402
 import duelo_largo_datos as dl  # noqa: E402
 import duelo_largo_tiempos as dt  # noqa: E402
 import pares_examen as pe  # noqa: E402
-from memoria_interna import brazos, plantillas  # noqa: E402
+from memoria_interna import brazos, limites, plantillas  # noqa: E402
 from memoria_interna.modelos import modelo_diminuto  # noqa: E402
 from tests.toy import Toy  # noqa: E402
 
@@ -129,6 +129,10 @@ def test_corren_todas_pasan_los_controles_y_se_analizan(d, tmp_path):
     x["200/E0-8-3"]["notas"][0][0] = x["200/E0-8-3"]["notas"][0][0][::-1]
     with pytest.raises(ValueError, match="mismo orden"):
         da.comprobar_notas(x)
+
+
+def test_la_tanda_cabe_en_el_tope_del_proyecto():
+    assert not limites.Reloj(cdl.MINUTOS).agotado()
 
 
 def test_el_orden_inverso_pone_la_mejor_junto_a_la_pregunta(d):

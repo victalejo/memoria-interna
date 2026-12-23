@@ -43,6 +43,7 @@ CODIGO = ("correr_duelo_largo.py", "duelo_compresion.py", "duelo_largo_datos.py"
 PRUEBAS = "tests/test_exploracion_duelo_largo.py"
 CORTA, ORDEN = "corta", "orden"
 LARGOS, KS, JUSTO, MUESTRA = (CORTA, *map(str, dl.LARGOS)), dl.KS, cl.JUSTO, 5
+MINUTOS = 28.0  # por tanda; con 10 queda trabajo y se vuelve a lanzar la misma orden
 REFERENCIAS, BITS = ("B", JUSTO, "R"), {"E0": 32, "E0-16": 16, "E0-8": 8}
 CONTROLES = {g: tuple(f"{g}/{t}" for t in REFERENCIAS) for g in LARGOS}
 EXAMEN = {g: tuple(f"{g}/{b}-{k}" for k in KS for b in ("P", *BITS)) for g in LARGOS} | {ORDEN: tuple(f"{ORDEN}/P-{k}" for k in KS)}
@@ -254,7 +255,7 @@ def en_gpu(orden: str, max_minutos: float) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("orden", choices=["controles", "examen", "tiempos", "analizar"])
-    ap.add_argument("--max-minutos", type=float, default=80.0)
+    ap.add_argument("--max-minutos", type=float, default=MINUTOS)
     a = ap.parse_args()
     if a.orden == "analizar":
         import duelo_largo_analisis
