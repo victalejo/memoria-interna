@@ -1123,3 +1123,7 @@ Rama `exploracion/selector-3`, desde `exploracion/selector-2` (`41293d4`, aproba
 **Límites.** Las preguntas y las notas las escribió Claude. Las notas ajenas solo se revisaron contra los cinco temas que en el paso 2 eran de validación: alguna podría servir para una pregunta de otro tema, y perjudicaría por igual a todos los selectores. La época de una parte se elige con modelos que sí entrenaron con los temas de esa parte, aunque nunca con sus medidas.
 
 **Se guarda** por medida: los puestos, las 10 primeras notas (como posición en la memoria) y los puntajes del juez. Los pesos quedan fuera del repo, con su SHA-256.
+
+### 2026-12-23 (UTC) — selector, paso 3: el brazo B no cabía en la memoria de la L4 (antes de medirlo)
+
+Con los lotes declarados de 128, B pedía más de 22 GB y se detuvo en su primer entrenamiento, sin ningún registro. Se añaden puntos de control de gradiente: cada bloque se recalcula al ir hacia atrás en vez de guardarse. No cambian el lote, la precisión ni los gradientes, y una prueba lo comprueba con el abandono puesto. La marca y las 15 corridas de A ya estaban hechas y no se tocan.

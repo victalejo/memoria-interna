@@ -106,6 +106,23 @@ def test_bfloat16_sin_cambios_en_la_epoca_0():
     assert torch.equal(lora(x), base(x)) and lora(x).dtype == torch.bfloat16 and lora.baja.dtype == torch.float32
 
 
+@pytest.mark.parametrize("nombre", ["B", "C"])
+def test_ahorrar_memoria_no_cambia_el_entrenamiento(nombre, d):
+    ids, llamadas = d.entrenamiento(0), []
+
+    def correr(ahorrar):
+        brazo = _brazo(nombre, d)[0]
+        if ahorrar:
+            brazo.cuerpo.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            brazo.loras[0].register_forward_pre_hook(lambda m, _x: llamadas.append(m.training))
+        e = bs.entrenar(brazo, ids, d.notas_de, d.sitio_q, d.sitio_n, lambda _e: None, semilla=3, tasa=1e-2, epocas=(0, 2), tam=8)
+        return e, bs.estado(brazo)
+
+    (e1, p1), (e2, p2) = correr(False), correr(True)
+    assert np.allclose(e1, e2, rtol=1e-5) and all(torch.allclose(p1[k], p2[k], atol=1e-5) for k in p1)
+    assert sum(llamadas) == 2 * 2 * 2 * 2  # dos épocas, dos lotes, pregunta y nota, y cada una se recalcula una vez
+
+
 def test_la_nota_opuesta_nunca_es_negativo(d):
     ids, g, vistas = d.entrenamiento(1), torch.Generator().manual_seed(0), set()
     for _ in range(20):

@@ -221,7 +221,7 @@ def cargar_brazo(nombre: str, d: Datos, disp: str):
 
         return bs.BrazoA(vectores(preguntas, True), vectores(notas, False)), vectores
     sec = [secuencias_qwen(qwen.tok, x, q) for x, q in ((preguntas, True), (notas, False))]
-    return bs.BrazoLora(qwen.modelo, *sec, "ultimo", False), lambda t, q: secuencias_qwen(qwen.tok, t, q)
+    return bs.BrazoLora(qwen.modelo, *sec, "ultimo", False, ahorrar=True), lambda t, q: secuencias_qwen(qwen.tok, t, q)
 
 
 def codificar_nuevos(brazo, preparar, preguntas: Sequence[str], notas: Sequence[str]) -> tuple[torch.Tensor, torch.Tensor]:

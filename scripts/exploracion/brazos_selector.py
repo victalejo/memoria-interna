@@ -105,12 +105,14 @@ class BrazoA:
 
 class BrazoLora:
     """`resumen`: «ultimo» (el último token, a la salida del modelo) o «promedio» (los tokens sin <bos>, a la salida del último bloque, sin su
-    normalización final). Con `centrar`, a los vectores se les resta una media fija: la de los textos de entrenamiento con el modelo sin entrenar.
+    normalización final). `ahorrar`: al entrenar, recalcula cada bloque en vez de guardarlo; ocupa menos memoria y da los mismos gradientes. Con `centrar`, a los vectores se les resta una media fija: la de los textos de entrenamiento con el modelo sin entrenar.
     """
 
-    def __init__(self, cuerpo: nn.Module, sec_q: Sequence[list[int]], sec_n: Sequence[list[int]], resumen: str, centrar: bool, **kw) -> None:
+    def __init__(self, cuerpo: nn.Module, sec_q: Sequence[list[int]], sec_n: Sequence[list[int]], resumen: str, centrar: bool, ahorrar: bool = False, **kw) -> None:
         self.cuerpo, self.sec_q, self.sec_n, self.resumen, self.centrar = cuerpo, list(sec_q), list(sec_n), resumen, centrar
         self.loras = poner_lora(cuerpo, **kw)
+        if ahorrar:
+            cuerpo.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         self.media_q = self.media_n = None
         self._sin_entrenar = None
 
