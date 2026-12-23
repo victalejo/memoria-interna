@@ -1254,3 +1254,54 @@ Pares con las dos mitades correctas, de 123. Con la nota exacta (B), 91,1 %.
 - **Selector:** 48 ms, igual en los dos lados.
 
 **Límites.** Datos de desarrollo escritos por Claude, en pares que B ya acertaba: no confirman nada. El acierto se midió solo con notas cortas, de 31 tokens como mucho, y el ahorro aparece en notas largas: **no se ha medido si la memoria también empata ahí**. Los tiempos son en float32 y sin comparar con un prompt cuyo prefijo ya esté en caché.
+
+### 2026-12-23 (UTC) — declaración previa del duelo con notas largas, orden, compresión y caché (antes de medir)
+
+Rama `exploracion/duelo-largo`, desde `exploracion/duelo` (`ea4d11f`, aprobado: todo recalculado y coincide). **Pregunta:** el empate se midió con notas de 31 tokens como mucho y el ahorro de tiempo aparece desde 200. ¿Empata también la memoria con notas largas? ¿Aguanta comprimida? ¿Cuánto ahorra frente a un prompt con caché? L4 de Colab, tope de 6 unidades. No se entrena nada. Los 160 pares del examen siguen **cerrados**.
+
+**Datos.** Los 123 pares del diagnóstico (246 preguntas), con el segundo orden de opciones. Son de desarrollo, y son pares que B ya acertaba con la nota corta.
+
+**Notas largas.** Cada nota se alarga con frases de relleno hasta unos 200 y unos 1.000 tokens, contando su envoltorio (salen de 192 a 215 y de 993 a 1.019). La frase original queda en una posición al azar.
+
+- **Banco:** 300 recuerdos sueltos en primera persona (`duelo_largo/relleno.json`), escritos por Claude; 4 vienen de las 100 notas ajenas. Se escribieron 306 y se quitaron 6 que no estaban en primera persona. Ninguna está repetida, ni casi, ni con otra ni con las notas del diagnóstico.
+- **Que no influyan se garantiza por pregunta, no quitando frases del banco:** en un par no entra ninguna frase que comparta una palabra de contenido con su pregunta o sus opciones (660 vetos frase–par por código), ni las que se vetaron a mano porque podían pesar sin compartir palabras, como una muñeca rota ante «¿qué revisión pido?» (802 vetos más, en 41 pares; la lista está en `duelo_largo_datos.py`). Exigir que ninguna frase compartiera nada con ninguna de las 123 preguntas a la vez habría dejado 71 de 306. Quedan al menos 227 frases usables por par.
+- **Las dos mitades de un par** llevan el mismo relleno y la misma posición, también en las notas que acompañan. Las notas que van juntas no comparten frases. El plan entero está fijado y guardado en `duelo_largo/plan.json`, con semilla.
+
+**Qué notas recibe cada pregunta.** Con k = 2 y 3, siempre la exacta más las primeras de C-final-s0 que no sean la exacta, en su orden. El puesto de la exacta se reparte por igual (62 y 61 pares; 41, 41 y 41), con semilla, y es el mismo en las dos mitades y en todas las corridas. Las notas que acompañan son las que C eligió para cada mitad, así que **casi siempre son distintas entre las dos mitades** (coinciden todas en 5 pares), como en el duelo anterior.
+
+**Corridas**, por largo (corta original, 200 y 1.000), con Gemma 2 2B it original en float32:
+
+| Corrida | Qué recibe |
+|---|---|
+| P-k | las notas como texto, en ese orden |
+| E0-k | las mismas en memoria, sin filtro; hueco, el de la nota más larga de esa pregunta |
+| E0-16-k | igual, con las K/V guardadas en bfloat16 y devueltas a float32 al leer |
+| E0-8-k | igual, en enteros de 8 bits, con una escala en float32 por capa, cabeza y token, para K y V por separado |
+| B, E0-1-justo | solo la exacta, como texto y en memoria con el hueco de su largo |
+| R | solo el relleno de la exacta, sin la frase clave. Con la nota corta no hay relleno: R es la pregunta sin nota |
+
+Aparte, con las notas del duelo anterior: P-2 y P-3 en orden inverso, con la mejor junto a la pregunta.
+
+**Controles; si falla uno, se para:**
+
+- B y E0-1-justo eligen lo mismo en el 99 % o más, en cada largo.
+- R da 0 pares correctos. Las dos mitades reciben el mismo texto, así que otra cosa sería un fallo del montaje.
+- Las memorias llevan las notas previstas, en orden y con el hueco previsto: todas, contra textos montados aparte. En las 5 primeras preguntas de cada mitad y largo, además, las K/V son idénticas a codificarlas otra vez. Durante el examen se vuelve a comprobar en cada respuesta.
+- Si B baja del 60 % de los pares en un largo, no se para: se dice que ahí Gemma ya lee mal el texto y que la comparación informa poco.
+
+**Medidas.** % de pares con las dos mitades correctas y acierto por pregunta. Bootstrap de 10.000 por pares, semilla 0. Descriptivo: según el puesto de la exacta y según el tercio de la nota en que cae la frase clave.
+
+**Lecturas**, sobre pares y sin corregir por el número de comparaciones:
+
+- **E0 contra P, por largo y k (seis):** «empata» si el intervalo queda entero entre −10 y +10, bordes incluidos; «pierde» o «gana» si queda entero a un lado de 0; si no, «no demostrado». Si cumple dos, se dicen las dos.
+- **E0-16 y E0-8 contra E0 (doce):** «aguanta» si el intervalo queda entero por encima de −5; «pierde» si queda entero por debajo de 0; si no, «no demostrado». Si cumple dos, se dicen las dos.
+- **Orden (descriptivo):** P inverso contra el P del duelo anterior, y las E0-2 y E0-3 de aquel duelo contra el mejor de los dos órdenes. Elegir el mejor orden después de verlo **favorece al prompt**.
+
+**Tiempos** (descriptivo), con las notas de 200 y 1.000 tokens de la primera pregunta y k = 1, 2 y 3. Mediana de 20 tras 3 de calentamiento, sincronizando la GPU:
+
+- prompt procesado entero;
+- prompt con caché de prefijo, ya en la GPU y en float32, en tres casos: están las mismas notas en el mismo orden; solo coincide la primera; no coincide ninguna. El encabezado, que nunca cambia, está en caché en los tres. Con k = 1, los dos primeros casos son el mismo;
+- memoria E0 desde la GPU y desde la RAM (memoria corriente, sin fijar), en 32, 16 y 8 bits, contando copiar, descomprimir y juntar.
+- MB por nota en cada formato, con las escalas, y bytes de su texto.
+
+**Se guarda** por pregunta y corrida: notas, puesto de la exacta, posición de la frase clave, log-probabilidades y elección, en `resultados/exploracion-duelo-largo/`.
