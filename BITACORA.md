@@ -1357,3 +1357,31 @@ Aparte, con las notas del duelo anterior: P-2 y P-3 en orden inverso, con la mej
 En 8 bits, una nota ocupa todavía unas 12.000 veces su texto.
 
 **Límites.** Datos de desarrollo escritos por Claude, en pares que B acertaba con la nota corta: no confirman nada. El relleno no tiene relación con la pregunta y la frase clave es una sola entre muchas: es un caso duro, y una nota larga de verdad, toda sobre lo mismo, puede leerse mejor. Aquí la nota exacta siempre está: no se mide el fallo del selector.
+
+### 2026-12-23 (UTC) — declaración previa: lectura de notas largas, ¿el modelo o el tipo de nota? (parte A, antes de medir)
+
+Rama `exploracion/lectura-larga`, desde `exploracion/duelo-largo` (`5615056`, aprobado: todo recalculado y coincide). **Pregunta:** en el duelo largo, B bajó de 91,1 % a 57,7 % con 200 tokens y a 30,1 % con 1.000. ¿Lo arregla un modelo mayor, o una nota que trate de una sola cosa? Solo texto en el prompt, sin memoria interna. L4 de Colab, tope de 3 unidades para esta tarea. No se entrena nada. Los 160 pares del examen siguen **cerrados**.
+
+**Notas de un solo tema** (`lectura_larga/un_tema.txt`). Para 60 de los 123 pares, sorteados con semilla, una nota por mitad que trata entera de lo que dice su frase clave: 10 frases escritas por Claude más la original, tal cual, en una posición al azar que es la misma en las dos mitades. Salen de 180 a 221 tokens con su envoltorio (media, 198; las mezcladas de 200, de 192 a 215).
+
+- El resto cuenta la misma situación, sin nombrar ninguna opción ni decir qué elegir. Por código, no comparte ninguna palabra de contenido con las cuatro opciones; 31 coincidencias se reescribieron. Revisadas también a mano.
+- **Aun así, el resto da pistas,** porque habla de lo mismo. Por eso se mide también la nota sin su frase original. A diferencia de las mezcladas, las dos mitades llevan textos distintos.
+
+**Corridas**, segundo orden de opciones, solo la nota exacta en el prompt (B):
+
+| Modelo | Notas |
+|---|---|
+| Gemma 2 2B it, float32 | de un tema, y la misma sin su frase original (60 pares). La corta y las mezcladas ya están medidas en el duelo largo, en la misma máquina oficial |
+| Gemma 2 9B it, bfloat16, revisión `11c9b309` | corta, mezclada de 200 y mezclada de 1.000 (123 pares); de un tema, y la misma sin su frase original (60 pares) |
+
+Los pesos de 9B se bajan en la VM de una copia abierta (`unsloth/gemma-2-9b-it`) para no enviar ningún token, y se exige que sus cuatro archivos tengan el SHA-256 de los de Google. La configuración es la de Google. El tokenizador es idéntico al de 2B, así que las dos leen los mismos tokens.
+
+**Control, antes de lo demás en 9B; si falla, se para:** el relleno de las mezcladas de 200 y de 1.000 sin la frase clave da 0 pares correctos.
+
+**Medidas.** % de pares con las dos mitades correctas (azar: 6,25 %) y acierto por pregunta. Bootstrap de 10.000 por pares, semilla 0. Diferencias pareadas en los mismos pares: 9B − 2B con cada nota; y, en los 60, la nota de un tema contra la mezclada de 200, contra la corta y contra ella misma sin su frase.
+
+**Lecturas**, con 200 tokens y el valor puntual:
+
+- **«Un modelo mayor lo arregla»:** 9B llega al 80 % de los 123 pares con la nota mezclada.
+- **«Una nota de un solo tema lo arregla»:** 2B llega al 80 % de los 60 pares con ella. Son 60 pares: se da el intervalo y no se presenta como confirmación.
+- Si no se cumple ninguna, se cierran las notas largas con estos modelos.
