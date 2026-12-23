@@ -1,0 +1,7 @@
+home_repairs-lit-08 home_security-lit-01/x
+hiking-lit-06 hiking-ded-03/y
+pets-lit-05 furniture-lit-01/y
+astronomy-lit-02 astronomy-lit-01/x
+beach_water-lit-02 hiking-lit-03/y
+camping-lit-07 camping-lit-06/y
+home_repairs-lit-08 home_security-lit-01/y

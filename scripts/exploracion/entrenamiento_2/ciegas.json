@@ -1,0 +1,962 @@
+[
+ {
+  "id": "419a67",
+  "pregunta": "Which castle should we explore?",
+  "nota_1": "I believe in ghosts, and I want proof.",
+  "nota_2": "I want to see how kings had dinner.",
+  "opciones": {
+   "A": "The furnished one",
+   "B": "The inflatable one",
+   "C": "The haunted ruin",
+   "D": "The sand one"
+  }
+ },
+ {
+  "id": "3f7e41",
+  "pregunta": "Which doctor should examine my knee?",
+  "nota_1": "My knee swells every time I play football.",
+  "nota_2": "I've had the same knee pain since my grandmother's kind of arthritis began.",
+  "opciones": {
+   "A": "An eye surgeon",
+   "B": "A country vet",
+   "C": "A sports specialist",
+   "D": "A rheumatologist"
+  }
+ },
+ {
+  "id": "5b407a",
+  "pregunta": "What should I do if I see a jellyfish?",
+  "nota_1": "One touch of a jellyfish would put me in an ambulance.",
+  "nota_2": "A jellyfish is the most beautiful animal I've ever filmed.",
+  "opciones": {
+   "A": "Poke it gently",
+   "B": "Call it over",
+   "C": "Leave the water",
+   "D": "Get my camera"
+  }
+ },
+ {
+  "id": "3c9502",
+  "pregunta": "Which phone would last me five years?",
+  "nota_1": "My phone falls out of my pocket at least once a day.",
+  "nota_2": "I film my grandchildren until the phone says that it's full.",
+  "opciones": {
+   "A": "A gold-plated one",
+   "B": "A rotary one",
+   "C": "One with huge storage",
+   "D": "A shockproof one"
+  }
+ },
+ {
+  "id": "7d22da",
+  "pregunta": "Where should we camp along the trail?",
+  "nota_1": "Along the trail last year, a branch fell on our camp and nearly killed me.",
+  "nota_2": "I'd like to camp where the trail gives me the sunrise in my face.",
+  "opciones": {
+   "A": "Under dead trees",
+   "B": "On the east ridge",
+   "C": "In an open meadow",
+   "D": "In a parking lot"
+  }
+ },
+ {
+  "id": "2c4d5e",
+  "pregunta": "How should I wear my hair to the wedding?",
+  "nota_1": "The wedding is on a windy cliff, and my hair is fine and long.",
+  "nota_2": "I want my hair to show off the earrings my aunt lent me for the wedding.",
+  "opciones": {
+   "A": "In a tight braid",
+   "B": "Under a helmet",
+   "C": "Loose and flowing",
+   "D": "Up in a bun"
+  }
+ },
+ {
+  "id": "e0df4a",
+  "pregunta": "Which village should we visit to find our roots?",
+  "nota_1": "I want to meet cousins who are still alive, sit down in their kitchens and hear what they were told about us.",
+  "nota_2": "I want to see the graves of my father's people.",
+  "opciones": {
+   "A": "The holiday one",
+   "B": "The one they still live in",
+   "C": "The one with the cemetery",
+   "D": "The film set one"
+  }
+ },
+ {
+  "id": "4162de",
+  "pregunta": "What should I bring to drink on the bank?",
+  "nota_1": "I'm chilled to the bone out there.",
+  "nota_2": "I'm driving, and the sun is fierce.",
+  "opciones": {
+   "A": "Iced lemonade",
+   "B": "Hot ginger tea",
+   "C": "A bottle of rum",
+   "D": "River water"
+  }
+ },
+ {
+  "id": "290b0a",
+  "pregunta": "What should I wear to sleep?",
+  "nota_1": "I sleep in a hut where the water freezes in my glass.",
+  "nota_2": "I overheat when I sleep, even in January.",
+  "opciones": {
+   "A": "A tuxedo",
+   "B": "Ski goggles",
+   "C": "Next to nothing",
+   "D": "Thermal layers"
+  }
+ },
+ {
+  "id": "30f0fe",
+  "pregunta": "Which water should I use for the brew?",
+  "nota_1": "Mine comes out of the tap tasting of chlorine.",
+  "nota_2": "I live by a mountain spring.",
+  "opciones": {
+   "A": "Filtered water",
+   "B": "Grey dishwater",
+   "C": "Dead Sea water",
+   "D": "Water straight from the hill"
+  }
+ },
+ {
+  "id": "7c3a25",
+  "pregunta": "How should I water the garden in summer?",
+  "nota_1": "In summer I'm away for weeks and the garden dies.",
+  "nota_2": "A meter on the garden tap frightens me every summer.",
+  "opciones": {
+   "A": "With mineral water",
+   "B": "From a rain barrel",
+   "C": "With a timed system",
+   "D": "Not at all"
+  }
+ },
+ {
+  "id": "788ddf",
+  "pregunta": "Which dance festival should I attend?",
+  "nota_1": "I'm mad about flamenco, and my guitar comes from Andalusia.",
+  "nota_2": "I'd like to try a bit of everything.",
+  "opciones": {
+   "A": "The one in Seville",
+   "B": "The cancelled one",
+   "C": "The mixed world one",
+   "D": "The plumbers' one"
+  }
+ },
+ {
+  "id": "1ae8e8",
+  "pregunta": "Which fly should I tie?",
+  "nota_1": "I'm after a prize for the finest work.",
+  "nota_2": "I've got clumsy thumbs and very little patience.",
+  "opciones": {
+   "A": "A common house one",
+   "B": "A metal zipper",
+   "C": "A simple woolly one",
+   "D": "An intricate salmon one"
+  }
+ },
+ {
+  "id": "8e5cbb",
+  "pregunta": "What should I do if I'm bored in the gallery?",
+  "nota_1": "I came with a friend who wants to stay for hours, but I love people-watching.",
+  "nota_2": "My feet are killing me in these new heels.",
+  "opciones": {
+   "A": "Touch the statues",
+   "B": "Set off the bell",
+   "C": "Study the visitors",
+   "D": "Rest in the café"
+  }
+ },
+ {
+  "id": "fcb223",
+  "pregunta": "Which dance shoes would do for our tiled hall?",
+  "nota_1": "Our hall is as hard as concrete, so dance shoes without cushioning ruin my knees.",
+  "nota_2": "My dance shoes should let me slide across the hall like butter.",
+  "opciones": {
+   "A": "Ones with suede bottoms",
+   "B": "Ones with spikes",
+   "C": "Ones for snow",
+   "D": "Ones with padded soles"
+  }
+ },
+ {
+  "id": "d5bae8",
+  "pregunta": "Which astronomy event should I travel for?",
+  "nota_1": "Lying on my back making wishes is my idea of heaven.",
+  "nota_2": "I want to see day turn into night while birds fall silent.",
+  "opciones": {
+   "A": "A foggy evening",
+   "B": "A rocket museum",
+   "C": "A meteor shower",
+   "D": "A total eclipse"
+  }
+ },
+ {
+  "id": "21a20b",
+  "pregunta": "What should I do when my friend cancels again?",
+  "nota_1": "He leaves me hanging whenever something better turns up.",
+  "nota_2": "I know that she's fighting depression.",
+  "opciones": {
+   "A": "Sue him for time",
+   "B": "Stop inviting him",
+   "C": "Cry at her door",
+   "D": "Be patient with her"
+  }
+ },
+ {
+  "id": "29fb6d",
+  "pregunta": "Where should I look during the speech?",
+  "nota_1": "Eyes make me panic, especially when they belong to my boss.",
+  "nota_2": "I want them to feel I'm speaking to each of them.",
+  "opciones": {
+   "A": "Just above their heads",
+   "B": "At one person at a time",
+   "C": "At my own shoes",
+   "D": "Out of the window"
+  }
+ },
+ {
+  "id": "d6b71a",
+  "pregunta": "How should I dispose of old batteries?",
+  "nota_1": "I pass the town hall daily.",
+  "nota_2": "I've got a cellar full and no way to move them.",
+  "opciones": {
+   "A": "Book a pickup van",
+   "B": "In the village pond",
+   "C": "In the campfire",
+   "D": "In their collection box"
+  }
+ },
+ {
+  "id": "98007b",
+  "pregunta": "How should I get Grandpa to eat more?",
+  "nota_1": "Grandpa says that whatever we eat these days tastes of cardboard.",
+  "nota_2": "Grandpa will only eat if I sit down with him.",
+  "opciones": {
+   "A": "Share every meal",
+   "B": "Hide his slippers",
+   "C": "Weigh him daily",
+   "D": "Use more spices"
+  }
+ },
+ {
+  "id": "df5afe",
+  "pregunta": "Which book should I give my godson?",
+  "nota_1": "My godson has only ever finished one book in his life, which had more drawings than sentences and a dragon on almost every single page.",
+  "nota_2": "My godson asked me for a book about how black holes swallow light.",
+  "opciones": {
+   "A": "A cookery manual",
+   "B": "A popular physics title",
+   "C": "A graphic novel",
+   "D": "An atlas of rivers"
+  }
+ },
+ {
+  "id": "f7dc96",
+  "pregunta": "Which helmet should I choose?",
+  "nota_1": "My head boils in anything closed.",
+  "nota_2": "I throw myself down rocky slopes every weekend.",
+  "opciones": {
+   "A": "A knitted one",
+   "B": "A cooking pot",
+   "C": "A full-face one",
+   "D": "An airy one"
+  }
+ },
+ {
+  "id": "bda429",
+  "pregunta": "How should I stay loyal to the gym?",
+  "nota_1": "I quit the gym every time unless a friend is waiting for me.",
+  "nota_2": "I go to the gym as long as I can see numbers improving.",
+  "opciones": {
+   "A": "Find a partner",
+   "B": "Keep a progress chart",
+   "C": "Pay in advance",
+   "D": "Buy new socks"
+  }
+ },
+ {
+  "id": "e0ef78",
+  "pregunta": "How should I store the board games?",
+  "nota_1": "My board games lose a piece every time somebody opens a box.",
+  "nota_2": "We have so many board games that I can't shut the cupboard.",
+  "opciones": {
+   "A": "In the oven",
+   "B": "In zipped pouches",
+   "C": "On tall new shelves",
+   "D": "In the garden"
+  }
+ },
+ {
+  "id": "c30f84",
+  "pregunta": "How should I start my speech?",
+  "nota_1": "My audience will be half asleep.",
+  "nota_2": "It's a funeral, and I was his closest friend from the day we shared a bench at school until the very last evening.",
+  "opciones": {
+   "A": "With a price list",
+   "B": "With a tender memory",
+   "C": "With a yawn",
+   "D": "With a loud surprise"
+  }
+ },
+ {
+  "id": "d7e9f8",
+  "pregunta": "Which gloves should I take for skiing?",
+  "nota_1": "I'm forever fiddling with zips and buckles.",
+  "nota_2": "My fingers are always the first thing I lose feeling in.",
+  "opciones": {
+   "A": "Boxing ones",
+   "B": "Battery-heated mitts",
+   "C": "Rubber ones",
+   "D": "Thin flexible ones"
+  }
+ },
+ {
+  "id": "12ba18",
+  "pregunta": "What should I do about the family secret I found?",
+  "nota_1": "My brother has a right to know, since it's about his own birth.",
+  "nota_2": "It would crush my elderly mother.",
+  "opciones": {
+   "A": "Sell it to TV",
+   "B": "Tell him in private",
+   "C": "Put it on a poster",
+   "D": "Take it to the grave"
+  }
+ },
+ {
+  "id": "21e215",
+  "pregunta": "Which pillow should I buy?",
+  "nota_1": "I wake up with a stiff neck on every pillow.",
+  "nota_2": "My pillow is soaked with sweat by three in the morning.",
+  "opciones": {
+   "A": "A thick fur one",
+   "B": "A contoured support one",
+   "C": "A heavy red brick",
+   "D": "A cooling gel one"
+  }
+ },
+ {
+  "id": "234072",
+  "pregunta": "Which computer should I buy for my studies?",
+  "nota_1": "I carry my computer between five buildings for my studies.",
+  "nota_2": "My studies are in 3D animation, and my computer melts.",
+  "opciones": {
+   "A": "An ultralight one",
+   "B": "A pocket calculator",
+   "C": "A powerful desktop",
+   "D": "A secondhand server"
+  }
+ },
+ {
+  "id": "7f225d",
+  "pregunta": "Which chair should I take to the lake?",
+  "nota_1": "I doze off by noon and slide to the ground.",
+  "nota_2": "I've got to carry everything two miles.",
+  "opciones": {
+   "A": "A piano stool",
+   "B": "A tiny tripod one",
+   "C": "A golden throne",
+   "D": "A deep reclining one"
+  }
+ },
+ {
+  "id": "661242",
+  "pregunta": "Should I take a DNA test?",
+  "nota_1": "I'd rather not know, since my mother has hinted at something.",
+  "nota_2": "I was adopted when I was three weeks old, and all my life I've longed to find somebody who has the same nose.",
+  "opciones": {
+   "A": "Every weekend",
+   "B": "No, leave it alone",
+   "C": "Only for the cat",
+   "D": "Yes, order the kit"
+  }
+ },
+ {
+  "id": "93fe06",
+  "pregunta": "Which ski boots should I hire?",
+  "nota_1": "Ski boots crush my wide feet until I cry.",
+  "nota_2": "I ski like a madman, so loose boots are the last thing I need.",
+  "opciones": {
+   "A": "Rubber garden ones",
+   "B": "Tight stiff ones",
+   "C": "Roomy soft ones",
+   "D": "Ones with bells"
+  }
+ },
+ {
+  "id": "a0c273",
+  "pregunta": "What should I do about my dry hands?",
+  "nota_1": "My dry hands bleed because I'm a nurse and wash them all day.",
+  "nota_2": "I hate anything greasy on my hands, dry or not.",
+  "opciones": {
+   "A": "Thick barrier cream",
+   "B": "Lemon juice",
+   "C": "A fast-absorbing gel",
+   "D": "Some fine sandpaper"
+  }
+ },
+ {
+  "id": "36b704",
+  "pregunta": "Should I go into business with my friend?",
+  "nota_1": "We've run a charity together for ten years without a single row, not even in the winter when the money almost ran out.",
+  "nota_2": "We nearly came to blows over a board game.",
+  "opciones": {
+   "A": "Yes, absolutely",
+   "B": "Better not",
+   "C": "Only at sea",
+   "D": "Only in Latin"
+  }
+ },
+ {
+  "id": "e1dcc3",
+  "pregunta": "Where should I put the camera?",
+  "nota_1": "Somebody climbs over my back wall.",
+  "nota_2": "Parcels keep vanishing from my step.",
+  "opciones": {
+   "A": "Facing the sky",
+   "B": "Facing the porch",
+   "C": "Facing the yard",
+   "D": "Inside the fridge"
+  }
+ },
+ {
+  "id": "cfcde8",
+  "pregunta": "How should I learn to dance at home?",
+  "nota_1": "I like to learn a dance at home at two in the morning in my pajamas.",
+  "nota_2": "At home I dance alone, and I learn best if somebody corrects me.",
+  "opciones": {
+   "A": "Over a live video call",
+   "B": "From the radio news",
+   "C": "From recorded tutorials",
+   "D": "From a cookbook"
+  }
+ },
+ {
+  "id": "399f94",
+  "pregunta": "What should I pack in my emergency bag?",
+  "nota_1": "I've got a six-month-old who's just started smiling.",
+  "nota_2": "I'm on a daily treatment, and my heart stops without it.",
+  "opciones": {
+   "A": "A week of tablets",
+   "B": "A chess set",
+   "C": "A black tuxedo",
+   "D": "Formula and nappies"
+  }
+ },
+ {
+  "id": "9d2587",
+  "pregunta": "Where should I keep my books?",
+  "nota_1": "My books are swelling up from the damp in the cellar.",
+  "nota_2": "My books get borrowed and never come back.",
+  "opciones": {
+   "A": "Beside the bath",
+   "B": "In the dry attic",
+   "C": "In a locked cabinet",
+   "D": "On the porch"
+  }
+ },
+ {
+  "id": "2409b8",
+  "pregunta": "How should I ask someone to dance?",
+  "nota_1": "I'm confident, and I like good manners.",
+  "nota_2": "I go mute in front of strangers.",
+  "opciones": {
+   "A": "With a contract",
+   "B": "With a held-out hand",
+   "C": "With a shove",
+   "D": "With a polite question"
+  }
+ },
+ {
+  "id": "9b5358",
+  "pregunta": "Where should I cast my line?",
+  "nota_1": "I sink in mud because of my bad leg.",
+  "nota_2": "Trout in cold fast water are my passion.",
+  "opciones": {
+   "A": "In a fountain",
+   "B": "In a rocky stream",
+   "C": "In the bathtub",
+   "D": "From the wooden pier"
+  }
+ },
+ {
+  "id": "146205",
+  "pregunta": "Which saddle should I fit?",
+  "nota_1": "Every gram matters to me on race day.",
+  "nota_2": "After twenty minutes I can't sit down anymore.",
+  "opciones": {
+   "A": "A wooden plank",
+   "B": "A horse's one",
+   "C": "A wide padded one",
+   "D": "A thin carbon one"
+  }
+ },
+ {
+  "id": "ebebda",
+  "pregunta": "How should I cut down on coffee?",
+  "nota_1": "I like the ritual more than the kick.",
+  "nota_2": "I'm the all-or-nothing type in everything that I do.",
+  "opciones": {
+   "A": "Drink it faster",
+   "B": "Switch to decaf",
+   "C": "Sniff the jar",
+   "D": "Quit overnight"
+  }
+ },
+ {
+  "id": "b1f6b6",
+  "pregunta": "How should I clean my phone screen?",
+  "nota_1": "I've ruined one phone screen with alcohol already.",
+  "nota_2": "My phone screen is covered in jam, thanks to my toddler.",
+  "opciones": {
+   "A": "With a dry microfiber",
+   "B": "With steel wool",
+   "C": "With my tongue",
+   "D": "With a damp cloth"
+  }
+ },
+ {
+  "id": "68d5a1",
+  "pregunta": "Where should I set up my telescope?",
+  "nota_1": "My telescope shakes every time a lorry drives past our front door.",
+  "nota_2": "From where I live, my telescope gets nothing but the orange glow of the city.",
+  "opciones": {
+   "A": "Under a streetlight",
+   "B": "On a moving bus",
+   "C": "Far out in the country",
+   "D": "In the quiet backyard"
+  }
+ },
+ {
+  "id": "19bb32",
+  "pregunta": "Where should I invite my neighbor on a first date?",
+  "nota_1": "On a first date I want to hear every word the other person says.",
+  "nota_2": "A first date where I have to talk for hours scares me stiff.",
+  "opciones": {
+   "A": "To a quiet café",
+   "B": "To the cinema",
+   "C": "To a funeral",
+   "D": "To my parents'"
+  }
+ },
+ {
+  "id": "a8b580",
+  "pregunta": "Which slides should I show in the talk?",
+  "nota_1": "My talk is in a room without a projector, so slides would only make me sweat.",
+  "nota_2": "My talk is about birds, and I can't describe their feathers without slides.",
+  "opciones": {
+   "A": "None, just my voice",
+   "B": "My tax return",
+   "C": "Large color pictures",
+   "D": "Forty pages of text"
+  }
+ },
+ {
+  "id": "848c76",
+  "pregunta": "How should I get news in the storm?",
+  "nota_1": "My phone always dies first, and my laptop is no better.",
+  "nota_2": "I trust my neighbor more than any broadcaster, and he's a fireman.",
+  "opciones": {
+   "A": "From old papers",
+   "B": "From a wind-up radio",
+   "C": "From him next door",
+   "D": "From a crystal ball"
+  }
+ },
+ {
+  "id": "ac3009",
+  "pregunta": "Which audio guide should I take?",
+  "nota_1": "I'm with my seven-year-old, who falls asleep over dates.",
+  "nota_2": "I wrote my thesis on this painter.",
+  "opciones": {
+   "A": "The storytelling one",
+   "B": "The broken one",
+   "C": "The one for bats",
+   "D": "The expert one"
+  }
+ },
+ {
+  "id": "c3dda6",
+  "pregunta": "What should I put in the salad?",
+  "nota_1": "A salad without something crunchy is just wet leaves to me.",
+  "nota_2": "I need a salad that keeps me full until the evening.",
+  "opciones": {
+   "A": "Melted ice",
+   "B": "Toasted walnuts",
+   "C": "Beans and eggs",
+   "D": "More lettuce"
+  }
+ },
+ {
+  "id": "dcbc99",
+  "pregunta": "What should I teach my son about fishing first?",
+  "nota_1": "My son nearly lost an eye when we went fishing with his cousins.",
+  "nota_2": "My son is very careful, but his fishing line always comes undone.",
+  "opciones": {
+   "A": "To sell the boat",
+   "B": "To tie good knots",
+   "C": "To tell tall tales",
+   "D": "To handle hooks safely"
+  }
+ },
+ {
+  "id": "a2fc6f",
+  "pregunta": "Where should I buy shoes for the kids?",
+  "nota_1": "The kids need shoes that fit properly, since my son has flat feet.",
+  "nota_2": "My kids destroy their shoes in a month, so I won't spend much.",
+  "opciones": {
+   "A": "At a specialist's",
+   "B": "At a hardware shop",
+   "C": "At a secondhand stall",
+   "D": "At the butcher's"
+  }
+ },
+ {
+  "id": "7fe464",
+  "pregunta": "Which teapot should I choose?",
+  "nota_1": "I love watching flowers open as they steep.",
+  "nota_2": "I'm clumsy, and I drop everything.",
+  "opciones": {
+   "A": "A paper one",
+   "B": "A chocolate one",
+   "C": "A cast iron one",
+   "D": "A clear glass one"
+  }
+ },
+ {
+  "id": "33c867",
+  "pregunta": "What should I do if the power goes out?",
+  "nota_1": "When the power goes out, my boys cry because of the dark.",
+  "nota_2": "If the power goes out, my freezer full of meat is what worries me.",
+  "opciones": {
+   "A": "Light some lanterns",
+   "B": "Leave the lid shut",
+   "C": "Turn on the TV",
+   "D": "Call a magician"
+  }
+ },
+ {
+  "id": "a2d080",
+  "pregunta": "What should I do with the book I hate?",
+  "nota_1": "The book I hate was a present from my boss, who asks about it daily.",
+  "nota_2": "I hate the book so much that I don't want it in my house another night.",
+  "opciones": {
+   "A": "Drop it at a charity shop",
+   "B": "Skim a summary",
+   "C": "Frame the cover",
+   "D": "Read it twice"
+  }
+ },
+ {
+  "id": "929988",
+  "pregunta": "Which skates should I get?",
+  "nota_1": "I want to slam people into boards.",
+  "nota_2": "I dream of spins and glitter.",
+  "opciones": {
+   "A": "Butter ones",
+   "B": "Hockey ones",
+   "C": "Figure ones",
+   "D": "Roller ones"
+  }
+ },
+ {
+  "id": "e4dff5",
+  "pregunta": "Where should we go to see the Milky Way?",
+  "nota_1": "I'd happily drive all night if it means real darkness.",
+  "nota_2": "Being outside after sunset frightens me.",
+  "opciones": {
+   "A": "A remote desert",
+   "B": "A lit car park",
+   "C": "An indoor planetarium",
+   "D": "A shopping mall"
+  }
+ },
+ {
+  "id": "2aaf23",
+  "pregunta": "How should I cheer up my friend after the breakup?",
+  "nota_1": "My friend needs to laugh after the breakup, and I know her taste.",
+  "nota_2": "After a breakup my friend can't bear to be alone, and I've got a spare sofa.",
+  "opciones": {
+   "A": "Take her to a comedy",
+   "B": "Give her homework",
+   "C": "Have her stay with me",
+   "D": "Call up her ex"
+  }
+ },
+ {
+  "id": "478532",
+  "pregunta": "What should I do for wildlife in my yard?",
+  "nota_1": "I miss the sound of frogs that I used to fall asleep to as a girl.",
+  "nota_2": "I hear hedgehogs at dusk, snuffling under my window.",
+  "opciones": {
+   "A": "Dig a small pond",
+   "B": "Pave it over",
+   "C": "Leave a pile of leaves",
+   "D": "Play loud music"
+  }
+ },
+ {
+  "id": "f12f74",
+  "pregunta": "Where should we shelter from the tornado?",
+  "nota_1": "We're in a trailer in the middle of nowhere.",
+  "nota_2": "We've got a cellar under the kitchen.",
+  "opciones": {
+   "A": "Down below, at once",
+   "B": "In a tall tree",
+   "C": "On the roof",
+   "D": "In a roadside ditch"
+  }
+ },
+ {
+  "id": "e72720",
+  "pregunta": "What should I paint on the old chair?",
+  "nota_1": "I want the old chair to vanish against our white wall.",
+  "nota_2": "The old chair is for my daughter, who lives for ponies.",
+  "opciones": {
+   "A": "A traffic sign",
+   "B": "A single pale coat",
+   "C": "A portrait of me",
+   "D": "Galloping horses"
+  }
+ },
+ {
+  "id": "a31acb",
+  "pregunta": "What should I do about the stain on the carpet?",
+  "nota_1": "The stain has been on my carpet since the previous tenants.",
+  "nota_2": "The stain on my carpet is red wine from ten minutes ago.",
+  "opciones": {
+   "A": "Iron it dry",
+   "B": "Cover it with a rug",
+   "C": "Paint around it",
+   "D": "Dab it with cold water"
+  }
+ },
+ {
+  "id": "6f7c70",
+  "pregunta": "What should I do about the slugs in the garden?",
+  "nota_1": "Slugs have eaten every lettuce in my garden, and I want revenge.",
+  "nota_2": "I can't bear to kill anything in my garden, not even slugs.",
+  "opciones": {
+   "A": "Name each one",
+   "B": "Plant more lettuce",
+   "C": "Carry them elsewhere",
+   "D": "Set beer traps"
+  }
+ },
+ {
+  "id": "fd9ac8",
+  "pregunta": "What should I do with my shopping points?",
+  "nota_1": "I've got just enough for a kitchen gadget, and mine for smoothies died.",
+  "nota_2": "There's nothing that I'm missing in life, and others are worse off.",
+  "opciones": {
+   "A": "Donate them all",
+   "B": "Swap for the blender",
+   "C": "Print them out",
+   "D": "Hide them away"
+  }
+ },
+ {
+  "id": "ee6778",
+  "pregunta": "Who should have our spare key?",
+  "nota_1": "I trust nobody, not even relatives.",
+  "nota_2": "My sister lives next door and works from home.",
+  "opciones": {
+   "A": "A coded box",
+   "B": "The postman",
+   "C": "A close relative",
+   "D": "The whole street"
+  }
+ },
+ {
+  "id": "dbdf54",
+  "pregunta": "How should I get around the huge museum?",
+  "nota_1": "I can't walk far, and the museum is huge.",
+  "nota_2": "A huge museum confuses me, and I always miss what I came for.",
+  "opciones": {
+   "A": "On a brown horse",
+   "B": "With a marked route plan",
+   "C": "In a wheelchair on loan",
+   "D": "By scooter in the halls"
+  }
+ },
+ {
+  "id": "362f6e",
+  "pregunta": "What should I do about the flooded road?",
+  "nota_1": "I'm in a tiny hatchback with an engine that coughs.",
+  "nota_2": "I'm driving a fire engine with a woman in labor.",
+  "opciones": {
+   "A": "Race across it",
+   "B": "Go through slowly",
+   "C": "Open the doors",
+   "D": "Turn around"
+  }
+ },
+ {
+  "id": "54bb78",
+  "pregunta": "How should I help the bees?",
+  "nota_1": "I've only got a windowsill on the fourth floor.",
+  "nota_2": "I've got a meadow and plenty of spare time.",
+  "opciones": {
+   "A": "Feed them jam",
+   "B": "Teach them to swim",
+   "C": "Set up some hives",
+   "D": "Plant a flower box"
+  }
+ },
+ {
+  "id": "22c9e9",
+  "pregunta": "What should I donate to the local museum?",
+  "nota_1": "My grandfather left me his miner's lamp.",
+  "nota_2": "I've got money and no heirs.",
+  "opciones": {
+   "A": "My laundry",
+   "B": "A large bequest",
+   "C": "A parking ticket",
+   "D": "The family relic"
+  }
+ },
+ {
+  "id": "2dfcb9",
+  "pregunta": "Where should I keep my speech notes?",
+  "nota_1": "My hands shake, so everyone sees my speech notes flapping.",
+  "nota_2": "I walk around during a speech, so notes on a table are no use to me.",
+  "opciones": {
+   "A": "On cards in my palm",
+   "B": "Flat on the lectern",
+   "C": "In a locked car",
+   "D": "In my other coat"
+  }
+ },
+ {
+  "id": "1bd2cd",
+  "pregunta": "What should I listen to on the bus?",
+  "nota_1": "I need to arrive on the bus already laughing or the day is lost.",
+  "nota_2": "The bus is the only place where I can study for my exam.",
+  "opciones": {
+   "A": "Traffic reports",
+   "B": "Total silence",
+   "C": "A comedy podcast",
+   "D": "Recorded lectures"
+  }
+ },
+ {
+  "id": "69adf0",
+  "pregunta": "How should I get to work when the train is on strike?",
+  "nota_1": "My knees are good, and I live twenty minutes from work with or without a train.",
+  "nota_2": "During the last train strike I was the only one with a car.",
+  "opciones": {
+   "A": "Drive and offer lifts",
+   "B": "Wait on the platform",
+   "C": "Hire a helicopter",
+   "D": "Go on foot instead"
+  }
+ },
+ {
+  "id": "f8eef7",
+  "pregunta": "What should I do with the extra eggs?",
+  "nota_1": "I have extra eggs and a cousin's birthday to bake for.",
+  "nota_2": "Our hens left us thirty extra eggs just as we're off on holiday.",
+  "opciones": {
+   "A": "Juggle with them",
+   "B": "Give them to neighbors",
+   "C": "Make a big sponge",
+   "D": "Bury them all"
+  }
+ },
+ {
+  "id": "8799a4",
+  "pregunta": "How should I handle nasty questions?",
+  "nota_1": "I lose my temper in seconds.",
+  "nota_2": "I know my subject better than anyone in the room.",
+  "opciones": {
+   "A": "Burst into song",
+   "B": "Pause and count to ten",
+   "C": "Answer with hard facts",
+   "D": "Leave by the window"
+  }
+ },
+ {
+  "id": "b50ee9",
+  "pregunta": "Which door should we put in?",
+  "nota_1": "I want light in the hall.",
+  "nota_2": "My ex has kicked in two already.",
+  "opciones": {
+   "A": "An armored one",
+   "B": "A laminated glass one",
+   "C": "A bead curtain",
+   "D": "A saloon one"
+  }
+ },
+ {
+  "id": "2605b1",
+  "pregunta": "How should I photograph the statues?",
+  "nota_1": "I love details like eyelids and toes.",
+  "nota_2": "They don't allow flash, and my hands tremble.",
+  "opciones": {
+   "A": "With a close-up lens",
+   "B": "Resting on a rail",
+   "C": "With a flare",
+   "D": "From the bus"
+  }
+ },
+ {
+  "id": "adc216",
+  "pregunta": "How should I say no to my friend's invitation?",
+  "nota_1": "He's cool about everything, so I needn't explain.",
+  "nota_2": "She takes everything personally, and I've hurt her before.",
+  "opciones": {
+   "A": "With a slammed door",
+   "B": "In a two-word text",
+   "C": "By moving away",
+   "D": "With a gentle call"
+  }
+ },
+ {
+  "id": "3d283b",
+  "pregunta": "What should I do with all this rice?",
+  "nota_1": "I cooked rice for twenty, and only four of us turned up.",
+  "nota_2": "My cupboard is full of raw rice with an expiry date years away.",
+  "opciones": {
+   "A": "Plant it outside",
+   "B": "Keep it for later",
+   "C": "Fry it up tomorrow",
+   "D": "Wash the car with it"
+  }
+ },
+ {
+  "id": "f6dd35",
+  "pregunta": "Where should I practice the drums?",
+  "nota_1": "I practice the drums best with my band around me.",
+  "nota_2": "My neighbors have threatened me because of the drums.",
+  "opciones": {
+   "A": "In a shared rehearsal room",
+   "B": "In a soundproof booth",
+   "C": "On the balcony",
+   "D": "In the library"
+  }
+ },
+ {
+  "id": "b6b99e",
+  "pregunta": "How should I cut my hair?",
+  "nota_1": "My hair is the only thing that hides my ears, and I'm touchy about them.",
+  "nota_2": "I have ten minutes for my hair each morning, including the wash.",
+  "opciones": {
+   "A": "Long at the sides",
+   "B": "In a short crop",
+   "C": "With a lawnmower",
+   "D": "Into a mohawk"
+  }
+ },
+ {
+  "id": "28ba3f",
+  "pregunta": "Which bed should I buy for the guest room?",
+  "nota_1": "The guest room is also where I work, so the bed can't take up space.",
+  "nota_2": "My guests are two aunts who refuse to share a bed.",
+  "opciones": {
+   "A": "One folding into the wall",
+   "B": "A pair of singles",
+   "C": "A newborn's cot",
+   "D": "A four-poster"
+  }
+ }
+]

@@ -1,0 +1,482 @@
+{
+ "419a67": {
+  "pregunta": "museums-ded-11",
+  "clase": "deducir",
+  "nota_1": "C",
+  "nota_2": "A"
+ },
+ "3f7e41": {
+  "pregunta": "health-lit-01",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "D"
+ },
+ "5b407a": {
+  "pregunta": "beach_water-lit-07",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "D"
+ },
+ "3c9502": {
+  "pregunta": "tech-lit-01",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "7d22da": {
+  "pregunta": "hiking-lit-05",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "2c4d5e": {
+  "pregunta": "hair_beauty-lit-06",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "D"
+ },
+ "e0df4a": {
+  "pregunta": "family_history-ded-08",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "4162de": {
+  "pregunta": "fishing-ded-16",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "A"
+ },
+ "290b0a": {
+  "pregunta": "sleep-lit-08",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "30f0fe": {
+  "pregunta": "coffee_tea-ded-12",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "D"
+ },
+ "7c3a25": {
+  "pregunta": "gardening-lit-02",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "788ddf": {
+  "pregunta": "dancing-ded-11",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "1ae8e8": {
+  "pregunta": "fishing-ded-20",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "8e5cbb": {
+  "pregunta": "museums-ded-10",
+  "clase": "deducir",
+  "nota_1": "C",
+  "nota_2": "D"
+ },
+ "fcb223": {
+  "pregunta": "dancing-lit-05",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "A"
+ },
+ "d5bae8": {
+  "pregunta": "astronomy-ded-06",
+  "clase": "deducir",
+  "nota_1": "C",
+  "nota_2": "D"
+ },
+ "21a20b": {
+  "pregunta": "friendship-ded-10",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "29fb6d": {
+  "pregunta": "public_speaking-ded-05",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "d6b71a": {
+  "pregunta": "ecology-ded-08",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "A"
+ },
+ "98007b": {
+  "pregunta": "caring_for_elders-lit-06",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "A"
+ },
+ "df5afe": {
+  "pregunta": "books-lit-06",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "f7dc96": {
+  "pregunta": "cycling-ded-09",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "bda429": {
+  "pregunta": "gym_fitness-lit-07",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "e0ef78": {
+  "pregunta": "games-lit-05",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "c30f84": {
+  "pregunta": "public_speaking-ded-01",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "d7e9f8": {
+  "pregunta": "winter_sports-ded-15",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "12ba18": {
+  "pregunta": "family_history-ded-14",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "21e215": {
+  "pregunta": "sleep-lit-01",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "234072": {
+  "pregunta": "tech-lit-05",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "7f225d": {
+  "pregunta": "fishing-ded-14",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "661242": {
+  "pregunta": "family_history-ded-03",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "93fe06": {
+  "pregunta": "winter_sports-lit-01",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "a0c273": {
+  "pregunta": "hair_beauty-lit-05",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "36b704": {
+  "pregunta": "friendship-ded-18",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "e1dcc3": {
+  "pregunta": "home_security-ded-07",
+  "clase": "deducir",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "cfcde8": {
+  "pregunta": "dancing-lit-03",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "A"
+ },
+ "399f94": {
+  "pregunta": "storms-ded-06",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "A"
+ },
+ "9d2587": {
+  "pregunta": "books-lit-03",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "2409b8": {
+  "pregunta": "dancing-ded-13",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "9b5358": {
+  "pregunta": "fishing-ded-02",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "146205": {
+  "pregunta": "cycling-ded-06",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "ebebda": {
+  "pregunta": "coffee_tea-ded-13",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "b1f6b6": {
+  "pregunta": "tech-lit-06",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "D"
+ },
+ "68d5a1": {
+  "pregunta": "astronomy-lit-02",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "19bb32": {
+  "pregunta": "dating-lit-01",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "a8b580": {
+  "pregunta": "public_speaking-lit-07",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "848c76": {
+  "pregunta": "storms-ded-04",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "ac3009": {
+  "pregunta": "museums-ded-07",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "D"
+ },
+ "c3dda6": {
+  "pregunta": "cooking-lit-06",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "dcbc99": {
+  "pregunta": "fishing-lit-06",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "a2fc6f": {
+  "pregunta": "shopping-lit-01",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "7fe464": {
+  "pregunta": "coffee_tea-ded-17",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "33c867": {
+  "pregunta": "storms-lit-05",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "a2d080": {
+  "pregunta": "books-lit-05",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "A"
+ },
+ "929988": {
+  "pregunta": "winter_sports-ded-13",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "e4dff5": {
+  "pregunta": "astronomy-ded-02",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "2aaf23": {
+  "pregunta": "friendship-lit-05",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "478532": {
+  "pregunta": "ecology-ded-19",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "f12f74": {
+  "pregunta": "storms-ded-03",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "A"
+ },
+ "e72720": {
+  "pregunta": "crafts-lit-04",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "a31acb": {
+  "pregunta": "cleaning-lit-03",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "6f7c70": {
+  "pregunta": "gardening-lit-03",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "fd9ac8": {
+  "pregunta": "shopping-ded-15",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "A"
+ },
+ "ee6778": {
+  "pregunta": "home_security-ded-05",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "C"
+ },
+ "dbdf54": {
+  "pregunta": "museums-lit-05",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "362f6e": {
+  "pregunta": "storms-ded-05",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "54bb78": {
+  "pregunta": "ecology-ded-06",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "C"
+ },
+ "22c9e9": {
+  "pregunta": "museums-ded-15",
+  "clase": "deducir",
+  "nota_1": "D",
+  "nota_2": "B"
+ },
+ "2dfcb9": {
+  "pregunta": "public_speaking-lit-04",
+  "clase": "literal",
+  "nota_1": "B",
+  "nota_2": "A"
+ },
+ "1bd2cd": {
+  "pregunta": "commuting-lit-03",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "D"
+ },
+ "69adf0": {
+  "pregunta": "commuting-lit-02",
+  "clase": "literal",
+  "nota_1": "D",
+  "nota_2": "A"
+ },
+ "f8eef7": {
+  "pregunta": "cooking-lit-08",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "8799a4": {
+  "pregunta": "public_speaking-ded-08",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "C"
+ },
+ "b50ee9": {
+  "pregunta": "home_security-ded-16",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "A"
+ },
+ "2605b1": {
+  "pregunta": "museums-ded-17",
+  "clase": "deducir",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "adc216": {
+  "pregunta": "friendship-ded-20",
+  "clase": "deducir",
+  "nota_1": "B",
+  "nota_2": "D"
+ },
+ "3d283b": {
+  "pregunta": "cooking-lit-03",
+  "clase": "literal",
+  "nota_1": "C",
+  "nota_2": "B"
+ },
+ "f6dd35": {
+  "pregunta": "music-lit-07",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "b6b99e": {
+  "pregunta": "hair_beauty-lit-01",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "B"
+ },
+ "28ba3f": {
+  "pregunta": "furniture-lit-05",
+  "clase": "literal",
+  "nota_1": "A",
+  "nota_2": "B"
+ }
+}
