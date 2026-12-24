@@ -1,0 +1,29 @@
+{
+ "pasa": true,
+ "eligen_lo_mismo": {
+  "B": 246,
+  "E0-1-justo": 246
+ },
+ "preguntas": 246,
+ "hueco": 29,
+ "sistema": "D-final-s0",
+ "seleccion": "f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556",
+ "notas": "4f5422a73a4eafdd05298b03f059187b475fc64ef1392a06120a7223def4a921",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "commit": "b983569bc97138cca573e5cdf811b92b3aec75fb",
+ "hora_utc": "2026-12-24T02:59:40Z"
+}
