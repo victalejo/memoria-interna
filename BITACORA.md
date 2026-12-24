@@ -1751,3 +1751,40 @@ Si ninguna llega al 80 %, se dice y se para.
 **Ensayo técnico.** Antes de la L4 se comprueba en una CPU de Colab que el traductor y Gemma 4 E2B cargan y contestan, con frases que no son del banco. No es una medida.
 
 **Tope:** 2 unidades de Colab, en una L4.
+
+### 2026-12-24 (UTC) — resultados: ¿qué arregla la lectura en español?
+
+**Corrida única, en una L4,** con el commit `df4e418`. Tablas completas en `resultados/exploracion-leer-espanol/RESULTADOS.md`; las cifras se recalcularon aparte desde los registros y coinciden. Las dos Gemma 4 cargaron con las versiones fijadas; solo el traductor usó un entorno aparte, que añade `sentencepiece`.
+
+**Control: pasa.** Sin nota, 0 pares correctos en las seis combinaciones.
+
+**Lecturas.** Solo L4 lee español.
+
+| Lectura | Pares correctos | |
+|---|---|---|
+| L1 lee español | 74,0 % [65,9; 81,3] | no |
+| L2 lee español | 63,4 % [54,5; 71,5] | no |
+| L3 lee español | 77,2 % [69,9; 84,6] | no |
+| L4 lee español | 90,2 % [84,6; 95,1] | **sí** |
+| Traducir basta | L2 no lee español; D, entre 2, −17,5 [−22,8; −12,2] contra el inglés | no |
+
+| Salida | Pares, contra la base en español (69,9 %) | Pares, contra el inglés (91,1 %) | Preguntas | Suman A, B, C y D (media; mínimo) | Por respuesta | Pico de GPU |
+|---|---|---|---|---|---|---|
+| L1 | +4,1 [−1,6; +9,8] | −17,1 [−25,2; −8,9] | 86,2 % | 48,0 %; 2,0 % | 81 ms | 10,6 GB |
+| L2 | −6,5 [−15,4; +2,4] | −27,6 [−36,6; −17,9] | 79,3 % | 86,0 %; 0,1 % | 83 ms | 10,6 GB |
+| L3, español | +7,3 [−1,6; +16,3] | −13,8 [−22,0; −5,7] | 87,8 % | 100,0 %; 99,9 % | 85 ms | 10,3 GB |
+| L3, inglés (87,0 %) | +17,1 [+7,3; +26,8] | −4,1 [−11,4; +2,4] | 92,7 % | 100,0 %; 99,7 % | 84 ms | 10,3 GB |
+| L4, español | +20,3 [+11,4; +29,3] | −0,8 [−7,3; +5,7] | 94,7 % | 99,3 %; 34,6 % | 102 ms | 15,9 GB |
+| L4, inglés (96,7 %) | +26,8 [+17,9; +35,8] | +5,7 [+0,8; +11,4] | 98,0 % | 100,0 %; 98,1 % | 101 ms | 15,9 GB |
+
+- **L2, sistema entero:** M 29,3 %, P 26,0 % y Q 22,0 % de los pares; contra el español sin traducir, +0,0, −2,4 y −5,7, con los tres intervalos cruzando el 0. D, entre 2, 48,8 % de las preguntas (44,1 % sin traducir, 66,2 % en inglés); qwen, 45,9 %.
+- **Traducir:** 185 ms por nota y 394 ms por pregunta con sus cuatro opciones (medianas, en la L4).
+- **Gemma 2 no siempre responde con la letra.** En L1 el token más probable es una letra solo en el 51,6 % de las preguntas; en las demás empieza una frase («La», «The»). El acierto se mide, como siempre, por la letra más probable de las cuatro.
+- **Sin declarar, solo descriptivo:** L4 − L3, en español, +13,0 puntos de pares [+5,7; +20,3]. Cada Gemma 4 pierde contra sí misma en inglés: L3, −9,8 [−18,7; −0,8]; L4, −6,5 [−11,4; −1,6].
+- **Límites:** los declarados. Además, Gemma 2 corre en float32 y Gemma 4 en bfloat16, así que tiempos y memoria no comparan solo los modelos. L4 se midió con la nota exacta en el prompt: no dice nada de elegir notas ni de la memoria interna.
+
+**Para revisar:** `resultados/exploracion-leer-espanol/revisar_traduccion.md`.
+
+**Pruebas.** Suite completa en Colab, en CPU, sobre `df4e418`: 704 pasan, 67 se omiten, 0 fallan.
+
+**Gasto, por el tiempo de las sesiones propias:** L4, 1.161 s a 2,73 unidades por hora, 0,88; CPU, menos de 10 minutos, 0,04. Total, unas 0,92 de las 2.

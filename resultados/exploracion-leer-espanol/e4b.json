@@ -1,0 +1,29 @@
+{
+ "codigo": "ede3d92f7d1431d18303c4602489c91e52b28baa2753d480ecc5d52453dd8160",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "modelo": "google/gemma-4-E4B-it",
+ "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "dtype": "bfloat16",
+ "entrada": {
+  "seleccion": "f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556",
+  "textos": "eda5260648e0c90cc5068d1d8bd6088b2f5b759499421c995320bfd35c86cb46"
+ },
+ "vram_pico_lectura_gb": 15.945422336,
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "vram_pico_gb": 15.945422336,
+ "commit": "df4e418f7b48ecee3c6ec69de93e20bf9c62e242",
+ "hora_utc": "2026-12-24T20:39:41Z"
+}
