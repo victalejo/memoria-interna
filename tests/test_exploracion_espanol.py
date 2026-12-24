@@ -119,3 +119,26 @@ def test_la_maquina_admite_solo_las_gpu_declaradas():
     for gpu in ("Tesla T4", None):
         assert ces.diferencias_de_maquina(oficial, plataforma | {"gpu": gpu}, versiones)
     assert ces.diferencias_de_maquina(oficial, plataforma | {"torch": "0"}, versiones)
+
+
+def test_buscar_y_correr_de_punta_a_punta_con_modelos_diminutos(tmp_path, monkeypatch):
+    """Recorre las dos órdenes que corren en la GPU. Solo se cambian los modelos, los pesos y los datos de la máquina."""
+    g = torch.Generator().manual_seed(0)
+    al_azar = lambda banco: banco.de_matriz(torch.rand(len(banco.preguntas), len(banco.textos), generator=g))  # noqa: E731
+    vistos, correr = [], ce.correr
+    monkeypatch.setattr(es, "SALIDA", tmp_path)
+    monkeypatch.setenv("SELECTOR_TRABAJO", str(tmp_path))
+    monkeypatch.setattr(es.c4, "cargar_codificador", lambda d, disp: (SimpleNamespace(brazo="brazo"), "preparar"))
+    monkeypatch.setattr(es.se, "QwenEmbedding", lambda disp: "qwen")
+    monkeypatch.setattr(cf, "buscar_d", lambda banco, brazo, preparar, pesos, sha: vistos.append((brazo, preparar, pesos.name, sha)) or al_azar(banco))
+    monkeypatch.setattr(cf, "buscar_q", lambda banco, qwen: vistos.append(qwen) or al_azar(banco))
+    monkeypatch.setattr(es.entorno, "fijar_hilos", lambda: None)
+    monkeypatch.setattr(es.entorno, "comprobar_marcas", lambda: None)
+    monkeypatch.setattr(es, "diferencias_de_maquina", lambda *a: [])
+    monkeypatch.setattr(es.modelos, "cargar_real", lambda: (modelo_diminuto(torch.float32, ventana=2048), Toy()))
+    monkeypatch.setattr(ce, "correr", lambda *a: correr(*a, limite=2))
+    assert es.buscar() == 0 and vistos == [("brazo", "preparar", f"{cf.PESOS}.pt", cf.sha_elegido()), "qwen"]
+    assert es.responder(5.0) == 0
+    r = json.loads((tmp_path / "corrida.json").read_text())
+    assert r["codigo"] == es.hash_del_codigo() and set(r["entrada"]["notas"]) == {cf.PESOS, cf.QWEN}
+    assert all(len(c.ruta(tmp_path).read_text().splitlines()) == 2 for c in es.CORRIDAS)

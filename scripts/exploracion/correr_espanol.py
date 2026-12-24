@@ -74,7 +74,7 @@ def hash_del_codigo() -> str:
 
 def buscar() -> int:
     datos, reparto, _ = cargar()
-    banco, disp, carpeta = cs.Banco(datos, reparto), ce.dispositivo(), SALIDA / "posiciones"
+    banco, disp, carpeta = cs.Banco(datos, reparto), c4.ce.dispositivo(), SALIDA / "posiciones"
 
     def con_d():
         cod, preparar = c4.cargar_codificador(c4.cargar_datos(), disp)

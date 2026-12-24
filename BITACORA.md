@@ -1673,3 +1673,5 @@ Colab lleva más de dos horas sin dar una L4 (503). No se ha medido nada en espa
 - CUDA, torch y las cinco versiones siguen teniendo que ser las oficiales. En el código solo cambia ese control de la máquina, en `correr_espanol.py`; textos, sistema, medidas, controles y lecturas quedan igual.
 - **Tope:** las mismas 2 unidades. El freno se calcula con la tarifa de la GPU asignada.
 - **Límite:** la referencia en inglés es de la L4. Si toca otra GPU, la diferencia español − inglés incluye el cambio de máquina. Entre la A100 y la L4, A, B y E0-1-justo eligieron lo mismo en el 99 % o más de 246 preguntas; con la G4 no hay ninguna comparación.
+
+**Intento fallido, 19:16 UTC.** Colab dio una L4, pero `buscar` falló antes de cargar un modelo: pedía `dispositivo()` al módulo equivocado. No se midió nada y la sesión se cerró sola. Se corrige esa llamada (la misma del examen final) y se añade una prueba que recorre `buscar` y `correr` de punta a punta con modelos diminutos. Gasto: 417 s a 2,73 unidades por hora, 0,32. El freno del siguiente intento baja a 1,55 unidades para respetar el tope de 2.
