@@ -1788,3 +1788,50 @@ Si ninguna llega al 80 %, se dice y se para.
 **Pruebas.** Suite completa en Colab, en CPU, sobre `df4e418`: 704 pasan, 67 se omiten, 0 fallan.
 
 **Gasto, por el tiempo de las sesiones propias:** L4, 1.161 s a 2,73 unidades por hora, 0,88; CPU, menos de 10 minutos, 0,04. Total, unas 0,92 de las 2.
+
+### 2026-12-24 (UTC) — declaración: ¿funciona la memoria interna en Gemma 4 E4B?
+
+Escrito antes de medir. Traducir queda descartado y E2B queda como plan B. No se entrena nada, no se tocan los 160 pares del examen final y la prueba con personas sigue en espera.
+
+**La memoria en Gemma 4.** `google/gemma-4-E4B-it` (`4ecc2ba6`), bfloat16, en `scripts/exploracion/memoria_gemma4.py`. La función de atención es la congelada, sin cambios; lo nuevo es de dónde lee cada capa.
+
+- Se guardan las llaves y los valores de las 24 primeras capas, una sola vez. Las 18 últimas leen la memoria de la última capa propia de su tipo: la 22 (deslizante) o la 23 (completa), contando desde 0.
+- Cabezas de 256 en las deslizantes y de 512 en las completas. Escala 1,0 y sin softcap en la atención.
+- Las máscaras de los dos tipos de capa se construyen aparte y se pasan hechas. La última fila se pide con un tensor, para que las capas que reutilizan reciban la secuencia completa.
+- Cada nota se guarda en una pasada propia, después del encabezado del chat. Partir el turno de chat en encabezado, notas y pregunta da los mismos tokens que el prompt entero en las 246 preguntas; el programa lo comprueba en cada una.
+- Una nota en memoria no la limita la ventana de 512 de las capas deslizantes. Aquí ningún prompt se acerca a ese largo.
+
+**Pruebas con un Gemma 4 diminuto, en float64:** una nota en memoria da los logits del prompt (diferencia menor que 1e-9); con memoria vacía no cambia nada (en float32 y bfloat16, bit a bit contra el original); cada capa que reutiliza lee la memoria de su fuente, y si se le cambia, se nota.
+
+**Parte A, en la L4.** 123 pares, 246 preguntas, el mismo segundo orden de opciones, plantilla y textos en español.
+
+| Corrida | Notas | Dónde |
+|---|---|---|
+| B-guardada | la exacta | prompt, por el mismo camino que la medida de 90,2 %: control de la máquina |
+| B | la exacta | prompt, con la función de atención de las demás corridas |
+| E0-1-justo | la exacta | memoria, con el hueco de su largo |
+| O-P, O-E0 | la exacta y un estorbo, en ese orden | prompt, memoria |
+| P-D, M-D | las 2 primeras de D-final-s0 | prompt, memoria |
+| P-Q, M-Q | las 2 primeras de qwen3-embedding | prompt, memoria |
+
+El estorbo es la primera nota no exacta de la lista de D-final-s0. Las listas son las de `resultados/exploracion-espanol/posiciones/`, sin repetir la búsqueda. Con dos notas en memoria, el hueco es el de siempre: el largo de la nota más larga entre las 3 primeras de D-final-s0, 32 tokens, igual en todas las preguntas.
+
+**Orden y puerta.** Primero B-guardada, B y E0-1-justo. Si B-guardada no elige lo mismo que la medida guardada en el 99 % o más, o si «la memoria funciona» no se cumple, se para sin correr lo demás.
+
+**Medidas.** Pares correctos y acierto por pregunta; diferencias pareadas, bootstrap de 10.000 por pares, semilla 0. Tamaño por token, tiempo por respuesta (mediana) y pico de memoria de la GPU.
+
+**Lecturas,** con el valor puntual:
+
+1. **«La memoria funciona»:** E0-1-justo elige lo mismo que B en el 99 % o más de las 246 preguntas. Si no, se da la diferencia de probabilidad en cada desacuerdo.
+2. **«Aguanta dos notas»:** O-E0 pierde como mucho 5 puntos de pares contra O-P.
+3. **«El estorbo ya no pesa»:** O-E0 pierde como mucho 5 puntos de pares contra B. Informativa, no decide.
+
+Se sigue al selector solo si se cumplen la 1 y la 2. P-D, M-D, P-Q y M-Q son descriptivas.
+
+**Parte B, en el Mac (M5, 16 GB).** Solo la parte de texto, en bfloat16, en su GPU. La tabla de embeddings por capa se queda en el disco y se leen solo las filas de los tokens del texto. Ni imagen ni audio. 20 preguntas del diagnóstico al azar, semilla fija, con B y E0-1-justo contra la L4: mismas opciones, mayor diferencia de probabilidad, pico de memoria, tiempo de carga y tiempo por respuesta.
+
+Se para si, desde que empieza el programa, el sistema escribe más de 0,5 GB en el disco como memoria. Se mide con el Mac como está, con sus programas abiertos. No se comprime ni se prueba otro modelo.
+
+**Límites.** Los 123 pares se eligieron porque Gemma 2 2B los acertaba en inglés. Son pares de desarrollo muy vistos, y varias comparaciones sin corregir. En bfloat16, guardar una nota por separado redondea distinto que leerla en el prompt.
+
+**Tope:** 2 unidades de Colab, en una L4.
