@@ -1707,3 +1707,47 @@ Colab lleva más de dos horas sin dar una L4 (503). No se ha medido nada en espa
 **Pruebas.** Suite completa en Colab, en CPU, sobre `dc22741`: 697 pasan, 67 se omiten, 0 fallan. Después solo cambiaron archivos del español, y sus 8 pruebas pasan.
 
 **Gasto, por el tiempo de las sesiones propias:** dos L4, 417 s (intento fallido) y 550 s, a 2,73 unidades por hora: 0,73. Con la suite en CPU, unas 0,77 de las 2.
+
+### 2026-12-24 (UTC) — declaración: ¿qué arregla la lectura en español?
+
+Escrito antes de medir. La traducción al español se revisó a ciegas y pasó (80 de 80, y 56 de 56 en los otros 28 pares que B falló): el problema es la lectura, no los textos. No se entrena nada, no se cambian los textos en español y no se tocan los 160 pares del examen final. La prueba con personas queda en espera.
+
+**Lectura.** Solo B, la nota exacta en el prompt, en los 123 pares y con el mismo segundo orden de opciones. La base no se repite: Gemma 2 2B con textos en español y plantilla en inglés, 69,9 % de los pares; todo en inglés, 91,1 %.
+
+| Salida | Modelo | Textos | Plantilla |
+|---|---|---|---|
+| L1 | Gemma 2 2B, float32 | español | español |
+| L2 | Gemma 2 2B, float32 | notas, preguntas y opciones traducidas al inglés por `Helsinki-NLP/opus-mt-es-en` (`c96e2c53`) | inglés |
+| L3 | `google/gemma-4-E2B-it` (`4adf1574`), bfloat16 | español; y los originales en inglés, como referencia | la del mismo idioma |
+| L4 | `google/gemma-4-E4B-it` (`4ecc2ba6`), bfloat16 | igual que L3 | igual que L3 |
+
+**Plantilla en español,** la única que se prueba; traduce `asistente-a` pieza por pieza:
+
+- `You are my personal assistant.` → `Eres mi asistente personal.`
+- `I told you earlier: "…"` → `Te dije antes: "…"`
+- `Which one would you recommend for me? Answer with a single letter.` → `¿Cuál me recomendarías? Responde con una sola letra.`
+
+**Traductor.** Cada nota, cada pregunta y cada opción entra sola, sin muestreo, con la búsqueda en haz que trae el modelo. No se corrige nada a mano ni se usan los originales en inglés. Pide `sentencepiece`, que no está en las versiones fijadas: corre en un entorno aparte, con todo lo demás igual. El entorno oficial no cambia.
+
+**Gemma 4.** Carga con la versión fijada de transformers. El mismo texto, en un turno de usuario de su propio formato de chat y sin razonamiento. En todas las salidas se guarda cuánta probabilidad suman A, B, C y D sobre todo el vocabulario.
+
+**L2, el sistema entero** con los textos traducidos: selección en los 160 pares, con D-final-s0 y qwen3-embedding; respuesta en los 123, con M, P y Q.
+
+**Control.** Cada salida sin ninguna nota tiene que dar 0 pares correctos.
+
+**Medidas.** Pares correctos y acierto por pregunta; nota exacta en el puesto 1, entre 2, 3 y 10. Diferencias pareadas contra la base en español y contra el inglés, bootstrap de 10.000 por pares, semilla 0. Tiempo por respuesta, tiempo de traducir una nota y una pregunta con sus cuatro opciones (medianas), y pico de memoria de la GPU.
+
+**Lecturas,** con el valor puntual:
+
+1. **«Lee español»:** la salida llega al 80 % de los pares. Se dice para L1, L2, L3 y L4; en las dos últimas, con todo en español.
+2. **«Traducir basta»:** L2 lee español y D, entre 2, pierde como mucho 5 puntos de preguntas contra el inglés.
+
+Si ninguna llega al 80 %, se dice y se para.
+
+**Límites.** Los 123 pares se eligieron porque Gemma 2 2B los acertaba en inglés, y eso la favorece frente a Gemma 4. Los textos en español salieron del inglés: devolverlos al inglés puede ser más fácil que traducir a una persona real. Son pares de desarrollo muy vistos, y varias comparaciones sin corregir.
+
+**Para revisar:** `revisar_traduccion.md`, 40 pares al azar con semilla fija, el español al lado de lo que dio el traductor.
+
+**Ensayo técnico.** Antes de la L4 se comprueba en una CPU de Colab que el traductor y Gemma 4 E2B cargan y contestan, con frases que no son del banco. No es una medida.
+
+**Tope:** 2 unidades de Colab, en una L4.
