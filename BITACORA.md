@@ -1482,3 +1482,58 @@ En la suite completa que se corrió en Colab (CPU) al cerrar la tarea anterior f
 **Sistema final, solo si se cumple la primera.** D con las 1.260 preguntas, tres semillas, época igual a la mediana de las cinco elegidas, con o sin palabras según la tercera. La elección se confirma y se sube antes de seguir. Después, una sola vez sobre los pares del diagnóstico: el selector contra C y contra la marca; y la respuesta en los 123 pares del duelo corto, con las 2 primeras notas de la semilla 0, en el prompt y en la memoria E0. Referencia: prompt 48,0 y E0 50,4. Se repiten además B y E0 con la nota exacta, que no dependen del selector: tienen que elegir lo mismo que en el duelo en el 99 % de las preguntas. El hueco común sigue la regla del duelo, la nota más larga entre las 3 primeras, y con otras notas puede dar otro número.
 
 **Límites conocidos de antemano.** Las preguntas, las notas y las trampas las escribió Claude. La ventaja de D puede venir de haber más preguntas, más temas o preguntas literales: este diseño no lo separa. Las trampas se buscaron entre las 1.260 preguntas, y muchas quedan en otra parte: solo en 73 de las 720 medidas literales nuevas está la suya en la memoria, aunque en 633 hay alguna otra nota que comparte una palabra con la pregunta. La definición de literal y la de palabras son la misma, lo que favorece a palabras en esas preguntas. Los pares del diagnóstico son desarrollo muy visto: no confirman nada.
+
+### 2026-12-24 (UTC) — resultados del paso 4: «más datos ayudan» se cumple; lo literal no llega y la respuesta no mejora
+
+Tablas completas en `resultados/exploracion-selector-4/RESULTADOS.md`. Las lecturas y las épocas se recalcularon con un guion aparte, desde los registros: coinciden.
+
+**Controles.** La marca repite los 1.200 puestos del paso 3 y C los 3.600 de sus tres semillas, con el SHA-256 correcto en los 15 archivos. En la respuesta, B y E0 con la nota exacta eligen lo mismo que en el duelo en las 246 preguntas.
+
+**Validación cruzada, en %: puesto 1 / entre 2 / entre 3 / entre 10**
+
+| Selector | Total (1.260) | Literales nuevas (360) | De deducir nuevas (300) |
+|---|---|---|---|
+| Marca | 28,8 / 33,9 / 37,9 / 53,5 | 85,4 / 92,5 / 95,8 / 99,6 | 1,0 / 4,5 / 6,5 / 22,3 |
+| C | 35,6 / 45,6 / 52,6 / 73,1 | 76,2 / 86,7 / 91,8 / 98,9 | 9,6 / 16,6 / 22,4 / 48,1 |
+| D | 38,8 / 49,9 / 57,0 / 77,7 | 79,7 / 89,7 / 93,7 / 98,9 | 14,1 / 22,9 / 30,1 / 60,1 |
+| Palabras | 21,7 / 24,7 / 25,5 / 29,1 | 75,7 / 85,7 / 87,6 / 99,6 | 0,0 / 0,0 / 0,2 / 0,3 |
+| C+palabras | 36,4 / 46,3 / 52,9 / 73,1 | 86,3 / 93,3 / 96,4 / 98,9 | 6,6 / 14,1 / 20,1 / 48,1 |
+| D+palabras | 38,9 / 50,1 / 57,0 / 77,7 | 88,3 / 95,5 / 97,4 / 98,9 | 10,3 / 19,8 / 26,9 / 60,1 |
+
+**Lecturas declaradas:**
+
+1. **«Más datos ayudan»: se cumple.** D − C, entre 3 y en el total: +4,5 [+3,3; +5,6].
+2. **«D arregla lo literal»: no se cumple.** D − marca, puesto 1 en las literales nuevas: −5,7 [−9,1; −2,5]; el límite era −5. C perdía 9,2: mejora, sin llegar.
+3. **Palabras no se añade.** Gana 8,7 en el puesto 1 de las literales nuevas (pedía 5), pero pierde 3,2 entre 3 en las de deducir nuevas (se admitían 2).
+
+**Elección, subida antes de abrir el diagnóstico (`b983569`):** D con las 1.260 preguntas, época 10 (la elegida en las cinco partes), sin palabras.
+
+**Pares del diagnóstico, una sola vez.** Entre 3: D 72,6 %, C 66,9 % y marca 56,2 %. D − C: +5,7 [+2,5; +9,0] entre 3 y +5,9 [+3,1; +8,8] en el puesto 1. En los 70 pares con palabras compartidas, D queda a 6,0 puntos de la marca en el puesto 1 [−13,8; +2,1]; C, a 14,7.
+
+**Respuesta en los 123 pares, con las 2 primeras notas de la semilla 0:**
+
+| Corrida | Sistema final | Duelo corto (con C) | Diferencia |
+|---|---|---|---|
+| Prompt | 42,3 % | 48,0 % | −5,7 [−14,6; +2,4] |
+| Memoria E0 | 49,6 % | 50,4 % | −0,8 [−7,3; +5,7] |
+
+**El mejor selector no mejoró la respuesta.** D trae la nota exacta en las dos mitades en 66 pares, y C en 58, pero no hay más pares correctos. Mirado después, sin haberlo declarado, en las 246 preguntas del prompt (169 aciertos con C y 163 con D):
+
+| La nota exacta está entre las 2 | Preguntas | Aciertos con C | Aciertos con D |
+|---|---|---|---|
+| Solo con D | 25 | 14 | 24 |
+| Solo con C | 13 | 11 | 4 |
+| Con los dos | 136 | 116 | 111 |
+| Con ninguno | 72 | 28 | 24 |
+
+D gana 10 aciertos donde trae la nota y C no, y pierde 7 donde pasa lo contrario. Los otros 9 los pierde donde los dos la traen o no la trae ninguno: ahí solo cambian las demás notas o su orden. Los intervalos incluyen el 0, así que tampoco se puede decir que empeore.
+
+**Otras observaciones, sin declarar.** E0 supera al prompt con las notas de D en 7,3 puntos [+0,8; +13,8]. La época 10 era la última de la lista y salió elegida en las cinco partes, pero de la 6 a la 10 el puesto 1 en las literales nuevas baja de 82,5 a 79,7.
+
+**Límites.** Los declarados. Además, el hueco común de E0 fue de 29 y en el duelo de 31, porque la regla depende de las notas elegidas. Los pares del diagnóstico son desarrollo muy visto: no confirman nada.
+
+**Pesos** en `memoria-interna-pesos/selector-4/`, fuera del repo: 75 de la validación y 3 finales, comprobados contra los SHA-256 de `corridas/` y `eleccion.json`.
+
+**Suite completa en Colab (CPU),** con el tokenizador y `bge-base-en-v1.5` puestos: 660 pasan, 67 se omiten y ninguna falla. Linter limpio.
+
+**Gasto, por el tiempo de las sesiones propias:** la L4 estuvo abierta 3.203 s a 2,73 unidades por hora, 2,43 unidades. Las tres sesiones de CPU (dos para la prueba y una para la suite) suman menos de 0,1 a 0,26 por hora. Total, unas 2,5 de 5.
