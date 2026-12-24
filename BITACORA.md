@@ -1444,3 +1444,41 @@ En los mismos 60 pares y con 2B, la nota de un tema supera a la mezclada de 200 
 **Para revisar a ciegas:** `ciegas.json`, 80 preguntas al azar con semilla fija (40 literales y 40 de deducir), con sus dos notas y sus opciones. La clave va aparte.
 
 **Límites.** Las escribió y las revisó Claude: falta la revisión a ciegas de otra persona. La trampa se define por una palabra compartida, y a veces con otro sentido («park», «Polish»).
+
+### 2026-12-24 (UTC) — la prueba que falló en Colab: causa real y corrección
+
+En la suite completa que se corrió en Colab (CPU) al cerrar la tarea anterior falló una prueba: `test_congelado_y_maquina.py::test_el_evaluador_comprueba_maquina_y_datos_antes_de_leer_a_nadie[pares]`.
+
+**Corrección.** Se le dijo a Victor que faltaba el tokenizador de Gemma. **No era eso:** con el tokenizador puesto, la prueba volvió a fallar en Colab con el mismo error. Lo que faltaba en la VM era `BAAI/bge-base-en-v1.5`, el buscador del brazo C congelado. La última comprobación de la prueba exige que, con la máquina y los datos en regla, el evaluador llegue a leer; para eso carga ese modelo, y sin conexión no lo encuentra.
+
+**Comprobado en Colab (CPU)** con `bge-base-en-v1.5` en la revisión del congelado (`a5beb1e3e68b9ab74eb54cfd186867f64f240e1a`) y sus seis archivos con el mismo SHA-256 que en el Mac: 51 pasan y 2 se omiten. No era un fallo del código ni toca ningún resultado.
+
+### 2026-12-24 (UTC) — selector de notas, paso 4: C entrenado con 1.260 preguntas (declarado antes de entrenar)
+
+**Pregunta:** si la receta de C mejora con las 660 preguntas nuevas, que traen las literales que casi no había. Código: `correr_selector4.py`, `palabras.py` y `selector4_analisis.py`; salida en `resultados/exploracion-selector-4/`. El examen de 160 pares sigue cerrado. L4 de Colab, 5 unidades como máximo en todo el encargo, medidas por el tiempo de las sesiones propias.
+
+**Partes.** Las cinco del paso 3 se conservan tal cual, con sus memorias. Los 15 temas nuevos se reparten 3 por parte (semilla 20261230) y las literales de los temas viejos van a la parte de su tema. `partes.json` queda subido con esta declaración.
+
+**Medidas: 2.520 por selector y semilla.** Las 1.200 de siempre, más dos memorias nuevas de 200 notas por parte: una nota de cada una de sus 132 preguntas nuevas (la otra memoria lleva la opuesta) y 68 ajenas. Las preguntas de siempre se buscan solo en sus memorias de siempre, y las nuevas, en las nuevas.
+
+**Selectores:**
+
+- **Marca:** qwen3-embedding sin entrenar.
+- **C:** los pesos guardados del paso 3, época 10, semillas 0, 1 y 2, sin reentrenar. Se exige su SHA-256 y que repita los puestos en las 1.200 de siempre (3.600 con las tres semillas). A la marca se le exige lo mismo. Si algo cambia, se para.
+- **D:** la receta exacta de C, desde Gemma original, con las 1.260 preguntas menos las de la parte medida (1.008). Semillas 0, 1 y 2; épocas 0, 1, 2, 4, 6 y 10. La época de cada parte se elige con las otras cuatro: más medidas entre las 3 primeras, luego puesto 1, luego entre 10, luego la más temprana. Cada pregunta entra en un lote con una sola de sus dos notas, así que la opuesta nunca es un negativo.
+- **Palabras, sin modelo:** suma de ln(200 / notas que llevan la palabra) de las palabras de contenido compartidas, contadas en las 200 notas de esa memoria. «Palabra de contenido» y «la misma palabra» son las de la definición de literal: sin palabras vacías y sin contar el plural.
+- **C+palabras y D+palabras:** 1/(10+puesto) del selector más 0,25/(10+puesto) de palabras, con las 10 primeras de cada lista. Palabras solo aporta notas con puntaje mayor que 0. El 0,25 no se ajusta.
+
+**Detalles que el encargo no fijaba:** los empates van en contra también en la lista de palabras: las notas empatadas reciben todas el puesto de la última, y si ese puesto pasa de 10 no aportan. Las preguntas viejas y las nuevas se codifican en lotes separados, para que las viejas pasen por los mismos lotes que en el paso 3. En los totales, las 600 de siempre cuentan como literales si comparten alguna palabra con alguna de sus notas (24) y como de deducir si no (576).
+
+**Medidas:** puesto 1, entre 2, entre 3 y entre 10, en total (1.260 preguntas), literales (384), de deducir (876), viejas (600), nuevas (660), literales nuevas (360) y de deducir nuevas (300). Cada pregunta vale el promedio de sus dos memorias y sus semillas. Diferencias pareadas; 10.000 remuestreos por pregunta, semilla 0.
+
+**Lecturas:**
+
+1. **«Más datos ayudan»:** D − C, entre 3 y en el total, con el intervalo por encima de 0. **Si no se cumple, se para ahí.**
+2. **«D arregla lo literal»:** en las literales nuevas, D pierde como mucho 5 puntos contra la marca en el puesto 1. Valor puntual.
+3. **Se añade palabras al sistema final** solo si, contra D solo, gana 5 puntos o más en el puesto 1 de las literales nuevas y pierde 2 o menos entre 3 en las de deducir nuevas. Valor puntual.
+
+**Sistema final, solo si se cumple la primera.** D con las 1.260 preguntas, tres semillas, época igual a la mediana de las cinco elegidas, con o sin palabras según la tercera. La elección se confirma y se sube antes de seguir. Después, una sola vez sobre los pares del diagnóstico: el selector contra C y contra la marca; y la respuesta en los 123 pares del duelo corto, con las 2 primeras notas de la semilla 0, en el prompt y en la memoria E0. Referencia: prompt 48,0 y E0 50,4. Se repiten además B y E0 con la nota exacta, que no dependen del selector: tienen que elegir lo mismo que en el duelo en el 99 % de las preguntas. El hueco común sigue la regla del duelo, la nota más larga entre las 3 primeras, y con otras notas puede dar otro número.
+
+**Límites conocidos de antemano.** Las preguntas, las notas y las trampas las escribió Claude. La ventaja de D puede venir de haber más preguntas, más temas o preguntas literales: este diseño no lo separa. Las trampas se buscaron entre las 1.260 preguntas, y muchas quedan en otra parte: solo en 73 de las 720 medidas literales nuevas está la suya en la memoria, aunque en 633 hay alguna otra nota que comparte una palabra con la pregunta. La definición de literal y la de palabras son la misma, lo que favorece a palabras en esas preguntas. Los pares del diagnóstico son desarrollo muy visto: no confirman nada.
