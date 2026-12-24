@@ -106,3 +106,16 @@ def test_controles_y_lecturas_en_el_limite():
     otro["B"]["correcta"] = otro["B"]["correcta"] * 0
     with pytest.raises(ValueError, match="letra correcta"):
         ea.analizar({"es": resp(), "en": otro}, {"es": busq(1, 1), "en": busq(1, 1)}, con(100), con(160))
+
+
+def test_la_maquina_admite_solo_las_gpu_declaradas():
+    import correr_espanol as ces
+    from memoria_interna import reanudacion
+
+    oficial = reanudacion.oficial(ces.RAIZ)
+    plataforma, versiones = oficial
+    for gpu in ("Tesla L4", "NVIDIA L4", "NVIDIA A100-SXM4-40GB", "NVIDIA RTX PRO 6000 Blackwell Server Edition"):
+        assert ces.diferencias_de_maquina(oficial, plataforma | {"gpu": gpu}, versiones) == []
+    for gpu in ("Tesla T4", None):
+        assert ces.diferencias_de_maquina(oficial, plataforma | {"gpu": gpu}, versiones)
+    assert ces.diferencias_de_maquina(oficial, plataforma | {"torch": "0"}, versiones)

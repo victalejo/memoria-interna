@@ -1664,3 +1664,12 @@ El hueco de la memoria sigue la regla del duelo, recalculada con las notas en es
 | Misma opción que en la L4, mismas 20 | M, P, Q y M-sin 20 de 20; B y E0-1-justo 19 de 20 |
 
 Con la persona inventada, E0-1-justo elige lo mismo que B en 34 de 35 (97,1 %): en bfloat16 el control del 99 % no se cumple con tan pocas preguntas en cuanto cambia una. Los aciertos de esa persona no son un resultado: la escribió Claude para probar el programa y nadie revisó sus preguntas.
+
+### 2026-12-24 (UTC) — el español corre en la primera GPU que asigne Colab, declarado antes de medir
+
+Colab lleva más de dos horas sin dar una L4 (503). No se ha medido nada en español. Por decisión de Victor de buscar otra GPU:
+
+- **Corre en la primera que asigne Colab entre L4, A100 y G4 (RTX PRO 6000).** Selección y respuesta, en esa misma GPU. La T4 sigue excluida. Es la única corrida y su resultado es el definitivo.
+- CUDA, torch y las cinco versiones siguen teniendo que ser las oficiales. En el código solo cambia ese control de la máquina, en `correr_espanol.py`; textos, sistema, medidas, controles y lecturas quedan igual.
+- **Tope:** las mismas 2 unidades. El freno se calcula con la tarifa de la GPU asignada.
+- **Límite:** la referencia en inglés es de la L4. Si toca otra GPU, la diferencia español − inglés incluye el cambio de máquina. Entre la A100 y la L4, A, B y E0-1-justo eligieron lo mismo en el 99 % o más de 246 preguntas; con la G4 no hay ninguna comparación.

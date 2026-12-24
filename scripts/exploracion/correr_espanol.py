@@ -38,6 +38,7 @@ PRUEBAS = "tests/test_exploracion_espanol.py"
 CODIGO = ("correr_espanol.py", "espanol_textos.py", *cf.CODIGO)
 TIPOS = ("B", "M", "P", "Q", "M-sin", cf.JUSTO)
 CORRIDAS = cp._cada(*TIPOS)
+GPUS = ("L4", "A100", "RTX PRO 6000")  # la primera que asigne Colab; declarado en BITACORA.md antes de medir
 SIN_BUSCADOR = SimpleNamespace(documentos=lambda t: torch.ones(len(t), 1), consulta=lambda t: torch.ones(len(t), 1))  # C no se corre
 
 
@@ -57,6 +58,14 @@ def comprobar_repo() -> None:
     cs.comprobar_repo()
     if sucio := congelar._git(RAIZ, "status", "--porcelain", "--", PRUEBAS).strip():
         raise RuntimeError(f"hay cambios sin confirmar: {sucio}")
+
+
+def diferencias_de_maquina(oficial: tuple[dict, dict], desc: dict, versiones: dict) -> list[str]:
+    """CUDA, torch y las cinco versiones tienen que ser las oficiales; la GPU, una de las declaradas."""
+    plataforma, esperadas = oficial
+    gpu = desc.get("gpu") or ""
+    admitida = gpu if any(g in gpu for g in GPUS) else " o ".join(GPUS)
+    return congelar.diferencias_de_maquina(plataforma | {"gpu": admitida}, esperadas, desc, versiones)
 
 
 def hash_del_codigo() -> str:
@@ -84,7 +93,7 @@ def responder(max_minutos: float) -> int:
     entorno.fijar_hilos()
     entorno.comprobar_marcas()
     desc, versiones = entorno.descripcion(), entorno.versiones()
-    if difs := congelar.diferencias_de_maquina(*reanudacion.oficial(RAIZ), desc, versiones):
+    if difs := diferencias_de_maquina(reanudacion.oficial(RAIZ), desc, versiones):
         raise RuntimeError(f"la máquina no es la oficial: {difs}")
     carpeta = SALIDA / "posiciones"
     entrada = {**huellas, "notas": {n: pe.sha256(carpeta / f"{n}.jsonl") for n in (cf.PESOS, cf.QWEN)}}
