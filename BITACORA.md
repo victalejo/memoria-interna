@@ -1612,3 +1612,5 @@ Tablas en `resultados/exploracion-examen-final/RESULTADOS.md`. Los conteos, las 
 **Límites.** Es la segunda vez que se usan estos pares: ya se corrieron con C y E. Las preguntas y las notas las escribió Claude. La mayoría de las notas comparte palabras con su pregunta.
 
 **Gasto, por el tiempo de la sesión propia:** la L4 estuvo abierta 992 s a 2,73 unidades por hora, unas 0,75 de las 3.
+
+**Suite completa en Colab (CPU):** 671 pasan, 67 se omiten y ninguna falla. Linter limpio. Esa sesión duró unos 10 minutos a 0,26 por hora, menos de 0,05 unidades; con la L4, el total es de unas 0,8 de 3.
