@@ -1537,3 +1537,46 @@ D gana 10 aciertos donde trae la nota y C no, y pierde 7 donde pasa lo contrario
 **Suite completa en Colab (CPU),** con el tokenizador y `bge-base-en-v1.5` puestos: 660 pasan, 67 se omiten y ninguna falla. Linter limpio.
 
 **Gasto, por el tiempo de las sesiones propias:** la L4 estuvo abierta 3.203 s a 2,73 unidades por hora, 2,43 unidades. Las tres sesiones de CPU (dos para la prueba y una para la suite) suman menos de 0,1 a 0,26 por hora. Total, unas 2,5 de 5.
+
+### 2026-12-24 (UTC) — examen final con los 160 pares (declarado antes de abrirlo)
+
+**Qué se hace:** abrir **una sola vez** los 160 pares del examen con el sistema elegido en el paso 4. No se entrena ni se ajusta nada. Código: `correr_final.py` y `final_analisis.py`; salida en `resultados/exploracion-examen-final/`. L4 de Colab, 3 unidades como máximo.
+
+**Sistema final, fijo:** `D-final-s0` (SHA-256 `9229bd23…`, el de `eleccion.json`), sin palabras, sus 2 primeras notas, en memoria E0. No se cambia de semilla, de número de notas ni de formato, salga lo que salga.
+
+**Corridas,** todas en la misma L4, con los 160 pares, las dos personas espejo y el segundo orden de opciones de `f3cb5d8`:
+
+| Corrida | Qué lleva |
+|---|---|
+| B | la nota exacta en el prompt |
+| C, E | las congeladas, tal cual, con la clase del examen anterior |
+| M | sistema final |
+| P | las mismas 2 notas de M, en el mismo orden, en el prompt |
+| Q | las 2 primeras de qwen3-embedding sin entrenar, en el prompt: el rival simple |
+| M-sin | M quitando la nota exacta de la memoria antes de buscar |
+| E0-1-justo | la nota exacta en memoria con el hueco de su largo: control |
+
+El hueco de M y de M-sin sigue la regla del duelo: la nota más larga entre las 3 primeras de D en todas las preguntas del conjunto. Cada nota se puntúa sola, así que quitar la exacta antes de buscar equivale a saltársela en la lista.
+
+**Ensayo, antes de abrir.** El mismo programa, en la misma VM, con los 123 pares del diagnóstico. Tiene que repetir en el 99 % o más de las preguntas las opciones guardadas de B, C, P y M. Se exige lo mismo, aunque el encargo no lo pedía, a E, a E0-1-justo y a las 2 primeras notas de D y de qwen3-embedding; Q no tiene opciones guardadas y esa es su comprobación. Antes se comprueba que Gemma, qwen3-embedding y bge-base están en la VM en su revisión y con su SHA-256. Si algo falla, se para sin abrir nada.
+
+**Apertura.** `ABIERTO.json` se escribe antes de medir. Si la VM se cae, se reanuda lo que falte; lo ya medido no se repite. En una VM nueva hay que volver a pasar el ensayo.
+
+**Medidas.** Principal: % de pares con las dos mitades correctas. Además, acierto por pregunta. Diferencias pareadas, 10.000 remuestreos por pares, semilla 0. Descriptivo: % de preguntas y de pares en que D y qwen3-embedding traen la exacta en el puesto 1 y entre 2, y el acierto con y sin ella; aparte, con y sin palabras compartidas (como en los pasos anteriores: si alguna de las dos notas del par comparte palabras con la pregunta).
+
+**Validez, primero.** Si falla alguna, el examen no vale y no se repite:
+
+1. B llega al 70 % de los pares.
+2. M-sin da 15 % o menos.
+3. E0-1-justo elige lo mismo que B en el 99 % o más de las preguntas.
+
+**Lecturas,** sobre los pares. «Gana»: 10 puntos o más con el intervalo por encima de 0. «Pierde»: lo contrario. Lo demás: «sin diferencia demostrada».
+
+1. **Principal, M contra C:** ¿el sistema nuevo supera al buscador original con prompt?
+2. **M contra Q:** ¿supera a un buscador moderno sin entrenar?
+3. **M contra E:** ¿cuánto mejoró la memoria interna?
+4. **M contra P:** ¿memoria o prompt, con las mismas notas?
+
+Son cuatro comparaciones, **sin corregir**. Se hacen todas dentro de esta corrida; los números de la A100 quedan solo como referencia.
+
+**Límites.** Es la segunda vez que se usan estos pares: ya se corrieron con C y E. Las preguntas y las notas las escribió Claude. La mayoría de las notas comparte palabras con su pregunta.
