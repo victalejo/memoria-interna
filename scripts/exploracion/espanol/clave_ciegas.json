@@ -1,0 +1,442 @@
+{
+ "caso 01": {
+  "par": "lec117",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 02": {
+  "par": "lec166",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 03": {
+  "par": "lec127",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "D"
+  }
+ },
+ "caso 04": {
+  "par": "lec150",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "D"
+  }
+ },
+ "caso 05": {
+  "par": "lec020",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 06": {
+  "par": "lec125",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "C"
+  }
+ },
+ "caso 07": {
+  "par": "lec134",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "A"
+  }
+ },
+ "caso 08": {
+  "par": "lec152",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "A"
+  }
+ },
+ "caso 09": {
+  "par": "lec035",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 10": {
+  "par": "lec148",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "A"
+  }
+ },
+ "caso 11": {
+  "par": "lec019",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "D"
+  }
+ },
+ "caso 12": {
+  "par": "lec108",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "C"
+  }
+ },
+ "caso 13": {
+  "par": "lec151",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "C"
+  }
+ },
+ "caso 14": {
+  "par": "lec171",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 15": {
+  "par": "lec063",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "C"
+  }
+ },
+ "caso 16": {
+  "par": "lec170",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 17": {
+  "par": "lec022",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "B"
+  }
+ },
+ "caso 18": {
+  "par": "lec123",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "C"
+  }
+ },
+ "caso 19": {
+  "par": "lec059",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "B"
+  }
+ },
+ "caso 20": {
+  "par": "lec071",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 21": {
+  "par": "lec038",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 22": {
+  "par": "lec070",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 23": {
+  "par": "lec097",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 24": {
+  "par": "lec113",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "B"
+  }
+ },
+ "caso 25": {
+  "par": "lec021",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "A"
+  }
+ },
+ "caso 26": {
+  "par": "lec015",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 27": {
+  "par": "lec176",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "C"
+  }
+ },
+ "caso 28": {
+  "par": "lec146",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 29": {
+  "par": "lec160",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 30": {
+  "par": "lec095",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 31": {
+  "par": "lec085",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "C"
+  }
+ },
+ "caso 32": {
+  "par": "lec158",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "A"
+  }
+ },
+ "caso 33": {
+  "par": "lec027",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 34": {
+  "par": "lec144",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "B"
+  }
+ },
+ "caso 35": {
+  "par": "lec024",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "D"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "C"
+  }
+ },
+ "caso 36": {
+  "par": "lec081",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "A"
+  }
+ },
+ "caso 37": {
+  "par": "lec122",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "D"
+  }
+ },
+ "caso 38": {
+  "par": "lec082",
+  "nota 1": {
+   "mitad": "y",
+   "correcta": "B"
+  },
+  "nota 2": {
+   "mitad": "x",
+   "correcta": "A"
+  }
+ },
+ "caso 39": {
+  "par": "lec052",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "A"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "D"
+  }
+ },
+ "caso 40": {
+  "par": "lec060",
+  "nota 1": {
+   "mitad": "x",
+   "correcta": "C"
+  },
+  "nota 2": {
+   "mitad": "y",
+   "correcta": "A"
+  }
+ }
+}

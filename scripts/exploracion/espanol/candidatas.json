@@ -1,0 +1,2566 @@
+{
+ "pares": [
+  {
+   "id": "lec001",
+   "tema": "money",
+   "pregunta": "¿Dónde guardo mi fondo de emergencias?",
+   "opciones": [
+    "En una cuenta del banco local",
+    "En un CDT a doce meses",
+    "En una billetera de criptomonedas",
+    "En un lingote de oro en el ático"
+   ],
+   "nota_x": "Quiero poder llegar y sacar la plata el mismo día, con alguien que me atienda en una ventanilla.",
+   "nota_y": "Prefiero que me quede difícil tocar esa plata durante un año entero, con tal de que me paguen más por esperar.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec002",
+   "tema": "money",
+   "pregunta": "¿Cómo divido las cuentas con mis compañeros de apartamento?",
+   "opciones": [
+    "Según el sueldo de cada uno",
+    "En cuatro partes iguales",
+    "Según lo que gaste cada uno",
+    "Por turnos, un mes cada uno"
+   ],
+   "nota_x": "Mis compañeros de apartamento ganan la tercera parte de lo que gano yo, y creo que eso debería contar.",
+   "nota_y": "A mis compañeros de apartamento y a mí nos aburren las matemáticas, así que mejor que todos pongan exactamente lo mismo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec003",
+   "tema": "money",
+   "pregunta": "¿Qué tarjeta de crédito pido?",
+   "opciones": [
+    "Una de millas de aerolínea",
+    "Una de traslado de deuda al 0 %",
+    "Una de puntos de supermercado",
+    "Una para estudiantes nuevos"
+   ],
+   "nota_x": "Lo que yo quiero de mi crédito es que me suban gratis de clase en los aeropuertos.",
+   "nota_y": "Llevo meses cargando con lo que debo del crédito, y los intereses me están comiendo vivo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec004",
+   "tema": "money",
+   "pregunta": "¿Cómo llevo el control de mis gastos?",
+   "opciones": [
+    "En un cuaderno de papel",
+    "Con una app conectada al banco",
+    "En una hoja de cálculo semanal",
+    "Con sobres marcados de efectivo"
+   ],
+   "nota_x": "Yo solo me acuerdo de las cosas que escribo a mano, con esfero.",
+   "nota_y": "Quiero que eso se haga solo, sin que yo tenga que teclear ni anotar nada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec005",
+   "tema": "money",
+   "pregunta": "¿Qué hago con la devolución de impuestos?",
+   "opciones": [
+    "Cambiar el sistema de calefacción",
+    "Pagar un préstamo de la familia",
+    "Comprar acciones de tecnología",
+    "Comprar un televisor más grande"
+   ],
+   "nota_x": "La devolución me llegó justo cuando se dañó la caldera, y me da pavor pasar el invierno sin agua caliente.",
+   "nota_y": "La devolución me llegó justo cuando me acordé de lo que todavía le debo a mi hermano.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec009",
+   "tema": "money",
+   "pregunta": "¿Cómo hago mis donaciones este año?",
+   "opciones": [
+    "Con un débito mensual fijo",
+    "Llevando ropa que ya no use",
+    "Patrocinando a un corredor",
+    "Comprando boletas de rifa"
+   ],
+   "nota_x": "Me gustaría dar un poquito de forma automática, sin tener que volver a pensar en eso.",
+   "nota_y": "Tengo los clósets llenos de cosas que nunca me pongo y que a alguien le servirían.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec011",
+   "tema": "studies",
+   "pregunta": "¿Cómo me preparo para el examen de historia?",
+   "opciones": [
+    "Escuchar las clases grabadas",
+    "Que un compañero me pregunte",
+    "Volver a escribir los resúmenes",
+    "Dibujar una línea de tiempo gigante"
+   ],
+   "nota_x": "Antes de un examen, los datos solo se me quedan si los oigo mientras camino.",
+   "nota_y": "Antes de un examen, los datos solo se me quedan si alguien me bombardea a interrogantes.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec012",
+   "tema": "studies",
+   "pregunta": "¿Qué tema escojo para la tesis?",
+   "opciones": [
+    "Las cámaras de magma del Etna",
+    "El habla en la primera infancia",
+    "Las rutas comerciales medievales",
+    "La eficiencia de paneles solares"
+   ],
+   "nota_x": "Mi tesis tiene que ser sobre montañas que escupen fuego y ceniza.",
+   "nota_y": "Mi tesis tiene que ser sobre cómo los bebés pasan del balbuceo a las palabras.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec013",
+   "tema": "studies",
+   "pregunta": "¿Cómo tomo apuntes en clase?",
+   "opciones": [
+    "En mapas mentales",
+    "En el computador portátil",
+    "En esquemas numerados",
+    "En fichas de cartulina"
+   ],
+   "nota_x": "En clase yo pienso en dibujos, con ramas y globitos, más que en frases.",
+   "nota_y": "En clase mi letra es un desastre, pero tecleo más rápido de lo que habla cualquiera.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec014",
+   "tema": "studies",
+   "pregunta": "¿A qué beca me presento?",
+   "opciones": [
+    "A la de deportistas destacados",
+    "A la de primeros universitarios",
+    "A la de jóvenes compositores",
+    "A la de olimpiadas matemáticas"
+   ],
+   "nota_x": "Mis notas son regulares, pero lanzo jabalina con la selección nacional juvenil.",
+   "nota_y": "En mi familia nadie ha estudiado nunca después de los dieciséis años.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec015",
+   "tema": "studies",
+   "pregunta": "¿Qué proyecto presento en la feria de ciencias?",
+   "opciones": [
+    "Una reacción química espumosa",
+    "Un robot que se maneja solo",
+    "Una estación meteorológica",
+    "Un frasco de cristales que crecen"
+   ],
+   "nota_x": "Me encantaría algo que burbujee, se desborde y haga saltar a los jurados.",
+   "nota_y": "Me encantaría algo con ruedas que encuentre por su cuenta la salida de un laberinto.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec016",
+   "tema": "studies",
+   "pregunta": "¿Qué destino escojo para estudiar en el exterior?",
+   "opciones": [
+    "Noruega",
+    "Australia",
+    "Suiza",
+    "Marruecos"
+   ],
+   "nota_x": "Quiero vivir en un lugar con fiordos y sol de medianoche.",
+   "nota_y": "Quiero vivir en un lugar con canguros y olas para surfear hasta cansarme.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec017",
+   "tema": "studies",
+   "pregunta": "¿A quién escojo de compañero de laboratorio?",
+   "opciones": [
+    "A Ingrid, la meticulosa",
+    "A Marcus, el chistoso",
+    "A Priya, la ambiciosa",
+    "A Stefan, el callado"
+   ],
+   "nota_x": "Soy un desorden en el laboratorio, así que necesito a alguien que le ponga etiqueta a cada tubo de ensayo.",
+   "nota_y": "Me aburro en el laboratorio, así que necesito a alguien que me haga reír todo el día.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec018",
+   "tema": "studies",
+   "pregunta": "¿Qué hago en el año libre antes de la universidad?",
+   "opciones": [
+    "Trabajar tiempo completo",
+    "Mochilear por toda Asia",
+    "Repetir dos materias",
+    "Descansar en la casa"
+   ],
+   "nota_x": "Me gustaría llegar con ahorros en el banco en vez de deudas.",
+   "nota_y": "Me gustaría llegar con el pasaporte lleno de sellos de colores.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec019",
+   "tema": "languages",
+   "pregunta": "¿Qué idioma aprendo ahora?",
+   "opciones": [
+    "Portugués",
+    "Lengua de señas",
+    "Chino mandarín",
+    "Griego antiguo"
+   ],
+   "nota_x": "Mis suegros viven en São Paulo y en las comidas no les entiendo ni una palabra.",
+   "nota_y": "Quiero hablar con mi vecino sordo usando las manos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec020",
+   "tema": "languages",
+   "pregunta": "¿Cómo practico mi francés?",
+   "opciones": [
+    "Con un tutor virtual de IA",
+    "Con canciones de Édith Piaf",
+    "Con ejercicios de gramática",
+    "Con un amigo por correspondencia"
+   ],
+   "nota_x": "Me da pena hablar francés, así que prefiero hacerlo con una máquina y no con una persona.",
+   "nota_y": "Mi francés mejora más cuando estoy cantando a grito herido.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec021",
+   "tema": "languages",
+   "pregunta": "¿Qué diccionario compro?",
+   "opciones": [
+    "Uno de bolsillo",
+    "Uno etimológico",
+    "Uno visual",
+    "Uno de rimas"
+   ],
+   "nota_x": "Necesito el diccionario en el bus, y ya llevo el morral lleno.",
+   "nota_y": "Quiero un diccionario que me cuente de dónde viene cada palabra, desde los romanos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec022",
+   "tema": "languages",
+   "pregunta": "¿A dónde me voy a hacer el curso para enseñar español?",
+   "opciones": [
+    "A Buenos Aires",
+    "A Cusco, en Perú",
+    "A Sevilla, en España",
+    "A La Habana, en Cuba"
+   ],
+   "nota_x": "Me gustaría pasar allá todas las noches libres bailando tango.",
+   "nota_y": "Me gustaría pasar allá todos los fines de semana subiendo a ruinas incas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec023",
+   "tema": "languages",
+   "pregunta": "¿Cómo me quito el acento?",
+   "opciones": [
+    "Ir donde una fonoaudióloga",
+    "Repetir diálogos de películas",
+    "Leerles en voz alta a niños",
+    "Grabar diarios de voz semanales"
+   ],
+   "nota_x": "Me gustaría que una profesional me corrigiera el acento y la posición de la boca, cara a cara.",
+   "nota_y": "Me gustaría corregir el acento imitando a los actores, frase por frase, en mi cuarto.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec024",
+   "tema": "languages",
+   "pregunta": "¿Qué certificado de idiomas saco?",
+   "opciones": [
+    "Uno de alemán médico",
+    "Uno para principiantes",
+    "Uno de inglés jurídico",
+    "Uno de docencia"
+   ],
+   "nota_x": "El hospital de Berlín no me contrata hasta que demuestre mi nivel.",
+   "nota_y": "Solo quiero algo fácil que me suba el ánimo después de seis semanas de clases.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec026",
+   "tema": "languages",
+   "pregunta": "¿Cómo me aprendo el alfabeto cirílico?",
+   "opciones": [
+    "Con planas de caligrafía",
+    "Con dibujos absurdos y chistosos",
+    "Con un curso en audio",
+    "Con letreros de la calle"
+   ],
+   "nota_x": "A mí un alfabeto solo se me queda cuando los dedos ya lo han trazado una y otra vez.",
+   "nota_y": "A mí un alfabeto solo se me queda cuando me da risa o me imagino alguna bobada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec027",
+   "tema": "languages",
+   "pregunta": "¿Qué subtítulos le pongo a la serie coreana?",
+   "opciones": [
+    "En español",
+    "En coreano",
+    "En japonés",
+    "En húngaro"
+   ],
+   "nota_x": "Solo quiero seguir la trama en el idioma en el que te estoy escribiendo.",
+   "nota_y": "Quiero ver escrito cada sonido exactamente como lo dicen los actores.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec028",
+   "tema": "parties",
+   "pregunta": "¿De qué tema hago la fiesta de Año Nuevo?",
+   "opciones": [
+    "Discoteca de los setenta",
+    "Piratas del Caribe",
+    "Banquete de la antigua Roma",
+    "Viaje al espacio exterior"
+   ],
+   "nota_x": "Me encantaría que todo el mundo llegara con lentejuelas y zapatos de plataforma, bajo una bola de espejos.",
+   "nota_y": "Me encantaría que todo el mundo llegara con parche en el ojo y espada de plástico.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec029",
+   "tema": "parties",
+   "pregunta": "¿Dónde celebro mis cuarenta?",
+   "opciones": [
+    "En una playa tranquila",
+    "En una bolera",
+    "En el salón de un castillo",
+    "En una terraza en la azotea"
+   ],
+   "nota_x": "Para mis cuarenta me encantaría que estuviéramos descalzos, con las olas como única música.",
+   "nota_y": "Para mis cuarenta me encantaría que tumbáramos pinos con esos zapatos alquilados tan ridículos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec030",
+   "tema": "parties",
+   "pregunta": "¿Qué show contrato para los niños?",
+   "opciones": [
+    "Un mago de escenario",
+    "Un castillo inflable",
+    "Una pintora de caritas",
+    "Una función de títeres"
+   ],
+   "nota_x": "Los niños se enloquecen en la casa cada vez que alguien hace desaparecer un conejo.",
+   "nota_y": "Los niños se enloquecen en la casa cada vez que pueden saltar hasta caer rendidos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec031",
+   "tema": "parties",
+   "pregunta": "¿Qué invitaciones mando?",
+   "opciones": [
+    "Pergaminos enrollados",
+    "Un mensaje al grupo",
+    "Postales brillantes",
+    "Globos con tarjeta"
+   ],
+   "nota_x": "Quiero que la gente tenga en las manos algo grueso y antiguo, amarrado con una cinta.",
+   "nota_y": "Quiero saber en menos de una hora quién viene, sin gastarme un peso.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec032",
+   "tema": "parties",
+   "pregunta": "¿Cómo ilumino el patio para la fiesta?",
+   "opciones": [
+    "Con velas",
+    "Con luces led de discoteca",
+    "Con farolitos de papel",
+    "Con una fogata"
+   ],
+   "nota_x": "En mi patio me encantan las llamitas que titilan dentro de frascos viejos de mermelada.",
+   "nota_y": "En mi patio quiero colores que palpiten al ritmo de la música toda la noche.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec033",
+   "tema": "parties",
+   "pregunta": "¿Qué les doy de recuerdo a los invitados?",
+   "opciones": [
+    "Un cactus chiquito",
+    "Una vela aromática",
+    "Una foto del grupo enmarcada",
+    "Una bolsita de dulces"
+   ],
+   "nota_x": "Me gustaría que cada uno se llevara algo vivo que crezca en la ventana.",
+   "nota_y": "Me gustaría que cada uno se llevara algo que le deje la casa oliendo a lavanda.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec034",
+   "tema": "parties",
+   "pregunta": "¿Cómo les damos de comer a sesenta personas el sábado?",
+   "opciones": [
+    "Contratar un servicio de banquetes",
+    "Que cada quien traiga un plato",
+    "Pedir pizzas congeladas",
+    "Armar un asado"
+   ],
+   "nota_x": "Me niego a cocinar, y quiero que gente de uniforme se encargue de todo.",
+   "nota_y": "Me gustaría que cada familia llegara con su propia especialidad.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec035",
+   "tema": "parties",
+   "pregunta": "¿A qué hora empiezo la inauguración de la casa?",
+   "opciones": [
+    "A las dos de la tarde",
+    "A las once de la noche",
+    "A las ocho de la noche",
+    "A las nueve de la noche"
+   ],
+   "nota_x": "A la inauguración mis amigos van a traer bebés que a las siete ya tienen que estar dormidos.",
+   "nota_y": "A la inauguración vienen mis amigos que trabajan en cocinas de restaurantes y salen tardísimo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec038",
+   "tema": "wedding",
+   "pregunta": "¿Qué flores llevo en la mano?",
+   "opciones": [
+    "Un ramo de seda",
+    "Un atado de girasoles",
+    "Un ramito de rosas blancas",
+    "Una ramita de lavanda"
+   ],
+   "nota_x": "Soy alérgica al polen, así que nada natural se me puede acercar a la cara.",
+   "nota_y": "Quiero esas altas y amarillas, las de las semillas que les encantan a los pájaros.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec039",
+   "tema": "wedding",
+   "pregunta": "¿Qué argollas mandamos a hacer?",
+   "opciones": [
+    "Unas de silicona blanda",
+    "Unas de oro heredado",
+    "Unas de platino con piedras",
+    "Unas de titanio grabado"
+   ],
+   "nota_x": "Trabajo con maquinaria, y un metal en la mano me podría costar un dedo.",
+   "nota_y": "Quiero que la mía salga del broche de mi tía abuela, derretido.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec040",
+   "tema": "wedding",
+   "pregunta": "¿Qué damos en la boda en vez de ponqué?",
+   "opciones": [
+    "Una torre de quesos",
+    "Una pared de donas",
+    "Una ensalada de frutas",
+    "Una bandeja de macarons"
+   ],
+   "nota_x": "Los dos crecimos en una finca lechera y nunca nos ha gustado el dulce.",
+   "nota_y": "A los dos nos encanta quedar con los dedos pegajosos y cualquier cosa que tenga un hueco en la mitad.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec041",
+   "tema": "wedding",
+   "pregunta": "¿A dónde nos vamos de luna de miel?",
+   "opciones": [
+    "A Kenia",
+    "A Venecia",
+    "A Hawái",
+    "A Islandia"
+   ],
+   "nota_x": "En la luna de miel soñamos con ver leones desde un jeep.",
+   "nota_y": "En la luna de miel soñamos con pasar en góndola frente a los palacios.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec042",
+   "tema": "wedding",
+   "pregunta": "¿Quién me acompaña hasta el altar?",
+   "opciones": [
+    "Mi abuela",
+    "Mi mejor amiga",
+    "Mi padrastro",
+    "Mi hermano mayor"
+   ],
+   "nota_x": "La persona que me imagino a mi lado hacia el altar es la mamá de mi mamá.",
+   "nota_y": "La que me imagino a mi lado hacia el altar no es de la familia, pero ha estado conmigo desde el jardín infantil.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec043",
+   "tema": "wedding",
+   "pregunta": "¿Qué código de vestimenta ponemos?",
+   "opciones": [
+    "De gala",
+    "De playa",
+    "De oficina",
+    "De jean"
+   ],
+   "nota_x": "Quiero que todo el mundo parezca salido de un estreno en la ópera.",
+   "nota_y": "Quiero a todo el mundo en sandalias y lino, con arena entre los dedos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec044",
+   "tema": "wedding",
+   "pregunta": "¿A qué fotógrafo contratamos?",
+   "opciones": [
+    "A uno de estilo espontáneo",
+    "A uno de cámara de rollo",
+    "A uno de retratos formales",
+    "A uno de tomas con dron"
+   ],
+   "nota_x": "Odiamos posar y queremos que nos cojan desprevenidos todo el día.",
+   "nota_y": "Queremos que cada imagen parezca de una película granulada de los sesenta.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec045",
+   "tema": "wedding",
+   "pregunta": "¿Cómo llegan los invitados a la recepción?",
+   "opciones": [
+    "En carroza",
+    "En lancha",
+    "En buseta",
+    "En teleférico"
+   ],
+   "nota_x": "Me gustaría que los invitados llegaran tirados por caballos, como en un cuento de hadas.",
+   "nota_y": "Me gustaría que los invitados llegaran por el agua, con la cara salpicada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec046",
+   "tema": "volunteering",
+   "pregunta": "¿Dónde hago voluntariado los fines de semana?",
+   "opciones": [
+    "En el refugio de perros",
+    "En el hogar de ancianos",
+    "En el centro de reciclaje",
+    "En la maratón de la ciudad"
+   ],
+   "nota_x": "A mis fines de semana les hacen falta pelos en el pantalón desde que se murió nuestro viejo collie.",
+   "nota_y": "A mis fines de semana les hacen falta historias de la guerra desde que se murió mi abuelo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec047",
+   "tema": "volunteering",
+   "pregunta": "¿Qué tarea cojo en el comedor comunitario?",
+   "opciones": [
+    "Alistar las verduras",
+    "Recibir a los visitantes",
+    "Lavar las ollas",
+    "Manejar la camioneta"
+   ],
+   "nota_x": "En una cocina no sirvo para tratar con gente, pero puedo pelar y picar durante horas.",
+   "nota_y": "En una cocina soy un peligro con los cuchillos, pero le converso a cualquiera que esté haciendo fila.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec048",
+   "tema": "volunteering",
+   "pregunta": "¿Qué hace nuestro club por el planeta?",
+   "opciones": [
+    "Recoger basura",
+    "Sembrar arbolitos",
+    "Contar mariposas raras",
+    "Escribir peticiones"
+   ],
+   "nota_x": "No soporto ver botellas y empaques tirados a la orilla del río.",
+   "nota_y": "No soporto ver lomas peladas donde antes había sombra.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec049",
+   "tema": "volunteering",
+   "pregunta": "¿Cómo le ayudo a la familia de refugiados que llegó?",
+   "opciones": [
+    "Darles clases de español",
+    "Cuidarles al bebé",
+    "Arreglarles el jardín",
+    "Prestarles un televisor"
+   ],
+   "nota_x": "Fui profesora muchos años, y la familia no puede leer las cartas que le llegan.",
+   "nota_y": "Tengo las mañanas libres, y la familia tiene un recién nacido y citas a toda hora.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec050",
+   "tema": "volunteering",
+   "pregunta": "¿Qué ofrezco en el taller comunitario de arreglos?",
+   "opciones": [
+    "Arreglos eléctricos",
+    "Arreglos de ropa",
+    "Arreglos de bicicletas",
+    "Arreglos de muebles"
+   ],
+   "nota_x": "Desde los diez años ando reviviendo tostadoras y radios.",
+   "nota_y": "Desde los diez años ando remendando medias y poniendo parches en los codos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec052",
+   "tema": "volunteering",
+   "pregunta": "¿Qué recojo para la campaña del colegio?",
+   "opciones": [
+    "Cereal para el desayuno",
+    "Abrigos calientes",
+    "Libros de texto usados",
+    "Uniformes de fútbol"
+   ],
+   "nota_x": "En mi cuadra hay niños que llegan a clase con hambre, y eso me parte el alma.",
+   "nota_y": "En mi cuadra hay niños que tiritan en el paradero del bus, y eso me parte el alma.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec054",
+   "tema": "volunteering",
+   "pregunta": "¿Qué animal apadrino en la reserva?",
+   "opciones": [
+    "Un elefante",
+    "Un panda gigante",
+    "Un leopardo de las nieves",
+    "Una tortuga marina"
+   ],
+   "nota_x": "El animal que adoro desde chiquita tiene trompa y unas orejotas que se mueven.",
+   "nota_y": "El animal que adoro desde chiquita come bambú y es blanco con negro.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec056",
+   "tema": "moving_home",
+   "pregunta": "¿Qué piso escojo en el edificio nuevo?",
+   "opciones": [
+    "El primero",
+    "El último",
+    "El segundo",
+    "El quinto"
+   ],
+   "nota_x": "Mis rodillas no aguantan ni un escalón, y los ascensores me dan miedo.",
+   "nota_y": "No quiero pasos de nadie encima de mi cabeza, solo nubes y cielo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec057",
+   "tema": "moving_home",
+   "pregunta": "¿Cómo trasteo mis cosas?",
+   "opciones": [
+    "En un taxi normal",
+    "Con una empresa de mudanzas",
+    "En un barco de carga",
+    "En un remolque de caballos"
+   ],
+   "nota_x": "Todo lo que tengo cabe en dos maletas y una caja pequeña.",
+   "nota_y": "Tengo dos armarios, un arpa y una espalda que ya no da más.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec058",
+   "tema": "moving_home",
+   "pregunta": "¿Qué busco en mi próximo apartamento?",
+   "opciones": [
+    "Paredes insonorizadas",
+    "Ventanales al sur",
+    "Garaje cubierto",
+    "Gimnasio en el sótano"
+   ],
+   "nota_x": "Practico trompeta a toda hora, y la gente vive quejándose.",
+   "nota_y": "Me marchito si no me entra sol a chorros desde el desayuno hasta la tarde.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec059",
+   "tema": "moving_home",
+   "pregunta": "¿Qué hago primero en el apartamento vacío?",
+   "opciones": [
+    "Desinfectar todo",
+    "Cambiar las chapas",
+    "Armar la cama",
+    "Medir los cuartos"
+   ],
+   "nota_x": "No descanso hasta borrar el último rastro de los inquilinos que se fueron.",
+   "nota_y": "No descanso mientras algún desconocido pueda tener todavía llave de mi puerta.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec060",
+   "tema": "moving_home",
+   "pregunta": "¿Qué caja empaco de última?",
+   "opciones": [
+    "La de la cafetera",
+    "La de los peluches",
+    "La de las botas de invierno",
+    "La de los álbumes de fotos"
+   ],
+   "nota_x": "Lo último que guardo tiene que ser lo que me prepara el tinto de la mañana.",
+   "nota_y": "Mi hija no me deja empacar su jirafa de felpa hasta la hora de dormir.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec061",
+   "tema": "moving_home",
+   "pregunta": "¿Cómo consigo con quién compartir apartamento?",
+   "opciones": [
+    "Preguntándoles a mis amigos",
+    "Buscando en una página web",
+    "Pegando un aviso en la calle",
+    "Llamando a una inmobiliaria"
+   ],
+   "nota_x": "Para compartir apartamento solo confío en alguien que me recomiende una persona que quiero.",
+   "nota_y": "Me gustaría comparar cientos de candidatos para compartir apartamento desde mi sofá, esta misma noche.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec062",
+   "tema": "moving_home",
+   "pregunta": "¿Cómo me despido de mi casa vieja?",
+   "opciones": [
+    "Con un adiós en silencio",
+    "Con una fiesta grande",
+    "Con una mano de pintura",
+    "Con una cápsula del tiempo enterrada"
+   ],
+   "nota_x": "Me gustaría recorrer la casa sola y darle las gracias en voz bajita.",
+   "nota_y": "Me gustaría tener a toda la cuadra en la casa una vez más, con las copas en alto.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec063",
+   "tema": "moving_home",
+   "pregunta": "¿Qué tipo de vivienda compro?",
+   "opciones": [
+    "Una barcaza en un canal",
+    "Una casa rodante",
+    "Una casa de ladrillo",
+    "Una cabaña de montaña"
+   ],
+   "nota_x": "Sueño con despertarme y ver patos pasando frente a la escotilla.",
+   "nota_y": "Sueño con una puerta de entrada que cada mes abra en un pueblo distinto.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec064",
+   "tema": "career",
+   "pregunta": "¿Qué oferta de trabajo acepto?",
+   "opciones": [
+    "La que es totalmente remota",
+    "La de la startup arriesgada",
+    "La del ejército",
+    "La del turno de noche"
+   ],
+   "nota_x": "Ya me cansé de los trancones y quiero pasar el día en pantuflas.",
+   "nota_y": "Cambiaría la comodidad por acciones que algún día podrían valer millones.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec066",
+   "tema": "career",
+   "pregunta": "¿Qué le contesto al reclutador?",
+   "opciones": [
+    "Decirle que no, con cortesía",
+    "Preguntarle por el salario",
+    "Aceptar de una vez",
+    "Ignorar el mensaje"
+   ],
+   "nota_x": "El reclutador me echó flores, pero nada me haría dejar el equipo que tengo hoy.",
+   "nota_y": "El reclutador me dejó con curiosidad, pero no muevo un dedo sin antes oír las cifras.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec067",
+   "tema": "career",
+   "pregunta": "¿Qué destaco en mi hoja de vida?",
+   "opciones": [
+    "Experiencia como gerente",
+    "Idiomas extranjeros",
+    "Publicaciones académicas",
+    "Manejo de sistemas"
+   ],
+   "nota_x": "He tenido a cargo cuadrillas de cincuenta personas en la apertura de tres fábricas.",
+   "nota_y": "Llevo doce años viviendo por fuera y sé regatear en cinco lenguas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec068",
+   "tema": "career",
+   "pregunta": "¿A qué práctica me presento?",
+   "opciones": [
+    "A la del periódico",
+    "A la de la clínica psicológica",
+    "A la del bufete de abogados",
+    "A la de la sucursal bancaria"
+   ],
+   "nota_x": "En la práctica quiero ver cómo se escogen a medianoche los titulares del otro día.",
+   "nota_y": "En la práctica quiero ver cómo se calma a un paciente que está en pleno ataque de pánico.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec069",
+   "tema": "career",
+   "pregunta": "¿Cómo paso mi último día en la oficina?",
+   "opciones": [
+    "Llevando pasteles para todos",
+    "Yéndome antes del almuerzo",
+    "Grabando un video de despedida",
+    "Organizando el archivo"
+   ],
+   "nota_x": "Me gustaría que en la oficina me recordaran con la barriga llena.",
+   "nota_y": "Me gustaría salir de la oficina sin que nadie se dé cuenta ni eche discursos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec070",
+   "tema": "career",
+   "pregunta": "¿Qué negocio monto?",
+   "opciones": [
+    "Un puesto de cosmética natural",
+    "Un recorrido a pie de espantos",
+    "Un local de arreglo de celulares",
+    "Un lavadero de carros a domicilio"
+   ],
+   "nota_x": "Yo misma hago jabón en la casa, y mis amigas se pelean por cada barra.",
+   "nota_y": "Me sé todas las historias de fantasmas de este pueblo y me encanta tener público.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec071",
+   "tema": "career",
+   "pregunta": "¿A quién le pido una referencia?",
+   "opciones": [
+    "A mi jefe del restaurante",
+    "A mi antigua profesora",
+    "A mi instructor de yoga",
+    "Al dueño de mi apartamento"
+   ],
+   "nota_x": "La mejor referencia que tengo sería la del chef que me vio trabajar bajo presión.",
+   "nota_y": "La mejor referencia que tengo sería la de quien me dirigió la tesis y la leyó con lupa.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec072",
+   "tema": "career",
+   "pregunta": "¿Qué beneficio negocio?",
+   "opciones": [
+    "Una jornada más corta",
+    "El pago de la matrícula",
+    "Un carro de la empresa",
+    "Una oficina privada"
+   ],
+   "nota_x": "Cambiaría cualquier bono por estar en la casa cuando salen los niños del colegio.",
+   "nota_y": "Cambiaría cualquier bono por seguir estudiando con la plata de otro.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec074",
+   "tema": "writing",
+   "pregunta": "¿Qué final le pongo a mi cuento?",
+   "opciones": [
+    "Una muerte trágica",
+    "Un giro inesperado",
+    "Un reencuentro feliz",
+    "Un brindis de boda"
+   ],
+   "nota_x": "Quiero que los lectores terminen llorando a moco tendido.",
+   "nota_y": "Quiero que los lectores queden boquiabiertos porque nada era lo que parecía.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec075",
+   "tema": "writing",
+   "pregunta": "¿Con qué escribo mi novela?",
+   "opciones": [
+    "Con una máquina de escribir antigua",
+    "Con un programa de dictado",
+    "Con una pluma de ganso",
+    "Con una tableta y lápiz digital"
+   ],
+   "nota_x": "Quiero que mi novela suene a tecleo, con una campanita al final de cada renglón.",
+   "nota_y": "Tengo que decir mi novela en voz alta, porque tengo las muñecas destrozadas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec076",
+   "tema": "writing",
+   "pregunta": "¿Qué pongo en la carta para mi yo del futuro?",
+   "opciones": [
+    "Mis miedos de ahora",
+    "Mis propósitos",
+    "Mis recetas favoritas",
+    "Un mechón de pelo"
+   ],
+   "nota_x": "Siempre se me olvida lo pequeñas que se ven mis preocupaciones un año después.",
+   "nota_y": "Siempre se me olvida lo que juré que iba a hacer cada enero.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec077",
+   "tema": "writing",
+   "pregunta": "¿Qué narrador uso en el cuento?",
+   "opciones": [
+    "Uno en primera persona",
+    "Uno omnisciente",
+    "Uno en segunda persona",
+    "Un animal que habla"
+   ],
+   "nota_x": "Quiero que los lectores queden encerrados en una sola cabeza, oyendo todas sus confesiones.",
+   "nota_y": "Quiero que los lectores floten por encima de todos y se sepan todos los secretos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec078",
+   "tema": "writing",
+   "pregunta": "¿Cómo salgo del bloqueo para escribir?",
+   "opciones": [
+    "Dar una caminata larga",
+    "Poner un temporizador",
+    "Releer mis borradores",
+    "Ordenar todo el escritorio"
+   ],
+   "nota_x": "Las mejores frases me llegan cuando tengo las piernas en movimiento.",
+   "nota_y": "Las mejores frases me llegan cuando una fecha de entrega me está ahorcando.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec079",
+   "tema": "writing",
+   "pregunta": "¿Qué seudónimo uso?",
+   "opciones": [
+    "A. J. Marlow",
+    "Conde Orlovsky",
+    "Betty Sunshine",
+    "Capitán Trueno"
+   ],
+   "nota_x": "Quiero que nadie pueda saber si soy hombre o mujer.",
+   "nota_y": "Quiero que el mío suene a aristócrata ruso.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec080",
+   "tema": "writing",
+   "pregunta": "¿Qué pongo en las palabras para el funeral de mi abuelo?",
+   "opciones": [
+    "Anécdotas graciosas",
+    "Unos versos clásicos",
+    "Su árbol genealógico",
+    "Su historia militar"
+   ],
+   "nota_x": "En el funeral quiero que la gente sonría con las travesuras que él hacía.",
+   "nota_y": "En el funeral quiero apoyarme en un gran poeta, porque a mí no me sale nada bonito.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec081",
+   "tema": "writing",
+   "pregunta": "¿Dónde publico mi ensayo?",
+   "opciones": [
+    "En una revista científica",
+    "En el periódico local",
+    "En una página web propia",
+    "En la revista de una aerolínea"
+   ],
+   "nota_x": "Me gustaría que los académicos le buscaran todos los peros a mi ensayo antes de que salga.",
+   "nota_y": "Me gustaría que mis vecinos se encontraran mi ensayo al lado del crucigrama.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec082",
+   "tema": "apps",
+   "pregunta": "¿Qué app instalo primero en el celular nuevo?",
+   "opciones": [
+    "Un navegador de mapas",
+    "Un pronóstico del clima",
+    "Un contador de calorías",
+    "Un lector de códigos"
+   ],
+   "nota_x": "Me pierdo sin remedio hasta a dos cuadras de mi casa.",
+   "nota_y": "Nunca sé si llevar impermeable cuando salgo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec083",
+   "tema": "apps",
+   "pregunta": "¿Qué notificación dejo prendida?",
+   "opciones": [
+    "La de llamadas entrantes",
+    "La de precios de la bolsa",
+    "La de premios de un juego",
+    "La de etiquetas en fotos"
+   ],
+   "nota_x": "Mi mamá está enferma, y no me perdonaría que me buscara y yo no contestara.",
+   "nota_y": "Compro y vendo acciones, y un minuto de demora me sale carísimo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec084",
+   "tema": "apps",
+   "pregunta": "¿Qué tipo de letra uso en mi página web?",
+   "opciones": [
+    "Una manuscrita",
+    "Una monoespaciada",
+    "Una con remates gruesos",
+    "Una gótica"
+   ],
+   "nota_x": "Quiero un tipo de letra que parezca garabateado con pincel.",
+   "nota_y": "Quiero un tipo de letra que parezca código de computador viejo en pantalla verde.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec085",
+   "tema": "apps",
+   "pregunta": "¿Cómo conozco gente nueva por internet?",
+   "opciones": [
+    "En un foro de aficionados",
+    "En una página de citas",
+    "En una red de empleo",
+    "En un intercambio de idiomas"
+   ],
+   "nota_x": "Me gustaría encontrar a otros que también cultiven calabazas gigantes.",
+   "nota_y": "Me gustaría encontrar con quién casarme antes de los cuarenta.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec087",
+   "tema": "apps",
+   "pregunta": "¿Qué hago con mi cuenta vieja de redes sociales?",
+   "opciones": [
+    "Borrarla para siempre",
+    "Ponerla en privado",
+    "Vendérsela a una marca",
+    "Volverla de negocios"
+   ],
+   "nota_x": "No quiero que quede rastro de mi adolescencia en ninguna parte.",
+   "nota_y": "Quiero conservar los recuerdos, pero esconderlos de los desconocidos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec088",
+   "tema": "apps",
+   "pregunta": "¿Qué voz le pongo al GPS?",
+   "opciones": [
+    "La de una anciana escocesa",
+    "La de un robot plano",
+    "La de un niño que se ríe",
+    "La de un villano de cine"
+   ],
+   "nota_x": "La voz a la que más caso le hago es una que suene como mi abuelita de Edimburgo.",
+   "nota_y": "La voz a la que más caso le hago es una fría, mecánica y sin sentimientos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec089",
+   "tema": "apps",
+   "pregunta": "¿Cómo reduzco el tiempo de pantalla?",
+   "opciones": [
+    "Con un bloqueador automático",
+    "Con un amigo estricto",
+    "Con la pantalla en grises",
+    "Con un informe semanal de uso"
+   ],
+   "nota_x": "La pantalla le gana a mi fuerza de voluntad, así que otra cosa tiene que dejarme por fuera.",
+   "nota_y": "Solo suelto la pantalla cuando me está mirando una persona que respeto.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec091",
+   "tema": "stationery",
+   "pregunta": "¿Qué esfero compro?",
+   "opciones": [
+    "Uno de gel de secado rápido",
+    "Una pluma fuente recargable",
+    "Uno de bola común",
+    "Un marcador de punta biselada"
+   ],
+   "nota_x": "Soy zurdo, y el canto de la mano siempre me queda azul.",
+   "nota_y": "Quiero una punta que ceda y tinta que yo pueda servir de un frasco.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec092",
+   "tema": "stationery",
+   "pregunta": "¿Qué agenda compro para el próximo año?",
+   "opciones": [
+    "Una dividida por horas",
+    "Un solo afiche de pared",
+    "Una de menús semanales",
+    "Una de hábitos sin fechas"
+   ],
+   "nota_x": "Mi agenda tiene que partirme la vida entera en espacios de treinta minutos.",
+   "nota_y": "Mi agenda solo tiene que mostrarme cumpleaños y festivos de un vistazo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec093",
+   "tema": "stationery",
+   "pregunta": "¿Qué hojas escojo para el cuaderno?",
+   "opciones": [
+    "Cuadriculadas",
+    "Pentagramadas",
+    "Blancas lisas",
+    "De renglón ancho"
+   ],
+   "nota_x": "Dibujo planos de casas y necesito que las líneas me queden perfectamente rectas.",
+   "nota_y": "Compongo melodías y necesito dónde poner las negras y las corcheas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec094",
+   "tema": "stationery",
+   "pregunta": "¿Con qué cierro los sobres?",
+   "opciones": [
+    "Con stickers autoadhesivos",
+    "Con cera derretida",
+    "Con ganchos de cosedora",
+    "Con pita de fique"
+   ],
+   "nota_x": "No puedo pasarles la lengua a los sobres, porque odio el sabor del pegante.",
+   "nota_y": "Me gustaría que los sobres llevaran el escudo de la familia marcado en algo rojo y caliente.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec095",
+   "tema": "stationery",
+   "pregunta": "¿Qué organizador compro para el escritorio?",
+   "opciones": [
+    "Un portalápices vertical",
+    "Una bandeja para papeles",
+    "Una caja para cables",
+    "Un tablero para llaves"
+   ],
+   "nota_x": "En mi escritorio hay cuarenta colores rodando por ahí y nada más.",
+   "nota_y": "En mi escritorio hay montones de documentos sueltos que se resbalan al piso.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec096",
+   "tema": "stationery",
+   "pregunta": "¿Qué tarjeta le mando a la tía Rosa?",
+   "opciones": [
+    "Una caricatura atrevida",
+    "Un collage hecho en casa",
+    "Un gatito con escarcha",
+    "Un gracias sencillo"
+   ],
+   "nota_x": "Ella se muere de risa con los chistes groseros, entre más groseros mejor, igual que yo.",
+   "nota_y": "Ella guarda todo lo que yo recorto, pego y coloreo con mis propias manos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec097",
+   "tema": "stationery",
+   "pregunta": "¿Qué tijeras compro?",
+   "opciones": [
+    "Unas de peluquería",
+    "Unas plásticas sin punta",
+    "Unas para despresar pollo",
+    "Unas de corte en zigzag"
+   ],
+   "nota_x": "Yo les corto las puntas a todos los de mi familia en el balcón.",
+   "nota_y": "Dejo que mi niño de tres años recorte de todo, y me da miedo por sus deditos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec100",
+   "tema": "holidays",
+   "pregunta": "¿Qué árbol ponemos en Navidad?",
+   "opciones": [
+    "Uno artificial",
+    "Uno vivo en matera",
+    "Uno enorme recién cortado",
+    "Uno nevado"
+   ],
+   "nota_x": "Estoy cansada de barrer agujas de pino de diciembre a febrero.",
+   "nota_y": "Quiero volver a sembrarlo en la tierra cuando llegue enero.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec101",
+   "tema": "holidays",
+   "pregunta": "¿Qué le tallo a la calabaza de Halloween?",
+   "opciones": [
+    "Una sonrisa boba",
+    "Una calavera con colmillos",
+    "El número de mi casa",
+    "Una hoja de arce"
+   ],
+   "nota_x": "Quiero que mi calabaza haga reír a los chiquitos, no llorar.",
+   "nota_y": "Quiero que mi calabaza haga gritar a los grandes de la cuadra.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec102",
+   "tema": "holidays",
+   "pregunta": "¿Qué escondo para la búsqueda de Pascua?",
+   "opciones": [
+    "Carritos en miniatura",
+    "Conejos de chocolate",
+    "Huevos de madera pintados",
+    "Fichas de rompecabezas"
+   ],
+   "nota_x": "Mis hijos no pueden comer azúcar, pero les encantan los vehículos chiquiticos.",
+   "nota_y": "Mis hijos cambiarían lo que fuera por cacao envuelto en papel aluminio.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec103",
+   "tema": "holidays",
+   "pregunta": "¿Cómo pasamos la noche de San Valentín?",
+   "opciones": [
+    "En un jacuzzi",
+    "En un club de comedia",
+    "En una cata de vinos",
+    "En un bote de remos"
+   ],
+   "nota_x": "En San Valentín nos encantaría estar envueltos en vapor hasta el cuello.",
+   "nota_y": "En San Valentín nos encantaría reírnos de desconocidos que echan chistes en una tarima.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec104",
+   "tema": "holidays",
+   "pregunta": "¿Qué plato llevo a la cena de Acción de Gracias?",
+   "opciones": [
+    "El pastel de calabaza",
+    "El pavo al horno",
+    "Las habichuelas",
+    "El pan de maíz"
+   ],
+   "nota_x": "A mí me toca lo que va sobre una masa crocante y debajo de la crema batida.",
+   "nota_y": "A mí me toca el animalote principal esta vez.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec105",
+   "tema": "holidays",
+   "pregunta": "¿Qué hago el día más largo del año?",
+   "opciones": [
+    "Visitar Stonehenge",
+    "Ir a una fogata",
+    "Dormir hasta mediodía",
+    "Pintar la cocina"
+   ],
+   "nota_x": "Quiero recibir el amanecer entre druidas y piedras milenarias.",
+   "nota_y": "Quiero saltar por encima de las llamas con todo el pueblo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec106",
+   "tema": "holidays",
+   "pregunta": "¿Qué pólvora compro?",
+   "opciones": [
+    "Luces de bengala silenciosas",
+    "Morteros de estruendo",
+    "Culebritas de humo",
+    "Ruedas giratorias"
+   ],
+   "nota_x": "Mi pobre perro tiembla durante horas con los totazos de la pólvora.",
+   "nota_y": "Quiero una pólvora que todo el valle sienta en las costillas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec107",
+   "tema": "holidays",
+   "pregunta": "¿Qué meto en el calendario de Adviento?",
+   "opciones": [
+    "Noticas de amor",
+    "Bolsitas de té de hierbas",
+    "Billetes de lotería",
+    "Esmalte de uñas"
+   ],
+   "nota_x": "Quiero que mi esposa lea algo tierno de mi parte cada mañana.",
+   "nota_y": "Quiero que mi esposa pruebe una infusión nueva cada mañana.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec108",
+   "tema": "holidays",
+   "pregunta": "¿Con qué canción abrimos el concierto de villancicos?",
+   "opciones": [
+    "Noche de paz",
+    "Jingle Bells",
+    "Adeste fideles",
+    "Los tres reyes magos"
+   ],
+   "nota_x": "Nuestro concierto debería empezar esta vez con una quietud de canción de cuna.",
+   "nota_y": "Nuestro concierto debería empezar con un galope y cascabeles de trineo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec109",
+   "tema": "live_arts",
+   "pregunta": "¿Qué obra voy a ver en el West End?",
+   "opciones": [
+    "Una de misterio y asesinatos",
+    "Un musical de Broadway",
+    "Una tragedia griega",
+    "Un drama de tribunales"
+   ],
+   "nota_x": "Me encantan las obras en las que tengo que adivinar quién envenenó a quién.",
+   "nota_y": "Me encantan las obras en las que llevo el ritmo con el pie mientras salen cuarenta bailarines.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec111",
+   "tema": "live_arts",
+   "pregunta": "¿Qué baile aprendo para el show?",
+   "opciones": [
+    "Flamenco",
+    "Breakdance",
+    "Vals lento",
+    "Giga escocesa"
+   ],
+   "nota_x": "Quiero zapatear y palmotear como hacen en Andalucía.",
+   "nota_y": "Quiero girar de cabeza sobre un pedazo de cartón.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec112",
+   "tema": "live_arts",
+   "pregunta": "¿Qué número hago en la gala del circo?",
+   "opciones": [
+    "El del payaso",
+    "El de la cuerda floja",
+    "El del forzudo",
+    "El del lanzador de cuchillos"
+   ],
+   "nota_x": "Quiero que los niños se rían cuando me tropiece con mis zapatotes.",
+   "nota_y": "Quiero caminar por las alturas sin nada debajo de mí.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec113",
+   "tema": "live_arts",
+   "pregunta": "¿Para qué papel hago la audición?",
+   "opciones": [
+    "El villano cruel",
+    "El mayordomo mudo",
+    "El galán romántico",
+    "La mesera conversadora"
+   ],
+   "nota_x": "Lo hago mejor cuando todo el público me odia.",
+   "nota_y": "Lo hago mejor cuando no tengo líneas que aprenderme.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec114",
+   "tema": "live_arts",
+   "pregunta": "¿Qué poema recito en el micrófono abierto?",
+   "opciones": [
+    "Un haiku japonés",
+    "Una copla picante",
+    "Una balada épica de cuarenta estrofas",
+    "Un soneto de amor"
+   ],
+   "nota_x": "Yo apenas soy capaz de aprenderme de memoria un puñadito de sílabas.",
+   "nota_y": "Quiero que el público grite conmigo la última línea, la más vulgar.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec115",
+   "tema": "live_arts",
+   "pregunta": "¿Cómo les agradezco a los artistas?",
+   "opciones": [
+    "Mandarles sándwiches",
+    "Tirarles unas rosas",
+    "Escribirles una reseña",
+    "Comprarles el afiche"
+   ],
+   "nota_x": "Los artistas llevan horas de pie, y yo sé que se están muriendo de hambre.",
+   "nota_y": "Para mí, los artistas se merecen un escenario cubierto de pétalos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec116",
+   "tema": "live_arts",
+   "pregunta": "¿Qué títere hago para la función?",
+   "opciones": [
+    "Una marioneta de hilos",
+    "Uno de guante",
+    "Una silueta de sombras",
+    "Uno gigante de desfile"
+   ],
+   "nota_x": "Me gustaría manejar el títere desde arriba, con ocho cuerditas.",
+   "nota_y": "Me gustaría manejar el títere con mi propio puño por dentro.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec117",
+   "tema": "live_arts",
+   "pregunta": "¿A qué artista callejero contrato para la plaza?",
+   "opciones": [
+    "A una estatua viviente",
+    "A un malabarista de fuego",
+    "A un hombre orquesta",
+    "A un pintor de andenes"
+   ],
+   "nota_x": "Me gustaría que la gente se preguntara si está hecho de bronce.",
+   "nota_y": "Me gustaría que la gente se agachara cuando vuelen las antorchas encendidas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec118",
+   "tema": "spectator_sport",
+   "pregunta": "¿Para qué evento deportivo saco boletas?",
+   "opciones": [
+    "Una carrera de Fórmula 1",
+    "Una final de tenis",
+    "Un torneo de sumo",
+    "Una liga de dardos"
+   ],
+   "nota_x": "Me encanta oír los motores rugir a trescientos kilómetros por hora.",
+   "nota_y": "Me encanta ese silencio antes de que alguien saque para ganar el set.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec119",
+   "tema": "spectator_sport",
+   "pregunta": "¿Dónde veo el partidazo?",
+   "opciones": [
+    "En las tribunas del estadio",
+    "En la sala de mi casa",
+    "En el lobby de un hotel",
+    "En un cine"
+   ],
+   "nota_x": "En un partido quiero rugir con otros cincuenta mil hasta quedarme sin voz.",
+   "nota_y": "En un partido quiero mi sofá, mi nevera y nada de fila para el baño.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec120",
+   "tema": "spectator_sport",
+   "pregunta": "¿Qué me pinto en la cara para el partido?",
+   "opciones": [
+    "Rayas blancas y negras",
+    "Un tigre anaranjado",
+    "Un relámpago azul",
+    "Un trébol verde"
+   ],
+   "nota_x": "Mi cara tiene que hacer juego con el equipo, que va vestido como una cebra.",
+   "nota_y": "Mi cara necesita bigotes, porque a nuestro equipo le dicen los Grandes Felinos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec121",
+   "tema": "spectator_sport",
+   "pregunta": "¿Qué camiseta compro?",
+   "opciones": [
+    "La del arquero",
+    "La del delantero",
+    "La del árbitro",
+    "La del suplente"
+   ],
+   "nota_x": "Toda la vida he idolatrado al que se lanza a tapar los penaltis.",
+   "nota_y": "Toda la vida he idolatrado al que mete gol casi todas las semanas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec122",
+   "tema": "spectator_sport",
+   "pregunta": "¿En qué me siento para ver el críquet?",
+   "opciones": [
+    "En una silla plegable",
+    "En un cojín inflable",
+    "En una manta de lana",
+    "En una butaca de camping"
+   ],
+   "nota_x": "Veo críquet ocho horas seguidas, y mi columna necesita dónde recostarse.",
+   "nota_y": "Quiero algo para el críquet que no pese nada hasta que yo lo sople.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec123",
+   "tema": "spectator_sport",
+   "pregunta": "¿Qué etapa de la vuelta ciclística voy a ver?",
+   "opciones": [
+    "La subida de montaña",
+    "La contrarreloj individual",
+    "El esprint en la costa",
+    "El desfile en París"
+   ],
+   "nota_x": "Quiero verlos sufrir por curvas y más curvas, donde ya falta el aire.",
+   "nota_y": "Quiero verlos salir de a uno, peleando contra el cronómetro.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec124",
+   "tema": "spectator_sport",
+   "pregunta": "¿Qué mascota le ponemos al equipo?",
+   "opciones": [
+    "Una tortuga",
+    "Un avispón",
+    "Un gallo",
+    "Un delfín"
+   ],
+   "nota_x": "Somos lentos, pero nadie ha podido nunca atravesar nuestra defensa.",
+   "nota_y": "Somos chiquitos, atacamos en enjambre y duele cuando te alcanzamos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec125",
+   "tema": "spectator_sport",
+   "pregunta": "¿Qué les pido a los jugadores después del partido?",
+   "opciones": [
+    "Un autógrafo",
+    "Una selfi juntos",
+    "Una media sudada",
+    "Un cordón del guayo"
+   ],
+   "nota_x": "Tengo un balón de cuero al que le cabe una firma más.",
+   "nota_y": "Tengo una pared llena de fotos enmarcadas mías con gente famosa.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec126",
+   "tema": "spectator_sport",
+   "pregunta": "¿Qué recuerdo compro en la tienda del estadio?",
+   "opciones": [
+    "Una bufanda del club",
+    "Una bandera del equipo",
+    "Un llavero",
+    "Un balón firmado"
+   ],
+   "nota_x": "Quiero algo de lana para el cuello en las noches heladas.",
+   "nota_y": "Quiero algo que pueda agitar por encima de la cabeza con un palo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec127",
+   "tema": "pantry",
+   "pregunta": "¿Qué queso compro para la tabla?",
+   "opciones": [
+    "Un munster bien curado",
+    "Una mozzarella suave",
+    "Un gouda ahumado",
+    "Uno de cabra con pimienta"
+   ],
+   "nota_x": "Quiero un queso tan fuerte que mi esposo se salga del cuarto.",
+   "nota_y": "Quiero un queso que se coma mi bebé, que casi no sepa a nada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec128",
+   "tema": "pantry",
+   "pregunta": "¿De qué especia me surto?",
+   "opciones": [
+    "De cúrcuma",
+    "De canela",
+    "De paprika",
+    "De cardamomo"
+   ],
+   "nota_x": "Le echo la amarilla a todo, por mis articulaciones adoloridas.",
+   "nota_y": "Le echo la de color café a la avena todas las mañanas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec129",
+   "tema": "pantry",
+   "pregunta": "¿Qué aceite compro para la cocina?",
+   "opciones": [
+    "De maní refinado",
+    "De oliva extravirgen",
+    "De coco sólido",
+    "De hígado de bacalao"
+   ],
+   "nota_x": "Yo salteo todo en wok, con la llama lo más alta que dé.",
+   "nota_y": "Yo solo lo uso crudo, un chorrito sobre los tomates y el pan.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec130",
+   "tema": "pantry",
+   "pregunta": "¿Qué mermelada hago este fin de semana?",
+   "opciones": [
+    "De mora",
+    "De albaricoque",
+    "De fresa",
+    "De ruibarbo"
+   ],
+   "nota_x": "Quiero mermelada de las zarzas que me dejaron las manos pintadas de violeta.",
+   "nota_y": "Quiero mermelada de las anaranjadas peluditas que tienen una pepa por dentro.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec131",
+   "tema": "pantry",
+   "pregunta": "¿Qué granos dejo en remojo esta noche?",
+   "opciones": [
+    "Garbanzos",
+    "Fríjoles rojos",
+    "Fríjol mungo",
+    "Habas blancas"
+   ],
+   "nota_x": "Tengo pensada una crema suave para untar, con tahini, ajo y limón.",
+   "nota_y": "Tengo pensado un guiso texano bien picante, con carne y comino.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec132",
+   "tema": "pantry",
+   "pregunta": "¿Qué encurto primero?",
+   "opciones": [
+    "Pepinos chiquitos",
+    "Cebollitas perla",
+    "Remolacha en tajadas",
+    "Rábanos rojos"
+   ],
+   "nota_x": "Yo encurtiría algo verde y crocante para acompañar mis hamburguesas.",
+   "nota_y": "Yo encurtiría algo que me saca lágrimas cuando lo estoy pelando.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec133",
+   "tema": "pantry",
+   "pregunta": "¿Qué chocolate compro para picar?",
+   "opciones": [
+    "Uno negro al noventa por ciento",
+    "Uno blanco cremoso",
+    "Uno de leche con avellanas",
+    "Uno de leche con caramelo"
+   ],
+   "nota_x": "Entre más amargo sepa, más feliz me hace.",
+   "nota_y": "Yo solo busco algo pálido, sin nada de sólidos de cacao.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec134",
+   "tema": "pantry",
+   "pregunta": "¿Qué mostaza llevo para la casa?",
+   "opciones": [
+    "Una de grano entero",
+    "Una con miel",
+    "Una inglesa picante",
+    "Una verde al estragón"
+   ],
+   "nota_x": "Me gusta sentir cómo revientan las semillas entre los dientes.",
+   "nota_y": "Me gusta bien dulce, para ponérsela a los pretzels de mi hija.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec135",
+   "tema": "pantry",
+   "pregunta": "¿Qué tengo en el congelador para emergencias?",
+   "opciones": [
+    "Lasaña lista para calentar",
+    "Bolsas de gel frío",
+    "Masa cruda de pizza",
+    "Cubos de caldo"
+   ],
+   "nota_x": "Recurro al congelador cuando llego tan tarde que solo soy capaz de oprimir un botón del microondas.",
+   "nota_y": "Recurro al congelador cuando me tuerzo algo entrenando y necesito que baje la hinchazón.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec136",
+   "tema": "tableware",
+   "pregunta": "¿Qué platos compro?",
+   "opciones": [
+    "Unos de bambú irrompible",
+    "Unos de porcelana fina",
+    "Unos rústicos de gres",
+    "Unos cuadrados de pizarra"
+   ],
+   "nota_x": "Mis mellizos tiran al piso todo lo que les pongo a la hora de comer.",
+   "nota_y": "Quiero ver la cara de mis invitados iluminada por unos bordes dorados.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec137",
+   "tema": "tableware",
+   "pregunta": "¿Qué vasos compro para el carrito del bar?",
+   "opciones": [
+    "Vasos bajos y anchos",
+    "Copas altas de champaña",
+    "Jarras de cerveza",
+    "Copas de coctel"
+   ],
+   "nota_x": "Mis noches terminan con dos dedos de whisky sobre un hielo grande.",
+   "nota_y": "Mis noches empiezan con burbujas que suben en una columna delgadita.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec138",
+   "tema": "tableware",
+   "pregunta": "¿Qué cuchillo compro primero?",
+   "opciones": [
+    "Uno de sierra para pan",
+    "Uno flexible para filetear",
+    "Uno curvo para quesos",
+    "Uno pequeño para pelar"
+   ],
+   "nota_x": "Me como un baguette crocante entero todos los días.",
+   "nota_y": "Me traen la trucha recién sacada del bote y me gusta sin espinas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec139",
+   "tema": "tableware",
+   "pregunta": "¿Qué tabla de picar escojo?",
+   "opciones": [
+    "Una de plástico delgado",
+    "Una gruesa de nogal",
+    "Una de mármol frío",
+    "Una de arenisca"
+   ],
+   "nota_x": "Quiero una que pueda meter al lavaplatos todas las noches.",
+   "nota_y": "Quiero una pesada, que cuide el filo de mis cuchillos y huela a bosque.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec140",
+   "tema": "tableware",
+   "pregunta": "¿Qué tetera compro?",
+   "opciones": [
+    "Una que pite en la estufa",
+    "Una con termostato digital",
+    "Una plegable para viajes",
+    "Una de cerámica"
+   ],
+   "nota_x": "Quiero una tetera que grite hasta el fondo del jardín.",
+   "nota_y": "Quiero una tetera que pare exactamente en ochenta grados, que nunca hierva.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec141",
+   "tema": "tableware",
+   "pregunta": "¿Qué servilletas pongo?",
+   "opciones": [
+    "Unas de papel",
+    "Unas de lino",
+    "Unas de terciopelo",
+    "Unas de caucho"
+   ],
+   "nota_x": "Me niego a lavar o planchar una sola cosa más.",
+   "nota_y": "Quiero de esas que nuestra bisabuela habría bordado a la luz de una lámpara.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec142",
+   "tema": "tableware",
+   "pregunta": "¿Qué pocillo dejo en el taller?",
+   "opciones": [
+    "Uno con tapa",
+    "Uno que se calienta solo",
+    "Uno chiquito de espresso",
+    "Uno de vidrio transparente"
+   ],
+   "nota_x": "Yo riego todo, así que el mío tiene que cerrar bien por encima.",
+   "nota_y": "Se me olvida la bebida durante horas, y quiero que siga hirviendo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec143",
+   "tema": "tableware",
+   "pregunta": "¿Qué centro de mesa pongo en la cena?",
+   "opciones": [
+    "Un montón de uvas",
+    "Una pecera",
+    "Un florero de lirios",
+    "Un candelabro"
+   ],
+   "nota_x": "Me gustaría un centro de mesa que mis invitados puedan picar entre plato y plato.",
+   "nota_y": "Me gustaría un centro de mesa que mis invitados puedan ver nadar entre plato y plato.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec144",
+   "tema": "tableware",
+   "pregunta": "¿Dónde guardo el vino?",
+   "opciones": [
+    "En una cava refrigerada",
+    "En estantes bajo tierra",
+    "En el mesón de la cocina",
+    "Debajo de la cama de huéspedes"
+   ],
+   "nota_x": "Mi vino sufre en un apartamento que llega a treinta y cinco grados en agosto.",
+   "nota_y": "Mi vino puede reposar acostado en el sótano húmedo de piedra que tengo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec145",
+   "tema": "wellness",
+   "pregunta": "¿Qué hábito cojo este mes?",
+   "opciones": [
+    "Meditar todos los días",
+    "Usar seda dental de noche",
+    "Bañarme con agua fría",
+    "Escribir un diario"
+   ],
+   "nota_x": "La cabeza me va tan rápido que no soy capaz de quedarme quieto ni un minuto.",
+   "nota_y": "La odontóloga me regañó por los espacios entre las muelas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec146",
+   "tema": "wellness",
+   "pregunta": "¿Qué hago con la tortícolis?",
+   "opciones": [
+    "Ensayar la acupuntura",
+    "Ponerme una almohadilla térmica",
+    "Tomarme un analgésico",
+    "Hacer unos estiramientos"
+   ],
+   "nota_x": "A mí, ni con tortícolis me dan miedo las agujas, todo lo contrario.",
+   "nota_y": "Con esta tortícolis solo quiero recostar el cuello un rato sobre algo calientico.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec147",
+   "tema": "wellness",
+   "pregunta": "¿Cómo le bajo al azúcar?",
+   "opciones": [
+    "Dejándola de un solo golpe",
+    "Reduciéndola poco a poco",
+    "Usando endulzantes",
+    "Comiendo solo fruta fresca"
+   ],
+   "nota_x": "Me va mejor cuando corto el azúcar de la noche a la mañana, sin medias tintas.",
+   "nota_y": "Me va mejor cuando le quito al azúcar una cucharadita cada semana.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec148",
+   "tema": "wellness",
+   "pregunta": "¿Cómo recargo energías a la hora del almuerzo?",
+   "opciones": [
+    "Haciendo una siesta",
+    "Sentándome en el parque",
+    "Jugando ping-pong",
+    "Llamando a una amiga"
+   ],
+   "nota_x": "Necesito cerrar los ojos veinte minutos, o no sirvo para nada.",
+   "nota_y": "Necesito ver hojas y oír pajaritos, o no sirvo para nada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec149",
+   "tema": "wellness",
+   "pregunta": "¿Qué colchón compro?",
+   "opciones": [
+    "Uno extrafirme",
+    "Uno mullido de plumas",
+    "Uno de agua",
+    "Uno plegable de visitas"
+   ],
+   "nota_x": "Mi espalda odia todos los colchones y solo deja de doler en el piso.",
+   "nota_y": "Quiero un colchón en el que me hunda como en una nube.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec150",
+   "tema": "wellness",
+   "pregunta": "¿Qué chequeo médico pido primero?",
+   "opciones": [
+    "El de la vista",
+    "El de los oídos",
+    "El de alergias",
+    "El de los huesos"
+   ],
+   "nota_x": "Las letras me bailan en la página, y tengo que entrecerrar los ojos para leer los letreros.",
+   "nota_y": "Todo el mundo me dice que pongo el televisor durísimo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec151",
+   "tema": "wellness",
+   "pregunta": "¿Cómo me acuerdo de tomar agua en el trabajo?",
+   "opciones": [
+    "Con alarmas en el celular",
+    "Con rodajas de limón",
+    "Con una botella grande",
+    "Con un pitillo de papel"
+   ],
+   "nota_x": "A mí siempre se me olvida si algo no me pita cada hora.",
+   "nota_y": "A mí siempre me parece aburrida si no sabe a algo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec152",
+   "tema": "wellness",
+   "pregunta": "¿Qué retiro reservo?",
+   "opciones": [
+    "Uno de silencio en un monasterio",
+    "Uno de lujo en un spa",
+    "Uno de supervivencia",
+    "Uno en un hostal de surf"
+   ],
+   "nota_x": "Quiero diez días sin oír ni decir una sola palabra.",
+   "nota_y": "Quiero diez días de barro, batas y que me consientan.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec153",
+   "tema": "wellness",
+   "pregunta": "¿Cómo me despierto por las mañanas?",
+   "opciones": [
+    "Con una lámpara de amanecer",
+    "Con una alarma que vibra",
+    "Con un gallo que canta",
+    "Con música suave de arpa"
+   ],
+   "nota_x": "Las mañanas con ruido me aceleran el corazón, así que prefiero un resplandor que suba despacio.",
+   "nota_y": "Mis mañanas empiezan tarde, porque sigo dormido con cualquier cosa que no sea un temblor debajo de la almohada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec154",
+   "tema": "small_farm",
+   "pregunta": "¿Qué animales tengo en la finquita nueva?",
+   "opciones": [
+    "Ovejas",
+    "Cabras",
+    "Cerdos",
+    "Gansos"
+   ],
+   "nota_x": "Quiero hilar y tejer yo misma todos mis sacos de invierno.",
+   "nota_y": "Quiero hacer mi propio queso, pero solo tengo una loma empinada y llena de espinas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec155",
+   "tema": "small_farm",
+   "pregunta": "¿Dónde pongo las colmenas?",
+   "opciones": [
+    "Junto al cultivo de lavanda",
+    "En el techo del granero",
+    "Al lado del portón",
+    "Debajo de las cuerdas de ropa"
+   ],
+   "nota_x": "Me gustaría que las colmenas estuvieran cerca de flores moradas todo el verano.",
+   "nota_y": "Me gustaría que las colmenas estuvieran muy por encima de la gente, lejos de los caminos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec156",
+   "tema": "small_farm",
+   "pregunta": "¿Cómo alejo a los venados de mis cultivos?",
+   "opciones": [
+    "Echando un repelente hediondo",
+    "Levantando una cerca alta",
+    "Colgando discos brillantes",
+    "Dejando un radio prendido"
+   ],
+   "nota_x": "He leído que los venados no aguantan el olor a huevo podrido.",
+   "nota_y": "Quiero algo que los venados simplemente no puedan saltar, cueste lo que cueste.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec157",
+   "tema": "small_farm",
+   "pregunta": "¿Qué máquina alquilo para el tractor?",
+   "opciones": [
+    "Un arado profundo",
+    "Un quitanieves",
+    "Una empacadora de heno",
+    "Una partidora de leña"
+   ],
+   "nota_x": "La tierra está como cemento, y tengo que sembrar antes de mayo.",
+   "nota_y": "Mi camino ha quedado sepultado en blanco tres veces desde Navidad.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec158",
+   "tema": "small_farm",
+   "pregunta": "¿Qué hago con las manzanas que me sobran?",
+   "opciones": [
+    "Fermentar sidra",
+    "Regalarlas como forraje",
+    "Secarlas en rodajas",
+    "Hornear pasteles"
+   ],
+   "nota_x": "Me gustaría pasar las manzanas por mi prensa de madera, para los amigos que toman trago.",
+   "nota_y": "Me gustaría que las manzanas fueran para los cerdos del vecino, que comen de todo.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec159",
+   "tema": "small_farm",
+   "pregunta": "¿Cómo riego el invernadero?",
+   "opciones": [
+    "Con un temporizador automático",
+    "Con una regadera de mano",
+    "Con una manguera de bomberos",
+    "Con nieve derretida"
+   ],
+   "nota_x": "No estoy en el invernadero en toda la semana, así que tiene que funcionar sin mí.",
+   "nota_y": "Me relaja recorrer el invernadero surco por surco todas las tardes.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec160",
+   "tema": "small_farm",
+   "pregunta": "¿Qué ave crío para los huevos?",
+   "opciones": [
+    "Avestruces",
+    "Codornices",
+    "Pavos",
+    "Patos"
+   ],
+   "nota_x": "Quiero unos enormes, que cada uno alcance para diez de nosotros.",
+   "nota_y": "Quiero unos chiquitos y pecosos que pueda servir de pasabocas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec161",
+   "tema": "small_farm",
+   "pregunta": "¿Qué construyo ahora en el terreno?",
+   "opciones": [
+    "Un cobertizo para la leña",
+    "Un puesto de frutas",
+    "Un molino de viento",
+    "Un estanque para patos"
+   ],
+   "nota_x": "Necesito un sitio seco para apilar los troncos antes de que llegue el frío.",
+   "nota_y": "Necesito un sitio al lado de la carretera para vender lo que cosecho.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec162",
+   "tema": "small_farm",
+   "pregunta": "¿Qué abono echo?",
+   "opciones": [
+    "Estiércol de caballo",
+    "Algas secas",
+    "Ceniza de madera",
+    "Harina de hueso"
+   ],
+   "nota_x": "En las pesebreras de al lado me dan todo lo que alcance a palear.",
+   "nota_y": "En el puerto me regalan costales de lo que bota la marea.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec164",
+   "tema": "community",
+   "pregunta": "¿Qué tema llevo al concejo municipal?",
+   "opciones": [
+    "Los reductores de velocidad",
+    "El alumbrado público",
+    "El horario de la biblioteca",
+    "Las palomas callejeras"
+   ],
+   "nota_x": "Los carros pasan a ochenta por mi portón mientras los niños cruzan.",
+   "nota_y": "Todos los inviernos me tropiezo en la oscuridad cuando vuelvo a la casa.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec165",
+   "tema": "community",
+   "pregunta": "¿Qué evento organizamos en la calle?",
+   "opciones": [
+    "Un mercado de pulgas",
+    "Una carrera de carritos de balineras",
+    "Un desfile de faroles",
+    "Un concurso de chili"
+   ],
+   "nota_x": "En nuestra calle hay áticos llenos de chécheres de los que queremos salir.",
+   "nota_y": "En nuestra calle nos encanta echarnos loma abajo en aparatos hechos en la casa.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec166",
+   "tema": "community",
+   "pregunta": "¿Por quién voto para presidente del edificio?",
+   "opciones": [
+    "Por don Novak, el habilidoso",
+    "Por doña Álvarez, la dulce",
+    "Por don Chen, el ahorrador",
+    "Por doña Dubois, la ausente"
+   ],
+   "nota_x": "En nuestro edificio necesitamos a alguien que por fin arregle el ascensor, así sea un gruñón.",
+   "nota_y": "En nuestro edificio necesitamos a alguien que se acuerde de todos los cumpleaños, así no se arregle nada.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec167",
+   "tema": "community",
+   "pregunta": "¿Qué pongo en la bibliotequita gratuita de la esquina?",
+   "opciones": [
+    "Abecedarios ilustrados",
+    "Novelas en letra grande",
+    "Textos avanzados de física",
+    "Guías de viaje"
+   ],
+   "nota_x": "Los niños de nuestra esquina apenas están aprendiendo a leer.",
+   "nota_y": "Los jubilados de nuestra esquina ya no alcanzan a ver lo que está impreso en chiquito.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec168",
+   "tema": "community",
+   "pregunta": "¿Cómo conozco a mis vecinos nuevos?",
+   "opciones": [
+    "Dejándoles algo rico en la puerta",
+    "Haciendo un asado en la cuadra",
+    "Entrando a la ronda nocturna",
+    "Creando un grupo de chat"
+   ],
+   "nota_x": "Los grupos me ponen nerviosa, pero hago una torta de banano espectacular.",
+   "nota_y": "Soy feliz con un gentío, una parrilla y música a todo volumen.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec170",
+   "tema": "community",
+   "pregunta": "¿Qué pintamos en la pared del puente?",
+   "opciones": [
+    "Trabajadores con lámparas",
+    "Ballenas y corales",
+    "Triángulos abstractos",
+    "Globos aerostáticos"
+   ],
+   "nota_x": "Me gustaría que se recordara a los mineros que fundaron este pueblo.",
+   "nota_y": "Me gustaría que los niños sintieran que caminan por debajo del mar.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec171",
+   "tema": "community",
+   "pregunta": "¿Qué hago con los ladridos de al lado?",
+   "opciones": [
+    "Hablar con el dueño",
+    "Poner una queja formal",
+    "Comprar un ventilador ruidoso",
+    "Adoptar un perro más bullicioso"
+   ],
+   "nota_x": "Me gustaría arreglar lo de los ladridos por las buenas, con un tinto de por medio.",
+   "nota_y": "Llevo un año siendo amable con lo de los ladridos, y ahora quiero que quede por escrito.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec172",
+   "tema": "collecting",
+   "pregunta": "¿Qué empiezo a coleccionar?",
+   "opciones": [
+    "Estampillas",
+    "Fósiles de amonites",
+    "Muñecos de vinilo",
+    "Portavasos de cerveza"
+   ],
+   "nota_x": "Me encantan los retraticos de reinas y reyes con el borde dentado.",
+   "nota_y": "Me encanta todo lo que tenga espirales y haya vivido en mares prehistóricos.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec173",
+   "tema": "collecting",
+   "pregunta": "¿Cómo exhibo mis canicas?",
+   "opciones": [
+    "En un cilindro de vidrio",
+    "En un tablero de solitario",
+    "En un cajón forrado en terciopelo",
+    "En una caja fuerte de acero"
+   ],
+   "nota_x": "Quiero que la luz atraviese todas y cada una de mis canicas.",
+   "nota_y": "Quiero que las visitas cojan mis canicas y jueguen con ellas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec174",
+   "tema": "collecting",
+   "pregunta": "¿Por qué moneda ofrezco en la subasta?",
+   "opciones": [
+    "Por el denario romano",
+    "Por el koban japonés",
+    "Por el baht tailandés",
+    "Por la rupia india"
+   ],
+   "nota_x": "A mí solo me interesan de verdad los emperadores, las legiones y el Coliseo.",
+   "nota_y": "A mí solo me interesan de verdad los samuráis, los sogunes y los cerezos en flor.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec175",
+   "tema": "collecting",
+   "pregunta": "¿Dónde busco antigüedades?",
+   "opciones": [
+    "En ventas de garaje",
+    "En casas de subastas",
+    "En tiendas de museos",
+    "En catálogos en línea"
+   ],
+   "nota_x": "Me gusta regatear antigüedades al aire libre, de madrugada y con linterna.",
+   "nota_y": "Me gustan las antigüedades con martillo, paleta y el pulso a mil.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec176",
+   "tema": "collecting",
+   "pregunta": "¿Qué afiche enmarco?",
+   "opciones": [
+    "El de Psicosis",
+    "El de Woodstock",
+    "El de los Olímpicos",
+    "El del circo"
+   ],
+   "nota_x": "Adoro a Hitchcock desde que vi por primera vez esa escena de la ducha.",
+   "nota_y": "Adoro a Hendrix desde que oí por primera vez esa guitarra en llamas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec177",
+   "tema": "collecting",
+   "pregunta": "¿Qué tetera agrego a la repisa?",
+   "opciones": [
+    "El gato de cerámica",
+    "La antigua de plata",
+    "El globo de vidrio",
+    "La cabañita"
+   ],
+   "nota_x": "Me gustaría una tetera con forma de algo que ronronea y araña.",
+   "nota_y": "Me gustaría una tetera con la que hubiera podido servir una duquesa victoriana.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec178",
+   "tema": "collecting",
+   "pregunta": "¿Qué hago con las láminas repetidas?",
+   "opciones": [
+    "Cambiarlas con otros",
+    "Dárselas a un niño",
+    "Quemarlas en invierno",
+    "Pegarlas en una lámpara"
+   ],
+   "nota_x": "Todavía me faltan once para llenar el álbum completo.",
+   "nota_y": "Me encantaría ver cómo se le ilumina la cara a mi sobrinito.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  },
+  {
+   "id": "lec180",
+   "tema": "collecting",
+   "pregunta": "¿Cómo clasifico mis conchas de mar?",
+   "opciones": [
+    "Por especie en latín",
+    "Por playa y fecha",
+    "Por tono de rosado",
+    "Por orden de tamaño"
+   ],
+   "nota_x": "Me gustaría que los científicos pudieran usar mis registros de conchas.",
+   "nota_y": "Me gustaría acordarme de en qué vacaciones conseguí cada una de mis conchas.",
+   "correcta_x": 0,
+   "correcta_y": 1
+  }
+ ],
+ "relleno": [
+  {
+   "id": "relleno01",
+   "nota": "Mi colegio de bachillerato quedaba en una calle con el nombre de un botánico que nadie recordaba."
+  },
+  {
+   "id": "relleno02",
+   "nota": "El primer carné de biblioteca que tuve terminaba en diecisiete."
+  },
+  {
+   "id": "relleno03",
+   "nota": "El apellido de soltera de mi abuela tenía tres vocales seguidas."
+  },
+  {
+   "id": "relleno04",
+   "nota": "Nací un martes, unos minutos antes de la medianoche."
+  },
+  {
+   "id": "relleno05",
+   "nota": "El pueblo donde aprendí a leer tenía exactamente un semáforo."
+  },
+  {
+   "id": "relleno06",
+   "nota": "En mi salón de tercero había un afiche de la tabla periódica con una esquina rota."
+  },
+  {
+   "id": "relleno07",
+   "nota": "Una vez encontré una postal de 1931 entre dos tablas del piso."
+  },
+  {
+   "id": "relleno08",
+   "nota": "La oficina de correos más cercana a mi primer apartamento cerraba a las cuatro y media."
+  },
+  {
+   "id": "relleno09",
+   "nota": "Mi pie izquierdo es un poquito más largo que el derecho."
+  },
+  {
+   "id": "relleno10",
+   "nota": "Cumplo años el mismo día que un antiguo alcalde de mi pueblo."
+  },
+  {
+   "id": "relleno11",
+   "nota": "La campana de la iglesia que quedaba cerca de mi colegio siempre iba dos minutos atrasada."
+  },
+  {
+   "id": "relleno12",
+   "nota": "Mi primer número de teléfono tenía dos ceros en la mitad."
+  },
+  {
+   "id": "relleno13",
+   "nota": "Aprendí a amarrarme los zapatos con una niña mayor que se llamaba Beatriz."
+  },
+  {
+   "id": "relleno14",
+   "nota": "El bus que yo cogía para el colegio era el cuarenta y dos."
+  },
+  {
+   "id": "relleno15",
+   "nota": "Mi apellido casi siempre lo escriben mal, con una letra de más al final."
+  },
+  {
+   "id": "relleno16",
+   "nota": "He ido al mismo edificio del odontólogo con tres dueños distintos."
+  },
+  {
+   "id": "relleno17",
+   "nota": "Mi primo ganó una vez un concurso de ortografía con la palabra «exhausto»."
+  },
+  {
+   "id": "relleno18",
+   "nota": "La casa donde crecí tenía un buzón verde."
+  },
+  {
+   "id": "relleno19",
+   "nota": "Todavía me sé de memoria la primera línea de mi libro de historia de octavo."
+  },
+  {
+   "id": "relleno20",
+   "nota": "La oficina de mi primer jefe quedaba encima de un local donde arreglaban máquinas de escribir."
+  },
+  {
+   "id": "relleno21",
+   "nota": "Una vez esperé dos horas en una estación de tren por culpa de un poste caído."
+  },
+  {
+   "id": "relleno22",
+   "nota": "La foto más vieja de mi familia muestra a cuatro personas frente a un puente."
+  },
+  {
+   "id": "relleno23",
+   "nota": "La plaza principal de mi pueblo la volvieron a pavimentar el año en que cumplí doce."
+  },
+  {
+   "id": "relleno24",
+   "nota": "Yo era el segundo más alto de mi curso en sexto."
+  },
+  {
+   "id": "relleno25",
+   "nota": "El ascensor de mi edificio anterior se saltaba el piso trece."
+  },
+  {
+   "id": "relleno26",
+   "nota": "Mi profesora de geografía tenía la maña de darle dos golpecitos al globo terráqueo."
+  },
+  {
+   "id": "relleno27",
+   "nota": "Tengo una cicatriz pequeña en el codo de una caída en el jardín infantil."
+  },
+  {
+   "id": "relleno28",
+   "nota": "La calle donde se conocieron mis papás ya no sale en ningún mapa."
+  },
+  {
+   "id": "relleno29",
+   "nota": "El vecino que yo tenía de niño trabajaba como secretario en el juzgado del municipio."
+  },
+  {
+   "id": "relleno30",
+   "nota": "Una vez me llegó una carta dirigida a alguien que se había ido en 1978."
+  },
+  {
+   "id": "relleno31",
+   "nota": "El río que pasa cerca de mi pueblo cambia de nombre cuando cruza la frontera."
+  },
+  {
+   "id": "relleno32",
+   "nota": "Mis iniciales forman una palabra corta en un idioma que no hablo."
+  },
+  {
+   "id": "relleno33",
+   "nota": "Yo tenía siete años cuando vi por primera vez mi nombre impreso en un periódico."
+  },
+  {
+   "id": "relleno34",
+   "nota": "La llave de mi primer apartamento era cuadrada y más pesada de lo normal."
+  },
+  {
+   "id": "relleno35",
+   "nota": "El lema de mi colegio estaba en latín, y nadie lo sabía traducir."
+  },
+  {
+   "id": "relleno36",
+   "nota": "Viví un año en un edificio con forma de triángulo."
+  },
+  {
+   "id": "relleno37",
+   "nota": "Las primeras elecciones en las que voté se decidieron por noventa votos."
+  },
+  {
+   "id": "relleno38",
+   "nota": "Mi bisabuelo firmaba los documentos con el dibujo de un pajarito."
+  },
+  {
+   "id": "relleno39",
+   "nota": "Me pasé al barrio donde vivo ahora el último día de un febrero."
+  },
+  {
+   "id": "relleno40",
+   "nota": "El reloj de la cocina de mi infancia anduvo al revés todo un verano."
+  }
+ ]
+}

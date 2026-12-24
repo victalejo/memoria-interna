@@ -1614,3 +1614,34 @@ Tablas en `resultados/exploracion-examen-final/RESULTADOS.md`. Los conteos, las 
 **Gasto, por el tiempo de la sesión propia:** la L4 estuvo abierta 992 s a 2,73 unidades por hora, unas 0,75 de las 3.
 
 **Suite completa en Colab (CPU):** 671 pasan, 67 se omiten y ninguna falla. Linter limpio. Esa sesión duró unos 10 minutos a 0,26 por hora, menos de 0,05 unidades; con la L4, el total es de unas 0,8 de 3.
+
+### 2026-12-24 (UTC) — declaración: el sistema final en español
+
+**Los 160 pares del examen final quedan gastados:** no se usan más, ni para ajustar ni para medir. Aquí se usa el banco del diagnóstico.
+
+**Pregunta.** ¿El sistema final funciona en español, sin tocarlo? No se entrena ni se ajusta nada, y los textos quedan fijos antes de medir.
+
+**Textos.** `scripts/exploracion/espanol/candidatas.json`: los 160 pares y las 40 notas de relleno, en español de Colombia. Mismos identificadores, mismo índice de opciones, mismo reparto entre las dos personas espejo y mismo orden de opciones. La traducción la hizo Claude. En algunos casos se adaptó el contenido para que la pregunta tuviera sentido en español: por ejemplo, los subtítulos «en inglés» pasan a «en español», las clases de inglés para la familia refugiada pasan a ser de español y la inmersión en español pasa a ser un curso para enseñarlo. Una comprobación automática exige que ninguna nota comparta palabras de contenido con su opción correcta. Para revisar a ciegas: `ciegas.md`, 40 pares al azar con semilla 20261224; la clave va aparte.
+
+**Palabras compartidas.** Se recalculan en español con la misma regla del inglés (misma raíz, o una raíz de 4 letras o más que empieza a la otra), con raíces y palabras vacías propias del español. Alguna de las dos notas comparte palabras con la pregunta en 70 de los 160 pares.
+
+**Corridas.** D-final-s0 (se comprueba su SHA-256), sus 2 primeras notas, memoria E0, y la misma plantilla, que sigue en inglés. L4 de Colab.
+
+- Selección, 160 pares: D y qwen3-embedding sin entrenar.
+- Respuesta, 123 pares: B, M, P, Q, M-sin y E0-1-justo. C no se corre: su buscador es solo de inglés.
+
+El hueco de la memoria sigue la regla del duelo, recalculada con las notas en español. Referencia: los mismos pares en inglés, medidos en la L4 durante el ensayo del examen final (`resultados/exploracion-examen-final/ensayo/`).
+
+**Medidas.** Pares con las dos mitades correctas y acierto por pregunta. Nota exacta en el puesto 1 y entre 2, 3 y 10, por preguntas y por pares. Todo en total, con y sin palabras compartidas. Diferencias pareadas español − inglés, 10.000 remuestreos por pares, semilla 0.
+
+**Controles.** E0-1-justo elige lo mismo que B en el 99 % o más; M-sin da el 15 % o menos de los pares.
+
+**Lecturas,** con el valor puntual salvo que se diga. En la selección se lee el % de preguntas, como en el paso 4; el de pares se reporta al lado.
+
+1. **«Gemma lee español»:** B llega al 80 % de los pares.
+2. **«El selector aguanta»:** D, entre 2, pierde como mucho 5 puntos contra el inglés.
+3. **«Sigue ganando a qwen»:** D − qwen, entre 2, con el intervalo por encima de 0.
+
+**Límites.** Los 123 pares se eligieron porque B los acertaba en inglés: que B baje algo en español es esperable. Los textos, en los dos idiomas, los escribió Claude, y la traducción está por revisar.
+
+**Tope:** 2 unidades de Colab.
