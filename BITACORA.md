@@ -1675,3 +1675,35 @@ Colab lleva más de dos horas sin dar una L4 (503). No se ha medido nada en espa
 - **Límite:** la referencia en inglés es de la L4. Si toca otra GPU, la diferencia español − inglés incluye el cambio de máquina. Entre la A100 y la L4, A, B y E0-1-justo eligieron lo mismo en el 99 % o más de 246 preguntas; con la G4 no hay ninguna comparación.
 
 **Intento fallido, 19:16 UTC.** Colab dio una L4, pero `buscar` falló antes de cargar un modelo: pedía `dispositivo()` al módulo equivocado. No se midió nada y la sesión se cerró sola. Se corrige esa llamada (la misma del examen final) y se añade una prueba que recorre `buscar` y `correr` de punta a punta con modelos diminutos. Gasto: 417 s a 2,73 unidades por hora, 0,32. El freno del siguiente intento baja a 1,55 unidades para respetar el tope de 2.
+
+### 2026-12-24 (UTC) — resultados: el sistema final en español
+
+**Corrida única, en una L4** (la GPU oficial, así que el límite por cambio de máquina no aplica), con el commit `d76cb42`. Tablas completas en `resultados/exploracion-espanol/RESULTADOS.md`; las cifras principales se recalcularon aparte desde los registros y coinciden.
+
+**Controles: pasan.** E0-1-justo elige lo mismo que B en 246 de 246 preguntas; M-sin da 3,3 % de los pares.
+
+**Lecturas: no se cumple ninguna de las tres.**
+
+| Lectura | Resultado | |
+|---|---|---|
+| Gemma lee español (B, 80 % de los pares) | 69,9 % [61,8; 78,0]; en inglés, 91,1 % | no |
+| El selector aguanta (D, entre 2, pierde 5 puntos o menos) | 44,1 % contra 66,2 %: −22,2 [−28,8; −15,9] | no |
+| Sigue ganando a qwen (D − qwen, entre 2, intervalo sobre 0) | +0,3 [−6,6; +7,2]; en inglés, +14,7 [+9,1; +20,3] | no |
+
+| 123 pares | Pares, español | Pares, inglés | Diferencia | Preguntas, español | Preguntas, inglés |
+|---|---|---|---|---|---|
+| B | 69,9 % | 91,1 % | −21,1 [−29,3; −13,0] | 83,7 % | 95,5 % |
+| M | 29,3 % | 49,6 % | −20,3 [−30,1; −10,6] | 54,5 % | 68,3 % |
+| P | 28,5 % | 42,3 % | −13,8 [−23,6; −3,3] | 53,3 % | 66,3 % |
+| Q | 27,6 % | 39,0 % | −11,4 [−21,1; −1,6] | 50,4 % | 61,4 % |
+| M-sin | 3,3 % | 4,1 % | −0,8 [−4,9; +3,3] | 31,7 % | 28,0 % |
+| E0-1-justo | 69,9 % | 91,1 % | −21,1 [−29,3; −13,0] | 83,7 % | 95,5 % |
+
+- **Fallan las dos piezas.** D pierde más que qwen (−22,2 contra −7,8 puntos entre 2). Con palabras compartidas gana qwen por 19,3 puntos [10,7; 27,9]; sin ellas gana D por 15,6 [6,7; 24,4].
+- **Sin declarar, solo descriptivo:** cuando D trae la nota exacta entre las 2, M acierta el 79,8 % de las preguntas en español (n = 114) y el 88,8 % en inglés (n = 161); cuando no la trae, 32,6 % y 29,4 %. M − P en español: +1,2 puntos de preguntas [−2,8; +4,9].
+- **Límites.** Los 123 pares se eligieron porque B los acertaba en inglés. La traducción es de Claude y está por revisar a ciegas: una parte de la caída puede venir de los textos. La plantilla y la instrucción de qwen siguen en inglés. Los intervalos no están corregidos por comparaciones múltiples.
+- **Corrección tras medir:** el informe decía que el inglés de B era «100 % por construcción o casi». Es 91,1 %, porque los pares se eligieron con el primer orden de opciones y aquí se usa el segundo. Solo cambia esa frase.
+
+**Pruebas.** Suite completa en Colab, en CPU, sobre `dc22741`: 697 pasan, 67 se omiten, 0 fallan. Después solo cambiaron archivos del español, y sus 8 pruebas pasan.
+
+**Gasto, por el tiempo de las sesiones propias:** dos L4, 417 s (intento fallido) y 550 s, a 2,73 unidades por hora: 0,73. Con la suite en CPU, unas 0,77 de las 2.

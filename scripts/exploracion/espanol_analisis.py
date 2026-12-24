@@ -99,7 +99,7 @@ def a_markdown(r: Mapping) -> str:
     L += ["", "## D contra qwen3-embedding, en español", "", "| Pares | Entre | Preguntas | Pares |", "|---|---|---|---|"]
     L += [f"| {g} ({n['seleccion'][g]}) | {k} | {_d(x['preguntas']['dif'])} | {_d(x['pares']['dif'])} |" for g, z in r["d_menos_qwen"].items() for k, x in z.items()]
     L += ["", "Diferencias en puntos, pareadas; 10.000 remuestreos por pares, semilla 0. Las palabras compartidas se cuentan en español, y el inglés de cada grupo es el de esos mismos pares.", "",
-          "## Límites", "", "- Los 123 pares se eligieron porque B los acertaba en inglés: que B baje algo en español es esperable, y el inglés de B es 100 % por construcción o casi.",
+          "## Límites", "", "- Los 123 pares se eligieron porque B los acertaba en inglés: que B baje algo en español es esperable, aunque con este segundo orden de opciones el inglés tampoco llega al 100 %.",
           "- La traducción la hizo Claude, igual que los textos en inglés; está por revisar a ciegas.", "- La plantilla del prompt y la instrucción de qwen3-embedding siguen en inglés.",
           "- Son los pares del diagnóstico, ya usados muchas veces en inglés."]
     return "\n".join(L) + "\n"
