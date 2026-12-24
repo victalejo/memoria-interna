@@ -1645,3 +1645,22 @@ El hueco de la memoria sigue la regla del duelo, recalculada con las notas en es
 **Límites.** Los 123 pares se eligieron porque B los acertaba en inglés: que B baje algo en español es esperable. Los textos, en los dos idiomas, los escribió Claude, y la traducción está por revisar.
 
 **Tope:** 2 unidades de Colab.
+
+### 2026-12-24 (UTC) — herramienta para la prueba con personas
+
+`scripts/exploracion/correr_personas.py`, con la plantilla y la guía en `scripts/exploracion/personas/`. No se ha pedido ni leído ninguna nota real.
+
+- **Privacidad.** Las notas viven fuera del repo. El programa corre sin red (cualquier intento de conexión falla), con toda la salida normal y de errores callada, y solo muestra identificadores, conteos y porcentajes. De un error salen su tipo y la línea de código, nunca el mensaje. Las pruebas usan palabras inventadas y comprueban que no aparezcan en pantalla, en errores ni en lo guardado.
+- **Regla para Claude** en `CLAUDE.md` y bloqueo en `.claude/settings.json`. El bloqueo cubre las herramientas de lectura y los comandos que nombran la carpeta, en sesiones abiertas en este repo; no cubre un programa que abra los archivos por su cuenta.
+- **Medida.** Las seis corridas del español (B, M, P, Q, M-sin y E0-1-justo), con las mismas reglas. El orden de las opciones lo pone el programa, para que la letra correcta se reparta por igual.
+
+**Ensayo en el Mac (M5, 16 GB), Gemma en bfloat16 y en su GPU;** en la L4 va en float32, que en el Mac no cabe.
+
+| | |
+|---|---|
+| Persona inventada: 70 notas, 35 preguntas, seis corridas | 60 s en total |
+| Pico de memoria del proceso | 6,3 GB |
+| Mismas 2 notas que en la L4, 20 preguntas en inglés | D 20 de 20, qwen3-embedding 20 de 20 |
+| Misma opción que en la L4, mismas 20 | M, P, Q y M-sin 20 de 20; B y E0-1-justo 19 de 20 |
+
+Con la persona inventada, E0-1-justo elige lo mismo que B en 34 de 35 (97,1 %): en bfloat16 el control del 99 % no se cumple con tan pocas preguntas en cuanto cambia una. Los aciertos de esa persona no son un resultado: la escribió Claude para probar el programa y nadie revisó sus preguntas.

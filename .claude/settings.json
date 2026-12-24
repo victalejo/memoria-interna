@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/Desarrollo/RSM-Net2.0/memoria-interna-personas/**)",
+      "Edit(~/Desarrollo/RSM-Net2.0/memoria-interna-personas/**)",
+      "Bash(*memoria-interna-personas*)"
+    ]
+  }
+}

@@ -1,0 +1,357 @@
+# Lea primero la guía. Las líneas que empiezan por # no cuentan.
+# Escriba después de cada número o de cada letra. Lo que le sobre, déjelo vacío.
+
+NOTAS
+
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+13. 
+14. 
+15. 
+16. 
+17. 
+18. 
+19. 
+20. 
+21. 
+22. 
+23. 
+24. 
+25. 
+26. 
+27. 
+28. 
+29. 
+30. 
+31. 
+32. 
+33. 
+34. 
+35. 
+36. 
+37. 
+38. 
+39. 
+40. 
+41. 
+42. 
+43. 
+44. 
+45. 
+46. 
+47. 
+48. 
+49. 
+50. 
+51. 
+52. 
+53. 
+54. 
+55. 
+56. 
+57. 
+58. 
+59. 
+60. 
+61. 
+62. 
+63. 
+64. 
+65. 
+66. 
+67. 
+68. 
+69. 
+70. 
+
+PREGUNTAS
+
+Pregunta 1: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 2: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 3: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 4: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 5: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 6: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 7: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 8: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 9: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 10: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 11: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 12: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 13: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 14: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 15: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 16: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 17: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 18: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 19: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 20: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 21: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 22: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 23: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 24: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 25: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 26: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 27: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 28: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 29: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 30: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 31: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 32: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 33: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 34: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 
+
+Pregunta 35: 
+A) 
+B) 
+C) 
+D) 
+Correcta: 
+Nota: 

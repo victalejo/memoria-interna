@@ -1,0 +1,44 @@
+{
+ "muestra": 20,
+ "notas_iguales": {
+  "D-final-s0": 20,
+  "qwen3-embedding": 20
+ },
+ "opciones_iguales": {
+  "B": 19,
+  "M": 20,
+  "P": 20,
+  "Q": 20,
+  "M-sin": 20,
+  "E0-1-justo": 19
+ },
+ "segundos": {
+  "D-final-s0": 11.7,
+  "qwen3-embedding": 4.0,
+  "cargar Gemma, leer y responder": 29.3
+ },
+ "ms_por_respuesta": 129.4,
+ "gb_gpu_del_mac": 5.66,
+ "items": [
+  "espejo-1:T1:lec009",
+  "espejo-1:T1:lec029",
+  "espejo-1:T1:lec032",
+  "espejo-1:T1:lec068",
+  "espejo-1:T1:lec079",
+  "espejo-1:T1:lec082",
+  "espejo-1:T1:lec117",
+  "espejo-1:T1:lec140",
+  "espejo-2:T1:lec001",
+  "espejo-2:T1:lec003",
+  "espejo-2:T1:lec013",
+  "espejo-2:T1:lec020",
+  "espejo-2:T1:lec046",
+  "espejo-2:T1:lec050",
+  "espejo-2:T1:lec059",
+  "espejo-2:T1:lec081",
+  "espejo-2:T1:lec124",
+  "espejo-2:T1:lec127",
+  "espejo-2:T1:lec128",
+  "espejo-2:T1:lec157"
+ ]
+}
