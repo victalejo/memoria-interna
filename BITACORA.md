@@ -1580,3 +1580,35 @@ El hueco de M y de M-sin sigue la regla del duelo: la nota más larga entre las 
 Son cuatro comparaciones, **sin corregir**. Se hacen todas dentro de esta corrida; los números de la A100 quedan solo como referencia.
 
 **Límites.** Es la segunda vez que se usan estos pares: ya se corrieron con C y E. Las preguntas y las notas las escribió Claude. La mayoría de las notas comparte palabras con su pregunta.
+
+### 2026-12-24 (UTC) — resultados del examen final: vale, y el sistema nuevo gana al original
+
+Tablas en `resultados/exploracion-examen-final/RESULTADOS.md`. Los conteos, las diferencias y los intervalos se recalcularon con un guion aparte, desde los registros: coinciden.
+
+**Ensayo, antes de abrir.** Repite lo guardado sin ninguna diferencia: B, C, E, M, P y E0-1-justo, 246 de 246 opciones cada una; las 2 primeras notas de D y de qwen3-embedding, 320 de 320. Los tres modelos, en su revisión y con su SHA-256. El examen se abrió una sola vez (`ABIERTO.json`, 14:15:59 UTC), en la misma VM y sin interrupciones.
+
+**Validez: las tres condiciones pasan.** B llega al 90,6 % de los pares, M-sin da 8,1 % y E0-1-justo elige lo mismo que B en las 320 preguntas.
+
+| Corrida | Pares correctos | Acierto por pregunta |
+|---|---|---|
+| B, la nota exacta en el prompt | 90,6 % (145 de 160) | 95,0 % |
+| C, congelada | 47,5 % (76) | 71,6 % |
+| E, congelada | 15,0 % (24) | 39,1 % |
+| **M, sistema final** | **62,5 % (100)** | **80,3 %** |
+| P, las notas de M en el prompt | 58,1 % (93) | 78,4 % |
+| Q, qwen3-embedding y prompt | 50,0 % (80) | 71,2 % |
+| M-sin | 8,1 % (13) | 32,8 % |
+| E0-1-justo | 90,6 % (145) | 95,0 % |
+
+**Lecturas declaradas,** en pares. Son cuatro comparaciones, sin corregir:
+
+1. **Principal, M contra C: M gana.** +15,0 [+5,6; +24,4].
+2. **M contra Q: M gana.** +12,5 [+2,5; +22,5].
+3. **M contra E: M gana.** +47,5 [+37,5; +56,9].
+4. **M contra P: sin diferencia demostrada.** +4,4 [−1,9; +10,6].
+
+**Descriptivo.** D trae la nota exacta entre las 2 primeras en el 91,2 % de las preguntas y en las dos mitades del 85,0 % de los pares; qwen3-embedding, en el 80,9 % y el 70,6 %. M acierta el 84,9 % de las preguntas cuando la trae y el 32,1 % cuando no. En 148 de los 160 pares alguna de las notas comparte palabras con la pregunta; los que no comparten son solo 12.
+
+**Límites.** Es la segunda vez que se usan estos pares: ya se corrieron con C y E. Las preguntas y las notas las escribió Claude. La mayoría de las notas comparte palabras con su pregunta.
+
+**Gasto, por el tiempo de la sesión propia:** la L4 estuvo abierta 992 s a 2,73 unidades por hora, unas 0,75 de las 3.

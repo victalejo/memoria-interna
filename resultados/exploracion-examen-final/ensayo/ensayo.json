@@ -1,0 +1,71 @@
+{
+ "pasa": true,
+ "comparacion": {
+  "B": {
+   "preguntas": 246,
+   "iguales": 246,
+   "pasa": true
+  },
+  "C": {
+   "preguntas": 246,
+   "iguales": 246,
+   "pasa": true
+  },
+  "E": {
+   "preguntas": 246,
+   "iguales": 246,
+   "pasa": true
+  },
+  "M": {
+   "preguntas": 246,
+   "iguales": 246,
+   "pasa": true
+  },
+  "P": {
+   "preguntas": 246,
+   "iguales": 246,
+   "pasa": true
+  },
+  "E0-1-justo": {
+   "preguntas": 246,
+   "iguales": 246,
+   "pasa": true
+  },
+  "notas de D-final-s0": {
+   "preguntas": 320,
+   "iguales": 320,
+   "pasa": true
+  },
+  "notas de qwen3-embedding": {
+   "preguntas": 320,
+   "iguales": 320,
+   "pasa": true
+  }
+ },
+ "codigo": "4f3a5e583aa2915bb7fc26df48a1902d97b7398d488857de6da6e8362df92ffc",
+ "vm": "017842fa-251c-487d-9425-c8d47fec4712",
+ "hueco_e": 31,
+ "hueco_m": 29,
+ "seleccion": "f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556",
+ "notas": {
+  "D-final-s0": "4f5422a73a4eafdd05298b03f059187b475fc64ef1392a06120a7223def4a921",
+  "qwen3-embedding": "3edc24d4fe80a8ba1e0a5542b5a0110426cc966c9b6cc9058ef44e9d994fcc64"
+ },
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "commit": "c48160a8fe32c0c1925c987a2ec96a3ac273332c",
+ "hora_utc": "2026-12-24T14:15:53Z"
+}

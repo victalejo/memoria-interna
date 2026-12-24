@@ -1,0 +1,28 @@
+{
+ "codigo": "4f3a5e583aa2915bb7fc26df48a1902d97b7398d488857de6da6e8362df92ffc",
+ "vm": "017842fa-251c-487d-9425-c8d47fec4712",
+ "hueco_e": 32,
+ "hueco_m": 32,
+ "seleccion": "157fed43eb2f0ac4d4c67fb1685313cc965bedca158127faaf4708a2b9cc3cba",
+ "notas": {
+  "D-final-s0": "ab96d7edf463a9a398de7a33326afd29d79e831fdcc80b9adf0a8de8b4c67cfb",
+  "qwen3-embedding": "f9fa506260d6871e306494e2aa7d7a5c5fbe2f3a1668f303ccdc661bc27182bf"
+ },
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.9",
+  "vram_gb": 23.7
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "commit": "c48160a8fe32c0c1925c987a2ec96a3ac273332c",
+ "hora_utc": "2026-12-24T14:21:18Z"
+}
