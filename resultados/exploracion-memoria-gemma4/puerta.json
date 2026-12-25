@@ -1,0 +1,36 @@
+{
+ "pasa": true,
+ "B repetida contra la guardada": {
+  "preguntas": 246,
+  "iguales": 246,
+  "igual": 1.0,
+  "dif_max": 0.0,
+  "dif_mediana": 0.0,
+  "desacuerdos": []
+ },
+ "La memoria funciona": {
+  "preguntas": 246,
+  "iguales": 245,
+  "igual": 0.9959349593495935,
+  "dif_max": 0.17586455221059533,
+  "dif_mediana": 1.731704942705665e-06,
+  "desacuerdos": [
+   {
+    "par": "lec149",
+    "persona": "espejo-1",
+    "correcta": 3,
+    "elige_b": 0,
+    "elige_memoria": 3,
+    "p_b": [
+     0.5084,
+     0.4487
+    ],
+    "p_memoria": [
+     0.3326,
+     0.6213
+    ],
+    "dif_max": 0.1759
+   }
+  ]
+ }
+}
