@@ -1941,3 +1941,18 @@ Se pasa a un examen nuevo solo si se cumplen las dos primeras.
 **Causa probable:** la proyección por capa se había recortado de 42 a 24 capas; con una matriz de otro tamaño, la GPU redondea distinto en bfloat16. **Corrección:** la proyección se queda entera (55 MB) y se usan las columnas de las 24 capas a la salida, de modo que cada operación es la del modelo completo. El umbral no cambia. El control mide además el modelo completo contra sí mismo. Si vuelve a fallar, no se entrena.
 
 El límite de 80 minutos de L4 sigue siendo la suma de las sesiones: quedan 73.
+
+### 2026-12-26 (UTC) — cambio de máquina: N se entrena en una A100 de Hugging Face, declarado antes de lanzar
+
+Colab no dio una L4 en casi dos horas (HTTP 503) y sigue sin haberse entrenado nada. Por decisión de Victor se deja de pedir la L4 y todo corre en Hugging Face Jobs, en una A100 (`a100-large`, 80 GB). **Tope: 60 minutos de máquina en total, 2,50 dólares.** Sustituye al freno de Colab y a sus topes: cada trabajo lleva su `--timeout`, que lo corta desde fuera, y si espera más de 30 minutos en cola no corre nada y se cancela. La revisión a ciegas de las preguntas en español salió bien en las 120 notas.
+
+**Quedan igual** los datos, la receta, las medidas y las lecturas, salvo una: **M-D se repite en la A100**, porque la guardada es de una L4, y M-N se compara con la repetida, con el mismo hueco. Se informa cuántas respuestas de M-D cambian entre las dos máquinas. B se repite como control contra la guardada en la L4 y tiene que elegir lo mismo en el 99 % o más.
+
+- **Máquina.** El programa exige una A100, con CUDA, torch y las cinco versiones oficiales, también al entrenar.
+- **Trabajo 1, 40 minutos como máximo:** comparación por significado, control del recorte, qwen3-embedding, validación cruzada y, si «Aprende» se cumple y cabe dejando 2 minutos para copiar, el final con las semillas 0, 1 y 2.
+- **Plan B, si el control del recorte no pasa:** no se recorta. Se usa el modelo completo, con sus 42 bloques, y se toma la salida del 24; el LoRA va en los mismos 24 bloques. El umbral sigue en 0,9999. El diagnóstico usa el mismo modo con el que se entrenó.
+- **Trabajo 2, 20 minutos como máximo y solo con la elección en git:** el diagnóstico una vez, B, P-N, M-N y M-D.
+- **Un solo arreglo:** si un trabajo falla por un error de código se puede corregir y relanzar una vez, dentro de los 60 minutos.
+- **Paquete:** sale solo de git, archivo por archivo, a un bucket privado propio. No lleva personas, ni los 160 pares del examen, ni tokens. De PrefEval no va ningún texto; `config/` lleva los identificadores y las huellas de siempre, que el control del congelado necesita. Gemma 4 y qwen3-embedding bajan de Hugging Face al trabajo en su revisión fijada, y se comprueba la huella de cada archivo (`huellas_selector_n.json`). Cada corrida y cada archivo de pesos se copia al bucket a los pocos segundos de terminar.
+
+**Límite.** P-D y P-Q siguen siendo las de la L4: P-N − P-D incluye el cambio de máquina. Es informativa y no entra en ninguna lectura.

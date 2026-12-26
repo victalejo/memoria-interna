@@ -19,6 +19,7 @@ from memoria_interna.estadistica import Medida, ic_bootstrap
 
 CORTES = (1, 2, 3)
 MEJORA_MIN, AGUANTA_MIN = 50.0, -5.0
+GUARDADA = "M-D guardada (L4)"
 
 
 def _ceros(n: int) -> np.ndarray:
@@ -58,7 +59,7 @@ def respuesta(aciertos: Mapping[str, np.ndarray]) -> dict:
     n = len(aciertos["M-N"])
     todos = np.ones(n, dtype=bool)
     una = {t: esa.comparar(v, v, todos, ("a", "b")) for t, v in aciertos.items()}
-    dif = {f"{a} − {b}": {u: y["dif"] for u, y in esa.comparar(aciertos[a], aciertos[b], todos, ("a", "b")).items()} for a, b in (("M-N", "M-D"), ("M-N", "P-N"), ("P-N", "P-D"), ("M-N", "B"))}
+    dif = {f"{a} − {b}": {u: y["dif"] for u, y in esa.comparar(aciertos[a], aciertos[b], todos, ("a", "b")).items()} for a, b in (("M-N", "M-D"), ("M-N", "P-N"), ("P-N", "P-D"), ("M-N", "B")) if {a, b} <= set(aciertos)}
     mejora, aguanta, propia = dif["M-N − M-D"]["pares"], dif["M-N − P-N"]["pares"], 100 * float(aciertos["M-N"].all(axis=1).mean())
     duda = f"; cumple por el valor puntual, pero el intervalo llega a {aguanta['ic'][0]:+.1f}" if aguanta["puntos"] >= AGUANTA_MIN > aguanta["ic"][0] else ""
     return {"pares_n": n, "corridas": {t: {u: y["a"] for u, y in x.items()} for t, x in una.items()}, "diferencias": dif,
@@ -73,6 +74,15 @@ def _aciertos(tipo: str, salida: Path, ids: Sequence[str], de_n: Mapping | None)
     if de_n and any(r[i]["notas"] != list(de_n[p, i][: cn.cf.K]) for p, r in zip(pe.PERSONAS, regs) for i in ids):
         raise ValueError(f"{tipo}: no usó las notas de N en su orden")
     return np.array([[r[i]["acierto"] for r in regs] for i in ids], dtype=float)
+
+
+def entre_maquinas(tipo: str, salida: Path) -> dict:
+    """La misma corrida, guardada en la L4 y repetida en la A100: cuántas respuestas cambian."""
+    import memoria4_analisis as ma
+
+    l4, a100 = ([r for p in pe.PERSONAS for r in cn.cp.leer(cn.cp.Corrida(tipo, p), s)] for s in (cn.cm.SALIDA, salida))
+    huecos = {n: sorted({r["hueco"] for r in x if "hueco" in r}) for n, x in (("l4", l4), ("a100", a100))}
+    return {k: v for k, v in ma.acuerdo(l4, a100).items() if k != "desacuerdos"} | {"hueco": huecos}
 
 
 def a_markdown(r: Mapping) -> str:
@@ -93,9 +103,10 @@ def a_markdown(r: Mapping) -> str:
         L += [f"| {s} | {x['preguntas']} de {2 * n} ({50 * x['preguntas'] / n:.1f} %) | {x['pares']} de {n} ({100 * x['pares'] / n:.1f} %) |" for s, x in dx["selectores"].items()]
         L += ["", "| Diferencia, en puntos | Preguntas | Pares |", "|---|---|---|"] + [f"| {k} | {_d(x['preguntas'])} | {_d(x['pares'])} |" for k, x in dx["diferencias"].items()]
     if y := r.get("respuesta"):
-        L += ["", f"## Respuesta en los {y['pares_n']} pares", "", "M-D, P-D y P-Q son las de la prueba anterior.", "", "| Corrida | Pares | Preguntas |", "|---|---|---|"]
+        L += ["", f"## Respuesta en los {y['pares_n']} pares", "", "B, P-N, M-N y M-D son de esta corrida, en la A100. P-D, P-Q y la M-D guardada son de la prueba anterior, en la L4.", "", "| Corrida | Pares | Preguntas |", "|---|---|---|"]
         L += [f"| {t} | {_ic(x['pares'])} | {_ic(x['preguntas'])} |" for t, x in y["corridas"].items()]
         L += ["", "| Diferencia, en puntos | Pares | Preguntas |", "|---|---|---|"] + [f"| {k} | {_d(x['pares'])} | {_d(x['preguntas'])} |" for k, x in y["diferencias"].items()]
+        L += [""] + [f"- {t}, L4 contra A100: cambian {m['preguntas'] - m['iguales']} de {m['preguntas']} respuestas (iguales, {100 * m['igual']:.1f} %)." for t, m in y.get("entre_maquinas", {}).items()]
     return "\n".join([*L, "", "Bootstrap de 10.000 remuestreos, semilla 0: por pregunta en la validación cruzada y por pares en los 123 pares. Sin corregir por comparaciones múltiples."]) + "\n"
 
 
@@ -110,9 +121,9 @@ def escribir(salida: Path) -> dict:
         r["diagnostico"] = diagnostico(por, ids)
         if (salida / "respuesta" / "corrida.json").exists():
             de_n = por[cn.FINAL]
-            x = {t: _aciertos(t, salida / "respuesta", ids, None if t == "B" else de_n) for t in cn.RESPUESTAS}
-            x |= {t: _aciertos(t, cn.cm.SALIDA, ids, None) for t in ("M-D", "P-D", "P-Q")}
-            r["respuesta"] = respuesta(x)
+            x = {t: _aciertos(t, salida / "respuesta", ids, de_n if t.endswith("-N") else None) for t in cn.RESPUESTAS}
+            x |= {t if t != "M-D" else GUARDADA: _aciertos(t, cn.cm.SALIDA, ids, None) for t in ("M-D", "P-D", "P-Q")}
+            r["respuesta"] = respuesta(x) | {"entre_maquinas": {t: entre_maquinas(t, salida / "respuesta") for t in ("B", "M-D")}}
             r["lecturas"] |= r["respuesta"].pop("lecturas")
             r["examen_nuevo"] = all(r["lecturas"][k]["pasa"] for k in ("Aprende", "El sistema mejora"))
     (salida / "analisis.json").write_text(json.dumps(r, indent=1, ensure_ascii=False))

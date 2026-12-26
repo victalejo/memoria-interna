@@ -3,7 +3,7 @@
   correr_selector_n.py control       el modelo recortado, sin entrenar, contra el completo; 3 si no dan el mismo vector
   correr_selector_n.py entrenar      control, qwen3-embedding, validación cruzada, análisis y, si «aprende» y cabe, el final (reanudable)
   correr_selector_n.py diagnostico   solo con la elección confirmada en git: N sobre los pares del diagnóstico, una vez
-  correr_selector_n.py respuesta     B de control y, si repite la guardada, P-N y M-N
+  correr_selector_n.py respuesta     B de control y, si repite la guardada, P-N, M-N y M-D
   correr_selector_n.py analizar      tablas y lecturas, desde los registros
 
 0 = completo, 3 = no pasó un control, 5 = «aprende» no se cumple, 10 = no cabe en el tiempo. No lee los 160 pares del examen.
@@ -40,7 +40,7 @@ import entrenamiento_es_datos as ee  # noqa: E402
 import memoria_gemma4 as mg  # noqa: E402
 import pares_examen as pe  # noqa: E402
 import selectores as se  # noqa: E402
-from memoria_interna import congelar, limites  # noqa: E402
+from memoria_interna import congelar, entorno, limites, reanudacion  # noqa: E402
 
 cf, cl, cp = cm.cf, cm.cl, cm.cp
 SALIDA = RAIZ / "resultados" / "exploracion-selector-n"
@@ -48,8 +48,10 @@ PRUEBAS = "tests/test_exploracion_selector_n.py"
 BLOQUES, EPOCAS, SEMILLAS = 24, c4.EPOCAS, c4.SEMILLAS
 MARCA, FINAL = "qwen3-embedding", "N-final-s0"
 COSENO_MIN = 0.9999
-RESERVA = 12 * 60  # segundos que hay que dejar libres para el diagnóstico, la respuesta y la copia
-RESPUESTAS = ("B", "P-N", "M-N")
+RESERVA = 2 * 60  # segundos que hay que dejar libres para la copia
+RESPUESTAS = ("B", "P-N", "M-N", "M-D")
+GPU = "A100"  # declarada en BITACORA.md antes de lanzar
+RECORTADO, COMPLETO = "recortado", "completo"
 CODIGO = ("correr_selector_n.py", "brazos_selector.py", *cm.CODIGO)
 
 
@@ -79,6 +81,24 @@ def recortar(texto, bloques: int):
     return bs.recortar(texto, bloques)
 
 
+class Entero(torch.nn.Module):
+    """El modelo completo, sin recortar nada, visto como si acabara en el bloque `n`: de ahí salen los vectores y ahí llega el LoRA."""
+
+    def __init__(self, texto, n: int) -> None:
+        super().__init__()
+        self.texto, self.layers, self.config = texto, texto.layers[:n], SimpleNamespace(num_hidden_layers=n)
+
+    @property
+    def device(self):
+        return self.texto.device
+
+    def gradient_checkpointing_enable(self, **kw) -> None:
+        self.texto.gradient_checkpointing_enable(**kw)
+
+    def forward(self, **kw):
+        return self.texto(**kw)
+
+
 @torch.no_grad()
 def promedios(texto, secuencias: Sequence[list[int]], bloque: int, tam: int = 32) -> torch.Tensor:
     """El promedio de los tokens sin <bos> a la salida de `bloque` (desde 1), con el modelo que se le dé, entero o recortado."""
@@ -99,14 +119,17 @@ def comparar(completo: torch.Tensor, recortado: torch.Tensor) -> dict:
     return {"textos": len(c), "identicos": int((completo == recortado).all(-1).sum()), "coseno_min": float(c.min()), "dif_max": float((completo - recortado).abs().max()), "pasa": bool(c.min() >= COSENO_MIN)}
 
 
-def cargar_recortado(d: c4.Todo, disp: str) -> tuple[object, object, dict]:
-    """(parte de texto recortada, tokenizador, control). El vector del modelo completo se calcula antes de recortar, en la misma máquina."""
+def cargar_texto(disp: str) -> tuple[object, object]:
     modelo, tok = cl.cargar_gemma4("e4b", "cpu")
     texto = mg.modelo_de_texto(modelo)
-    del modelo
-    texto = texto.to(disp).eval()
     if mg.capas_propias(texto.config) != BLOQUES:
         raise RuntimeError(f"la memoria la crean {mg.capas_propias(texto.config)} bloques, no {BLOQUES}")
+    return texto.to(disp).eval(), tok
+
+
+def cargar_recortado(d: c4.Todo, disp: str) -> tuple[object, object, dict]:
+    """(parte de texto recortada, tokenizador, control). El vector del modelo completo se calcula antes de recortar, en la misma máquina."""
+    texto, tok = cargar_texto(disp)
     muestra = [t for b in d.bloques for x in d.textos(b) for t in x[:: 20 if disp == "cuda" else 200]]
     sec = en.secuencias_gemma(tok, muestra)
     antes, otra_vez = (promedios(texto, sec, BLOQUES) for _ in range(2))
@@ -114,6 +137,23 @@ def cargar_recortado(d: c4.Todo, disp: str) -> tuple[object, object, dict]:
     if disp == "cuda":
         torch.cuda.empty_cache()
     return texto, tok, comparar(antes, promedios(texto, sec, BLOQUES)) | {"el_completo_dos_veces": comparar(antes, otra_vez)}
+
+
+def preparar(d: c4.Todo, disp: str, modo: str | None = None) -> tuple[object, object, dict]:
+    """El modelo recortado si da el vector del completo; si no, el completo (plan B). `modo` fija uno de los dos: el que ya se usó para entrenar."""
+    control: dict = {}
+    if modo != COMPLETO:
+        texto, tok, control = cargar_recortado(d, disp)
+        if control["pasa"] or modo:
+            return texto, tok, control | {"modo": RECORTADO}
+        del texto
+        torch.cuda.empty_cache()
+    texto, tok = cargar_texto(disp)
+    return Entero(texto, BLOQUES), tok, control | {"modo": COMPLETO}
+
+
+def sirve(control: Mapping) -> bool:
+    return control["modo"] == COMPLETO or control["pasa"]
 
 
 # --- datos ---
@@ -200,7 +240,7 @@ def cabe_el_final(corridas: Mapping, limite: float | None, preguntas: int, ahora
     return limite is None or ahora + len(SEMILLAS) * una + RESERVA <= limite, len(SEMILLAS) * una
 
 
-def entrenar_final(d: c4.Todo, cod: c4.Codificador, epoca: int, salida: Path, trabajo: Path, semillas: Sequence[int] = SEMILLAS, tam: int = bs.LOTE, tasa: float = bs.TASAS["C"]) -> dict:
+def entrenar_final(d: c4.Todo, cod: c4.Codificador, epoca: int, salida: Path, trabajo: Path, semillas: Sequence[int] = SEMILLAS, tam: int = bs.LOTE, tasa: float = bs.TASAS["C"], modo: str = RECORTADO) -> dict:
     """Con todas las preguntas. Cada semilla se guarda al terminar; la elección se escribe cuando están todas."""
     if (salida / "diagnostico").exists():
         raise RuntimeError("el diagnóstico ya se abrió: la elección no se toca")
@@ -215,7 +255,7 @@ def entrenar_final(d: c4.Todo, cod: c4.Codificador, epoca: int, salida: Path, tr
                               semilla=100 * s + 99, tasa=tasa, epocas=(epoca,), tam=tam)
         _escribir(nota, {"epoca": epoca, "sha256": sha["x"], "perdida": perdida, "segundos": round(time.perf_counter() - t, 1)})
         print(f"{nombre}: {time.perf_counter() - t:.0f} s", flush=True)
-    x = {"brazo": "N", "epoca": epoca, "semillas": list(semillas), "preguntas": len(d.ids_q), "sha256_pesos": {f"N-final-s{s}": json.loads((salida / "finales" / f"N-final-s{s}.json").read_text())["sha256"] for s in semillas}}
+    x = {"brazo": "N", "modelo": modo, "epoca": epoca, "semillas": list(semillas), "preguntas": len(d.ids_q), "sha256_pesos": {f"N-final-s{s}": json.loads((salida / "finales" / f"N-final-s{s}.json").read_text())["sha256"] for s in semillas}}
     _escribir(salida / "eleccion.json", x)
     return x
 
@@ -229,6 +269,16 @@ def comprobar_repo() -> None:
         raise RuntimeError(f"hay cambios sin confirmar: {sucio}")
 
 
+def maquina() -> dict:
+    """La GPU declarada, con CUDA, torch y las cinco versiones oficiales. Falla si algo es distinto."""
+    plataforma, esperadas = reanudacion.oficial(RAIZ)
+    desc, versiones = entorno.descripcion(), entorno.versiones()
+    gpu = desc.get("gpu") or ""
+    if difs := congelar.diferencias_de_maquina(plataforma | {"gpu": gpu if GPU in gpu else GPU}, esperadas, desc, versiones):
+        raise RuntimeError(f"la máquina no es la declarada: {difs}")
+    return {"plataforma": desc, "versiones": versiones}
+
+
 def leer_corridas(salida: Path = SALIDA) -> dict[tuple[int, int], dict]:
     return cc.leer_corridas(salida, "N", semillas=(0,))
 
@@ -236,11 +286,13 @@ def leer_corridas(salida: Path = SALIDA) -> dict[tuple[int, int], dict]:
 def orden_entrenar(limite: float | None) -> int:
     import selector_n_analisis as an
 
+    donde, nota = maquina(), SALIDA / "control_recorte.json"
     d, disp, trabajo = cargar_datos(), cx.dispositivo(), en.carpeta_de_trabajo()
-    texto, tok, control = cargar_recortado(d, disp)
-    _escribir(SALIDA / "control_recorte.json", control | {"maquina": cx.maquina()})
+    texto, tok, control = preparar(d, disp, json.loads(nota.read_text())["modo"] if (SALIDA / "corridas").exists() else None)
+    if not nota.exists():
+        _escribir(nota, control | donde)
     print("recorte:", json.dumps(control), flush=True)
-    if not control["pasa"]:
+    if not sirve(control):
         return 3
     if not (SALIDA / "marca.json").exists():
         qwen = se.QwenEmbedding(disp)
@@ -268,17 +320,19 @@ def orden_entrenar(limite: float | None) -> int:
     if not cabe:
         print("NO CABE: el final no termina a tiempo", flush=True)
         return 10
-    print(json.dumps(entrenar_final(d, cod, epoca, SALIDA, trabajo)), flush=True)
+    print(json.dumps(entrenar_final(d, cod, epoca, SALIDA, trabajo, modo=control["modo"])), flush=True)
     return 0
 
 
 def orden_diagnostico() -> int:
     """La pasada única. La marca se deja antes de codificar nada: si se corta, no se vuelve a abrir sola."""
+    maquina()
     datos, reparto, _, _ = cm.entrada()
     trabajo, carpeta = en.carpeta_de_trabajo(), SALIDA / "diagnostico"
     eleccion = en.leer_eleccion(RAIZ, SALIDA, trabajo)
-    texto, tok, control = cargar_recortado(cargar_datos(), cx.dispositivo())
-    if not control["pasa"]:
+    texto, tok, control = preparar(cargar_datos(), cx.dispositivo(), eleccion["modelo"])
+    print("recorte:", json.dumps(control), flush=True)
+    if not sirve(control):
         return 3
     brazo = bs.BrazoLora(texto, [], [], "promedio", True)
     carpeta.mkdir()
@@ -298,7 +352,7 @@ class LectorN(cm.Lector):
         self.hueco = max(self.hueco, *(len(self.ids_nota(p, n)) for p in pe.PERSONAS for i in self.preguntas for n in de_n[p, i][: cf.K]))
 
     def responder(self, c, item) -> dict:
-        if c.tipo == "B":
+        if c.tipo in ("B", "M-D"):
             return super().responder(c, item)
         guardadas = self.diez
         self.diez = {cf.PESOS: self.de_n, cf.QWEN: self.de_n}
@@ -319,7 +373,9 @@ def control_b(salida: Path) -> dict:
 def orden_respuesta(max_minutos: float) -> int:
     datos, reparto, diez, huellas = cm.entrada()
     notas, salida = SALIDA / "diagnostico" / "posiciones" / f"{FINAL}.jsonl", SALIDA / "respuesta"
-    desc, versiones = cl.maquina()
+    entorno.fijar_hilos()
+    entorno.comprobar_marcas()
+    desc, versiones = maquina().values()
     nombre, revision = cl.GEMMA4["e4b"]
     codigo = hashlib.sha256(b"".join((Path(__file__).resolve().parent / f).read_bytes() for f in CODIGO)).hexdigest()
     comun = {"codigo": codigo, "plataforma": desc, "modelo": nombre, "revision": revision, "dtype": "bfloat16", "entrada": huellas | {"notas_n": pe.sha256(notas)}}

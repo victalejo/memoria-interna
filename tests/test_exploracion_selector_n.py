@@ -67,6 +67,24 @@ def test_recortado_da_el_vector_del_completo():
     assert not cn.comparar(antes, cn.promedios(texto, sec, PROPIAS))["pasa"]
 
 
+def test_el_modelo_entero_da_el_vector_de_ese_bloque_y_aprende_ahi():
+    sec, x = _sec(12), {}
+    antes = cn.promedios(_texto(), sec, PROPIAS)
+    for nombre, cuerpo in (("entero", cn.Entero(_texto(), PROPIAS)), ("recortado", cn.recortar(_texto(), PROPIAS))):
+        torch.manual_seed(0)
+        b = bs.BrazoLora(bs.recortar(cuerpo, PROPIAS), sec, _sec(12, 1), "promedio", True, rango=4, abandono=0.0)
+        assert (b.crudos(sec, 32) - antes).abs().max() < 1e-4 and len(b.loras) == 2 * PROPIAS
+        b.reiniciar(0, range(12), range(12))
+        for m in b.loras:
+            torch.nn.init.normal_(m.sube, std=0.01)
+        b.modo(True)
+        bs.perdida(b.preguntas(range(12)), b.notas(range(12))).backward()
+        x[nombre] = {k: p.grad.clone() for k, p in b.entrenables().items()}
+    total = len(_texto().layers)
+    assert total > PROPIAS and len(cn.Entero(_texto(), PROPIAS).texto.layers) == total
+    assert set(x["entero"]) == set(x["recortado"]) and all(torch.allclose(x["entero"][k], x["recortado"][k], atol=1e-6) for k in x["entero"])
+
+
 def test_no_se_recorta_en_un_bloque_que_reutiliza():
     with pytest.raises(ValueError, match="reutiliza"):
         cn.recortar(_texto(), PROPIAS + 1)
@@ -167,7 +185,9 @@ def mesa(tmp_path, monkeypatch):
     monkeypatch.setattr(cn, "leer_corridas", lambda s=salida: cc.leer_corridas(s, "N", 3, (0,)))
     monkeypatch.setattr(cn.cx, "dispositivo", lambda: "cpu")
     monkeypatch.setattr(cn.en, "carpeta_de_trabajo", lambda: tmp_path / "trabajo")
-    monkeypatch.setattr(cn.cl, "maquina", lambda: ({"gpu": "ninguna"}, {}))
+    monkeypatch.setattr(cn, "maquina", lambda: {"plataforma": {"gpu": "ninguna"}, "versiones": {}})
+    monkeypatch.setattr(cn.entorno, "fijar_hilos", lambda: None)
+    monkeypatch.setattr(cn.entorno, "comprobar_marcas", lambda: {})
     monkeypatch.setattr(cn.cl, "cargar_gemma4", lambda orden, disp: (diminuto(torch.float32, ventana=2048, completo=True), ToyChat()))
     monkeypatch.setattr(cn.se, "QwenEmbedding", QwenDeMentira)
     return raiz, salida, tmp_path / "trabajo"
@@ -191,6 +211,31 @@ def test_si_no_aprende_no_hay_final_ni_diagnostico(mesa, monkeypatch):
     assert not (salida / "eleccion.json").exists() and not (salida / "finales").exists() and not list((trabajo / "pesos").glob("N-final*"))
     with pytest.raises(RuntimeError, match="falta eleccion"):
         cn.orden_diagnostico()
+
+
+def test_si_el_recorte_no_pasa_se_usa_el_completo(mesa, monkeypatch):
+    raiz, salida, _ = mesa
+    _forzar(monkeypatch, True)
+    real = cn.comparar
+    monkeypatch.setattr(cn, "comparar", lambda a, b: real(a, b) | {"pasa": False})
+    assert cn.orden_entrenar(None) == 0
+    assert json.loads((salida / "control_recorte.json").read_text())["modo"] == json.loads((salida / "eleccion.json").read_text())["modelo"] == cn.COMPLETO
+    _git(raiz, "add", "salida/eleccion.json")
+    _git(raiz, "commit", "-q", "-m", "eleccion")
+    monkeypatch.setattr(cn, "cargar_recortado", lambda *a: pytest.fail("se entrenó con el completo"))
+    assert cn.orden_diagnostico() == 0
+
+
+def test_la_maquina_declarada(monkeypatch):
+    plataforma, versiones = cn.reanudacion.oficial(RAIZ)
+    monkeypatch.setattr(cn.entorno, "versiones", lambda: versiones)
+    for gpu, cuda, vale in (("NVIDIA A100-SXM4-80GB", plataforma["cuda"], True), (plataforma["gpu"], plataforma["cuda"], False), ("NVIDIA A100-SXM4-80GB", "1.0", False)):
+        monkeypatch.setattr(cn.entorno, "descripcion", lambda g=gpu, c=cuda: plataforma | {"gpu": g, "cuda": c})
+        if vale:
+            assert cn.maquina()["plataforma"]["gpu"] == gpu
+        else:
+            with pytest.raises(RuntimeError, match="no es la declarada"):
+                cn.maquina()
 
 
 def test_si_no_cabe_para_y_guarda_lo_hecho(mesa):
@@ -247,6 +292,8 @@ def test_de_punta_a_punta(mesa, monkeypatch):
     for p, m in zip(regs["P-N"], regs["M-N"]):
         assert p["notas"] == m["notas"] == list(de_n[p["persona"], p["par"]][:2]) and p["tokens_prompt"] == m["tokens_prompt"] + m["tokens_memoria"] and "hueco" not in p
     assert all(r["notas"] == [r["par"]] for r in regs["B"])
+    de_d = cf.leer_diez(cn.cm.es.SALIDA / "posiciones")[cf.PESOS]
+    assert all(r["notas"] == list(de_d[r["persona"], r["par"]][:2]) for r in regs["M-D"]) and len({r["hueco"] for t in ("M-N", "M-D") for r in regs[t]}) == 1
 
 
 # --- las lecturas ---

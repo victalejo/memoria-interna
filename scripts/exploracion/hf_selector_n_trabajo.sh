@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Se ejecuta EN el trabajo de Hugging Face, lanzado por hf_selector_n.sh.
+#   entrenar      huellas, comparación por significado y `correr_selector_n.py entrenar`
+#   diagnostico   con la elección ya confirmada en git: el diagnóstico una vez, las respuestas y el análisis
+# Cada archivo terminado se copia al bucket a los pocos segundos; un trabajo nuevo sigue desde lo copiado.
+set -euo pipefail
+cd "$(dirname "$0")/../.."; FASE="$1"; B="${BUCKET_MONTADO:-/bucket}"; SAL=resultados/exploracion-selector-n
+export SELECTOR_TRABAJO="${SELECTOR_TRABAJO:-/pesos-n}"; LIMITE=$((INICIO + MINUTOS * 60 - 60))
+[ $((INICIO - LANZADO)) -le 1800 ] || { echo "más de 30 minutos en cola: no se corre nada"; exit 1; }
+mkdir -p "$SAL" "$SELECTOR_TRABAJO/pesos" "$B/salida-$FASE" "$B/pesos"
+copiar() {  # lo que falte o tenga otro tamaño, sin lo que está a medio escribir
+  (cd "$1" && find . -type f ! -name '*.tmp' ! -name SHA256SUMS) | while IFS= read -r f; do
+    [ "$(stat -c %s "$1/$f")" = "$(stat -c %s "$2/$f" 2> /dev/null)" ] || { mkdir -p "$(dirname "$2/$f")"; cp --remove-destination "$1/$f" "$2/$f"; }
+  done
+}
+a_bucket() { copiar "$SELECTOR_TRABAJO/pesos" "$B/pesos"; copiar "$SAL" "$B/salida-$FASE"; }  # los pesos primero: si está la nota, están sus pesos
+sumas() { (cd "$1" && find . -type f ! -name SHA256SUMS ! -name '*.tmp' -exec sha256sum {} + | sort -k2); }
+copiar "$B/salida-$FASE" "$SAL"; copiar "$B/pesos" "$SELECTOR_TRABAJO/pesos"
+(while sleep 5; do a_bucket || echo "una copia al bucket falló; se repite"; done) & COPIA=$!
+cerrar() {
+  kill $COPIA 2> /dev/null || true; wait $COPIA 2> /dev/null || true
+  uv pip freeze --python .venv/bin/python > "$SAL/freeze-$FASE.txt" 2> /dev/null || true
+  for f in analisis.json RESULTADOS.md "freeze-$FASE.txt"; do [ ! -f "$SAL/$f" ] || cp --remove-destination "$SAL/$f" "$B/salida-$FASE/$f"; done
+  a_bucket; sumas "$SAL" > /tmp/s; sumas "$SELECTOR_TRABAJO/pesos" > /tmp/p; cp /tmp/s "$B/salida-$FASE/SHA256SUMS"; cp /tmp/p "$B/pesos/SHA256SUMS"
+  echo "copiado: $(wc -l < /tmp/s) resultados y $(wc -l < /tmp/p) pesos; $(($(date +%s) - INICIO)) s de máquina"
+}
+trap cerrar EXIT
+paso() { echo "[$(($(date +%s) - INICIO)) s] $*"; }
+git config --global --add safe.directory "$PWD"
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || true
+uv venv --python 3.13 --seed .venv -q
+uv pip install -q --python .venv/bin/python -r scripts/colab/requisitos.txt
+uv pip install -q --python .venv/bin/python -e . --no-deps
+paso "entorno"
+export MEMORIA_PLATAFORMA=colab-gpu MEMORIA_DISPOSITIVO=cuda MEMORIA_GPU_ESPERADA=A100 TOKENIZERS_PARALLELISM=false PYTHONPATH=src:scripts/exploracion
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+P=.venv/bin/python; N="scripts/exploracion/correr_selector_n.py"
+$P scripts/exploracion/hf_selector_n_modelos.py 2>&1 | grep -vE "Fetching|Downloading|Warning"
+paso "modelos"; export HF_HUB_OFFLINE=1
+correr() { timeout -k 10 $((LIMITE - $(date +%s))) $P -u "$N" "$@" 2>&1 | grep --line-buffered -vE "Loading|Fetching"; }
+case "$FASE" in
+  entrenar)
+    if [ ! -f "$SAL/significado.json" ]; then
+      $P scripts/exploracion/entrenamiento_es_datos.py --vectores > /dev/null
+      $P - "$SAL/significado.json" <<'Q'
+import json, sys
+r = json.load(open("scripts/exploracion/entrenamiento_es/comprobacion.json"))
+s = r["significado"]
+print("por significado, contra el diagnóstico:", {c: x["con_diagnostico"] for c, x in s.items()}, flush=True)
+nuevas = [y for x in s.values() for y in x["con_diagnostico"] if y[:2] != ["pets-10", "lec171"]]  # revisada: preguntan cosas distintas
+if nuevas:
+    sys.exit(f"textos que repiten el diagnóstico: {nuevas}")
+json.dump(s, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
+Q
+      git checkout -q -- scripts/exploracion/entrenamiento_es
+    fi
+    paso "significado"; c=0; correr entrenar --limite $LIMITE || c=$?;;
+  diagnostico)
+    c=0
+    if [ "$(find "$SAL/diagnostico/posiciones" -name '*.jsonl' 2> /dev/null | wc -l)" -lt 3 ]; then correr diagnostico || c=$?; paso "diagnóstico $c"; fi
+    if [ $c = 0 ]; then correr respuesta --max-minutos $(((LIMITE - $(date +%s)) / 60 - 1)) || c=$?; paso "respuesta $c"; fi
+    if [ $c = 0 ]; then correr analizar > /dev/null || c=$?; fi;;
+  *) echo "fase desconocida: $FASE"; exit 2;;
+esac
+paso "FIN $FASE $c"; exit $c

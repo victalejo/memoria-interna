@@ -1,0 +1,33 @@
+{
+ "google/gemma-4-E4B-it": {
+  "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "archivos": {
+   ".gitattributes": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+   "README.md": "0a4a3bf163f3a4248d7c46ca32b96dcabd1ab2f4",
+   "chat_template.jinja": "fbe3b59b625cd1b8850ea592d4203df6ec04684b",
+   "config.json": "d68960fdcce766f2bfe41436325a8a483a74d125",
+   "generation_config.json": "e605bb4523b1462ea9d9a3810b9e3ecf7ab7b1f6",
+   "model.safetensors": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+   "processor_config.json": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+   "tokenizer.json": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc",
+   "tokenizer_config.json": "6068e357379d36f823c377e30efb101fa2c67fe4"
+  }
+ },
+ "Qwen/Qwen3-Embedding-0.6B": {
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "archivos": {
+   ".gitattributes": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+   "1_Pooling/config.json": "b6291baabbc39f9792d6759883a47d7d5bd0fbcf",
+   "README.md": "00a82ea60dfb1d8aed899c16e2b4f12673cd2f79",
+   "config.json": "cef2749ee93607b8f9a58ec72f4f6bfaf874e71d",
+   "config_sentence_transformers.json": "76aef3ade63553ebb698fe3c2a3264040ed093f8",
+   "generation_config.json": "d46f1983345269c582611bbedb3ca0a13f8e5f7b",
+   "merges.txt": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+   "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+   "modules.json": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43",
+   "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+   "tokenizer_config.json": "7345216a0785dc7086e8c245b2a9d3896ce2b756",
+   "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  }
+ }
+}
