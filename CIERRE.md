@@ -14,7 +14,7 @@ Las cifras son «pares correctos»: la misma pregunta hecha a dos personas con g
 ## No demostrado
 
 - **Que la memoria supere al prompt.** Con las mismas notas, en el examen: +4,4 puntos [−1,9; +10,6] (`40cfd6c`).
-- **Que el sistema sirva en español.** El mejor resultado fue 52,8 %, con 10 notas en el prompt y sin memoria (`1dd27f0`). Con memoria, 46,3 % (`7de1c43`).
+- **Que el sistema sirva en español.** Con memoria llegó al 46,3 % (`7de1c43`). Lo mejor fue sin memoria, con 10 notas en el prompt: 52,8 % con Gemma 4 E4B (`1dd27f0`) y 59,3 % con el modelo mayor (`ce9edb1`).
 - **Que funcione con notas de personas reales.** Esa prueba no se hizo: todos los textos son sintéticos.
 
 ## Dónde podría servir aún
@@ -27,6 +27,6 @@ En textos largos de un tema, consultados muchas veces, por el ahorro de tiempo. 
 
 ## La última prueba: ¿basta un modelo mayor?
 
-**No.** Gemma 4 26B A4B, con las 200 notas en el prompt, acierta el 48,0 %; se pedía el 80 %. Con la nota exacta sola llega al 97,6 %: sabe responder, pero no encuentra la nota entre 200. Con las 10 del buscador sube a 59,3 %. Ese camino también se abandona (commit que añade este archivo; código en `993d9fa`).
+**No.** Gemma 4 26B A4B, con las 200 notas en el prompt, acierta el 48,0 %; se pedía el 80 %. Con la nota exacta sola llega al 97,6 %: sabe responder, pero no encuentra la nota entre 200. Con las 10 del buscador sube a 59,3 %. Ese camino también se abandona (`ce9edb1`).
 
 Es una señal, no una confirmación: esos 123 pares se usaron muchas veces y se eligieron porque un modelo anterior los acertaba en inglés. El detalle está en `BITACORA.md`.
