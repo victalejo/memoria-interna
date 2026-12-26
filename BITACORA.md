@@ -1927,3 +1927,9 @@ Se pasa a un examen nuevo solo si se cumplen las dos primeras.
 **Tiempo.** Tope total de 4 unidades. Al terminar cada parte se calcula si las que faltan caben en los 80 minutos, y antes del final, si caben las tres semillas dejando 12 minutos para el diagnóstico, la respuesta y la copia. Si a los 15 minutos de L4 se ve que no cabe todo, se para tras la validación cruzada y se reporta.
 
 **Límites.** Las preguntas de entrenamiento y los 123 pares son traducciones del inglés, no español escrito por personas. N cambia a la vez el modelo, el número de bloques y el idioma: la comparación con D no dice cuál de los tres ayuda. Los 123 pares son de desarrollo, muy vistos, y se eligieron porque Gemma 2 2B los acertaba en inglés. Una sola semilla en la validación cruzada y en la respuesta. Varias comparaciones sin corregir.
+
+### 2026-12-26 (UTC) — antes de entrenar: pruebas, control del recorte y una pregunta corregida
+
+- **Pruebas en Colab, en CPU:** 735 pasan, 69 se omiten, 0 fallan. En la primera pasada falló una de las nuevas por una cuenta mal puesta en la propia prueba (esperaba 246 búsquedas; el diagnóstico guarda 320); se corrigió y pasa.
+- **Recorte, con los pesos reales y en CPU:** 22 de 22 textos dan el mismo vector que el modelo completo, bit a bit.
+- **Por significado** (coseno mayor que 0,90): ninguna nota. Seis parejas de preguntas entre ellas, con notas distintas, que ya eran casi iguales en inglés; se quedan. Contra el diagnóstico, dos: `pets-10` y `lec171` hablan de ladridos, pero preguntan cosas distintas; `sleep-06` y `lec153` eran la misma pregunta, y ya lo eran en inglés. Se reformuló `sleep-06` con el mismo sentido («¿Cómo hago para levantarme a tiempo?»). La comparación se repite en la L4 antes de entrenar, y si vuelve a salir no se entrena.
