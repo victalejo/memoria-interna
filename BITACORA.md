@@ -2041,3 +2041,37 @@ Lo demás es descriptivo. No se escribe un examen nuevo.
 - **Descriptivo:** P-N10 − P-N, +10,6 [+1,6; +20,3], y P-N10 − P-Q10, +13,0 [+4,1; +22,0]. No eran lecturas declaradas y no están corregidas por comparaciones múltiples.
 
 **Gasto.** 719 s de A100, unos 0,50 dólares de los 0,85. Ensayo previo, 442 s de CPU de Colab, unas 0,03 unidades. Pruebas: 744 pasan, 69 se omiten, 0 fallan.
+
+### 2026-12-26 (UTC) — declaración: ¿un modelo mayor lee las 200 notas de una vez, como texto?
+
+Escrito antes de medir. Es la última prueba: la memoria interna se cierra. Sin entrenar nada, sin tocar los 160 pares del examen final y con la prueba con personas en espera. El bucket `memoria-interna-lista-larga` se borró después de comprobar que sus 23 resultados son idénticos a los de git.
+
+**Qué vale.** Los 123 pares están muy vistos, se eligieron porque Gemma 2 2B los acertaba en inglés y los textos son sintéticos. **Es una señal, no una confirmación.**
+
+**Modelo.** `google/gemma-4-26B-A4B-it`, revisión `4d7ae4984b7db7de8f8457170b3f1a419ee76d52` (la última el día de hoy), en bfloat16, sin comprimir y solo texto. Los pesos van directo de Hugging Face al trabajo y no se responde nada hasta que los 12 archivos coinciden con `huellas_modelo_mayor.json`. Si algún peso no se carga, se para.
+
+**Máquina.** Hugging Face Jobs, `a100-large`, un trabajo con `--timeout` de 20 minutos y bucket privado propio (`memoria-interna-modelo-mayor`). Tope total, relanzamientos incluidos: 20 minutos y 0,85 dólares. Si el modelo no carga, no cabe o no da tiempo, se para y se dice: ni se comprime ni se cambia de modelo.
+
+**Corridas, en este orden.** Los 123 pares (246 preguntas) en español, con la misma plantilla y el mismo orden de opciones. Formato de chat propio del modelo, sin razonamiento: su plantilla oficial pone entonces un bloque de razonamiento vacío antes de la respuesta, que la de E4B no pone.
+
+| Corrida | Notas en el prompt |
+|---|---|
+| B | solo la exacta: el techo de este modelo |
+| P-200 | las 200 de la persona, en el mismo orden al azar de la prueba anterior |
+| P-N10 | las 10 primeras de N ya guardadas, la mejor al final |
+| P-200-bis | las mismas 200 en otro orden al azar, con la semilla 20261227 |
+
+Sin memoria interna en ninguna. Cada corrida va par por par, las dos personas seguidas. Si el tiempo se acaba en la bis, se cuenta lo hecho y se dice cuántos pares son. Si se acaba antes, no hay lectura.
+
+**Un cambio de código en el modelo.** Este modelo reparte cada token entre 8 de 128 expertos por capa. `transformers` los recorre con varias esperas de la GPU por experto. Se usa un recorrido agrupado, con las mismas operaciones y en el mismo orden, que espera una vez por capa. Una prueba exige que dé lo mismo que el original bit a bit, en float32 y en bfloat16, en CPU.
+
+**Medidas.** Pares correctos y acierto por pregunta; en P-200, cuántas respuestas cambian con el otro orden; tokens, tiempo por respuesta, tiempo de carga y pico de memoria; en cuántas preguntas A, B, C y D suman menos de 0,5 de probabilidad. Diferencias pareadas contra las guardadas de Gemma 4 E4B (B, 90,2 %; P-N10, 52,8 %; P-200, 22,8 %), bootstrap de 10.000 por pares, semilla 0.
+
+**Lecturas,** con el valor puntual:
+
+1. **«Basta un modelo mayor»:** P-200 acierta el 80 % de los pares o más. Decide solo la primera P-200, no la bis.
+2. **«Buscar todavía ayuda»** (informativa): P-N10 supera a P-200 por más de 5 puntos.
+
+Si la primera no se cumple, este camino también se abandona. El 80 no se mueve.
+
+**Límite.** La comparación con E4B cambia el tamaño, la arquitectura y el formato de chat a la vez: no dice cuál de los tres explica una diferencia.

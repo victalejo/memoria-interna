@@ -3,6 +3,7 @@
 #   entrenar      huellas, comparación por significado y `correr_selector_n.py entrenar`
 #   diagnostico   con la elección ya confirmada en git: el diagnóstico una vez, las respuestas y el análisis
 #   lista         la lista larga, sin entrenar nada: `correr_lista_larga.py` (lo lanza hf_lista_larga.sh)
+#   mayor         Gemma 4 26B A4B con las 200 notas en el prompt: `correr_modelo_mayor.py`, que baja y comprueba sus pesos (lo lanza hf_modelo_mayor.sh)
 # Cada archivo terminado se copia al bucket a los pocos segundos; un trabajo nuevo sigue desde lo copiado.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; FASE="$1"; B="${BUCKET_MONTADO:-/bucket}"; SAL="${EXP_SALIDA:-resultados/exploracion-selector-n}"
@@ -36,10 +37,13 @@ paso "entorno"; [ "$FASE" != lista ] || export EXP_MODELOS=solo-gemma
 export MEMORIA_PLATAFORMA=colab-gpu MEMORIA_DISPOSITIVO=cuda MEMORIA_GPU_ESPERADA=A100 TOKENIZERS_PARALLELISM=false PYTHONPATH=src:scripts/exploracion
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 P=.venv/bin/python; N="scripts/exploracion/correr_selector_n.py"
-$P scripts/exploracion/hf_selector_n_modelos.py ${EXP_MODELOS:-} 2>&1 | grep -vE "Fetching|Downloading|Warning"
-paso "modelos"; export HF_HUB_OFFLINE=1
+if [ "$FASE" = mayor ]; then export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_XET_HIGH_PERFORMANCE=1; else
+  $P scripts/exploracion/hf_selector_n_modelos.py ${EXP_MODELOS:-} 2>&1 | grep -vE "Fetching|Downloading|Warning"
+  paso "modelos"; export HF_HUB_OFFLINE=1
+fi
 correr() { timeout -k 10 $((LIMITE - $(date +%s))) $P -u "$N" "$@" 2>&1 | grep --line-buffered -vE "Loading|Fetching"; }
 [ "$FASE" != lista ] || N=scripts/exploracion/correr_lista_larga.py
+[ "$FASE" != mayor ] || N=scripts/exploracion/correr_modelo_mayor.py
 case "$FASE" in
   entrenar)
     if [ ! -f "$SAL/significado.json" ]; then
@@ -64,6 +68,9 @@ Q
   lista)
     c=0; correr medir --max-minutos $(((LIMITE - $(date +%s)) / 60 - 1)) || c=$?; paso "medir $c"
     if [ $c = 0 ]; then correr analizar > /dev/null || c=$?; fi;;
+  mayor)
+    c=0; correr medir --limite $((LIMITE - 30)) || c=$?; paso "medir $c"  # 10: se acabó el tiempo; si solo falta la bis, se analiza lo que hay
+    if [ $c = 0 ] || [ $c = 10 ]; then correr analizar > /dev/null || c=$?; fi;;
   *) echo "fase desconocida: $FASE"; exit 2;;
 esac
 paso "FIN $FASE $c"; exit $c

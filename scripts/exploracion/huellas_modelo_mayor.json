@@ -1,0 +1,19 @@
+{
+ "google/gemma-4-26B-A4B-it": {
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "archivos": {
+   ".eval_results/mmmu_pro.yaml": "085cf881e7568146770ed30f5b5a9c47664a2b84",
+   ".gitattributes": "ddcb389f1c4efd0f6ec18e8925435134b04580da",
+   "README.md": "742346e1fe57997c831b9065f4c54a9416021526",
+   "chat_template.jinja": "4741bf6e4132ba23a5537f9d6e74e9a6d613d7cd",
+   "config.json": "f42adcca257bb0865c506947671e7d0af52ac9c4",
+   "generation_config.json": "e605bb4523b1462ea9d9a3810b9e3ecf7ab7b1f6",
+   "model-00001-of-00002.safetensors": "1127684971bbca40465435a5cad69d67ad603bf5e61c6dfd5561fae4a3bcfdb3",
+   "model-00002-of-00002.safetensors": "aab47033e1e8a492ef8e581efae1cf36478d0433567e7729b3c1728bc8970db7",
+   "model.safetensors.index.json": "889ab10e12aca96c43c9804a041fb1780de1e5ca",
+   "processor_config.json": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+   "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+   "tokenizer_config.json": "6068e357379d36f823c377e30efb101fa2c67fe4"
+  }
+ }
+}
