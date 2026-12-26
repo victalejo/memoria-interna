@@ -1887,3 +1887,43 @@ Se cumplen las dos que deciden: se puede seguir al selector.
 **Pruebas.** Suite completa en Colab, en CPU, sobre `b5a7253`: 721 pasan, 69 se omiten, 0 fallan. Después solo cambiaron el cargador del Mac y el análisis; sus 19 pruebas pasan.
 
 **Gasto, por el tiempo de las sesiones propias:** L4, como mucho 1,61 (siguió abierta mientras el Mac dormía); CPU, 0,04. Total, como mucho 1,65 de las 2. No queda ninguna sesión abierta.
+
+### 2026-12-26 (UTC) — declaración: el selector «N», en español, sobre Gemma 4 E4B
+
+Escrito antes de entrenar. No se tocan los 160 pares del examen final y la prueba con personas sigue en espera. Desde ahora nada pesado corre en el Mac, tampoco la suite: todo va en Colab. Se borraron del Mac los pesos de `google/gemma-4-E4B-it` (16,0 GB) y ningún otro modelo.
+
+**Freno.** `scripts/exploracion/freno_colab.py` corre dentro de la máquina de Colab, en su propia sesión del sistema, y le pide a Colab que la borre al llegar a su hora; si la petición falla, insiste cada 5 segundos. No depende del Mac ni del programa principal. **Probado en una máquina de CPU con límite de 3 minutos:** lanzado a las 01:47:01 UTC, límite a las 01:50:01; a las 01:49:01 `colab sessions` todavía la mostraba y a las 01:50:21 ya no, sin ningún aviso desde el Mac. En la L4, 80 minutos desde que se crea la máquina, sumando todas las sesiones; al terminar, como mucho 10 minutos de espera a que se copien los resultados.
+
+**Datos.** Las 1.260 preguntas, sus dos notas y las 100 notas ajenas, traducidas por Claude (repartidas entre seis agentes y releídas enteras después) al español de Colombia, sin las opciones. La fuente está en `entrenamiento_es/fuente/`; mismos identificadores, partes y memorias que en inglés.
+
+- **Literal** es, para las 1.260, que la pregunta comparta alguna raíz con contenido con una de sus notas, en español. Son 390; en inglés eran 384, y 376 lo son en los dos.
+- Repetidas: ninguna, ni entre ellas ni con los pares del diagnóstico. Tampoco hay parecidas por palabras (más de la mitad de las raíces en común en las notas, 60 % en las preguntas). La comparación por significado, con qwen3-embedding y coseno mayor que 0,90, se corre en Colab y es informativa: solo una repetición de contenido obliga a corregir antes de entrenar.
+- Para revisar a ciegas: `entrenamiento_es/ciegas.md`, 60 al azar con semilla fija.
+
+**Selector N.** La receta de D: LoRA de rango 16 (alfa 32, abandono 0,05) en q_proj y v_proj, en float32; tasa 2e-4, temperatura 0,05, lotes de 128, AdamW con decaimiento 0,01, épocas 0, 1, 2, 4, 6 y 10; vector = promedio de los tokens sin `<bos>` menos una media fija. Cambia lo siguiente:
+
+- `google/gemma-4-E4B-it` (`4ecc2ba6`), base en bfloat16, con la atención de fábrica. Los 24 primeros bloques, los que crean la memoria, y el promedio a la salida del 24. En D eran 19 de Gemma 2 2B.
+- **Recorte.** La tabla de embeddings por capa y su proyección llevan juntas las 42 capas; se dejan las 24 primeras. Control con los pesos reales y sin entrenar, en la misma máquina: el recortado y el completo tienen que dar el mismo vector en ese bloque, coseno de 0,9999 o más en todos los textos de la muestra. Se dice también cuántos son idénticos bit a bit. Si no pasa, no se entrena.
+- Si un paso con los textos más largos no cabe en la L4, los bloques se recalculan al ir hacia atrás: mismos gradientes, menos memoria.
+
+**Validación cruzada.** Las 5 partes del paso 4, semilla 0. La época de cada parte la eligen las otras cuatro: más entre 3, después puesto 1, después entre 10, después la más temprana. **Final:** las 1.260, semillas 0, 1 y 2, con la mediana de las épocas elegidas. La elección, con el SHA-256 de los pesos, se sube antes de abrir los 123 pares.
+
+**Medidas.**
+
+1. Validación cruzada: N contra qwen3-embedding sin entrenar, los dos en español. Nota correcta en puesto 1, entre 2 y entre 3; total, literales y de deducir. Cada pregunta vale el promedio de sus dos memorias.
+2. En los 123 pares en español, una sola vez: cuántas veces viene la nota exacta entre 2 (N, D y qwen) y en cuántos pares viene en las dos mitades (D, 41 de 123). D y qwen son las listas ya guardadas.
+3. Respuesta con las 2 primeras notas de N-final-s0: P-N en el prompt y M-N en memoria, con el código, la plantilla y el orden de opciones de la prueba anterior. Antes se repite B: tiene que elegir lo mismo que la guardada en el 99 % o más, o se para. El hueco es el de entonces, 32 tokens, salvo que alguna nota de N no quepa; en ese caso, el largo de la mayor, y se dice.
+
+Diferencias pareadas, bootstrap de 10.000, semilla 0: por pregunta en la validación cruzada, por pares en los 123.
+
+**Lecturas.**
+
+1. **«Aprende»:** en la validación cruzada, N − qwen entre 2, en el total, con el intervalo por encima de 0. Si no, se para ahí: ni final ni diagnóstico.
+2. **«El sistema mejora»:** M-N − M-D (hoy 41,5 % de los pares) con el intervalo por encima de 0, y M-N de 50 % o más. El 50 es lo que daba el sistema en inglés en estos mismos pares (49,6 %).
+3. **«La memoria aguanta»:** M-N pierde como mucho 5 puntos contra P-N. Valor puntual; informativa.
+
+Se pasa a un examen nuevo solo si se cumplen las dos primeras.
+
+**Tiempo.** Tope total de 4 unidades. Al terminar cada parte se calcula si las que faltan caben en los 80 minutos, y antes del final, si caben las tres semillas dejando 12 minutos para el diagnóstico, la respuesta y la copia. Si a los 15 minutos de L4 se ve que no cabe todo, se para tras la validación cruzada y se reporta.
+
+**Límites.** Las preguntas de entrenamiento y los 123 pares son traducciones del inglés, no español escrito por personas. N cambia a la vez el modelo, el número de bloques y el idioma: la comparación con D no dice cuál de los tres ayuda. Los 123 pares son de desarrollo, muy vistos, y se eligieron porque Gemma 2 2B los acertaba en inglés. Una sola semilla en la validación cruzada y en la respuesta. Varias comparaciones sin corregir.

@@ -1,0 +1,362 @@
+{
+ "caso 01": {
+  "pregunta": "cycling-lit-05",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 02": {
+  "pregunta": "home_security-ded-19",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 03": {
+  "pregunta": "home_repairs-03",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 04": {
+  "pregunta": "crafts-10",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 05": {
+  "pregunta": "shopping-ded-16",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 06": {
+  "pregunta": "winter_sports-ded-07",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 07": {
+  "pregunta": "travel-06",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 08": {
+  "pregunta": "travel-07",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 09": {
+  "pregunta": "commuting-lit-04",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 10": {
+  "pregunta": "pets-15",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 11": {
+  "pregunta": "family_history-ded-14",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 12": {
+  "pregunta": "home_security-ded-12",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 13": {
+  "pregunta": "museums-lit-04",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 14": {
+  "pregunta": "photography-13",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 15": {
+  "pregunta": "books-lit-05",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 16": {
+  "pregunta": "ecology-lit-03",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 17": {
+  "pregunta": "gifts-12",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 18": {
+  "pregunta": "sleep-08",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 19": {
+  "pregunta": "storms-ded-04",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 20": {
+  "pregunta": "travel-lit-07",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 21": {
+  "pregunta": "pets-12",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 22": {
+  "pregunta": "furniture-09",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 23": {
+  "pregunta": "cooking-08",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 24": {
+  "pregunta": "home_repairs-19",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 25": {
+  "pregunta": "camping-13",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 26": {
+  "pregunta": "museums-ded-12",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 27": {
+  "pregunta": "travel-lit-08",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 28": {
+  "pregunta": "paperwork-lit-06",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 29": {
+  "pregunta": "cycling-lit-04",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 30": {
+  "pregunta": "music-lit-06",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 31": {
+  "pregunta": "museums-lit-07",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 32": {
+  "pregunta": "music-16",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 33": {
+  "pregunta": "sleep-lit-02",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 34": {
+  "pregunta": "cleaning-05",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 35": {
+  "pregunta": "furniture-03",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 36": {
+  "pregunta": "gym_fitness-12",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 37": {
+  "pregunta": "health-15",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 38": {
+  "pregunta": "films_tv-04",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 39": {
+  "pregunta": "hiking-ded-19",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 40": {
+  "pregunta": "music-20",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 41": {
+  "pregunta": "beach_water-09",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 42": {
+  "pregunta": "sleep-05",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 43": {
+  "pregunta": "fishing-ded-17",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 44": {
+  "pregunta": "clothing-lit-01",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 45": {
+  "pregunta": "dating-09",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 46": {
+  "pregunta": "gifts-14",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 47": {
+  "pregunta": "tech-20",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 48": {
+  "pregunta": "caring_for_elders-19",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 49": {
+  "pregunta": "fishing-ded-01",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 50": {
+  "pregunta": "pets-09",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 51": {
+  "pregunta": "public_speaking-lit-07",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 52": {
+  "pregunta": "furniture-11",
+  "literal": false,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 53": {
+  "pregunta": "kids-lit-05",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 54": {
+  "pregunta": "dancing-ded-16",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 55": {
+  "pregunta": "home_repairs-lit-06",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 56": {
+  "pregunta": "driving-lit-08",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 57": {
+  "pregunta": "kids-lit-06",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ },
+ "caso 58": {
+  "pregunta": "beach_water-lit-06",
+  "literal": true,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 59": {
+  "pregunta": "cycling-ded-20",
+  "literal": false,
+  "nota 1": "y",
+  "nota 2": "x"
+ },
+ "caso 60": {
+  "pregunta": "fishing-lit-07",
+  "literal": true,
+  "nota 1": "x",
+  "nota 2": "y"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "preguntas": 1260,
+ "ajenas": 100,
+ "forma": {},
+ "repetidas": {
+  "nota": [],
+  "pregunta": []
+ },
+ "parecidas_dentro": {
+  "nota": [],
+  "pregunta": []
+ },
+ "parecidas_con_diagnostico": {
+  "nota": [],
+  "pregunta": []
+ },
+ "literales": {
+  "en_espanol": 390,
+  "en_ingles": 384,
+  "en_los_dos": 376
+ }
+}
