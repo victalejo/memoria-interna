@@ -2,6 +2,7 @@
 
   hf_selector_n_modelos.py anotar   en el Mac: pregunta las huellas a Hugging Face (no baja pesos) y las guarda en el repo
   hf_selector_n_modelos.py          en el trabajo: baja los dos modelos y compara archivo por archivo; 1 si alguno no coincide
+  hf_selector_n_modelos.py solo-gemma   lo mismo, sin qwen3-embedding
 
 La huella es la que usa git: SHA-256 en los archivos grandes y SHA-1 del objeto en los pequeños.
 """
@@ -46,6 +47,8 @@ def main() -> int:
         return 0
     from huggingface_hub import snapshot_download
 
+    if "solo-gemma" in sys.argv:
+        modelos = modelos[:1]
     guardadas, mal = json.loads(HUELLAS.read_text()), 0
     for (nombre, revision), extra in zip(modelos, ({}, {"cache_dir": se.CACHE})):
         x = guardadas[nombre]

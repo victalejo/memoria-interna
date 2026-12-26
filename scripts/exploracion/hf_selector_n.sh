@@ -6,15 +6,15 @@
 #   hf_selector_n.sh traer FASE         copia resultados y pesos y comprueba sus SHA-256
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-HF="$PWD/.venv/bin/hf"; RAIZ="$PWD"; BUCKET=memoria-interna-selector-n; SAL=resultados/exploracion-selector-n
-PESOS="$RAIZ/../memoria-interna-pesos/selector-n"
+HF="$PWD/.venv/bin/hf"; RAIZ="$PWD"; BUCKET="${EXP_BUCKET:-memoria-interna-selector-n}"; SAL="${EXP_SALIDA:-resultados/exploracion-selector-n}"  # hf_lista_larga.sh cambia las tres
+PESOS="$RAIZ/../memoria-interna-pesos/${BUCKET#memoria-interna-}"; EXTRA="${EXP_EXTRA:-}"
 bucket() { echo "$("$HF" auth whoami --format json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("user") or d["name"])')/$BUCKET"; }
 # Archivo por archivo: ni personas, ni los 160 pares del examen, ni las claves de las revisiones a ciegas, ni otros resultados.
 archivos() {
   git ls-files -- src config scripts/colab scripts/correr.py scripts/veredicto.py 'scripts/exploracion/*.py' 'scripts/exploracion/*.sh' 'scripts/exploracion/*.json' \
     scripts/exploracion/entrenamiento_es pyproject.toml uv.lock README.md .gitignore resultados/colab-freeze.txt resultados/desarrollo/estado \
     resultados/exploracion-selector-3/partes.json resultados/exploracion-selector-4/partes.json resultados/exploracion-espanol/posiciones \
-    resultados/exploracion-memoria-gemma4 'resultados/exploracion-diagnostico-lectura/seleccion.*' "$SAL" |
+    resultados/exploracion-memoria-gemma4 'resultados/exploracion-diagnostico-lectura/seleccion.*' "$SAL" $EXTRA |
     grep -vE '^scripts/exploracion/(pares/|personas|correr_personas|duelo_largo/)|clave_ciegas|/ciegas\.'
 }
 case "${1:-}" in
@@ -38,12 +38,12 @@ case "${1:-}" in
   enviar)
     B="$(bucket)"; "$HF" buckets create "$B" --private --exist-ok; "$HF" buckets cp "$2/repo.tgz" "hf://buckets/$B/repo.tgz";;
   lanzar)
-    "$HF" jobs run --detach --quiet --name "selector-n-$2" -e MINUTOS="$3" -e LANZADO="$(date +%s)" --flavor a100-large --timeout "${3}m" -v "hf://buckets/$(bucket):/bucket:rw" \
+    "$HF" jobs run --detach --quiet --name "${BUCKET#memoria-interna-}-$2" -e EXP_SALIDA="$SAL" -e MINUTOS="$3" -e LANZADO="$(date +%s)" --flavor a100-large --timeout "${3}m" -v "hf://buckets/$(bucket):/bucket:rw" \
       ghcr.io/astral-sh/uv:python3.13-bookworm bash -c "export INICIO=\$(date +%s); mkdir /trabajo && tar xzf /bucket/repo.tgz -C /trabajo && exec /trabajo/repo/scripts/exploracion/hf_selector_n_trabajo.sh $2";;
   traer)
-    D="$(mktemp -d)"; B="hf://buckets/$(bucket)"; mkdir -p "$SAL" "$PESOS"
+    D="$(mktemp -d)"; B="hf://buckets/$(bucket)"; mkdir -p "$SAL"
     "$HF" buckets sync "$B/salida-$2" "$D/salida" > /dev/null; "$HF" buckets sync "$B/pesos" "$D/pesos" > /dev/null
-    for x in salida pesos; do (cd "$D/$x" && shasum -a 256 -c SHA256SUMS --quiet) && echo "$x: $(wc -l < "$D/$x/SHA256SUMS") archivos con el mismo SHA-256"; done
-    rsync -a --exclude SHA256SUMS "$D/salida/" "$SAL/"; rsync -a "$D/pesos/" "$PESOS/";;
+    for x in salida pesos; do [ -s "$D/$x/SHA256SUMS" ] || { echo "$x: nada"; continue; }; (cd "$D/$x" && shasum -a 256 -c SHA256SUMS --quiet) && echo "$x: $(wc -l < "$D/$x/SHA256SUMS") archivos con el mismo SHA-256"; done
+    rsync -a --exclude SHA256SUMS "$D/salida/" "$SAL/"; [ ! -s "$D/pesos/SHA256SUMS" ] || { mkdir -p "$PESOS"; rsync -a "$D/pesos/" "$PESOS/"; };;
   *) sed -n 2,6p "$0"; exit 2;;
 esac

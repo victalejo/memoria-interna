@@ -1977,3 +1977,47 @@ Colab no dio una L4 en casi dos horas (HTTP 503) y sigue sin haberse entrenado n
 **Gasto.** 1.132 s de A100, 18,9 de los 60 minutos: unos 0,79 dólares a 2,50 por hora. Además, 1.036 s de CPU de Colab para las pruebas y el ensayo del paquete, unas 0,08 unidades. Pruebas: 738 pasan, 69 se omiten, 0 fallan.
 
 **Pesos.** 28 archivos, 350 MB, en `../memoria-interna-pesos/selector-n/`; los 28 SHA-256 coinciden con `corridas/` y `eleccion.json`. El bucket privado `memoria-interna-selector-n` sigue ahí: 358 MB.
+
+### 2026-12-26 (UTC) — declaración: ¿una lista larga rinde más que afinar el selector?
+
+Escrito antes de medir. Sin entrenar nada. No se entrenan más épocas de N ni se suma N con qwen. No se tocan los 160 pares del examen final y la prueba con personas sigue en espera. **Los 123 pares están muy vistos: esto sirve para escoger el diseño, no para confirmarlo.** El bucket `memoria-interna-selector-n` se borró después de comprobar otra vez los 28 SHA-256 de los pesos.
+
+**Máquina.** Un solo trabajo en Hugging Face Jobs, `a100-large`, con `--timeout` de 20 minutos y bucket privado propio (`memoria-interna-lista-larga`). Tope total: 0,85 dólares. Si falla por un error de código se puede relanzar una vez, dentro de esos 20 minutos en total. Las mismas exigencias que la prueba anterior: A100, CUDA, torch y las cinco versiones oficiales; el paquete sale solo de git, sin personas ni pares del examen.
+
+**Corridas.** `google/gemma-4-E4B-it` (`4ecc2ba6`), bfloat16, plantilla en español, los 123 pares (246 preguntas) y el mismo orden de opciones. Las listas son las ya guardadas de N-final-s0 y de qwen3-embedding; no se repite la búsqueda.
+
+| Corrida | Notas que recibe | Dónde |
+|---|---|---|
+| B | la exacta: control, igual a la guardada en el 99 % o más, o se para | prompt |
+| P-N10, M-N10 | las 10 primeras de N | prompt, memoria |
+| P-Q10 | las 10 primeras de qwen | prompt |
+| J | Gemma 4 puntúa cada una de las 10 de N por separado | — |
+| P-J2, M-J2 | las 2 mejores según J | prompt, memoria |
+| M-J1 | la mejor según J | memoria |
+| P-200 | todas las notas de esa persona | prompt |
+
+- **Texto de J**, un turno de usuario con el formato de chat de Gemma 4 y sin razonamiento. Lleva la nota y la pregunta, sin las opciones. No se ajusta después:
+
+  ```
+  Eres mi asistente personal.
+  Te dije antes: "{nota}"
+  Ahora te pregunto: "{pregunta}"
+  ¿Esta nota sirve para responder la pregunta? Responde con una sola palabra: Sí o No.
+  ```
+
+  El puntaje es el logit de «Sí» menos el de «No», que son un token cada uno. En los empates manda el orden de N.
+- **Orden.** En P-N10 y P-Q10 la mejor nota va al final, junto a la pregunta. P-J2 y M-J2 usan el orden de P-N y M-N, la mejor primero. P-200 usa un orden sorteado una sola vez (semilla 20261226), el mismo para todas las preguntas y las dos personas. M-N10 lleva el orden de P-N10; en memoria todas las notas ocupan las mismas posiciones, así que el orden no debería importar salvo redondeo.
+- **Hueco.** La regla de siempre: que quepan todas. Con estas listas la nota más larga mide 34 tokens, el mismo hueco de la M-N guardada.
+
+**Medidas.** Pares correctos y acierto por pregunta; en cuántas preguntas está la nota exacta entre las que recibe; tokens leídos y tiempo por respuesta, con el de J y el de guardar las notas aparte. Diferencias pareadas contra la M-N guardada (46,3 %, también de una A100), bootstrap de 10.000 por pares, semilla 0. Se sabe antes de medir que la exacta está entre las 10 primeras en 187 de 246 preguntas con N y en 137 con qwen.
+
+**Lecturas.**
+
+1. **«La lista larga mejora»:** P-N10 − M-N con el intervalo por encima de 0, y P-N10 de 50 % o más.
+2. **«Que elija Gemma mejora»:** M-J2 − M-N con el intervalo por encima de 0, y M-J2 de 50 % o más.
+3. **«Hace falta buscar»:** P-200 queda más de 5 puntos por debajo de la mejor entre P-N10 y M-J2. Valor puntual.
+4. **«La memoria aguanta 10»:** M-N10 pierde como mucho 5 puntos contra P-N10. Valor puntual; informativa.
+
+Lo demás es descriptivo. No se escribe un examen nuevo.
+
+**Límites.** Las lecturas 1 y 2 son dos oportunidades de acertar, sin corregir. P-N10 y M-N se diferencian en tres cosas a la vez: cuántas notas, dónde van y en qué orden. J ve las mismas 10 notas de N: si la exacta no está ahí, no la puede recuperar.
