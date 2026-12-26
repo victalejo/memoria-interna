@@ -1,0 +1,47 @@
+{
+ "nota": {
+  "dentro": [],
+  "con_diagnostico": []
+ },
+ "pregunta": {
+  "dentro": [
+   [
+    "beach_water-02",
+    "fishing-ded-16",
+    0.92
+   ],
+   [
+    "books-10",
+    "books-lit-07",
+    0.922
+   ],
+   [
+    "caring_for_elders-04",
+    "caring_for_elders-lit-05",
+    0.945
+   ],
+   [
+    "paperwork-03",
+    "paperwork-lit-02",
+    0.909
+   ],
+   [
+    "photography-04",
+    "photography-lit-03",
+    0.913
+   ],
+   [
+    "tech-05",
+    "photography-lit-06",
+    0.965
+   ]
+  ],
+  "con_diagnostico": [
+   [
+    "pets-10",
+    "lec171",
+    0.907
+   ]
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "textos": 199,
+ "identicos": 199,
+ "coseno_min": 0.9999999999999994,
+ "dif_max": 0.0,
+ "pasa": true,
+ "el_completo_dos_veces": {
+  "textos": 199,
+  "identicos": 199,
+  "coseno_min": 0.9999999999999994,
+  "dif_max": 0.0,
+  "pasa": true
+ },
+ "modo": "recortado",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.0",
+  "vram_gb": 85.1
+ },
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ }
+}
