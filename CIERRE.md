@@ -1,0 +1,32 @@
+# Cierre de la memoria interna
+
+La idea era guardar las notas de una persona dentro del modelo, ya procesadas, en vez de escribirlas en el prompt. **Funciona, pero no demostró ser mejor que el prompt.** Se cierra el 26 de diciembre de 2026.
+
+Las cifras son «pares correctos»: la misma pregunta hecha a dos personas con gustos opuestos, y el modelo acierta las dos. Entre paréntesis, el commit de cada una. Los corchetes son intervalos del 95 %.
+
+## Demostrado con estos datos
+
+- **Una nota en memoria se lee como en el prompt:** misma respuesta en 245 de 246 preguntas con Gemma 4 E4B (`a0f7207`).
+- **Con 10 notas la memoria pierde** 12,2 puntos [−21,1; −4,1] contra el prompt, y no es más rápida: 101 ms contra 88 (`1dd27f0`).
+- **Entrenar el buscador sirve, en inglés.** En el examen cerrado, el sistema sube de 47,5 % a 62,5 % (`40cfd6c`). También cambiaron el número de notas (de 10 a 2) y el lugar (del prompt a la memoria). Con las mismas 2 notas en el prompt da 58,1 %, sin diferencia demostrada con la memoria.
+- **Gemma 4 E4B necesita buscar:** con las 200 notas en el prompt acierta el 22,8 %; con las 10 que elige el buscador, el 52,8 % (`1dd27f0`).
+
+## No demostrado
+
+- **Que la memoria supere al prompt.** Con las mismas notas, en el examen: +4,4 puntos [−1,9; +10,6] (`40cfd6c`).
+- **Que el sistema sirva en español.** El mejor resultado fue 52,8 %, con 10 notas en el prompt y sin memoria (`1dd27f0`). Con memoria, 46,3 % (`7de1c43`).
+- **Que funcione con notas de personas reales.** Esa prueba no se hizo: todos los textos son sintéticos.
+
+## Dónde podría servir aún
+
+En textos largos de un tema, consultados muchas veces, por el ahorro de tiempo. Con 3 notas de 1.000 tokens, Gemma 2 2B tarda 116 ms con memoria y 2.384 ms leyendo el prompt entero (`5615056`). Tres cuidados, de la misma medida:
+
+- si el prompt ya está en caché con las mismas notas y en el mismo orden, gana el prompt: 94 ms;
+- la memoria ocupa mucho: 54 MB por nota de 1.000 tokens, ya comprimida;
+- se midió el tiempo, no que responda bien: con notas largas de temas mezclados ese modelo leía mal, con memoria o sin ella.
+
+## La última prueba: ¿basta un modelo mayor?
+
+**No.** Gemma 4 26B A4B, con las 200 notas en el prompt, acierta el 48,0 %; se pedía el 80 %. Con la nota exacta sola llega al 97,6 %: sabe responder, pero no encuentra la nota entre 200. Con las 10 del buscador sube a 59,3 %. Ese camino también se abandona (commit que añade este archivo; código en `993d9fa`).
+
+Es una señal, no una confirmación: esos 123 pares se usaron muchas veces y se eligieron porque un modelo anterior los acertaba en inglés. El detalle está en `BITACORA.md`.

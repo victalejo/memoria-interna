@@ -2075,3 +2075,31 @@ Sin memoria interna en ninguna. Cada corrida va par por par, las dos personas se
 Si la primera no se cumple, este camino también se abandona. El 80 no se mueve.
 
 **Límite.** La comparación con E4B cambia el tamaño, la arquitectura y el formato de chat a la vez: no dice cuál de los tres explica una diferencia.
+
+### 2026-12-26 (UTC) — resultado: un modelo mayor tampoco basta para leer las 200 notas de una vez
+
+**«Basta un modelo mayor» no se cumple: P-200 acierta el 48,0 % de los pares y se pedía el 80 %.** Este camino también se abandona. Un trabajo en Hugging Face, `6b3005681ba84414f2976ddd`, en `NVIDIA A100-SXM4-80GB`, 607 s, sin relanzar. Código: `993d9fa`, subido antes. Las cifras se recalcularon aparte desde los registros y coinciden. Los 123 pares están muy vistos, se eligieron porque Gemma 2 2B los acertaba en inglés y los textos son sintéticos: es una señal, no una confirmación.
+
+| Lectura | Valor | |
+|---|---|---|
+| «Basta un modelo mayor» | P-200, 48,0 % de los pares; se pedía 80 % | **no** |
+| «Buscar todavía ayuda» (informativa) | P-N10, 59,3 %; P-200, 48,0 %: +11,4 puntos | **sí** |
+
+«Buscar todavía ayuda» se declaró con el valor puntual; el intervalo, [−0,8; +22,8], incluye el 0.
+
+| Corrida | Pares | Preguntas | Contra E4B, en pares | Tokens | Por respuesta |
+|---|---|---|---|---|---|
+| B | 97,6 % | 98,8 % | +7,3 [+1,6; +13,0] | 98 | 181 ms |
+| P-200 | 48,0 % | 69,5 % | +25,2 [+15,4; +35,0] | 4.776 | 644 ms |
+| P-N10 | 59,3 % | 75,2 % | +6,5 [−1,6; +14,6] | 311 | 197 ms |
+| P-200-bis | 48,8 % | 69,5 % | — | 4.776 | 644 ms |
+
+- **El modelo sabe responder: lo que falla es encontrar la nota entre 200.** Con la exacta sola acierta el 98,8 % de las preguntas. En 73 acierta con la exacta sola y falla con las 200.
+- **Orden.** Con el otro orden cambian 44 de 246 respuestas, pero el total queda igual: 59 pares con uno y 60 con el otro (+0,8 [−6,5; +8,1]). Solo 48 pares salen bien con los dos.
+- **P-N10.** Con la exacta entre las 10, acierta 171 de 187; sin ella, 14 de 59.
+- **Probabilidad de las letras.** A, B, C y D suman menos de 0,5 en 0 preguntas de B, 1 de P-200, 2 de P-N10 y 1 de la bis. La respuesta se elige igual entre las cuatro letras.
+- **Carga y memoria.** Los pesos bajaron en 34 s y cargaron en 16 s; los 12 archivos coinciden con su huella (119 s). Pico de 53,2 GB. Expertos agrupados de fábrica (`grouped_mm`).
+
+**Gasto.** 607 s de A100, unos 0,42 dólares de los 0,85. Cinco sesiones de CPU en Colab, 1.284 s, unas 0,09 unidades. **Pruebas:** la suite completa dio 744 pasan, 69 se omiten y 0 fallan; las 4 de este experimento se corrieron aparte y pasan. Después de la suite solo cambiaron archivos nuevos de este experimento.
+
+El cierre del estudio está en `CIERRE.md`.
