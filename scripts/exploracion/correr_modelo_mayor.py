@@ -94,31 +94,17 @@ def correr(lector, tipo: str, salida: Path, config: str, limite: float, gpu: str
 # --- modelo ---
 
 
-def expertos(self, x: torch.Tensor, indices: torch.Tensor, pesos: torch.Tensor) -> torch.Tensor:
-    """La misma cuenta de `Gemma4TextExperts.forward`, experto por experto y en el mismo orden, con los tokens agrupados de una vez.
-
-    El original pregunta a la GPU tres veces por experto (128 en cada una de las 30 capas) y espera cada respuesta; aquí se espera una vez por capa.
-    """
-    n, k = indices.shape
-    orden = torch.argsort(indices.T.reshape(-1), stable=True)
-    cuantos = torch.bincount(indices.reshape(-1), minlength=self.num_experts).tolist()
-    fin = torch.zeros_like(x)
-    for e, (cual, token) in enumerate(zip((orden // n).split(cuantos), (orden % n).split(cuantos))):
-        if len(token):
-            gate, up = torch.nn.functional.linear(x[token], self.gate_up_proj[e]).chunk(2, dim=-1)
-            y = torch.nn.functional.linear(self.act_fn(gate) * up, self.down_proj[e]) * pesos[token, cual, None]
-            fin[token] = fin[token] + y.to(fin.dtype)  # un token no repite experto: no hay índices repetidos
-    return fin
+def expertos_de(modelo) -> str:
+    """Cómo recorre `transformers` los expertos: `grouped_mm`, de fábrica, los agrupa; `eager` va uno por uno."""
+    return modelo.config.get_text_config()._experts_implementation
 
 
 def cargar(ruta: Path, disp: str) -> tuple[object, object]:
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    from transformers.models.gemma4.modeling_gemma4 import Gemma4TextExperts
 
     modelo, info = AutoModelForCausalLM.from_pretrained(ruta, dtype=torch.bfloat16, output_loading_info=True)
     if faltan := [*info["missing_keys"], *info["mismatched_keys"]]:
         raise RuntimeError(f"pesos que no se cargaron: {faltan[:5]}")
-    Gemma4TextExperts.forward = expertos
     return modelo.to(disp).eval(), AutoTokenizer.from_pretrained(ruta)
 
 
@@ -185,7 +171,7 @@ def medir(salida: Path, limite: float, ensayo: bool = False, n: int | None = Non
         desc, versiones = cn.maquina().values()
         disp = cn.cx.dispositivo()
         modelo, tok, carga = cargar_real(disp)
-    print(f"cargado en {carga['segundos']:.0f} s; atención {modelo.config._attn_implementation}", flush=True)
+    print(f"cargado en {carga['segundos']:.0f} s; atención {modelo.config._attn_implementation}, expertos {expertos_de(modelo)}", flush=True)
     codigo = hashlib.sha256(b"".join((Path(__file__).resolve().parent / f).read_bytes() for f in CODIGO)).hexdigest()
     comun = {"codigo": codigo, "plataforma": desc, "modelo": MODELO[0], "revision": MODELO[1], "dtype": "bfloat16", "entrada": huellas | {"notas_n": pe.sha256(ll.LISTA_N)}}
     config = hashlib.sha256(json.dumps(comun, sort_keys=True).encode()).hexdigest()[:16]
@@ -197,7 +183,7 @@ def medir(salida: Path, limite: float, ensayo: bool = False, n: int | None = Non
     for tipo in TIPOS:
         faltan[tipo] = correr(lector, tipo, salida, config, limite, desc["gpu"], n)
         print(f"{tipo}: faltan {faltan[tipo]}; {time.perf_counter() - t:.0f} s desde que cargó, pico de {limites.vram_pico_gb():.1f} GB", flush=True)
-        cn._escribir(salida / "corrida.json", comun | {"carga": carga, "faltan": faltan, "orden_bis": lector.bis, "atencion": modelo.config._attn_implementation, "vram_pico_gb": limites.vram_pico_gb(),
+        cn._escribir(salida / "corrida.json", comun | {"carga": carga, "faltan": faltan, "orden_bis": lector.bis, "atencion": modelo.config._attn_implementation, "expertos": expertos_de(modelo), "vram_pico_gb": limites.vram_pico_gb(),
                                                        "versiones": versiones, "commit": congelar._git(RAIZ, "rev-parse", "HEAD").strip(), "hora_utc": limites.ahora_utc()})
         if faltan[tipo]:
             return 10

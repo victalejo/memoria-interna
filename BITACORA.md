@@ -2063,7 +2063,7 @@ Escrito antes de medir. Es la última prueba: la memoria interna se cierra. Sin 
 
 Sin memoria interna en ninguna. Cada corrida va par por par, las dos personas seguidas. Si el tiempo se acaba en la bis, se cuenta lo hecho y se dice cuántos pares son. Si se acaba antes, no hay lectura.
 
-**Un cambio de código en el modelo.** Este modelo reparte cada token entre 8 de 128 expertos por capa. `transformers` los recorre con varias esperas de la GPU por experto. Se usa un recorrido agrupado, con las mismas operaciones y en el mismo orden, que espera una vez por capa. Una prueba exige que dé lo mismo que el original bit a bit, en float32 y en bfloat16, en CPU.
+**El modelo, con su código de fábrica.** Reparte cada token entre 8 de 128 expertos por capa y `transformers` los calcula agrupados (`grouped_mm`). Corregido el mismo día, antes de medir: la primera versión de esta declaración (`0fddcf3`) proponía un recorrido propio, porque no se vio que el agrupado ya venía incluido. Se quitó.
 
 **Medidas.** Pares correctos y acierto por pregunta; en P-200, cuántas respuestas cambian con el otro orden; tokens, tiempo por respuesta, tiempo de carga y pico de memoria; en cuántas preguntas A, B, C y D suman menos de 0,5 de probabilidad. Diferencias pareadas contra las guardadas de Gemma 4 E4B (B, 90,2 %; P-N10, 52,8 %; P-200, 22,8 %), bootstrap de 10.000 por pares, semilla 0.
 

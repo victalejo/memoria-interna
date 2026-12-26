@@ -1,4 +1,4 @@
-"""El modelo mayor sobre un Gemma 4 de expertos diminuto: la cuenta agrupada, el orden de las notas, los cortes por tiempo y las lecturas en el límite."""
+"""El modelo mayor sobre un Gemma 4 de expertos diminuto: el orden de las notas, los cortes por tiempo y las lecturas en el límite."""
 
 import json
 import sys
@@ -9,7 +9,6 @@ import numpy as np
 import pytest
 import torch
 from transformers import Gemma4Config, Gemma4ForConditionalGeneration, Gemma4TextConfig
-from transformers.models.gemma4 import modeling_gemma4 as g4
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts" / "exploracion"))
@@ -18,26 +17,11 @@ import correr_modelo_mayor as cmm  # noqa: E402
 import modelo_mayor_analisis as mm  # noqa: E402
 from tests.test_exploracion_lista_larga import PorPalabras  # noqa: E402
 
-ORIGINAL = g4.Gemma4TextExperts.forward
-
-
 def diminuto(dtype=torch.float32):
     torch.manual_seed(0)
     c = Gemma4TextConfig(vocab_size=128, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, head_dim=8, global_head_dim=16, sliding_window=64, hidden_size_per_layer_input=0,
                          num_kv_shared_layers=0, layer_types=["sliding_attention", "full_attention"] * 2, enable_moe_block=True, num_experts=8, top_k_experts=2, moe_intermediate_size=16)
     return Gemma4ForConditionalGeneration._from_config(Gemma4Config(text_config=c, vision_config=None, audio_config=None)).to(dtype).eval()
-
-
-@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
-def test_los_expertos_agrupados_dan_lo_mismo_bit_a_bit(monkeypatch, dtype):
-    m = diminuto(dtype)
-    for x in (torch.randint(3, 120, (1, n), generator=torch.Generator().manual_seed(n)) for n in (1, 5, 300)):
-        with torch.no_grad():
-            monkeypatch.setattr(g4.Gemma4TextExperts, "forward", ORIGINAL)
-            a = m(input_ids=x, use_cache=False).logits
-            monkeypatch.setattr(g4.Gemma4TextExperts, "forward", cmm.expertos)
-            b = m(input_ids=x, use_cache=False).logits
-        assert torch.isfinite(a).all() and torch.equal(a, b)
 
 
 @pytest.fixture(scope="module")
