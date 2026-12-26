@@ -150,15 +150,14 @@ def cargar_real(disp: str) -> tuple[object, object, dict]:
 
 def diminuto(carpeta: Path) -> Path:
     """La configuración real encogida, con pesos al azar y el tokenizador real."""
-    from transformers import AutoConfig, AutoTokenizer, Gemma4ForConditionalGeneration
+    from huggingface_hub import hf_hub_download
+    from transformers import AutoTokenizer, Gemma4Config, Gemma4ForConditionalGeneration
 
-    c = AutoConfig.from_pretrained(MODELO[0], revision=MODELO[1])
-    x = c.text_config
-    x.hidden_size, x.intermediate_size, x.moe_intermediate_size, x.num_experts, x.top_k_experts = 64, 128, 32, 8, 2
-    x.num_hidden_layers, x.layer_types, x.num_attention_heads, x.num_key_value_heads, x.head_dim, x.global_head_dim = 6, x.layer_types[:6], 4, 2, 16, 32
-    c.vision_config = c.audio_config = None
+    c = json.loads(Path(hf_hub_download(MODELO[0], "config.json", revision=MODELO[1])).read_text()) | {"vision_config": None, "audio_config": None}
+    c["text_config"] |= {"hidden_size": 64, "intermediate_size": 128, "moe_intermediate_size": 32, "num_experts": 8, "top_k_experts": 2, "num_hidden_layers": 6, "layer_types": c["text_config"]["layer_types"][:6],
+                         "num_attention_heads": 4, "num_key_value_heads": 2, "num_global_key_value_heads": 1, "head_dim": 16, "global_head_dim": 32}
     torch.manual_seed(0)
-    Gemma4ForConditionalGeneration._from_config(c).to(torch.bfloat16).save_pretrained(carpeta)
+    Gemma4ForConditionalGeneration._from_config(Gemma4Config.from_dict(c)).to(torch.bfloat16).save_pretrained(carpeta)
     AutoTokenizer.from_pretrained(MODELO[0], revision=MODELO[1]).save_pretrained(carpeta)
     return carpeta
 

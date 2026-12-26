@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+import memoria_interna  # noqa: F401  (antes que transformers: fija la caché)
 import numpy as np
 import pytest
 import torch
