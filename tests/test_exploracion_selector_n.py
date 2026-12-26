@@ -231,7 +231,7 @@ def test_de_punta_a_punta(mesa, monkeypatch):
     with pytest.raises(RuntimeError, match="ya se abrió"):
         cn.orden_entrenar(None)
     de_n = cn.cm.cd.notas_elegidas(salida / "diagnostico" / "posiciones" / "N-final-s0.jsonl")
-    assert len(de_n) == 246 and all(len(x) == 10 for x in de_n.values())
+    assert set(de_n) == set(cf.leer_diez(cn.cm.es.SALIDA / "posiciones")[cf.PESOS]) and all(len(x) == 10 for x in de_n.values())
     r = an.escribir(salida)
     assert r["diagnostico"]["selectores"][cf.PESOS]["pares"] == 41 and set(r["diagnostico"]["selectores"]) == {"N-final-s0", "N-final-s1", "N-final-s2", cf.PESOS, cf.QWEN}
 
