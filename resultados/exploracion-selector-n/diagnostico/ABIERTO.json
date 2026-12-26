@@ -1,0 +1,20 @@
+{
+ "hora_utc": "2026-12-26T17:05:51Z",
+ "eleccion": {
+  "brazo": "N",
+  "modelo": "recortado",
+  "epoca": 10,
+  "semillas": [
+   0,
+   1,
+   2
+  ],
+  "preguntas": 1260,
+  "sha256_pesos": {
+   "N-final-s0": "f209972eb51ee709110074283fe4f99bb073f5bc8dedd172202faaee4a2c8f0c",
+   "N-final-s1": "ebd0494b7df8b994ca040769870bf4219b5e6b9b8b2fc74ce40ac36bc18d30df",
+   "N-final-s2": "72a3cc1aad192d8ed4baa716776411804ddbaed67e28c48cd25876b13fbe8d8a"
+  }
+ },
+ "maquina": "NVIDIA A100-SXM4-80GB"
+}

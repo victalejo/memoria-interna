@@ -1956,3 +1956,24 @@ Colab no dio una L4 en casi dos horas (HTTP 503) y sigue sin haberse entrenado n
 - **Paquete:** sale solo de git, archivo por archivo, a un bucket privado propio. No lleva personas, ni los 160 pares del examen, ni tokens. De PrefEval no va ningún texto; `config/` lleva los identificadores y las huellas de siempre, que el control del congelado necesita. Gemma 4 y qwen3-embedding bajan de Hugging Face al trabajo en su revisión fijada, y se comprueba la huella de cada archivo (`huellas_selector_n.json`). Cada corrida y cada archivo de pesos se copia al bucket a los pocos segundos de terminar.
 
 **Límite.** P-D y P-Q siguen siendo las de la L4: P-N − P-D incluye el cambio de máquina. Es informativa y no entra en ninguna lectura.
+
+### 2026-12-26 (UTC) — resultado: N aprende, pero el sistema no mejora lo declarado
+
+**No se pasa a un examen nuevo.** Dos trabajos en Hugging Face, en `NVIDIA A100-SXM4-80GB`, CUDA 13.2, torch 2.15.0+cu132 y las cinco versiones oficiales: `6b2feffcb24e6835cb6ce040` (entrenar, 838 s) y `6b2ff36b1ba84414f2972d1b` (diagnóstico y respuesta, 294 s). Ninguno falló ni se repitió. La elección se subió en `eaca3c2`, antes de abrir el diagnóstico.
+
+| Lectura | Valor | |
+|---|---|---|
+| «Aprende» | N − qwen entre 2: +6,4 [+4,6; +8,1] | **sí** |
+| «El sistema mejora» | M-N − M-D: +4,9 [−3,3; +13,0] puntos de pares; M-N, 46,3 % (se pedía 50 %) | **no** |
+| «La memoria aguanta» (informativa) | M-N − P-N: +4,1 [−2,4; +10,6] | **sí** |
+
+- **Control del recorte:** 199 de 199 textos idénticos bit a bit en la A100, en los dos trabajos. No hizo falta el plan B. En la L4 el arreglo no se probó.
+- **Validación cruzada, entre 2:** total, 36,9 % contra 30,5 % de qwen; de deducir, 17,8 % contra 6,3 % (+11,4 [+9,4; +13,6]); literales, 79,6 % contra 84,5 % (−4,9 [−7,9; −1,8]). Las cinco partes eligieron la época 10, la última de la lista: no se sabe si con más épocas seguiría subiendo.
+- **Nota exacta entre 2, en los 123 pares:** N-final-s0, 130 de 246 preguntas y 50 pares con la nota en las dos mitades; D, 114 y 41; qwen, 101 y 40. En pares, N − D: +7,3 [−1,6; +16,3]. Las otras semillas de N dan 53 y 46 pares.
+- **Respuesta, en pares:** B 90,2 %, P-N 42,3 %, M-N 46,3 %, M-D 41,5 %.
+- **B de control:** 246 de 246 iguales a la guardada en la L4.
+- **M-D entre máquinas:** cambian 4 de 246 respuestas; en pares da lo mismo, 51 de 123. **El hueco no fue el mismo:** una nota de N no cabía en 32 tokens y subió a 34, para M-N y M-D por igual. Las 4 diferencias mezclan la máquina y el hueco.
+
+**Gasto.** 1.132 s de A100, 18,9 de los 60 minutos: unos 0,79 dólares a 2,50 por hora. Además, 1.036 s de CPU de Colab para las pruebas y el ensayo del paquete, unas 0,08 unidades. Pruebas: 738 pasan, 69 se omiten, 0 fallan.
+
+**Pesos.** 28 archivos, 350 MB, en `../memoria-interna-pesos/selector-n/`; los 28 SHA-256 coinciden con `corridas/` y `eleccion.json`. El bucket privado `memoria-interna-selector-n` sigue ahí: 358 MB.

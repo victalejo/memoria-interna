@@ -1,0 +1,34 @@
+{
+ "codigo": "370d9f9a8a70cc72341b8091d6d29241a20eb13c6511e0a4a8cc8364f007e6c6",
+ "plataforma": {
+  "plataforma": "colab-gpu",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "capacidad": "8.0",
+  "vram_gb": 85.1
+ },
+ "modelo": "google/gemma-4-E4B-it",
+ "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "dtype": "bfloat16",
+ "entrada": {
+  "seleccion": "f249d0b79c363b6d3dbd941f09bf3ab70b9a8902335b91d4b38d4827022b1556",
+  "textos": "eda5260648e0c90cc5068d1d8bd6088b2f5b759499421c995320bfd35c86cb46",
+  "notas": {
+   "D-final-s0": "d0c3656dd3f3c3a5049e946b4cbeff5683f368ea1cbd759a47cf03c0dc95ccb0",
+   "qwen3-embedding": "af0e97ebdf9f576c05655b7ba42f26fa14fb85a4bb52fc8b286a2a85ebd1c929"
+  },
+  "notas_n": "9b4e9d07b5c871d25f0a5fe34634c235cd6a6d3b44fcbe58bdb2f3cd1beaeb23"
+ },
+ "hueco": 34,
+ "vram_pico_gb": 16.692481536,
+ "versiones": {
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "huggingface-hub": "2.5.0"
+ },
+ "commit": "eaca3c2b302480642ac21cd2ec32a4fa5e0898c0",
+ "hora_utc": "2026-12-26T17:08:26Z"
+}
