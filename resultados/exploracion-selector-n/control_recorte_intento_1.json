@@ -1,0 +1,8 @@
+{
+ "textos": 199,
+ "identicos": 103,
+ "coseno_min": 0.9998501725215514,
+ "dif_max": 0.1875,
+ "pasa": false,
+ "maquina": "NVIDIA L4"
+}

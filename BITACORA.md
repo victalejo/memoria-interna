@@ -1933,3 +1933,11 @@ Se pasa a un examen nuevo solo si se cumplen las dos primeras.
 - **Pruebas en Colab, en CPU:** 735 pasan, 69 se omiten, 0 fallan. En la primera pasada falló una de las nuevas por una cuenta mal puesta en la propia prueba (esperaba 246 búsquedas; el diagnóstico guarda 320); se corrigió y pasa.
 - **Recorte, con los pesos reales y en CPU:** 22 de 22 textos dan el mismo vector que el modelo completo, bit a bit.
 - **Por significado** (coseno mayor que 0,90): ninguna nota. Seis parejas de preguntas entre ellas, con notas distintas, que ya eran casi iguales en inglés; se quedan. Contra el diagnóstico, dos: `pets-10` y `lec171` hablan de ladridos, pero preguntan cosas distintas; `sleep-06` y `lec153` eran la misma pregunta, y ya lo eran en inglés. Se reformuló `sleep-06` con el mismo sentido («¿Cómo hago para levantarme a tiempo?»). La comparación se repite en la L4 antes de entrenar, y si vuelve a salir no se entrena.
+
+### 2026-12-26 (UTC) — el control del recorte no pasó en la L4; corrección antes de entrenar
+
+**Primera sesión de L4, 02:29 UTC, 367 s: no se entrenó nada.** El modelo recortado y el completo dieron el mismo vector en 103 de 199 textos; en los demás, coseno mínimo de 0,99985, por debajo del 0,9999 declarado. En CPU eran idénticos. El programa paró y la máquina se cerró.
+
+**Causa probable:** la proyección por capa se había recortado de 42 a 24 capas; con una matriz de otro tamaño, la GPU redondea distinto en bfloat16. **Corrección:** la proyección se queda entera (55 MB) y se usan las columnas de las 24 capas a la salida, de modo que cada operación es la del modelo completo. El umbral no cambia. El control mide además el modelo completo contra sí mismo. Si vuelve a fallar, no se entrena.
+
+El límite de 80 minutos de L4 sigue siendo la suma de las sesiones: quedan 73.

@@ -56,15 +56,26 @@ CODIGO = ("correr_selector_n.py", "brazos_selector.py", *cm.CODIGO)
 # --- modelo ---
 
 
+class ProyeccionEntera(torch.nn.Module):
+    """La proyección de todas las capas, de la que salen solo las primeras `n` columnas. Con una matriz más pequeña, la GPU redondea distinto."""
+
+    def __init__(self, base: torch.nn.Linear, n: int) -> None:
+        super().__init__()
+        self.base, self.n = base, n
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.base(x)[..., : self.n]
+
+
 def recortar(texto, bloques: int):
-    """Deja los primeros `bloques`. La tabla de embeddings por capa y su proyección llevan todas las capas juntas, en orden: se quedan las suyas."""
+    """Deja los primeros `bloques`. La tabla de embeddings por capa y su proyección llevan todas las capas juntas, en orden: se usan las suyas."""
     c = texto.config
     if bloques > mg.capas_propias(c):
         raise ValueError("un bloque que reutiliza llaves y valores no se puede recortar así")
     n = bloques * c.hidden_size_per_layer_input
-    tabla, proy = texto.embed_tokens_per_layer, texto.per_layer_model_projection
+    tabla = texto.embed_tokens_per_layer
     tabla.weight, tabla.embedding_dim = torch.nn.Parameter(tabla.weight[:, :n].detach().clone(), requires_grad=False), n
-    proy.weight, proy.out_features = torch.nn.Parameter(proy.weight[:n].detach().clone(), requires_grad=False), n
+    texto.per_layer_model_projection = ProyeccionEntera(texto.per_layer_model_projection, n)
     return bs.recortar(texto, bloques)
 
 
@@ -98,11 +109,11 @@ def cargar_recortado(d: c4.Todo, disp: str) -> tuple[object, object, dict]:
         raise RuntimeError(f"la memoria la crean {mg.capas_propias(texto.config)} bloques, no {BLOQUES}")
     muestra = [t for b in d.bloques for x in d.textos(b) for t in x[:: 20 if disp == "cuda" else 200]]
     sec = en.secuencias_gemma(tok, muestra)
-    antes = promedios(texto, sec, BLOQUES)
+    antes, otra_vez = (promedios(texto, sec, BLOQUES) for _ in range(2))
     texto = recortar(texto, BLOQUES)
     if disp == "cuda":
         torch.cuda.empty_cache()
-    return texto, tok, comparar(antes, promedios(texto, sec, BLOQUES))
+    return texto, tok, comparar(antes, promedios(texto, sec, BLOQUES)) | {"el_completo_dos_veces": comparar(antes, otra_vez)}
 
 
 # --- datos ---

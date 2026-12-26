@@ -56,7 +56,7 @@ def test_recortado_da_el_vector_del_completo():
     antes = cn.promedios(texto, sec, PROPIAS)
     fin = texto.embed_tokens_per_layer.weight[:, -PROPIAS * 8 :].clone()
     texto = cn.recortar(texto, PROPIAS)
-    assert len(texto.layers) == PROPIAS and texto.embed_tokens_per_layer.weight.shape == (128, 48) and texto.per_layer_model_projection.weight.shape[0] == 48
+    assert len(texto.layers) == PROPIAS and texto.embed_tokens_per_layer.weight.shape == (128, 48) and texto.per_layer_model_projection(torch.zeros(1, 64)).shape == (1, 48)
     r = cn.comparar(antes, cn.promedios(texto, sec, PROPIAS))
     assert r["pasa"] and r["identicos"] == r["textos"] == 40
     # el vector que se entrena es ese mismo, menos la media
