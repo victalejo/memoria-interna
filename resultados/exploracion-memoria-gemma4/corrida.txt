@@ -1,0 +1,14 @@
+.................ss                                                      [100%]
+17 passed, 2 skipped in 45.19s
+bajado
+empieza 21:54:17
+B-guardada: completa; pico de VRAM 15.9 GB
+B: completa; pico de VRAM 15.9 GB
+E0-1-justo: completa; pico de VRAM 16.5 GB
+{"pasa": true, "B repetida contra la guardada": {"preguntas": 246, "iguales": 246, "igual": 1.0, "dif_max": 0.0, "dif_mediana": 0.0, "desacuerdos": []}, "La memoria funciona": {"preguntas": 246, "iguales": 245, "igual": 0.9959349593495935, "dif_max": 0.17586455221059533, "dif_mediana": 1.731704942705665e-06, "desacuerdos": [{"par": "lec149", "persona": "espejo-1", "correcta": 3, "elige_b": 0, "elige_memoria": 3, "p_b": [0.5084, 0.4487], "p_memoria": [0.3326, 0.6213], "dif_max": 0.1759}]}}
+O-P: completa; pico de VRAM 16.5 GB
+O-E0: completa; pico de VRAM 16.5 GB
+P-D: completa; pico de VRAM 16.5 GB
+M-D: completa; pico de VRAM 16.5 GB
+P-Q: completa; pico de VRAM 16.5 GB
+M-Q: completa; pico de VRAM 16.5 GB

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -54,7 +55,9 @@ def analizar(m: Mapping[str, Mapping[str, np.ndarray]], ids: Sequence[str]) -> d
     if "O-E0" in m:
         for nombre, contra in (("Aguanta dos notas", "O-P"), ("El estorbo ya no pesa", "B")):
             d = dif[f"O-E0 − {contra}"]["pares"]["dif"]
-            lecturas[nombre] = {"valor": f"O-E0 − {contra}: {_d(d)} puntos de pares", "pasa": round(d["puntos"], 9) >= AGUANTA_MIN}
+            pasa = round(d["puntos"], 9) >= AGUANTA_MIN
+            duda = f"; cumple por el valor puntual, pero el intervalo llega a {d['ic'][0]:+.1f}: no descarta una pérdida mayor que 5" if pasa and d["ic"][0] < AGUANTA_MIN else ""
+            lecturas[nombre] = {"valor": f"O-E0 − {contra}: {_d(d)} puntos de pares{duda}", "pasa": pasa}
     propia = {t: ea.comparar(x["acierto"], x["acierto"], todos, ("a", "b")) for t, x in m.items()}
     return {"n": len(ids), "lecturas": lecturas, "sigue_al_selector": all(lecturas.get(k, {"pasa": False})["pasa"] for k in ("La memoria funciona", "Aguanta dos notas")), "memoria_contra_b": just,
             "corridas": {t: {"pares": x["pares"]["a"], "preguntas": x["preguntas"]["a"], "ms": float(np.median(m[t]["latencia_ms"]))} for t, x in propia.items()}, "diferencias": dif}
@@ -73,7 +76,8 @@ def a_markdown(r: Mapping, costos: Mapping) -> str:
         L += ["", "| Par | Persona | Correcta | Elige B | Elige la memoria | Probabilidad de las dos en B | En memoria | Mayor diferencia |", "|" + "---|" * 8]
         p = lambda v: " y ".join(f"{100 * z:.1f} %" for z in v)  # noqa: E731
         L += [f"| {d['par']} | {d['persona']} | {'ABCD'[d['correcta']]} | {'ABCD'[d['elige_b']]} | {'ABCD'[d['elige_memoria']]} | {p(d['p_b'])} | {p(d['p_memoria'])} | {100 * d['dif_max']:.1f} |" for d in j["desacuerdos"]]
-    L += ["", "## Tamaño de la memoria", "", f"{me['bytes_por_token'] / 1024:.1f} KiB por token. Las {me['notas']} notas de las dos personas: {me['tokens']} tokens, {me['mb']:.0f} MB."]
+    L += ["", "## Tamaño de la memoria", "", f"{me['bytes_por_token'] / 1024:.1f} KiB por token. Las {me['notas']} notas de las dos personas: {me['tokens']} tokens, {me['mb']:.0f} MB. Calculado con las capas, las cabezas y los tokens."]
+    L += ["", "## Corridas incompletas", ""] + [f"- {NOMBRES[t]}: {n} de {j['preguntas']} preguntas. No entra en las tablas." for t, n in costos["incompletas"].items()] if costos.get("incompletas") else []
     return "\n".join(L) + "\n"
 
 
@@ -87,11 +91,27 @@ def matriz(salida: Path, tipo: str, ids: Sequence[str], diez: Mapping) -> dict[s
     return {k: np.array([[r[i][k] for r in regs] for i in ids]) for k in ("acierto", "elegido", "correcta", "logprobs", "latencia_ms")}
 
 
+def tamano(datos: Mapping, reparto: Mapping, diez: Mapping) -> dict:
+    """Bytes por token (llaves y valores de las capas propias, en bfloat16) y lo que ocupan todas las notas."""
+    from transformers import AutoConfig, AutoTokenizer
+
+    nombre, revision = cm.cl.GEMMA4["e4b"]
+    c = AutoConfig.from_pretrained(nombre, revision=revision).text_config
+    lector = cm.Lector(None, AutoTokenizer.from_pretrained(nombre, revision=revision), datos, reparto, diez)
+    largos = [len(lector.ids_nota(p, n)) for p, t in lector.textos.items() for n in t]
+    por_token = sum(2 * 2 * c.per_layer_config[i].num_key_value_heads * c.per_layer_config[i].head_dim for i in range(cm.mg.capas_propias(c)))
+    return {"notas": len(largos), "tokens": sum(largos), "bytes_por_token": por_token, "mb": sum(largos) * por_token / 1e6}
+
+
 def escribir(salida: Path) -> int:
-    _, reparto, diez, _ = cm.entrada()
-    ids, c = sorted(reparto["preguntas"]), json.loads((salida / "corrida.json").read_text())
-    r = analizar({t: matriz(salida, t, ids, diez) for t in cm.TIPOS if t in c["vram_pico_gb"]}, ids)
-    costos = {"vram": c["vram_pico_gb"], "memoria": c["memoria"]}
+    """Los picos salen de lo que imprimió la corrida: `corrida.json` se perdió con la sesión."""
+    datos, reparto, diez, _ = cm.entrada()
+    ids = sorted(reparto["preguntas"])
+    hechas = {t: sum(len(leer(Corrida(t, p), salida)) for p in pe.PERSONAS if Corrida(t, p).ruta(salida).exists()) for t in cm.TIPOS}
+    incompletas = {t: n for t, n in hechas.items() if n != 2 * len(ids)}
+    r = analizar({t: matriz(salida, t, ids, diez) for t in cm.TIPOS if t not in incompletas}, ids)
+    picos = {t: float(gb) for t, gb in re.findall(r"^(\S+): completa; pico de VRAM ([\d.]+) GB", (salida / "corrida.txt").read_text(), re.M)}
+    costos = {"vram": picos, "memoria": tamano(datos, reparto, diez), "incompletas": incompletas}
     (salida / "analisis.json").write_text(json.dumps(r | {"costos": costos}, indent=1, ensure_ascii=False))
     md = a_markdown(r, costos)
     (salida / "RESULTADOS.md").write_text(md)

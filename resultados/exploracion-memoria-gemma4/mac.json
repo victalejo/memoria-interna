@@ -1,0 +1,13 @@
+{
+ "commit": "1f3bebc3021c346997961683ee5ceacd4f579e8a",
+ "hora_utc": "2026-12-26T01:39:57Z",
+ "swap_usado_al_empezar_gb": 12.059267578125,
+ "tope_swap_gb": 0.5,
+ "escrito_en_swap_gb": 0.5626265600000124,
+ "gpu_gb": 5.645991936,
+ "cabe": false,
+ "motivo": "el Mac empezó a usar el disco como memoria",
+ "respuestas_antes_de_parar": 0,
+ "pico_proceso_gb": 6.324605632,
+ "swap_usado_al_final_gb": 12.4998828125
+}

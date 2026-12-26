@@ -1841,3 +1841,49 @@ Se para si, desde que empieza el programa, el sistema escribe más de 0,5 GB en 
 **Primer intento, 01:37 UTC: no vale como «no cabe».** Saltó el freno con un solo tensor cargado (1,35 GB en la GPU) y ninguna respuesta, pero el sistema había escrito 17,3 GB en el swap. Causa, reproducida aparte: el cargador pasaba a la GPU tensores que apuntan al archivo de pesos, y macOS se trae entonces los 16 GB enteros. Pasa igual con un tensor de 10 MB; si se copia antes a memoria normal, el swap no se mueve. Registros en `mac_intento_1.json` y `mac_intento_1_memoria.txt`.
 
 **Corrección:** cada tensor se copia por bloques de 64 MB antes de ir a la GPU. No cambian el modelo, la precisión, las preguntas, las medidas ni el criterio de parada (0,5 GB escritos en swap desde que empieza el programa). Este segundo intento es el definitivo.
+
+### 2026-12-26 (UTC) — resultados: la memoria interna funciona en Gemma 4 E4B, y el modelo no cabe en el Mac
+
+Tablas completas en `resultados/exploracion-memoria-gemma4/RESULTADOS.md`; las cifras se recalcularon aparte desde los registros y coinciden.
+
+**Parte A, en la L4,** con el commit `b5a7253`. Control: B repetida elige lo mismo que la guardada en 246 de 246, con las mismas probabilidades.
+
+| Lectura | Valor | |
+|---|---|---|
+| La memoria funciona | E0-1-justo elige lo mismo que B en 245 de 246 (99,6 %) | **sí** |
+| Aguanta dos notas | O-E0 − O-P: −1,6 puntos de pares [−7,3; +4,1] | **sí** |
+| El estorbo ya no pesa (informativa) | O-E0 − B: −10,6 [−17,1; −4,1] | no |
+
+**«Aguanta dos notas» cumple por el valor puntual, pero el intervalo llega a −7,3: no descarta una pérdida mayor que 5.**
+
+Se cumplen las dos que deciden: se puede seguir al selector.
+
+| Corrida | Pares | Preguntas | Por respuesta |
+|---|---|---|---|
+| B | 90,2 % | 94,7 % | 116 ms |
+| E0-1-justo | 91,1 % | 95,1 % | 136 ms |
+| O-P | 81,3 % | 89,8 % | 120 ms |
+| O-E0 | 79,7 % | 89,0 % | 137 ms |
+| P-D | 43,1 % | 63,4 % | 120 ms |
+| M-D | 41,5 % | 61,0 % | 138 ms |
+| P-Q | 38,2 % | 55,3 % | 122 ms |
+
+- **El único desacuerdo,** `lec149`: B elige A (50,8 %, contra 44,9 % de la D) y la memoria elige D, la correcta (62,1 %, contra 33,3 % de la A).
+- **El estorbo pesa también en el prompt:** O-P − B, −8,9 [−15,4; −2,4].
+- **M-Q queda incompleta: 32 de 246 preguntas.** El Mac se durmió, con la tapa cerrada y en batería, y se cortó la conexión con Colab; el resto de sus registros se perdió con la sesión. No se repite: es descriptiva y no decide nada.
+- **Tamaño:** 56 KiB por token, calculado con las capas, las cabezas y los tokens. Las 400 notas de las dos personas, 539 MB. Pico de la GPU: 15,9 GB sin esas notas guardadas y 16,5 GB con ellas. Los picos salen de lo que imprimió la corrida (`corrida.txt`), porque `corrida.json` también se perdió.
+
+**Parte B, en el Mac (M5, 16 GB), con el commit `1f3bebc`: no cabe.** El freno cortó durante la carga, sin ninguna respuesta: el sistema había escrito 0,56 GB en el swap (tope, 0,5) con 5,6 GB en la GPU. La parte de texto sin la tabla pesa 9,3 GB; la tabla que se queda en disco, 5,6. No hay, por tanto, opciones que comparar con la L4 ni tiempos de carga y respuesta.
+
+| | Memoria libre | Comprimida | Swap usado |
+|---|---|---|---|
+| Antes | 3,1 GB | 2,1 GB | 12,1 GB |
+| Durante, lo peor | 0,2 GB | 6,4 GB | 12,0 GB |
+| Después | 5,5 GB | 2,5 GB | 12,8 GB |
+
+- Pico del proceso, 6,3 GB. Muestra cada segundo o dos en `mac_memoria.txt`.
+- **Límite:** se midió con los programas del Mac abiertos y con el swap ya ocupado (9,2 GB antes del primer intento; 12,1 antes del segundo, en parte por el error del primero). No dice si cabría con todo cerrado.
+
+**Pruebas.** Suite completa en Colab, en CPU, sobre `b5a7253`: 721 pasan, 69 se omiten, 0 fallan. Después solo cambiaron el cargador del Mac y el análisis; sus 19 pruebas pasan.
+
+**Gasto, por el tiempo de las sesiones propias:** L4, como mucho 1,61 (siguió abierta mientras el Mac dormía); CPU, 0,04. Total, como mucho 1,65 de las 2. No queda ninguna sesión abierta.
