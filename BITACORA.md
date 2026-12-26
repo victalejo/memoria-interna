@@ -2021,3 +2021,23 @@ Escrito antes de medir. Sin entrenar nada. No se entrenan más épocas de N ni s
 Lo demás es descriptivo. No se escribe un examen nuevo.
 
 **Límites.** Las lecturas 1 y 2 son dos oportunidades de acertar, sin corregir. P-N10 y M-N se diferencian en tres cosas a la vez: cuántas notas, dónde van y en qué orden. J ve las mismas 10 notas de N: si la exacta no está ahí, no la puede recuperar.
+
+### 2026-12-26 (UTC) — resultado: la lista larga en el prompt queda arriba, pero no cumple lo declarado
+
+**Ninguna de las dos lecturas de mejora se cumple.** Un trabajo en Hugging Face, `6b2ff9021ba84414f29739d2`, en `NVIDIA A100-SXM4-80GB`, 719 s, sin relanzar. Código y declaración: `89c2297`, subidos antes. Los 123 pares están muy vistos: esto escoge diseño, no confirma.
+
+| Lectura | Valor | |
+|---|---|---|
+| «La lista larga mejora» | P-N10 − M-N: +6,5 [−3,3; +16,3] puntos de pares; P-N10, 52,8 % | **no**: pasa de 50, pero el intervalo incluye el 0 |
+| «Que elija Gemma mejora» | M-J2 − M-N: −4,9 [−14,6; +4,9]; M-J2, 41,5 % | **no** |
+| «Hace falta buscar» | P-200, 22,8 %; P-N10, 52,8 %: −30,1 | **sí** |
+| «La memoria aguanta 10» (informativa) | M-N10 − P-N10: −12,2 [−21,1; −4,1] | **no** |
+
+- **Control.** B: 246 de 246 iguales a la guardada, con diferencia 0. Hueco de 34, el mismo de la M-N guardada.
+- **Qué recibe y qué hace con ello.** La exacta llega en 187 de 246 preguntas con 10 notas de N y en 130 con 2. Cuando está, acierta el 84,0 % en P-N10, el 74,9 % en M-N10 y el 93,8 % en M-N: más notas traen más veces la exacta, pero estorban al leerla, y en memoria estorban más.
+- **J ordena parecido a N, no mejor.** De las 187 veces que la exacta está entre las 10, J la pone primera en 92 (N, 106) y entre las 2 primeras en 137 (N, 130). Dice «Sí» a la exacta el 38,5 % de las veces y a las demás el 4,8 %.
+- **P-200.** La exacta siempre está y acierta el 50,4 % de las preguntas.
+- **Tiempo por respuesta, mediana:** P-N10, 88 ms con 307 tokens; M-N10, 101 ms con 71 tokens más 236 de memoria; M-J2, 981 ms contando los 880 de J; P-200, 615 ms con 4.772 tokens. Guardar las 400 notas, 36,8 s, 92 ms por nota. En esta GPU la memoria no es más rápida que el prompt con listas de 10.
+- **Descriptivo:** P-N10 − P-N, +10,6 [+1,6; +20,3], y P-N10 − P-Q10, +13,0 [+4,1; +22,0]. No eran lecturas declaradas y no están corregidas por comparaciones múltiples.
+
+**Gasto.** 719 s de A100, unos 0,50 dólares de los 0,85. Ensayo previo, 442 s de CPU de Colab, unas 0,03 unidades. Pruebas: 744 pasan, 69 se omiten, 0 fallan.
