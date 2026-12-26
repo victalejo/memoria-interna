@@ -41,18 +41,17 @@ correr() { timeout -k 10 $((LIMITE - $(date +%s))) $P -u "$N" "$@" 2>&1 | grep -
 case "$FASE" in
   entrenar)
     if [ ! -f "$SAL/significado.json" ]; then
-      $P scripts/exploracion/entrenamiento_es_datos.py --vectores > /dev/null
       $P - "$SAL/significado.json" <<'Q'
 import json, sys
-r = json.load(open("scripts/exploracion/entrenamiento_es/comprobacion.json"))
-s = r["significado"]
+sys.path.insert(0, "scripts/exploracion")
+import entrenamiento_es_datos as ee, espanol_textos as et, pares_examen as pe, selectores as se
+s = ee.por_significado(pe.leer(ee.DATOS), pe.leer(et.CANDIDATAS), se.QwenEmbedding("cuda" if se.torch.cuda.is_available() else "cpu").documentos)
 print("por significado, contra el diagnóstico:", {c: x["con_diagnostico"] for c, x in s.items()}, flush=True)
-nuevas = [y for x in s.values() for y in x["con_diagnostico"] if y[:2] != ["pets-10", "lec171"]]  # revisada: preguntan cosas distintas
+nuevas = [y for x in s.values() for y in x["con_diagnostico"] if tuple(y[:2]) != ("pets-10", "lec171")]  # revisada: preguntan cosas distintas
 if nuevas:
     sys.exit(f"textos que repiten el diagnóstico: {nuevas}")
 json.dump(s, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 Q
-      git checkout -q -- scripts/exploracion/entrenamiento_es
     fi
     paso "significado"; c=0; correr entrenar --limite $LIMITE || c=$?;;
   diagnostico)
