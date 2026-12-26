@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ctypes
 import json
+import math
 import os
 import random
 import re
@@ -25,6 +26,7 @@ from memoria_interna import atencion, limites
 
 PREFIJO, TABLA = "model.language_model.", "embed_tokens_per_layer"
 MUESTRA, SEMILLA = 20, 20261224
+FILAS_MB = 64
 SWAP_MAX_GB = 0.5  # lo que puede escribir el sistema en el disco, como memoria, antes de parar
 
 
@@ -45,6 +47,19 @@ class TablaEnDisco(nn.Module):
         return (filas[donde] * torch.tensor(self.escala, dtype=filas.dtype)).to(ids.device)
 
 
+def _a_la_gpu(archivo, nombre: str, disp: str) -> torch.Tensor:
+    """Por bloques de filas, copiando cada uno antes a memoria normal: un tensor que apunta al archivo hace que macOS se traiga los 16 GB enteros."""
+    trozo = archivo.get_slice(nombre)
+    forma = trozo.get_shape()
+    salida = torch.empty(forma, dtype=torch.bfloat16, device=disp)
+    filas = max(1, FILAS_MB * 2**20 // (2 * math.prod(forma[1:])))
+    for i in range(0, forma[0], filas):
+        salida[i : i + filas] = trozo[i : i + filas].clone().to(torch.bfloat16)
+        if disp == "mps":
+            torch.mps.synchronize()
+    return salida
+
+
 def cargar(ruta: Path, config, disp: str, vigilar: Callable[[], None]):
     """Los tensores de texto pasan uno por uno del archivo a la GPU. Ni imagen, ni audio, ni la tabla por capa."""
     from transformers import Gemma4ForCausalLM
@@ -60,7 +75,7 @@ def cargar(ruta: Path, config, disp: str, vigilar: Callable[[], None]):
     modelo.model.rotary_emb = Gemma4TextRotaryEmbedding(modelo.config).to(disp)
     modelo.model.embed_tokens.embed_scale = torch.tensor(config.hidden_size**0.5, device=disp)
     for nombre in [n for n in modelo.model.state_dict()]:
-        tensor = archivo.get_tensor(PREFIJO + nombre).to(torch.bfloat16).to(disp)
+        tensor = _a_la_gpu(archivo, PREFIJO + nombre, disp)
         modelo.model.load_state_dict({nombre: tensor}, strict=False, assign=True)
         del tensor
         vigilar()

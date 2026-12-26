@@ -1835,3 +1835,9 @@ Se para si, desde que empieza el programa, el sistema escribe más de 0,5 GB en 
 **Límites.** Los 123 pares se eligieron porque Gemma 2 2B los acertaba en inglés. Son pares de desarrollo muy vistos, y varias comparaciones sin corregir. En bfloat16, guardar una nota por separado redondea distinto que leerla en el prompt.
 
 **Tope:** 2 unidades de Colab, en una L4.
+
+### 2026-12-26 (UTC) — la parte B se repite: el primer intento falló por el cargador, no por el modelo
+
+**Primer intento, 01:37 UTC: no vale como «no cabe».** Saltó el freno con un solo tensor cargado (1,35 GB en la GPU) y ninguna respuesta, pero el sistema había escrito 17,3 GB en el swap. Causa, reproducida aparte: el cargador pasaba a la GPU tensores que apuntan al archivo de pesos, y macOS se trae entonces los 16 GB enteros. Pasa igual con un tensor de 10 MB; si se copia antes a memoria normal, el swap no se mueve. Registros en `mac_intento_1.json` y `mac_intento_1_memoria.txt`.
+
+**Corrección:** cada tensor se copia por bloques de 64 MB antes de ir a la GPU. No cambian el modelo, la precisión, las preguntas, las medidas ni el criterio de parada (0,5 GB escritos en swap desde que empieza el programa). Este segundo intento es el definitivo.
